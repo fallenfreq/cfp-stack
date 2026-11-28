@@ -2285,6 +2285,49 @@ test("the pages list's New page opens the editor, and the first Save asks the na
 	expect(creates).toEqual(['Listed'])
 })
 
+// A list that comes after the page has appeared still says which way it scrolls, so a theme can
+// keep its pinned actions column solid and fade what scrolls off: on a fresh visit it never said,
+// as its scroll area wasn't there yet when the page looked for it.
+test('the admin list says which way it scrolls when it loads after the page', async ({
+	page,
+	themeClass,
+}) => {
+	await steadyRequests(page)
+	await page.setViewportSize({ width: 390, height: 800 })
+	await fakeReplies(page, {
+		'session.get': { name: 'Admin', email: 'admin@example.test', roles: ['admin'] },
+		'adminPages.list': Array.from({ length: 3 }, (_, i) => ({
+			pageId: i + 1,
+			slug: `a-rather-long-page-address-number-${i + 1}`,
+			name: `A rather long page name number ${i + 1}`,
+			imageUrl: null,
+			published: true,
+			createdAt: null,
+			updatedAt: null,
+		})),
+		'adminTags.list': [],
+		'adminPages.listTagAssignments': [],
+	})
+	// The list answers only after the page is up, showing "Loading…".
+	await page.route(
+		(url) => url.pathname.includes('adminPages.list'),
+		async (route) => {
+			await new Promise((done) => setTimeout(done, 500))
+			await route.fallback()
+		},
+	)
+	await page.goto('/admin/pages')
+	await useTheme(page, themeClass)
+	await expect(
+		page.getByRole('cell', { name: 'A rather long page name number 1', exact: true }),
+	).toBeVisible()
+	const scrollArea = page.locator('.sl-scroll-x', { has: page.getByRole('table') })
+	await expect(scrollArea, 'more to the right').toHaveClass(/\bsf-is-overflow-right\b/)
+	await expect(scrollArea).not.toHaveClass(/\bsf-is-overflow-left\b/)
+	await scrollArea.evaluate((area) => area.scrollBy({ left: 150 }))
+	await expect(scrollArea, 'scrolled, more to the left').toHaveClass(/\bsf-is-overflow-left\b/)
+})
+
 // A tag box ticked for a save that fails is unticked again: the list reloads as it was, which
 // doesn't change the box by itself. It stayed ticked.
 test('a tag box whose save fails is unticked again', async ({ page, themeClass }) => {

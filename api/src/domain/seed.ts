@@ -2450,10 +2450,20 @@ const ROOT_RULES: RuleSpec[] = [
 		cssProperty: 'color',
 		value: 'rgb(from currentColor r g b / var(--sf-alpha-6))',
 	},
-	// sf-drag-handle × sf-is-contained — sits in toolbar slot; drops its shadow, and keeps its
-	// rounded corners so its hover tint follows the toolbar's. sf-is-contained already zeros
-	// border-color.
+	// sf-drag-handle × sf-is-contained — sits in toolbar slot; drops its shadow. Its hover tint
+	// keeps the round corners on the toolbar's outside and is square at its end, against the
+	// slot's dividing line. sf-is-contained already zeros border-color.
 	{ classNames: ['sf-drag-handle', 'sf-is-contained'], cssProperty: 'box-shadow', value: 'none' },
+	{
+		classNames: ['sf-drag-handle', 'sf-is-contained'],
+		cssProperty: 'border-start-end-radius',
+		value: '0',
+	},
+	{
+		classNames: ['sf-drag-handle', 'sf-is-contained'],
+		cssProperty: 'border-end-end-radius',
+		value: '0',
+	},
 
 	// ─── Button element ───────────────────────────────────────────────────────
 	// Baseline scoped to button.sf (sf membership marker) — third-party buttons are

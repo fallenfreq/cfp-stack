@@ -1,4 +1,4 @@
-import { nextTick, onMounted, onUnmounted, ref, watch, type Ref } from 'vue'
+import { nextTick, onUnmounted, ref, watch, type Ref } from 'vue'
 
 export function useScrollOverflow(elRef: Ref<HTMLElement | null>, refreshKey?: Ref<unknown>) {
 	const top = ref(false)
@@ -6,6 +6,7 @@ export function useScrollOverflow(elRef: Ref<HTMLElement | null>, refreshKey?: R
 	const bottom = ref(false)
 	const left = ref(false)
 	let ro: ResizeObserver | null = null
+	let watched: HTMLElement | null = null
 
 	const sync = () => {
 		const el = elRef.value
@@ -32,23 +33,37 @@ export function useScrollOverflow(elRef: Ref<HTMLElement | null>, refreshKey?: R
 		sync()
 	}
 
-	onMounted(() => {
-		const el = elRef.value
-		if (!el) return
-		refresh()
-		el.addEventListener('scroll', sync, { passive: true })
-		// Re-sync when the container's clientWidth changes (e.g. FloatingToolbar
-		// updating maxWidth on every transaction). ResizeObserver fires after
-		// layout so scrollWidth/clientWidth are always up to date.
-		ro = new ResizeObserver(sync)
-		ro.observe(el)
-	})
-
-	onUnmounted(() => {
-		elRef.value?.removeEventListener('scroll', sync)
+	const unwatch = () => {
+		watched?.removeEventListener('scroll', sync)
 		ro?.disconnect()
 		ro = null
-	})
+		watched = null
+	}
+
+	// Follows the scroll area, not the component: one that appears later (after a list loads,
+	// or behind a condition) is watched from when it appears, and let go when it goes.
+	watch(
+		elRef,
+		(el) => {
+			if (el === watched) return
+			unwatch()
+			if (!el) {
+				top.value = right.value = bottom.value = left.value = false
+				return
+			}
+			watched = el
+			refresh()
+			el.addEventListener('scroll', sync, { passive: true })
+			// Re-sync when the container's clientWidth changes (e.g. FloatingToolbar
+			// updating maxWidth on every transaction). ResizeObserver fires after
+			// layout so scrollWidth/clientWidth are always up to date.
+			ro = new ResizeObserver(sync)
+			ro.observe(el)
+		},
+		{ immediate: true, flush: 'post' },
+	)
+
+	onUnmounted(unwatch)
 
 	if (refreshKey) watch(refreshKey, refresh)
 
