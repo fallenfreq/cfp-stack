@@ -930,6 +930,9 @@ test("a mark on the name says there are changes not yet saved, and Save's look d
 	await expect(saysUnsaved(page)).toBeVisible()
 	await expect(mark, 'typed').toBeVisible()
 	await settle(page)
+	expect(await css(mark, 'background-color'), "the mark as quiet as the name's words").toBe(
+		await css(name, 'color'),
+	)
 	expect(await saveLook(), "Save's look with changes").toEqual(savedLook)
 	// The name's width changes as its font loads (4px for "Stored"), so it's measured after.
 	await fontLoaded(name)

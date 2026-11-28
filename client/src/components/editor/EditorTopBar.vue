@@ -14,7 +14,8 @@
 			<EditorExitButton />
 			<!-- The name, in the row's free room, its box as wide as the name, and after it the mark
 			     saying the page has changes not yet saved (beside it, not on its corner, where it sat
-			     on the box's edge). Save says it in words, as the mark is for sight only. -->
+			     on the box's edge), and quiet, as the name is. Save says it in words, as the mark is for
+			     sight only. -->
 			<div class="top-bar__name-room">
 				<span class="top-bar__name-fit">
 					<!-- Hidden copies of its hint and of what the box holds, with the box's classes
@@ -41,7 +42,11 @@
 						@keyup.escape="cancelRename"
 					/>
 				</span>
-				<span v-if="store.hasUnsavedChanges" class="sf-badge" aria-hidden="true" />
+				<span
+					v-if="store.hasUnsavedChanges"
+					class="sf-badge sf-loudness-1"
+					aria-hidden="true"
+				/>
 			</div>
 			<!-- The page's warnings (pageWarnings.ts): each press selects the next block with one. -->
 			<SfTooltip v-if="shownWarnings" text="Next warning" class="sl-hide-below-xs">
