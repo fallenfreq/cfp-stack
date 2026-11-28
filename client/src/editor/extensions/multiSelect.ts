@@ -282,7 +282,7 @@ let pendingMultiDrag: NodePos[] | null = null
 // invisible; the browser takes its snapshot from it, then it's removed.
 const createMultiDragPreview = (view: EditorView, sorted: NodePos[]): HTMLElement => {
 	const wrap = document.createElement('div')
-	wrap.className = 'sf-depth-3 sl-stack sf-gap-xs'
+	wrap.className = 'sf-depth-3 sf-is-overlay sl-stack sf-gap-xs'
 	wrap.style.cssText =
 		'position:fixed;top:0;left:0;pointer-events:none;opacity:0.001;overflow:hidden;max-width:480px;'
 

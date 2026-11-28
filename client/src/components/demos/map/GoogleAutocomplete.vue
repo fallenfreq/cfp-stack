@@ -95,7 +95,10 @@ onMounted(() => {
 			class="sf sf-field"
 			@input="makeAcRequest"
 		/>
-		<ul v-if="showDropdown" class="place-search__results sl-stack sf-gap-none sf-depth-2">
+		<ul
+			v-if="showDropdown"
+			class="place-search__results sl-stack sf-gap-none sf-depth-2 sf-is-overlay"
+		>
 			<li v-for="(result, index) in results" :key="index">
 				<SfButton
 					class="place-search__result sf-is-contained"

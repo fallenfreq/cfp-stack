@@ -930,6 +930,16 @@ const fillBorder = (selector: RuleSelector, color: string): RuleSpec[] => [
 	{ ...selector, cssProperty: '--sfx-fill-border-color', value: color },
 	{ ...selector, cssProperty: 'border', value: '1px solid var(--sfx-fill-border-color)' },
 ]
+/** A loud fill's faint edge, in its words' colour at a strength, as the fill's border part: the
+ * box keeps its own border's width. */
+const loudEdge = (selector: RuleSelector, alpha: string): RuleSpec[] => [
+	{
+		...selector,
+		cssProperty: '--sfx-fill-border-color',
+		value: `rgb(var(--sf-fg_inverted) / ${alpha})`,
+	},
+	{ ...selector, cssProperty: 'border-color', value: 'var(--sfx-fill-border-color)' },
+]
 /** A surface's background, or the box's fill when it has one. */
 const underFill = (background: string) => `var(--sfx-fill-color, ${background})`
 /** A floating box's surface: its depth's (sf-system.md, "Floating boxes"). */
@@ -1714,14 +1724,17 @@ const ROOT_RULES: RuleSpec[] = [
 		cssProperty: 'background',
 		value: underFill(FLOATING_SURFACE),
 	},
-	// Its edge, as it can sit over a surface its own colour (a white menu on a white card). A
-	// border, so it takes the place of a box's own (a floating button's) rather than adding a
-	// second; a tint keeps its coloured one.
-	{
-		classNames: ['sf-is-overlay'],
-		cssProperty: 'border',
-		value: `1px solid var(--sfx-fill-border-color, ${BORDER})`,
-	},
+	// A surface that floats (a depth, floating) has an edge, as it can sit over a surface its own
+	// colour (a white menu on a white card); what floats with no surface of its own, a caption or a
+	// mark, has none. A border, so it takes the place of a box's own (a floating button's) rather
+	// than adding a second; a tint keeps its coloured one.
+	...(['1', '2', '3'] as const).map(
+		(depth): RuleSpec => ({
+			classNames: [`sf-depth-${depth}`, 'sf-is-overlay'],
+			cssProperty: 'border',
+			value: `1px solid var(--sfx-fill-border-color, ${BORDER})`,
+		}),
+	),
 
 	// Sticky context: a stuck bar's edge is a line under it and a soft shadow below, in place of
 	// the depth's all-round shadow, so it lifts off what scrolls under it (sf-system.md, "Stuck
@@ -2119,11 +2132,12 @@ const ROOT_RULES: RuleSpec[] = [
 		cssProperty: 'background',
 		value: 'rgb(from currentColor r g b / var(--sf-alpha-3))',
 	},
-	// Hover and press on a loudness-2 fill: a stronger shade of its own colour.
+	// Hover and press on a loudness-2 fill: a stronger shade of its own colour, each 10% past the
+	// one before (featured from its 25%, the others from 15%).
 	{
 		classNames: ['sf-on-hover', 'sf-loudness-2', 'sf-variant-featured'],
 		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-primary)) 25%, rgb(var(--sf-surface-0)))',
+		value: 'color-mix(in oklab, rgb(var(--sf-primary)) 35%, rgb(var(--sf-surface-0)))',
 	},
 	{
 		classNames: ['sf-on-hover', 'sf-loudness-2', 'sf-variant-primary'],
@@ -2153,7 +2167,7 @@ const ROOT_RULES: RuleSpec[] = [
 	{
 		classNames: ['sf-on-active', 'sf-loudness-2', 'sf-variant-featured'],
 		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-primary)) 35%, rgb(var(--sf-surface-0)))',
+		value: 'color-mix(in oklab, rgb(var(--sf-primary)) 45%, rgb(var(--sf-surface-0)))',
 	},
 	{
 		classNames: ['sf-on-active', 'sf-loudness-2', 'sf-variant-primary'],
@@ -2436,10 +2450,10 @@ const ROOT_RULES: RuleSpec[] = [
 		cssProperty: 'color',
 		value: 'rgb(from currentColor r g b / var(--sf-alpha-6))',
 	},
-	// sf-drag-handle × sf-is-contained — sits in toolbar slot; drop shadow and radius.
-	// sf-is-contained already zeros border-color; sf-boundary-right restores the separator.
+	// sf-drag-handle × sf-is-contained — sits in toolbar slot; drops its shadow, and keeps its
+	// rounded corners so its hover tint follows the toolbar's. sf-is-contained already zeros
+	// border-color.
 	{ classNames: ['sf-drag-handle', 'sf-is-contained'], cssProperty: 'box-shadow', value: 'none' },
-	{ classNames: ['sf-drag-handle', 'sf-is-contained'], cssProperty: 'border-radius', value: '0' },
 
 	// ─── Button element ───────────────────────────────────────────────────────
 	// Baseline scoped to button.sf (sf membership marker) — third-party buttons are
@@ -2672,13 +2686,13 @@ const ROOT_RULES: RuleSpec[] = [
 		'rgb(var(--sf-fg_inverted))',
 	),
 	// A loud button keeps a faint edge in its words' colour: its fill is the text colour, so an
-	// edge in the text colour (a border, or the ordinary 30% edge) would vanish into it.
-	{
-		elementSelector: 'button',
-		classNames: ['sf', 'sf-loudness-3'],
-		cssProperty: 'border-color',
-		value: 'rgb(var(--sf-fg_inverted) / var(--sf-alpha-4))',
-	},
+	// edge in the text colour (a border, or the ordinary 30% edge) would vanish into it. The edge
+	// goes with the fill, as its part, so floating or contained keeps it (sf-system.md, "Fill
+	// parts").
+	...loudEdge(
+		{ elementSelector: 'button', classNames: ['sf', 'sf-loudness-3'] },
+		'var(--sf-alpha-4)',
+	),
 
 	// ─── Input element ────────────────────────────────────────────────────────
 	// input.sf carries only input-specific chrome. Shared editable-form-control baseline
@@ -2765,11 +2779,7 @@ const ROOT_RULES: RuleSpec[] = [
 		...words({ classNames: [unit, 'sf-loudness-3'] }, 'rgb(var(--sf-fg_inverted))'),
 	]),
 	// A loud chip keeps a faint edge in its words' colour, as a loud button does.
-	{
-		classNames: ['sf-chip', 'sf-loudness-3'],
-		cssProperty: 'border-color',
-		value: 'rgb(var(--sf-fg_inverted) / var(--sf-alpha-3))',
-	},
+	...loudEdge({ classNames: ['sf-chip', 'sf-loudness-3'] }, 'var(--sf-alpha-3)'),
 	// A chip you press or follow is still a chip: it keeps the chip's own shape and edge over
 	// the button / link baseline, which outranks bare markers. The compounds tie with
 	// button.sf / a.sf; sf-chip's cascade order settles it (a marker refines its element).
@@ -2798,8 +2808,7 @@ const ROOT_RULES: RuleSpec[] = [
 	// over what it marks), and keeps the box's top, as one in a bar at the top of the screen has
 	// only the bar's room above it (owner, 2026-11-26). The mark is the text colour, a fill, so
 	// floating keeps it; one wearing a variant takes the variant's fill (loudness × variant, a
-	// later layer), as on any box. Floating, it has no edge: it's a fill, which its colour sets
-	// apart, not a surface that could meet one its own colour.
+	// later layer), as on any box.
 	{ classNames: ['sf-badge'], cssProperty: 'border-radius', value: 'var(--sf-radius-full)' },
 	{
 		classNames: ['sf-counter', 'sf-is-overlay'],
@@ -2808,8 +2817,6 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 	{ classNames: ['sf-badge', 'sf-is-overlay'], cssProperty: 'margin', value: '-0.125rem' },
 	{ classNames: ['sf-counter', 'sf-is-overlay'], cssProperty: 'margin', value: '0 -0.5rem' },
-	{ classNames: ['sf-badge', 'sf-is-overlay'], cssProperty: 'border', value: 'none' },
-	{ classNames: ['sf-counter', 'sf-is-overlay'], cssProperty: 'border', value: 'none' },
 	...fill({ classNames: ['sf-badge'] }, 'currentColor'),
 	{ classNames: ['sf-badge'], cssProperty: 'inline-size', value: '0.5rem' },
 	{ classNames: ['sf-badge'], cssProperty: 'block-size', value: '0.5rem' },

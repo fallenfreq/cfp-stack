@@ -541,7 +541,8 @@ the grey page) and 12% in dark (owner, 2026-11-28): a faint text colour darkens 
 it's on by the same amount, so a line reads alike on the page, a bar, a menu and a dialog, where a fixed grey vanished on a menu or was too strong on a bar. A theme can set a
 fixed colour at full strength instead. A loud button's and a loud chip's faint edge is its words'
 colour (`--sf-fg_inverted`) at 40% and 30%: its fill is the text colour, so an edge in the text
-colour would vanish into it. A swatch's edge is the border colour at 20%, so a white swatch shows on
+colour would vanish into it. It's the fill's border part, so a loud button floating or contained
+keeps it, as a tint keeps its coloured border ("Fill parts"). A swatch's edge is the border colour at 20%, so a white swatch shows on
 white.
 
 ### Colours and alpha
@@ -1002,12 +1003,13 @@ colour), so it lifts off what scrolls under it, a Card the same shade as the bar
 **Floating boxes**: the root theme draws a box over content (`sf-is-overlay`) solid, its depth's
 surface, with no blur: see-through with a blur behind was one more look to balance, and is left
 for now (owner, 2026-11-28). Under the pointer it keeps its surface, with the hover's tint over it,
-as the tint alone let what it floats over show through. Its edge is floating's, not a depth's: a
-1px border in the border colour, which takes the place of a box's own (a floating button's), so
-nothing floating has two lines round it; a tint keeps its coloured one (owner, 2026-11-28). A box
-over the page that doesn't float (a modal, over its backdrop) has none, nor does a mark floating
-over a box (`sf-badge`, `sf-counter`): it's a fill, which its colour sets apart. One contained in another
-(the drag handle in the toolbar's slot) has no surface or edge of its own.
+as the tint alone let what it floats over show through. A surface that floats (a depth and
+`sf-is-overlay` together; neither says it alone) has an edge, as it can sit over a surface its own
+colour: a 1px border in the border colour, which takes the place of a box's own (a floating
+button's), so nothing floating has two lines round it; a tint keeps its coloured one (owner,
+2026-11-28). What floats with no surface of its own (a caption over an image, a mark over a box)
+has none, nor does a box over the page that doesn't float (a modal, over its backdrop). One
+contained in another (the drag handle in the toolbar's slot) has no surface or edge of its own.
 
 `sf-flush` opts out of the chrome-class padding default — wear alongside `sf-depth-*`
 when the child touches the container's inner edge (image cards, toolbar slots).

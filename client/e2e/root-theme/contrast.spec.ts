@@ -145,6 +145,21 @@ const CASES: {
 		part: 'words',
 		least: 4.5,
 	},
+	// Featured's tint is the strongest of the tints: its words pressed, its darkest step, and a link
+	// on it at rest.
+	{
+		name: 'words on a featured tint, pressed',
+		html: '<button class="sf sf-loudness-2 sf-variant-featured sf-on-hover sf-on-active">Go</button>',
+		part: 'words',
+		least: 4.5,
+		pointer: 'pressing',
+	},
+	{
+		name: 'a link on a featured tint',
+		html: '<div class="sf-loudness-2 sf-variant-featured"><p>Read <a href="#">more</a></p></div>',
+		part: 'link',
+		least: 4.5,
+	},
 	// Picked keeps a fill's own words (sf-system.md, "Text parts").
 	{
 		name: 'words on a picked loud brand button',

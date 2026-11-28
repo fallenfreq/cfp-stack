@@ -62,9 +62,14 @@ const pixelPos = computed<{ top: number; left: number } | null>(() => {
 	if (pos === null) return null
 	const toolbar = toolbarRect.value
 
+	// Over the toolbar, it fills the slot kept for it, inside whatever edge the theme gives the
+	// toolbar; the slot moves with the toolbar, so its rect is read on the toolbar's updates.
 	if (isOverToolbar.value) {
 		if (!toolbar || (toolbar.width === 0 && toolbar.height === 0)) return null
-		return { top: toolbar.top, left: toolbar.left }
+		const slot = document.querySelector('.floating-toolbar .toolbar-slot')
+		if (!slot) return null
+		const { top, left } = slot.getBoundingClientRect()
+		return { top, left }
 	}
 
 	const dom = props.editor.view.nodeDOM(pos) as HTMLElement | null

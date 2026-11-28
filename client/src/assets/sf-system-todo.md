@@ -295,6 +295,10 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 
 ## Theme and classes
 
+- **Classes that are true but missing** (owner, 2026-11-28): the slash menu, the map demo's
+  suggestions and the multi-drag picture floated without `sf-is-overlay`, and so lost the floating
+  edge when it moved off depth 2. Others are likely missing elsewhere: go through the components
+  for what each box is (floats, contained, sticky, an edge) against the classes it wears.
 - **Contrast on white: agreed, to build** (owner, 2026-11-24; mock-up measured live in light and
   dark: https://claude.ai/artifact/CorPbLwW7JpucyPQ36Na6Q). The reasons go into the spec as it
   lands (`sf-system.md`, "Line parts", and a new section on fill and ink).

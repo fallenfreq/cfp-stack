@@ -327,6 +327,49 @@ test('a selected Card moves by its drag handle', async ({ page }) => {
 	expect(order).toEqual(['move-above', 'move-below', 'move-card', 'move-end'])
 })
 
+// The drag handle over the toolbar fills the slot kept for it, and the toolbar sits the same
+// distance above its block, whatever edge the theme draws round the toolbar; the handle over a
+// block is the same size as the one in the slot.
+test('the drag handle fills the toolbar slot, with any edge round the toolbar', async ({
+	page,
+}) => {
+	await page.evaluate(() => {
+		const editor = document.querySelector<TiptapEditorHTMLElement>('.tiptap')!.editor!
+		editor.commands.insertContentAt(
+			editor.state.doc.content.size,
+			'<p id="slot-block">Selected</p><p id="slot-other">Other</p>',
+		)
+	})
+	const look = async () => {
+		await selectBlock(page, 'slot-block')
+		await settle(page)
+		const handle = await box(page.locator('.floating-drag-handle-wrapper'))
+		const slot = await box(page.locator('.floating-toolbar .toolbar-slot'))
+		const toolbar = await box(page.locator('.floating-toolbar'))
+		const block = await box(page.locator('#slot-block'))
+		return { handle, slot, gap: block.top - toolbar.bottom }
+	}
+	const plain = await look()
+	await page.addStyleTag({ content: '.floating-toolbar { border: 5px solid red !important; }' })
+	const edged = await look()
+	for (const [name, it] of [
+		['as the theme draws it', plain],
+		['with a 5px edge', edged],
+	] as const) {
+		expect.soft(it.handle, `the handle fills the slot, ${name}`).toEqual(it.slot)
+	}
+	expect
+		.soft(edged.gap, 'the toolbar sits as far above its block with a 5px edge')
+		.toBeCloseTo(plain.gap, 0)
+	await page.locator('#slot-other').hover()
+	await settle(page)
+	const free = await box(page.locator('.floating-drag-handle-wrapper'))
+	expect.soft([free.width, free.height], 'the handle over a block, the slot’s size').toEqual([
+		edged.slot.width,
+		edged.slot.height,
+	])
+})
+
 // The editor has no focus during a drag. Given it back, WebKit scrolls to the browser's selection,
 // which a drop leaves where the block was, or which can be off the screen (FloatingDragHandle.vue,
 // onDragend): the page went to its top or to the cursor.

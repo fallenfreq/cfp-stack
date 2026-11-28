@@ -9,6 +9,9 @@ import { steadyRequests } from '../helpers'
 const SURFACES = [
 	{ name: 'a card', html: '<div class="sf-depth-2">Card</div>' },
 	{ name: 'an ordinary button', html: '<button class="sf sf-loudness-2">Edit</button>' },
+	// A button with a surface of its own, as the toolbar's scroll arrow: floating, its own border
+	// and floating's edge are one line.
+	{ name: 'a button with a surface', html: '<button class="sf sf-depth-2">Up</button>' },
 ]
 
 const MODES = [
@@ -148,4 +151,65 @@ for (const mode of MODES)
 		expect.soft(shadows.band, 'a band, no shadow').toBe('none')
 		expect.soft(shadows.panel, 'a side panel, its shadow').not.toBe('none')
 		expect.soft(shadows.bar, 'a stuck bar, its stuck shadow').not.toBe('none')
+	})
+
+// What floats with no surface of its own, a caption or a mark, has no edge; a tinted one keeps its
+// coloured edge, as any tint does (sf-system.md, "Floating boxes").
+for (const mode of MODES)
+	test(`a caption or a mark that floats has no edge of floating's, ${mode.name}`, async ({
+		page,
+	}) => {
+		await steadyRequests(page)
+		await page.goto('/')
+		const edges = await page.evaluate((modeClass) => {
+			const cases = document.createElement('div')
+			cases.className = `${modeClass} sf-depth-1`
+			cases.innerHTML = `
+				<div id="caption" class="sl-over sf-is-overlay">Caption</div>
+				<span id="mark" class="sf-badge sf-is-overlay"></span>
+				<span id="tinted" class="sf-counter sf-is-overlay sf-loudness-2 sf-variant-danger">3</span>
+				<span id="tinted-still" class="sf-counter sf-loudness-2 sf-variant-danger">3</span>`
+			document.body.prepend(cases)
+			const edge = (id: string) => {
+				const style = getComputedStyle(document.getElementById(id)!)
+				return { width: style.borderTopWidth, color: style.borderTopColor }
+			}
+			return {
+				caption: edge('caption'),
+				mark: edge('mark'),
+				tinted: edge('tinted'),
+				tintedStill: edge('tinted-still'),
+			}
+		}, mode.themeClass)
+		expect.soft(edges.caption.width, 'a caption, no edge').toBe('0px')
+		expect.soft(edges.mark.width, 'a mark, no edge').toBe('0px')
+		expect.soft(edges.tinted, 'a tinted mark, its coloured edge').toEqual(edges.tintedStill)
+	})
+
+// A loud button's faint edge is in its words' colour, as its fill is the text colour; it goes with
+// the fill, so floating or contained keeps it (sf-system.md, "Fill parts").
+for (const mode of MODES)
+	test(`a loud button keeps its faint edge floating or contained, ${mode.name}`, async ({
+		page,
+	}) => {
+		await steadyRequests(page)
+		await page.goto('/')
+		const edges = await page.evaluate((modeClass) => {
+			const cases = document.createElement('div')
+			cases.className = `${modeClass} sf-depth-1`
+			cases.innerHTML = `
+				<button id="still" class="sf sf-loudness-3">Go</button>
+				<button id="floating" class="sf sf-loudness-3 sf-depth-2 sf-is-overlay">Go</button>
+				<button id="contained" class="sf sf-loudness-3 sf-is-contained">Go</button>`
+			document.body.prepend(cases)
+			const edge = (id: string) =>
+				getComputedStyle(document.getElementById(id)!).borderTopColor
+			return {
+				still: edge('still'),
+				floating: edge('floating'),
+				contained: edge('contained'),
+			}
+		}, mode.themeClass)
+		expect.soft(edges.floating, 'floating, its faint edge').toBe(edges.still)
+		expect.soft(edges.contained, 'contained, its faint edge').toBe(edges.still)
 	})

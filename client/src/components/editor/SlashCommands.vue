@@ -1,5 +1,5 @@
 <template>
-	<div class="dropdown-menu sf-depth-2 sf-size-2xs">
+	<div class="dropdown-menu sf-depth-2 sf-size-2xs sf-is-overlay">
 		<template v-if="items.length">
 			<div
 				v-for="(item, index) in items"

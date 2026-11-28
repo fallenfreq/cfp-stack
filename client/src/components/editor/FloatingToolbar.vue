@@ -4,7 +4,7 @@
 		ref="toolbarEl"
 		class="floating-toolbar sf-depth-2 sf-size-2xs sf-is-overlay sf-flush"
 		:style="{
-			top: `calc(${position.top}px - var(--toolbar-height))`,
+			top: `calc(${position.top}px - ${outerHeight})`,
 			left: `${position.left}px`,
 			'max-width': `${position.maxWidth}px`,
 		}"
@@ -50,6 +50,9 @@ const dragHandleStore = useDragHandleStore()
 const multiSelectStore = useMultiSelectStore()
 const position = ref({ top: 0, left: 0, maxWidth: 0 })
 const toolbarEl = ref<HTMLElement | null>(null)
+// Its height with whatever edge the theme draws round it, measured, so its bottom sits at
+// `position.top` with any edge; its height until it's first measured.
+const outerHeight = ref('var(--toolbar-height)')
 
 const TOOLBAR_SPACING = 10
 const VIEWPORT_PADDING = 8
@@ -117,6 +120,7 @@ const updatePosition = async () => {
 	// If natural width still exceeds (innerWidth - 2 * VIEWPORT_PADDING), the
 	// toolbar settles at left = VIEWPORT_PADDING and OverflowRow handles the
 	// horizontal scroll inside.
+	outerHeight.value = `${toolbarEl.value.offsetHeight}px`
 	const width = toolbarEl.value.offsetWidth
 	const maxLeft = Math.max(VIEWPORT_PADDING, window.innerWidth - width - VIEWPORT_PADDING)
 	const left = Math.min(preferredLeft, maxLeft)
@@ -176,10 +180,11 @@ onUnmounted(() => {
 		position: fixed;
 		display: flex;
 		align-items: stretch;
-		box-sizing: border-box;
 		width: fit-content;
 		/* Bottom edge sits at the inline top; no transform, so panels anchored to its
-		   buttons land where the buttons are. */
+		   buttons land where the buttons are. Its height is its inside, so whatever edge the
+		   theme draws goes outside it and the drag handle's slot stays the handle's size. */
+		box-sizing: content-box;
 		height: var(--toolbar-height);
 		z-index: var(--z-toolbar);
 		overflow: hidden;
