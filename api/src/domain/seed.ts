@@ -177,7 +177,8 @@ const ROOT_TOKENS: TokenSpec[] = [
 	{ name: '--sf-surface_page', value: 'var(--sf-surface-2)', kind: 'color-triplet' },
 	// A border is its colour at its strength: the text colour, faint, reads alike on every surface.
 	{ name: '--sf-border_color', value: 'var(--sf-fg_primary)', kind: 'color-triplet' },
-	{ name: '--sf-border_alpha', value: '0.12', kind: 'number' },
+	// 16% in light: on the grey page, a fainter line read as washed out (owner, 2026-11-28).
+	{ name: '--sf-border_alpha', value: '0.16', kind: 'number' },
 	{ name: '--sf-shadow', value: '0 0 0', kind: 'color-triplet' },
 	// Colour roles. Each has a fill, which paints a surface (a loud button, a tint), and an ink,
 	// which draws a line or mark on the page and reaches 3:1 on its background (sf-system.md,
@@ -204,6 +205,8 @@ const DARK_TOKEN_OVERRIDES: TokenSpec[] = [
 	{ name: '--sf-fg_inverted', value: '11 18 26', kind: 'color-triplet' },
 	// Shadows barely show on dark at the root's strength.
 	{ name: '--sf-shadow-opacity', value: '0.4', kind: 'number' },
+	// Dark keeps 12%, which reads well there (owner, 2026-11-28).
+	{ name: '--sf-border_alpha', value: '0.12', kind: 'number' },
 	// The fills reach 3:1 on the dark page, so most inks are their fills here.
 	{ name: '--sf-primary_ink', value: 'var(--sf-primary)', kind: 'color-triplet' },
 	{ name: '--sf-danger_ink', value: '239 68 68', kind: 'color-triplet' },
@@ -933,6 +936,9 @@ const underFill = (background: string) => `var(--sfx-fill-color, ${background})`
 const FLOATING_SURFACE = 'rgb(var(--sfx-surface-color, var(--sf-surface_page)))'
 /** The hover look's tint: the words' colour, faint. */
 const HOVER_TINT = 'rgb(from currentColor r g b / var(--sf-alpha-1))'
+/** A stuck bar's shadow: soft, below it only (sf-system.md, "Stuck bars"). */
+const STUCK_SHADOW =
+	'0 10px 32px -12px var(--sf-shadow-color, rgb(var(--sf-shadow) / var(--sf-shadow-opacity)))'
 /** A border: the theme's border colour at its strength (sf-system.md, "Edges"). */
 const BORDER = 'rgb(var(--sf-border_color) / var(--sf-border_alpha))'
 
@@ -1720,10 +1726,19 @@ const ROOT_RULES: RuleSpec[] = [
 	// Sticky context: a stuck bar's edge is a line under it and a soft shadow below, in place of
 	// the depth's all-round shadow, so it lifts off what scrolls under it (sf-system.md, "Stuck
 	// bars"). Edge treatment is the theme's.
+	{ classNames: ['sf-is-sticky'], cssProperty: 'box-shadow', value: STUCK_SHADOW },
+	// A box flush with the page's edge on both sides is a band, the page's ground, not lifted off it,
+	// so it has no shadow; one flush on one side (a side panel) keeps its open side's. A stuck bar
+	// keeps its stuck shadow, as it lifts off what scrolls under it (sf-system.md, "Bands").
 	{
-		classNames: ['sf-is-sticky'],
+		classNames: ['sf-is-edge-left', 'sf-is-edge-right'],
 		cssProperty: 'box-shadow',
-		value: '0 10px 32px -12px var(--sf-shadow-color, rgb(var(--sf-shadow) / var(--sf-shadow-opacity)))',
+		value: 'none',
+	},
+	{
+		classNames: ['sf-is-edge-left', 'sf-is-edge-right', 'sf-is-sticky'],
+		cssProperty: 'box-shadow',
+		value: STUCK_SHADOW,
 	},
 	{
 		classNames: ['sf-is-sticky'],
@@ -1891,9 +1906,11 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// Loudness-2 × variant: tinted fill + coloured border, no shadow. Featured keeps the
 	// surrounding text colour; danger/warning/success keep their variant colour.
+	// Featured a step stronger than the other tints (25%), so a featured card stands out on the
+	// grey page as well as on white (owner, 2026-11-28).
 	...fill(
 		{ classNames: ['sf-loudness-2', 'sf-variant-featured'] },
-		'color-mix(in oklab, rgb(var(--sf-primary)) 15%, rgb(var(--sf-surface-0)))',
+		'color-mix(in oklab, rgb(var(--sf-primary)) 25%, rgb(var(--sf-surface-0)))',
 	),
 	...fill(
 		{ classNames: ['sf-loudness-2', 'sf-variant-primary'] },

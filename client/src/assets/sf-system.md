@@ -485,7 +485,7 @@ underscores (`--sf-fg_primary`); single-word names don't (`--sf-primary`).
 --sf-fg_on_success   text on a solid success fill
 --sf-fg_on_info      text on a solid info fill
 --sf-border_color    border colour (the root theme points it at the text colour)
---sf-border_alpha    border strength: a border is its colour at this (0.12 in the root theme)
+--sf-border_alpha    border strength: a border is its colour at this (root theme: light 0.16, dark 0.12)
 --sf-surface_page    the page's surface, read by what isn't on a depth (light 2, dark 1)
 --sf-shadow          shadow colour
 --sf-spacing_page    page margin: room at the screen's edges and around the header and footer
@@ -536,9 +536,9 @@ plain, parent and current still differ (owner, 2026-11-24).
 it's there, so its edge needs 3:1 (light 4.08, dark 6.61). Ordinary buttons and chips: the text
 colour at 30%, which is looks, as their words mark them out. Dividers, cards, tables and a stuck
 bar's line: the border colour at the border's strength, as they only separate (owner, 2026-11-28).
-The root theme's border is the text colour at 12%: a faint text colour darkens or lightens whatever
-it's on by the same amount, so a line reads alike on the page, a bar, a menu and a dialog (about
-1.25:1 on each), where a fixed grey vanished on a menu or was too strong on a bar. A theme can set a
+The root theme's border is the text colour at 16% in light (about 1.36:1; 12% read as washed out on
+the grey page) and 12% in dark (owner, 2026-11-28): a faint text colour darkens or lightens whatever
+it's on by the same amount, so a line reads alike on the page, a bar, a menu and a dialog, where a fixed grey vanished on a menu or was too strong on a bar. A theme can set a
 fixed colour at full strength instead. A loud button's and a loud chip's faint edge is its words'
 colour (`--sf-fg_inverted`) at 40% and 30%: its fill is the text colour, so an edge in the text
 colour would vanish into it. A swatch's edge is the border colour at 20%, so a white swatch shows on
@@ -922,7 +922,8 @@ On a box, loudness steps the same box up: a variant alone colours the text,
 with the matching `fg_on_*` text in bold. The loudness-2 shades are solid: the colour mixed
 into shade 0 (`--sf-surface-0`), the end of the neutral range away from the text (white in light,
 near-black in dark), so they look the same on any surface and follow dark mode; in dark they sit
-a little darker than the page (owner, 2026-11-28). Coloured text is the colour moved halfway to the normal text's brightness with
+a little darker than the page (owner, 2026-11-28). The mix is 15%, and featured's 25%, so a
+featured card stands out on the grey page as well as on white (owner, 2026-11-28). Coloured text is the colour moved halfway to the normal text's brightness with
 its colourfulness kept, so it reads on light and dark alike. One colour value per role
 serves both modes. Hover and press step each fill a little further without losing it.
 A floating or contained box keeps its fill ("Fill parts"): the tint is solid, so the page
@@ -987,6 +988,11 @@ card-shaped `<div>`, or anything else that would otherwise draw its own containe
 (`sf-size-*`). Depths 1 to 3 default it to a card's; depth 0, the page's surface, has no default,
 as a page isn't padded unless a size asks, and an inset on it is a plain inset, the page's margin
 at its sides, its size padding only its top and bottom (owner, 2026-11-28).
+
+**Bands**: a box flush with the page's edge on both sides (`sf-is-edge-left sf-is-edge-right`)
+is a band, part of the page's ground rather than lifted off it, so the root theme gives it no
+shadow; its colour against the page marks it out. One flush on one side only (a side panel) keeps
+its shadow, and a stuck bar its stuck shadow (owner, 2026-11-28).
 
 **Stuck bars**: a stuck bar (`sf-is-sticky`) gives up its depth's all-round shadow for a line
 under it in the border colour and a soft shadow below (`0 10px 32px -12px`, the theme's shadow

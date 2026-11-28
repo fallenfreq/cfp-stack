@@ -124,3 +124,28 @@ for (const mode of MODES)
 			.soft(alpha(containedOver.surface), 'contained, under the pointer, only the tint')
 			.toBeLessThan(0.2)
 	})
+
+// A box flush with the page's edge on both sides is a band, the page's ground, so it has no
+// shadow; one flush on one side keeps its shadow, and a stuck bar its stuck shadow (sf-system.md,
+// "Bands").
+for (const mode of MODES)
+	test(`a band has no shadow; a side panel and a stuck bar keep theirs, ${mode.name}`, async ({
+		page,
+	}) => {
+		await steadyRequests(page)
+		await page.goto('/')
+		const shadows = await page.evaluate((modeClass) => {
+			const cases = document.createElement('div')
+			cases.className = modeClass
+			cases.innerHTML = `
+				<div id="band" class="sf-depth-1 sf-is-edge-left sf-is-edge-right">Band</div>
+				<div id="panel" class="sf-depth-1 sf-is-edge-left">Panel</div>
+				<div id="bar" class="sf-depth-1 sf-is-sticky sf-is-edge-left sf-is-edge-right">Bar</div>`
+			document.body.prepend(cases)
+			const shadow = (id: string) => getComputedStyle(document.getElementById(id)!).boxShadow
+			return { band: shadow('band'), panel: shadow('panel'), bar: shadow('bar') }
+		}, mode.themeClass)
+		expect.soft(shadows.band, 'a band, no shadow').toBe('none')
+		expect.soft(shadows.panel, 'a side panel, its shadow').not.toBe('none')
+		expect.soft(shadows.bar, 'a stuck bar, its stuck shadow').not.toBe('none')
+	})
