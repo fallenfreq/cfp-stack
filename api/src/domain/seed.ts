@@ -1993,6 +1993,13 @@ const ROOT_RULES: RuleSpec[] = [
 			cssProperty: '--sfx-ink-color',
 			value: `var(--sf-${role}_ink)`,
 		},
+		// An icon is drawn, not read, so a coloured one is its colour's ink, like the logo and the
+		// switch: the words, mixed with the text colour, looked grey beside them in light and
+		// paler in dark (owner, 2026-11-29). An icon in a line of text keeps the text's colour.
+		...words(
+			{ classNames: ['sf-icon', `sf-variant-${variant}`] },
+			`rgb(var(--sf-${role}_ink))`,
+		),
 	]),
 
 	// Loudness-2 × variant: a tint (tintRules) + a border in the colour's ink, which reaches 3:1 on
@@ -2534,12 +2541,13 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// ─── Blockquote element ───────────────────────────────────────────────────
 	// A quote: <blockquote class="sf">. The stripe down its leading edge is what's unique
-	// to quotes; surface and padding come from whatever depth it wears.
+	// to quotes; surface and padding come from whatever depth it wears. The stripe is a line on
+	// the page, so it's the brand's ink: lilac was 1.78:1 on light's page.
 	{
 		elementSelector: 'blockquote',
 		classNames: ['sf'],
 		cssProperty: 'border-inline-start',
-		value: 'calc(var(--sf-stroke-3) * 2) solid rgb(var(--sf-primary))',
+		value: 'calc(var(--sf-stroke-3) * 2) solid rgb(var(--sf-primary_ink))',
 	},
 
 	// ─── List elements ────────────────────────────────────────────────────────

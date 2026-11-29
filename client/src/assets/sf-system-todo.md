@@ -5,7 +5,8 @@ still true. The spec is `sf-system.md`; what was done, and why, is in the commit
 
 ## Current state (resume here)
 
-Next: contrast on white, its next item (`docs/plans/contrast-on-white.md`, "Later, one at a
+Next: being on must never look like being off ("Contrast on white: agreed, to build", its "Next:").
+Then contrast on white, its next item (`docs/plans/contrast-on-white.md`, "Later, one at a
 time"), one per session; one review of the whole once they're done. Waiting: pasting warns of
 what the page can't keep ("Ideas").
 
@@ -352,9 +353,10 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
       focus: the ring is a shadow, which isn't drawn there.
     - **Left for later:** pink mode isn't redone. Quiet brand words (the brand's words at 60%,
       2.52:1) stay short of 4.5:1. Coloured words on a hover tint dip below 4.5:1 (Portfolio
-      4.42:1, the node path's current block 4.19:1). The drag handle's icon is 2.36:1. A filled
-      toggle that is on looks nearly as it does off, and doesn't show under the pointer that
-      pressing turns it off; a look of its own for that could come (owner, 2026-11-26).
+      4.42:1, the node path's current block 4.19:1). The drag handle's icon is 2.36:1.
+    - **Next:** being on must never look like being off (owner, 2026-11-29). A filled box that is
+      on looks nearly as it does off, a tinted one exactly so (its edge is already its ink), and
+      neither shows under the pointer that pressing turns it off.
 
 - **`sf-on-*` state rules.** Every state has its bare rule; `sf-on-hover` has no border channel
   yet.

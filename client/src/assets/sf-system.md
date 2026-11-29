@@ -405,7 +405,7 @@ A box's words say two things, each a part, as the line's and the fill's do (owne
 
 | Part                          | Says                                                                                            | Passed by                                                                                            |
 | ----------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Colour (`--sfx-text-color`)   | what the words are: a colour's words, or those for a fill                                       | each colour (`sf-variant-*`); each fill                                                              |
+| Colour (`--sfx-text-color`)   | what the words are: a colour's words (an icon's: its ink), or those for a fill                  | each colour (`sf-variant-*`); each fill                                                              |
 | Strength (`--sfx-text-alpha`) | how strong: 70% quiet (dark 80%), 60% a quiet icon, full when hovered or a quiet field typed in | `sf-loudness-1`, `sf-icon` with it, `sf-on-hover`, an `input` or `textarea` with `sf-field` typed in |
 
 A fill is a loud button, chip, tag, status or counter, a loud colour, an avatar or the switch's
@@ -506,7 +506,7 @@ role sets its `fg_on_*` to match, and its ink where the ink isn't the fill (belo
 
 Each colour has a **fill**, which paints a surface (a loud button, a tint, an avatar) and stays
 bright, and an **ink**, which draws on the page: the line round a block or a field, the code box's
-focus edge, the switch's knob, a tick box (owner, 2026-11-24). An ink reaches 3:1 on its theme's
+focus edge, the switch's knob, a tick box, a quote's stripe, a coloured icon (owner, 2026-11-24). An ink reaches 3:1 on its theme's
 background (WCAG 1.4.11); a bright fill can't, and a fill dark enough to would make every loud
 button and tint heavy. "Ink" names the job, not a border: a theme needn't draw borders at all.
 
