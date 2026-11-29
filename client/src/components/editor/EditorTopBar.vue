@@ -7,7 +7,8 @@
 		<!-- Where the row is narrow (xs), the warnings and Code view go into "⋮", which then wears a
 		     mark in the warnings' colour; the number is its first item, as a count from two figures
 		     would cover the dots. The menu's items measure this row too: a menu straight in a
-		     popover doesn't measure (sf-system.md, "A popover is laid out on its own"). -->
+		     popover's scroll area doesn't measure (sf-system.md, "A popover is laid out on its
+		     own"). -->
 		<div
 			class="top-bar__page sl-cluster sf-gap-2xs sl-inset-line sf-depth-0 sf-size-xs sf-is-sticky sf-is-edge-left sf-is-edge-right"
 		>
@@ -84,11 +85,8 @@
 			>
 				<SfOverflowMenu tooltip="Editor actions">
 					<li v-if="shownWarnings" class="sl-show-below-xs">
-						<SfButton
-							size="xs"
-							:loudness="1"
+						<SfMenuItem
 							:variant="warningVariant"
-							class="sf-is-contained sf-single-line"
 							:aria-label="warningsName"
 							@click="goToNextWarning"
 						>
@@ -96,23 +94,21 @@
 								>warning</span
 							>
 							{{ warningsWords }}
-						</SfButton>
+						</SfMenuItem>
 					</li>
 					<li class="sl-show-below-xs">
-						<SfButton
-							size="xs"
-							:loudness="1"
-							class="sf-is-contained"
-							:pressed="isCodeView"
-							@click="store.toggleCodeView"
-							>Code view</SfButton
+						<SfMenuItem :pressed="isCodeView" @click="store.toggleCodeView"
+							>Code view</SfMenuItem
 						>
 					</li>
-					<li><DarkModeSwitch>Dark mode</DarkModeSwitch></li>
+					<li><SfMenuItem disabled>Settings</SfMenuItem></li>
+					<!-- A setting (Dark mode), apart from the actions above. -->
+					<li aria-hidden="true"><hr class="sf" /></li>
 					<li>
-						<SfButton size="xs" :loudness="1" class="sf-is-contained" disabled
-							>Settings</SfButton
-						>
+						<SfMenuItem as="label">
+							Dark mode
+							<template #end><DarkModeSwitch /></template>
+						</SfMenuItem>
 					</li>
 				</SfOverflowMenu>
 			</SfBadge>

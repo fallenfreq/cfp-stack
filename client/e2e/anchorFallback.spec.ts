@@ -355,14 +355,17 @@ test('a panel too tall for the screen stops at its height and scrolls', async ({
 		const box = page.locator(OPEN_BOX)
 		await expect(box).toBeVisible()
 		await settle(page)
+		// The box stops at its height; what's in it scrolls in its scroll area (SfPopover).
+		const area = box.locator(':scope > .sl-scroll-y')
 		const panel = () =>
 			box.evaluate((el) => {
 				const button = document.querySelector(`[popovertarget="${CSS.escape(el.id)}"]`)!
+				const scroller = el.querySelector(':scope > .sl-scroll-y')!
 				return {
 					room: innerHeight - button.getBoundingClientRect().height,
 					height: el.getBoundingClientRect().height,
-					scrolls: el.scrollHeight > el.clientHeight,
-					scrollTop: el.scrollTop,
+					scrolls: scroller.scrollHeight > scroller.clientHeight,
+					scrollTop: scroller.scrollTop,
 				}
 			})
 		const first = await panel()
@@ -371,7 +374,7 @@ test('a panel too tall for the screen stops at its height and scrolls', async ({
 			first.room,
 		)
 		if (script) {
-			const halfway = await box.evaluate(
+			const halfway = await area.evaluate(
 				(el) => (el.scrollTop = Math.round((el.scrollHeight - el.clientHeight) / 2)),
 			)
 			await page.evaluate(() => window.scrollBy(0, 1))

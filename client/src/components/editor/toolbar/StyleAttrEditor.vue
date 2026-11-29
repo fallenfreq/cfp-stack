@@ -1,13 +1,18 @@
 <template>
 	<div class="style-attr-editor-root">
-		<!-- Full screen stays in place, not teleported: inside a toolbar panel (a popover in
-		     the top layer) a teleported overlay would paint under the panel, and a tap on it
-		     would count as outside and close the panel. Fixed position still covers the screen. -->
-		<div
+		<!-- A dialog left in place, shown in the panel and modal for full screen: modal, it's drawn
+		     in the top layer, over the panel and out of its scroll area's fade (a mask, which
+		     would cut a fixed box to the panel). Not teleported: a tap on a teleported overlay
+		     would count as outside the panel and close it. -->
+		<dialog
+			ref="wrap"
+			open
+			aria-label="Style"
 			class="style-editor-wrap"
 			:class="{ 'style-editor-wrap--overlay sf-scrim': fullscreen }"
 			@mousedown.stop
 			@mousedown.self="closeFullscreen"
+			@close="onClose"
 		>
 			<div
 				class="style-editor-frame"
@@ -41,7 +46,7 @@
 					>
 				</SfButton>
 			</div>
-		</div>
+		</dialog>
 	</div>
 </template>
 
@@ -58,6 +63,7 @@ const props = defineProps<{ value: string }>()
 const emit = defineEmits<{ update: [value: string] }>()
 
 const editorEl = ref<HTMLElement | null>(null)
+const wrap = ref<HTMLDialogElement | null>(null)
 const darkModeStore = useDarkModeStore()
 const themeCompartment = new Compartment()
 const fullscreen = ref(false)
@@ -119,9 +125,21 @@ const onKeyDown = (e: KeyboardEvent) => {
 	closeFullscreen()
 }
 
+// Closed some other way (a phone's back gesture), full screen ends too. The close event comes
+// late, so one from switching modes (closed, then opened again) finds the dialog open.
+const onClose = () => {
+	if (fullscreen.value && !wrap.value?.open) closeFullscreen()
+}
+
 watch(fullscreen, async (isFs) => {
 	if (isFs) document.addEventListener('keydown', onKeyDown)
 	else document.removeEventListener('keydown', onKeyDown)
+	const dialog = wrap.value
+	if (dialog) {
+		if (dialog.open) dialog.close()
+		if (isFs) dialog.showModal()
+		else dialog.show()
+	}
 	await nextTick()
 	view?.requestMeasure()
 	if (isFs) view?.focus()
@@ -157,18 +175,35 @@ onUnmounted(() => {
 		min-width: 0;
 	}
 
+	/* In the panel, the dialog is a plain box in the row: the browser's dialog look goes. */
 	.style-editor-wrap {
+		position: static;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		inline-size: auto;
+		block-size: auto;
+		max-inline-size: none;
+		max-block-size: none;
+		overflow: visible;
 		flex: 1;
 		min-width: 0;
+	}
+	.style-editor-wrap[open] {
 		display: flex;
+	}
+	.style-editor-wrap::backdrop {
+		background: none;
 	}
 
 	/* Positioning + centering only — chrome (background, blur) comes from sf-scrim. */
 	.style-editor-wrap--overlay {
 		position: fixed;
 		inset: 0;
-		z-index: var(--z-modal);
-		display: flex;
+		inline-size: 100%;
+		block-size: 100%;
 		align-items: center;
 		justify-content: center;
 	}

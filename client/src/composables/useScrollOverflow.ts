@@ -6,6 +6,7 @@ export function useScrollOverflow(elRef: Ref<HTMLElement | null>, refreshKey?: R
 	const bottom = ref(false)
 	const left = ref(false)
 	let ro: ResizeObserver | null = null
+	let mo: MutationObserver | null = null
 	let watched: HTMLElement | null = null
 
 	const sync = () => {
@@ -36,7 +37,9 @@ export function useScrollOverflow(elRef: Ref<HTMLElement | null>, refreshKey?: R
 	const unwatch = () => {
 		watched?.removeEventListener('scroll', sync)
 		ro?.disconnect()
+		mo?.disconnect()
 		ro = null
+		mo = null
 		watched = null
 	}
 
@@ -54,11 +57,23 @@ export function useScrollOverflow(elRef: Ref<HTMLElement | null>, refreshKey?: R
 			watched = el
 			refresh()
 			el.addEventListener('scroll', sync, { passive: true })
-			// Re-sync when the container's clientWidth changes (e.g. FloatingToolbar
-			// updating maxWidth on every transaction). ResizeObserver fires after
-			// layout so scrollWidth/clientWidth are always up to date.
-			ro = new ResizeObserver(sync)
-			ro.observe(el)
+			// Re-sync when the area changes size (e.g. FloatingToolbar updating maxWidth on every
+			// transaction) or what's in it does: at its limit the area keeps its size while rows
+			// are added or change. ResizeObserver fires after layout, so the sizes are up to date.
+			const sized = new ResizeObserver(sync)
+			const observeAll = () => {
+				sized.disconnect()
+				sized.observe(el)
+				for (const child of el.children) sized.observe(child)
+			}
+			observeAll()
+			ro = sized
+			// A child put in or taken out is watched from then on.
+			mo = new MutationObserver(() => {
+				observeAll()
+				sync()
+			})
+			mo.observe(el, { childList: true })
 		},
 		{ immediate: true, flush: 'post' },
 	)

@@ -727,7 +727,7 @@ test('Wrap selection keeps the blocks between the chosen ones', async ({ page })
 		for (const id of ids) await toggleSelection(page, await nodePosition(page, id))
 		await select()
 		const menu = await openMenu(page, 'wrap_text')
-		await menu.locator('.picker-item', { hasText: 'layout-card' }).click()
+		await menu.getByRole('button', { name: 'layout-card', exact: true }).click()
 		await settle(page)
 	}
 	const undo = async () => {
@@ -874,9 +874,13 @@ test('the block pickers name every block they offer', async ({ page }) => {
 			`.floating-toolbar button[popovertarget]:has(span:text-is("${iconName}"))`,
 		)
 		await button.click()
-		const rows = page.locator(`#${await button.getAttribute('popovertarget')} .picker-item`)
+		const panel = page.locator(`#${await button.getAttribute('popovertarget')}`)
+		const rows = panel.getByRole('button')
 		await expect(rows.first()).toBeVisible()
-		const names = await rows.locator('span:last-child').allTextContents()
+		// Each row's name, as a screen reader hears it (its icon is decoration).
+		const names = [...(await panel.ariaSnapshot()).matchAll(/- button "([^"]*)"/g)].map(
+			(match) => match[1]!,
+		)
 		await page.keyboard.press('Escape')
 		await expect(rows).toHaveCount(0)
 		return names
@@ -957,9 +961,7 @@ test('Change Type on a paragraph logs no warnings', async ({ page }) => {
 			warnings.push(message.text())
 	})
 	await cursorInParagraph(page)
-	await expect(
-		(await openMenu(page, 'change_circle')).locator('.picker-item').first(),
-	).toBeVisible()
+	await expect((await openMenu(page, 'change_circle')).getByRole('button').first()).toBeVisible()
 	await page.keyboard.type('abc')
 	await settle(page)
 	expect(warnings).toEqual([])
@@ -976,9 +978,7 @@ test("typing doesn't fill the toolbar's closed menus", async ({ page }) => {
 			'.floating-toolbar .popover-box:not(:popover-open) :is(.picker-item, .picker-empty)',
 		),
 	).toHaveCount(0)
-	await expect(
-		(await openMenu(page, 'change_circle')).locator('.picker-item').first(),
-	).toBeVisible()
+	await expect((await openMenu(page, 'change_circle')).getByRole('button').first()).toBeVisible()
 })
 
 test('a class given to a to-do item while editing shows at once', async ({ page }) => {
@@ -2742,7 +2742,9 @@ test('changes that write a block anew leave its id where it was', async ({ page 
 	await settle(page)
 	expect.soft(await changed(), 'unwrapped').toEqual(['paragraph "Change me"'])
 	await cursorInView(page, 'change-p', 1)
-	await (await openMenu(page, 'change_circle')).getByText('heading 2', { exact: true }).click()
+	await (await openMenu(page, 'change_circle'))
+		.getByRole('button', { name: 'heading 2', exact: true })
+		.click()
 	await settle(page)
 	expect.soft(await changed(), 'changed with Change Type').toEqual(['heading "Change me"'])
 })
@@ -2839,7 +2841,7 @@ test('a block whose type changes keeps its own id, class and style', async ({ pa
 	const toolbar = page.locator('.floating-toolbar')
 	const button = (name: string) => toolbar.getByRole('button', { name, exact: true })
 	const changeTypeTo = async (name: string) =>
-		(await openMenu(page, 'change_circle')).getByText(name, { exact: true }).click()
+		(await openMenu(page, 'change_circle')).getByRole('button', { name, exact: true }).click()
 	// The node path's crumbs, by depth: a block straight on the page (a list, or a line) is the
 	// first after the page's own; the line in a list's item, or a list in the item, the third.
 	const [onThePage, inAnItem] = [1, 3]
@@ -3310,7 +3312,9 @@ test('ids the author gives are kept, even two the same', async ({ page }) => {
 		.toBeGreaterThan((await withId(page, 'move-under'))[0]!.at)
 	await cursorInView(page, 'written', 1)
 	await page.keyboard.type('x')
-	await (await openMenu(page, 'change_circle')).getByText('heading 2', { exact: true }).click()
+	await (await openMenu(page, 'change_circle'))
+		.getByRole('button', { name: 'heading 2', exact: true })
+		.click()
 	await page.locator('.floating-toolbar').getByRole('button', { name: 'blockquote' }).click()
 	await settle(page)
 	expect
@@ -4133,9 +4137,10 @@ test("the toolbar's Language picker sets a code block's language", async ({ page
 	await code.click()
 	await settle(page)
 	const menu = await openMenu(page, 'code')
-	await expect(menu.locator('.picker-item.sf-on-current')).toHaveText('Plain text')
+	// The current one is said, not only shown.
+	await expect(menu.locator('[aria-current="true"]')).toHaveText('Plain text')
 	// Each by the name people know it by.
-	await expect(menu.locator('.picker-item')).toHaveText([
+	await expect(menu.getByRole('button')).toHaveText([
 		'Plain text',
 		'HTML',
 		'CSS',
@@ -4158,7 +4163,7 @@ test("the toolbar's Language picker sets a code block's language", async ({ page
 		'Swift',
 		'Kotlin',
 	])
-	await menu.locator('.picker-item', { hasText: 'Python' }).click()
+	await menu.getByRole('button', { name: 'Python', exact: true }).click()
 	await expect(code).toHaveClass(/(^|\s)language-python(\s|$)/)
 	const saved = await page.evaluate(() => {
 		const editor = document.querySelector<TiptapEditorHTMLElement>('.tiptap')!.editor!
@@ -4328,21 +4333,104 @@ test('the editor menu switches dark mode', async ({ page }) => {
 // The items in "⋯" stand apart, as in every menu, so one lit up never touches the next. The menu
 // is as wide as its items: it doesn't measure width itself, so it isn't 0 wide, and Code view and
 // the warnings in it go by the bar's width (sf-system.md, "A popover is laid out on its own").
-test('the items in "⋯" stand apart', async ({ page }) => {
+// Every row is the same height and its contents start on one line: Dark mode's words (a label
+// holding the switch, under a divider) sit level with Code view's and Settings'.
+test('the items in "⋯" stand apart and line up', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 })
 	await settle(page)
 	await page.getByRole('button', { name: 'Editor actions' }).click()
 	const items = editorMenu(page).getByRole('listitem')
-	await expect(items, 'the warnings, Code view, dark mode and Settings').toHaveCount(4)
+	await expect(items, 'the warnings, Code view, Settings and dark mode').toHaveCount(4)
 	const boxes = await Promise.all((await items.all()).map(box))
 	for (const [i, item] of boxes.entries()) {
 		expect(item.width, `item ${i + 1} isn't 0 wide`).toBeGreaterThan(10)
+		expect(
+			Math.abs(item.height - boxes[0]!.height),
+			`item ${i + 1}'s height`,
+		).toBeLessThanOrEqual(1)
 		if (i > 0)
 			expect(
 				item.top - boxes[i - 1]!.bottom,
 				`item ${i + 1} apart from the one before`,
 			).toBeGreaterThan(0)
 	}
+	// Where each row's first words or icon start.
+	const starts = await items.evaluateAll((rows) =>
+		rows.map((row) => {
+			const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT, {
+				acceptNode: (text) =>
+					text.textContent?.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP,
+			})
+			const range = document.createRange()
+			range.selectNodeContents(walker.nextNode()!)
+			return range.getBoundingClientRect().left
+		}),
+	)
+	for (const [i, start] of starts.entries())
+		expect(Math.abs(start - starts[0]!), `item ${i + 1}'s contents start`).toBeLessThanOrEqual(
+			1,
+		)
+})
+
+// A command row in a menu is a button, not a toggle, unless it is one: screen readers hear
+// Settings and the warnings as buttons, and Code view as a toggle.
+test('only a toggle in "⋯" is heard as one', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 })
+	await settle(page)
+	await page.getByRole('button', { name: 'Editor actions' }).click()
+	const menu = editorMenu(page)
+	await expect(menu.getByRole('button', { name: 'Settings' })).not.toHaveAttribute('aria-pressed')
+	await expect(menu.getByRole('button', { name: /go to the next/ })).not.toHaveAttribute(
+		'aria-pressed',
+	)
+	await expect(menu.getByRole('button', { name: 'Code view' })).toHaveAttribute(
+		'aria-pressed',
+		'false',
+	)
+})
+
+// The toolbar's pickers are menus: their rows stand apart. A press picks without taking the
+// editor's focus, and Enter picks too.
+test("a picker's rows stand apart, and pick by press or by Enter", async ({ page }) => {
+	await cursorInParagraph(page)
+	const menu = await openMenu(page, 'change_circle')
+	const rows = menu.getByRole('button')
+	await expect(rows.first()).toBeVisible()
+	const boxes = await Promise.all((await rows.all()).map(box))
+	for (const [i, row] of boxes.entries())
+		if (i > 0) expect(row.top - boxes[i - 1]!.bottom, `row ${i + 1} apart`).toBeGreaterThan(0)
+
+	const heading = menu.getByRole('button', { name: 'heading 1', exact: true })
+	await heading.click()
+	await expect(menu, 'the menu closed').toBeHidden()
+	await expect(page.locator('.tiptap'), 'the editor kept its focus').toBeFocused()
+	await expect(page.locator('.tiptap h1').first()).toBeVisible()
+
+	await page.keyboard.press('ControlOrMeta+z')
+	const again = await openMenu(page, 'change_circle')
+	await again.getByRole('button', { name: 'heading 2', exact: true }).focus()
+	await page.keyboard.press('Enter')
+	await expect(again, 'the menu closed').toBeHidden()
+	await expect(page.locator('.tiptap h2').first()).toBeVisible()
+})
+
+// A panel taller than its limit scrolls, with the theme's fade where there's more, and its last
+// row can be reached (Insert, the longest picker, in a Card).
+test('a picker taller than its limit fades where there is more', async ({ page }) => {
+	await selectBlock(page, 'c1-card')
+	const menu = await openMenu(page, 'add')
+	// What scrolls: the popover's scroll area, where the theme draws its fade.
+	const area = menu.locator(':scope > .sl-scroll-y')
+	await expect(menu.getByRole('button').first()).toBeVisible()
+	const atTop = await css(area, 'mask-image')
+	expect(atTop, 'a fade where there is more').not.toBe('none')
+	const last = menu.getByRole('button').last()
+	await last.scrollIntoViewIfNeeded()
+	const [shown, row] = await Promise.all([box(area), box(last)])
+	expect(row.bottom, 'the last row in view in the panel').toBeLessThanOrEqual(shown.bottom + 1)
+	// Scrolled to the end, the fade is at the other edge.
+	await expect.poll(() => css(area, 'mask-image'), 'the fade moved').not.toBe(atTop)
+	expect(await css(area, 'mask-image'), 'still a fade, above').not.toBe('none')
 })
 
 // The editor counts a line under its sticky bars as on the screen: moving the cursor up could leave

@@ -50,8 +50,9 @@ test("the site's phone menu keeps its width when a group opens", async ({ page, 
 	const menu = page.locator('.site-nav [popover]:popover-open')
 	const link = menu.getByRole('link', { name: 'Software Development' })
 	await expect(link, 'hidden while its group is closed').toBeHidden()
-	const heading = menu.getByText('Portfolio')
 	const group = menu.getByRole('group').filter({ hasText: 'Portfolio' })
+	// The group's heading row, the <summary> its <details> opens by.
+	const heading = group.locator('summary')
 	expect((await box(group)).height, 'a closed group is as tall as its heading').toBe(
 		(await box(heading)).height,
 	)

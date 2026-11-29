@@ -29,6 +29,8 @@ export interface AnchorPlacement {
 	// Never taller than the screen less the trigger, so scrolling the page can bring it all into
 	// view (popovers).
 	fitScreen?: boolean
+	// A CSS length it's never taller than either; with fitScreen, the smaller of the two.
+	maxBlockSize?: string | undefined
 }
 
 // One place the box can go: a side of the trigger, and where along it.
@@ -46,6 +48,8 @@ export function useAnchorFallback(
 	box: Ref<HTMLElement | null>,
 	trigger: () => Element | null,
 	placement: () => AnchorPlacement,
+	// What scrolls when the box is taller than its limit: the box, or a scroll area in it.
+	scrollArea: () => Element | null = () => box.value,
 ): void {
 	if (SUPPORTED) return
 
@@ -72,7 +76,7 @@ export function useAnchorFallback(
 				.join()
 		}
 		if (state() !== placedFor) {
-			fitted = place(el, anchor, placement(), fitted)
+			fitted = place(el, anchor, placement(), fitted, scrollArea() ?? el)
 			placedFor = state()
 		}
 		frame = requestAnimationFrame(follow)
@@ -105,6 +109,7 @@ function place(
 	trigger: Element,
 	p: AnchorPlacement,
 	fitted: Place | null,
+	scroller: Element,
 ): Place | null {
 	const gap = lengthIn(box, p.gap)
 	const edge = lengthIn(box, p.edge)
@@ -114,13 +119,19 @@ function place(
 	// The CSS's start and end follow the screen's direction (its containing block), not the box's.
 	const rtl = getComputedStyle(screen).direction === 'rtl'
 	// Spreading it across the screen and back rewraps it, which can lose its scroll position.
-	const scrolled = box.scrollTop
+	const scrolled = scroller.scrollTop
+	const screenFit = `${Math.max(0, height - t.height - 2 * gap)}px`
 
 	Object.assign(box.style, {
 		margin: '0',
 		inset: 'auto',
 		inlineSize: 'max-content',
-		maxBlockSize: p.fitScreen ? `${Math.max(0, height - t.height - 2 * gap)}px` : '',
+		maxBlockSize:
+			p.fitScreen && p.maxBlockSize
+				? `min(${screenFit}, ${p.maxBlockSize})`
+				: p.fitScreen
+					? screenFit
+					: (p.maxBlockSize ?? ''),
 	})
 	// Its size in a place: spread across the screen, it's no wider than the screen within its edges.
 	const sized = ({ align }: Place) => {
@@ -129,7 +140,7 @@ function place(
 	}
 	const put = ({ left, top }: { left: number; top: number }) => {
 		Object.assign(box.style, { left: `${left}px`, top: `${top}px` })
-		box.scrollTop = scrolled
+		scroller.scrollTop = scrolled
 	}
 	const slid = (at: number, length: number, room: number) =>
 		Math.max(edge, Math.min(at, room - edge - length))

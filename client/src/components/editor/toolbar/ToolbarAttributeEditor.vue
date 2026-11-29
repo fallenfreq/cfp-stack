@@ -1,10 +1,13 @@
 <template>
+	<!-- A limit of its own: a panel taller than the room below its trigger runs off the screen
+	     (SfPopover's limit is the screen less the trigger), out of reach under the stuck toolbar. -->
 	<ToolbarPanelItem
 		icon="tune"
 		:tooltip="buttonName"
 		:variant="warningVariant"
 		:open="open"
 		align="end"
+		max-height="400px"
 		@update:open="setOpen"
 	>
 		<div class="attr-content sl-stack sf-gap-2xs">
@@ -239,13 +242,6 @@ const startAdd = (key: string) => {
 	.attr-content {
 		min-width: 300px;
 		max-width: calc(100vw - 8px);
-		max-height: 400px;
-		overflow-y: auto;
-		scrollbar-width: none;
-	}
-
-	.attr-content::-webkit-scrollbar {
-		display: none;
 	}
 
 	/* The stack makes rows full width; contents sit on the left and long names wrap. */

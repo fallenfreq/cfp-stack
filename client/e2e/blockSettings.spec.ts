@@ -199,3 +199,26 @@ test('the block settings panel stacks its rows by its own width', async ({ page 
 	const field = await box(panel(page).getByLabel('id', { exact: true }))
 	expect(name.bottom, 'the name above its field').toBeLessThanOrEqual(field.top)
 })
+
+// The style editor's full screen covers the screen even in a panel that scrolls, whose fade (a
+// mask) would cut a fixed box to the panel: it's a modal dialog, drawn in the top layer over
+// everything. Esc leaves full screen and the panel stays open.
+test('the style editor goes full screen over everything', async ({ page }) => {
+	await setPage(page, '<p id="styled" style="color: red">Styled</p>')
+	await selectBlock(page, 'styled')
+	await toolbar(page)
+		.getByRole('button', { name: /^Attributes/ })
+		.click()
+	await panel(page).getByRole('button', { name: 'Full screen' }).click()
+	await expect(page.getByRole('button', { name: 'Exit full screen' })).toBeVisible()
+	const fullScreen = page.locator('dialog:modal')
+	await expect(fullScreen, 'a modal dialog, in the top layer').toHaveCount(1)
+	const [covers, screen] = await Promise.all([
+		box(fullScreen),
+		page.evaluate(() => [innerWidth, innerHeight]),
+	])
+	expect([covers.left, covers.top, covers.width, covers.height]).toEqual([0, 0, ...screen])
+	await page.keyboard.press('Escape')
+	await expect(page.getByRole('button', { name: 'Exit full screen' })).toHaveCount(0)
+	await expect(panel(page), 'the panel stayed open').toBeVisible()
+})

@@ -6,17 +6,30 @@ import tseslint from 'typescript-eslint'
 import vueParser from 'vue-eslint-parser'
 import base, { strictTypes } from '../eslint.config.js'
 
-// A later setting of a rule replaces an earlier one, so the toolbar's lists them all. A .vue file's
-// template is checked by vue/no-restricted-syntax, its script by no-restricted-syntax.
-const refuseWritingBlockAnew = (names) => {
-	const calls = names.map((name) => ({
+// A menu row (SfMenuItem) sits straight in its <li>, or in a group's <details> (its heading), or is
+// a root of a component's template (SiteNavMenuLink), whose user puts it in an <li>; a <template>
+// wrapper (v-if, v-for) between them is looked past.
+const MENU_ROW = "VElement[rawName='SfMenuItem']"
+const menuRowPlacement = [
+	`:not(VElement[name=/^(li|details|template)$/]) > ${MENU_ROW}`,
+	`:not(VElement[name=/^(li|details)$/], VDocumentFragment) > VElement[name='template'] > ${MENU_ROW}`,
+].map((selector) => ({
+	selector,
+	message: 'A menu row (SfMenuItem) goes straight in an <li>, or in a <details> as its heading.',
+}))
+
+// A later setting of a rule replaces an earlier one, so every block builds its list here: the
+// toolbar's lists more calls. A .vue file's template is checked by vue/no-restricted-syntax, its
+// script by no-restricted-syntax.
+const restrictedSyntax = (refusedCalls) => {
+	const calls = refusedCalls.map((name) => ({
 		selector: `CallExpression[callee.property.name='${name}']`,
 		message:
 			"Change a block's settings with updateAttributesAt: it keeps the block selected and the block's other settings.",
 	}))
 	return {
 		'no-restricted-syntax': ['error', ...calls],
-		'vue/no-restricted-syntax': ['error', ...calls],
+		'vue/no-restricted-syntax': ['error', ...calls, ...menuRowPlacement],
 	}
 }
 
@@ -108,7 +121,7 @@ export default defineConfig([
 		// A block written anew (setNodeMarkup) loses its selection when selected whole; settings are
 		// changed in place. A block's kind is changed with setNode or replaceWith.
 		files: ['**/*.{ts,vue}'],
-		rules: refuseWritingBlockAnew(['setNodeMarkup']),
+		rules: restrictedSyntax(['setNodeMarkup']),
 	},
 	{
 		// The toolbar's tools; the slash menu still puts in a new video with setYoutubeVideo.
@@ -116,7 +129,7 @@ export default defineConfig([
 			'src/components/editor/toolbar/**/*.{ts,vue}',
 			'src/editor/extensions/floatingToolbar/**/*.{ts,vue}',
 		],
-		rules: refuseWritingBlockAnew([
+		rules: restrictedSyntax([
 			'setNodeMarkup',
 			'updateAttributes',
 			'resetAttributes',

@@ -4,6 +4,7 @@
 		class="toolbar-panel sf-size-xs"
 		:class="{ 'is-waiting': waitingForKeyboard }"
 		:align="align"
+		:max-height="maxHeight"
 		@mousedown.stop
 	>
 		<template #trigger="trigger">
@@ -34,6 +35,8 @@ defineProps<{
 	align: 'start' | 'end'
 	// The button's colour role, as SfButton's (a block's warnings: `warning`).
 	variant?: ButtonVariant | undefined
+	// A lower limit on the panel's height than the screen's (SfPopover's maxHeight).
+	maxHeight?: string
 }>()
 const open = defineModel<boolean>('open', { required: true })
 
@@ -73,14 +76,6 @@ onUnmounted(() => {
 
 <style>
 @layer ui {
-	.toolbar-panel {
-		scrollbar-width: none;
-	}
-
-	.toolbar-panel::-webkit-scrollbar {
-		display: none;
-	}
-
 	/* Out of sight while the keyboard goes. No fallbacks meanwhile: the screen is still
 	   short, and a position picked now would stick once the keyboard has gone. */
 	.toolbar-panel.is-waiting[popover] {

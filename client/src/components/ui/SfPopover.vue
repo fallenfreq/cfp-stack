@@ -7,18 +7,27 @@
 		popover="auto"
 		class="popover-box sf-depth-2 sf-is-overlay"
 		:data-align="align"
-		:style="`position-anchor: ${anchor}`"
+		:style="boxStyle"
 		@beforetoggle="onBeforeToggle"
 		@toggle="onToggle"
 		@click="onClick"
 	>
-		<slot />
+		<!-- What's in it scrolls here, not on the box: the theme's fade is a mask, which on the
+		     box would fade its edge and let the page show through. -->
+		<div
+			ref="scrollArea"
+			class="sl-scroll-y"
+			:class="{ 'sf-is-overflow-top': overflowTop, 'sf-is-overflow-bottom': overflowBottom }"
+		>
+			<slot />
+		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
 import { useAnchorFallback } from '@/composables/useAnchorFallback'
-import { onMounted, ref, useId, watch } from 'vue'
+import { useScrollOverflow } from '@/composables/useScrollOverflow'
+import { computed, onMounted, ref, useId, watch } from 'vue'
 
 // A box that opens from a button, over everything, and closes on Esc or a click outside
 // (the browser's own popover). The consumer's own button opens it: spread the trigger slot
@@ -28,6 +37,8 @@ import { onMounted, ref, useId, watch } from 'vue'
 // outside) before the box paints, and setting it opens or closes the box from script.
 // Classes given to SfPopover land on the box — e.g. a size. Never give the box a display
 // class (sl-stack…): it would show the closed popover. Nest the layout inside instead.
+// It's as tall as its content, up to the screen less its trigger; past that its content
+// scrolls, with the theme's fade where there's more.
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(
 	defineProps<{
@@ -35,6 +46,8 @@ const props = withDefaults(
 		align?: 'start' | 'end'
 		// Close when a link or button inside is clicked — for menus of actions.
 		closeOnClick?: boolean
+		// A CSS length it's never taller than; the screen still wins where it's shorter.
+		maxHeight?: string | undefined
 	}>(),
 	{ align: 'start', closeOnClick: false },
 )
@@ -42,9 +55,15 @@ const props = withDefaults(
 const id = useId()
 const anchor = `--${id}`
 const trigger = { popovertarget: id, style: `anchor-name: ${anchor}` }
+// The limit is always written, so a popover inside another doesn't take on its limit.
+const boxStyle = computed(
+	() => `position-anchor: ${anchor}; --popover-max-height: ${props.maxHeight ?? '100dvh'}`,
+)
 
 const open = defineModel<boolean>('open', { default: false })
 const box = ref<HTMLElement | null>(null)
+const scrollArea = ref<HTMLElement | null>(null)
+const { top: overflowTop, bottom: overflowBottom } = useScrollOverflow(scrollArea)
 
 // Between beforetoggle and toggle the box is changing state; Vue's watcher runs in that
 // gap, so it goes by the state on its way rather than calling show/hide a second time.
@@ -79,7 +98,9 @@ useAnchorFallback(
 		edge: 'var(--sf-spacing_page)',
 		wide: true,
 		fitScreen: true,
+		maxBlockSize: props.maxHeight,
 	}),
+	() => scrollArea.value,
 )
 
 const onClick = (event: MouseEvent) => {
@@ -104,7 +125,10 @@ const onClick = (event: MouseEvent) => {
 			margin: 0;
 			margin-block-start: var(--sf-spacing-2xs);
 			inline-size: max-content;
-			max-block-size: calc(100dvh - anchor-size(block) - 2 * var(--sf-spacing-2xs));
+			max-block-size: min(
+				var(--popover-max-height),
+				calc(100dvh - anchor-size(block) - 2 * var(--sf-spacing-2xs))
+			);
 			position-area: block-end span-inline-end;
 			position-try-fallbacks:
 				flip-inline,
@@ -117,6 +141,22 @@ const onClick = (event: MouseEvent) => {
 		.popover-box[data-align='end'] {
 			position-area: block-end span-inline-start;
 		}
+	}
+
+	/* Open, the box is a column that clips (the browser's own popover style would scroll it), and
+	   its scroll area shrinks to the box's limit and scrolls. The area spans the box's padding
+	   (the box's own, which isn't passed down by itself), so what's at the edge keeps its room (a
+	   focus ring) and the fade reaches the edge. */
+	.popover-box:popover-open {
+		display: flex;
+		flex-direction: column;
+		overflow: clip;
+	}
+	.popover-box > .sl-scroll-y {
+		min-block-size: 0;
+		--sf-padding: inherit;
+		margin: calc(-1 * var(--sf-padding));
+		padding: var(--sf-padding);
 	}
 }
 

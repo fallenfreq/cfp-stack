@@ -261,6 +261,11 @@ ${notInherited(RING_PARTS)}
 		display: inline-block;
 	}
 
+	/* A menu row is a box, so its padding applies on a <label>. */
+	.sf-menu-item {
+		display: block;
+	}
+
 	/* A mark is the size the theme gives it: a row short of room cuts something else short
 	   rather than squash a dot to an oval (it has no content to hold it open, as a count has). */
 	.sf-badge {

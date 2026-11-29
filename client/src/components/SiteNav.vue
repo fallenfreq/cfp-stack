@@ -39,14 +39,16 @@
 				<SfMenu>
 					<li v-for="item in inlineItems" :key="item.title">
 						<details v-if="item.children" :open="isAncestor(item, route.path)">
-							<summary
-								class="sl-cluster sf-gap-xs sf sf-is-contained sf-on-hover sf-on-active"
+							<SfMenuItem
+								as="summary"
 								:class="{ 'sf-on-ancestor': isAncestor(item, route.path) }"
 							>
 								<NavIcon :icon="item.icon" />
 								{{ item.title }}
-								<MaterialIcon class="nav-chevron">expand_more</MaterialIcon>
-							</summary>
+								<template #end>
+									<MaterialIcon class="nav-chevron">expand_more</MaterialIcon>
+								</template>
+							</SfMenuItem>
 							<SfMenu class="sf-is-nested">
 								<li v-for="child in item.children" :key="child.title">
 									<SiteNavMenuLink :item="child" />
@@ -100,17 +102,7 @@ const groupCount = computed(
 		justify-content: center;
 	}
 
-	/* The chevron stands in for the browser's marker, at the far end of the row. */
-	.site-nav [popover] summary {
-		list-style: none;
-		cursor: pointer;
-	}
-	.site-nav [popover] summary::-webkit-details-marker {
-		display: none;
-	}
-	.nav-chevron {
-		margin-inline-start: auto;
-	}
+	/* The chevron, at the row's end, turns as its group opens. */
 	.site-nav [popover] details[open] > summary .nav-chevron {
 		rotate: 180deg;
 	}

@@ -69,7 +69,8 @@ export function toolbarButtonItem(options: ButtonItemOptions): ToolbarItem {
 	return toolbarItem(options.id, options.show, (editor, context) => {
 		const props = {
 			tooltip: options.tooltip,
-			current: options.active?.(editor, context) ?? false,
+			// A button that can be on (Bold, a heading) is a toggle; one that can't (Undo) isn't.
+			pressed: options.active?.(editor, context),
 			disabled: options.disabled?.(editor, context) ?? false,
 			onClick: () => options.action(editor, context),
 		}

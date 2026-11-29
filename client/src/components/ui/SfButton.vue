@@ -17,6 +17,7 @@
 		]"
 		:disabled="disabled && !loading"
 		:aria-pressed="pressed"
+		:aria-current="current || undefined"
 		:aria-disabled="loading || undefined"
 		:aria-busy="loading || undefined"
 		@click.capture="onPress"
@@ -40,23 +41,14 @@ export type ButtonVariant =
 	| 'info'
 	| 'alt-1'
 export type ButtonSize = '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'
-
-const {
-	loudness,
-	variant,
-	size,
-	current = false,
-	pressed = undefined,
-	loading = false,
-	disabled = false,
-	type = 'button',
-} = defineProps<{
+export interface ButtonProps {
 	// No loudness means the theme's plain button, as no size means its normal size.
 	loudness?: ButtonLoudness | undefined
 	variant?: ButtonVariant | undefined
 	// No size means the theme's normal button size.
 	size?: ButtonSize | undefined
-	// Marks the button as the one that's on or selected (the block you're in, the open tab).
+	// Marks the button as the current one of a set (the block you're in, the open tab, the
+	// chosen type); screen readers hear it as current. Something that's on is `pressed`.
 	current?: boolean
 	// Makes it a toggle: true is on, false is off, and screen readers hear which. It shows
 	// on like `current`. Leave it out for a button that isn't a toggle.
@@ -70,7 +62,18 @@ const {
 	disabled?: boolean
 	// A button's own default is "submit", which submits any form it sits in.
 	type?: 'button' | 'submit' | 'reset'
-}>()
+}
+
+const {
+	loudness,
+	variant,
+	size,
+	current = false,
+	pressed = undefined,
+	loading = false,
+	disabled = false,
+	type = 'button',
+} = defineProps<ButtonProps>()
 
 const isDisabled = computed(() => disabled || loading)
 

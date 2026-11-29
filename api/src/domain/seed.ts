@@ -357,6 +357,13 @@ const VOCABULARY: VocabSpec[] = [
 			'A compact unit standing for an input, attribute or action — an entered item, a filter, a choice, a suggestion. Any element: static on a <span>, or with sf on a <button> or <a> (compounds like button.sf-chip keep the chip shape). Wear with sf-single-line; for a category, state or count use sf-tag, sf-status, sf-counter.',
 	},
 	{
+		name: 'sf-menu-item',
+		kind: 'element',
+		cascadeOrder: MODIFIER_ORDER,
+		description:
+			"A row in a menu: a command, a link, a group's heading, or a setting (a label holding its control). Any element: with sf on a <button>, <a> or <summary> (compounds like button.sf-menu-item refine the row), on its own on a <label>, which it gives a floor.",
+	},
+	{
 		name: 'sf-switch',
 		kind: 'element',
 		description:
@@ -2807,6 +2814,24 @@ const ROOT_RULES: RuleSpec[] = [
 			value: 'var(--sf-stroke-1) solid rgb(var(--sf-fg_primary) / var(--sf-alpha-3))',
 		},
 	]),
+
+	// ─── sf-menu-item ─────────────────────────────────────────────────────────
+	// A row in a menu. On a button, link or group heading the element's rules are the floor and
+	// outrank these, so rows look like contained buttons (a group heading, which has no pointer of
+	// its own, takes this one). On a label holding a control, which has no baseline, these bare
+	// rules are the floor: a button's, so the row lines up with the others and follows the size
+	// classes as they do.
+	...(
+		[
+			['border-radius', 'var(--sf-radius-2)'],
+			['--sf-padding', 'var(--sf-spacing-xs)'],
+			['padding', 'var(--sf-padding)'],
+			['border', '1px solid rgb(var(--sf-fg_primary) / var(--sf-alpha-3))'],
+			['cursor', 'pointer'],
+		] as const
+	).map(
+		([cssProperty, value]): RuleSpec => ({ classNames: ['sf-menu-item'], cssProperty, value }),
+	),
 
 	// ─── sf-badge, and a counter over another element ──────────────────────────
 	// A mark, with nothing in it (sf-badge), or a count over a box (sf-counter sf-is-overlay):

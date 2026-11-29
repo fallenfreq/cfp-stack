@@ -103,48 +103,32 @@
 				</template>
 				<template #actions>
 					<li>
-						<RouterLink
-							class="sf sf-is-contained sf-size-xs sf-text-sm sf-single-line sf-on-hover"
-							:to="{ name: 'editor-page', params: { slug: page.slug } }"
+						<SfMenuItem :to="{ name: 'editor-page', params: { slug: page.slug } }"
+							>Edit</SfMenuItem
 						>
-							Edit
-						</RouterLink>
 					</li>
 					<li>
-						<RouterLink
-							class="sf sf-is-contained sf-size-xs sf-text-sm sf-single-line sf-on-hover"
-							:to="{ name: 'page-preview', params: { slug: page.slug } }"
+						<SfMenuItem :to="{ name: 'page-preview', params: { slug: page.slug } }"
+							>Preview</SfMenuItem
 						>
-							Preview
-						</RouterLink>
 					</li>
 					<li>
-						<SfButton
-							class="sf-is-contained sf-text-sm sf-single-line"
-							size="xs"
-							@click="crud.onRename(page.pageId, page.name || page.slug)"
-						>
+						<SfMenuItem @click="crud.onRename(page.pageId, page.name || page.slug)">
 							Rename
-						</SfButton>
+						</SfMenuItem>
 					</li>
 					<li>
-						<SfButton
-							class="sf-is-contained sf-text-sm sf-single-line"
-							size="xs"
-							@click="crud.onChangeSlug(page.pageId, page.slug)"
-						>
+						<SfMenuItem @click="crud.onChangeSlug(page.pageId, page.slug)">
 							Change slug
-						</SfButton>
+						</SfMenuItem>
 					</li>
 					<li>
-						<SfButton
-							class="sf-is-contained sf-text-sm sf-single-line"
-							size="xs"
+						<SfMenuItem
 							variant="danger"
 							@click="crud.onDelete(page.pageId, page.name || page.slug)"
 						>
 							Delete
-						</SfButton>
+						</SfMenuItem>
 					</li>
 				</template>
 			</AdminListItem>

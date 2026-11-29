@@ -1,23 +1,36 @@
 <template>
-	<ToolbarPanelItem v-model:open="open" :icon="iconName" :tooltip="tooltip" align="end">
-		<div v-if="open" class="picker-list sl-stack sf-gap-none">
-			<template v-if="computedItems.length">
-				<SfButton
-					v-for="item in computedItems"
-					:key="item.label"
-					class="picker-item sf-is-contained"
-					size="xs"
-					:current="item.active"
-					@mousedown.prevent="select(item)"
-				>
-					<span v-if="item.iconName" class="material-symbols-rounded sf-icon">{{
-						item.iconName
-					}}</span>
-					<span>{{ item.label }}</span>
-				</SfButton>
-			</template>
+	<!-- A limit of its own: a panel taller than the room below its trigger runs off the screen
+	     (SfPopover's limit is the screen less the trigger), out of reach under the stuck toolbar;
+	     Insert's 18 rows did on a laptop. -->
+	<ToolbarPanelItem
+		v-model:open="open"
+		:icon="iconName"
+		:tooltip="tooltip"
+		align="end"
+		max-height="240px"
+	>
+		<template v-if="open">
+			<!-- A press keeps the editor's focus; Enter and Space pick too. -->
+			<SfMenu v-if="computedItems.length">
+				<li v-for="item in computedItems" :key="item.label">
+					<SfMenuItem
+						class="picker-item"
+						:current="item.active"
+						@mousedown.prevent
+						@click="select(item)"
+					>
+						<span
+							v-if="item.iconName"
+							class="material-symbols-rounded sf-icon"
+							aria-hidden="true"
+							>{{ item.iconName }}</span
+						>
+						{{ item.label }}
+					</SfMenuItem>
+				</li>
+			</SfMenu>
 			<div v-else class="picker-empty sf-loudness-1 sf-size-xs">No compatible types</div>
-		</div>
+		</template>
 	</ToolbarPanelItem>
 </template>
 
@@ -57,22 +70,7 @@ const select = (item: NodePickerItem) => {
 
 <style scoped>
 @layer ui {
-	.picker-list {
-		min-width: 160px;
-		max-height: 240px;
-		overflow-y: auto;
-		scrollbar-width: none;
-	}
-
-	.picker-list::-webkit-scrollbar {
-		display: none;
-	}
-
-	/* The stack makes rows full width; contents sit on the left and long labels wrap. */
 	.picker-item {
-		gap: var(--sf-spacing-xs);
-		justify-content: start;
-		white-space: normal;
 		user-select: none;
 	}
 

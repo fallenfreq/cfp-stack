@@ -814,6 +814,10 @@ sf-badge         a mark saying there's something there to look at, with nothing
                  (sf-counter sf-is-overlay), so counts are styled in one place.
                  It keeps the theme's size: a row or stack short of room
                  doesn't squash it, as it has no content to hold it open
+sf-menu-item     a row in a menu: a command, a link, a group's heading, or a
+                 setting (a label holding its control). With sf on a <button>,
+                 <a> or <summary> (button.sf-menu-item refines the row); on its
+                 own on a <label>, whose floor it is
 sf-icon          content is a single icon (font icon or SVG). line-height:1
                  removes leading so padding drives vertical spacing
 sf-single-line   content is a single line of text. line-height:1 removes the
@@ -878,6 +882,14 @@ anything left that's specific to this category?
   a category-specific choice not derivable from depth/loudness/size. Same shape as
   bare `<button>`'s rule setting `border-radius: var(--sf-radius-2)`: a residual the
   composable axes can't express.
+- **`sf-menu-item` — accepted** (owner, 2026-11-29). A menu's rows are buttons, links, group
+  headings and labels holding a control; HTML has `<menu>` and `<li>` but no element for the
+  row you press inside an item, and a theme can't style "inside a menu". Rows often want
+  corners and an edge of their own, as chips do, and a label row needs a floor: the bare
+  marker gives it a button's, so its words line up with the other rows'. How a row sits (it
+  fills its line) is arrangement, the menu's component's. A theme that restyles rows does it
+  for each element and for the bare marker, or a label row can differ from the rest, as a
+  static chip can from a pressed one.
 
 If a marker ends up with zero rules after the axes cover the general case, the marker
 isn't earning its keep — collapse it back into the axes. The exception is a component's
@@ -1519,13 +1531,15 @@ component there keeps collapsing content out of such spots; the one they know is
 in a popover (below).
 
 **A popover is laid out on its own.** What's inside one doesn't make the layouts around it
-measure, so a toolbar holding a closed panel keeps its width. Inside the popover, layouts
-measure as usual, except a menu straight in it: a menu is as wide as its items, so it never
-measures, and what it holds measures the next box out (the editor's "⋮" shows Code view by its
-bar's width). Anything else straight in it measures as usual: the block settings panel, with a
-width of its own, puts its names above their fields by that width. A menu that should measure a
-width of its own goes in a box in the popover, with the width on either: no longer straight in
-it, the menu measures like any layout (owner, 2026-11-22).
+measure, so a toolbar holding a closed panel keeps its width. A popover holds its content in a
+scroll area (`sl-scroll-y`), so a box taller than the screen scrolls with the theme's fade
+(owner, 2026-11-29). Inside it, layouts measure as usual, except a menu straight in that scroll
+area: a menu is as wide as its items, so it never measures, and what it holds measures the next
+box out (the editor's "⋮" shows Code view by its bar's width). Anything else there measures as
+usual: the block settings panel, with a width of its own, puts its names above their fields by
+that width. A menu that should measure a width of its own goes in a box in the popover, with the
+width on either: no longer straight in the scroll area, the menu measures like any layout
+(owner, 2026-11-22).
 
 **A placed box aligned sideways never measures** (`sl-over` with `sl-align-x-*`): it's as wide
 as its content, so it would be 0 wide. One held to both sides measures as usual.

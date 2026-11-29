@@ -31,40 +31,25 @@
 				</template>
 				<template #actions>
 					<li v-if="tag.published">
-						<RouterLink
-							class="sf sf-is-contained sf-size-xs sf-text-sm sf-single-line sf-on-hover"
+						<SfMenuItem
 							:to="{ name: 'collection', params: { collectionSlug: tag.slug } }"
+							>View collection</SfMenuItem
 						>
-							View collection
-						</RouterLink>
 					</li>
 					<li>
-						<SfButton
-							class="sf-is-contained sf-text-sm sf-single-line"
-							size="xs"
-							@click="crud.onRename(tag.tagId, tag.name)"
-						>
+						<SfMenuItem @click="crud.onRename(tag.tagId, tag.name)">
 							Rename
-						</SfButton>
+						</SfMenuItem>
 					</li>
 					<li>
-						<SfButton
-							class="sf-is-contained sf-text-sm sf-single-line"
-							size="xs"
-							@click="crud.onChangeSlug(tag.tagId, tag.slug)"
-						>
+						<SfMenuItem @click="crud.onChangeSlug(tag.tagId, tag.slug)">
 							Change slug
-						</SfButton>
+						</SfMenuItem>
 					</li>
 					<li>
-						<SfButton
-							class="sf-is-contained sf-text-sm sf-single-line"
-							size="xs"
-							variant="danger"
-							@click="crud.onDelete(tag.tagId, tag.name)"
-						>
+						<SfMenuItem variant="danger" @click="crud.onDelete(tag.tagId, tag.name)">
 							Delete
-						</SfButton>
+						</SfMenuItem>
 					</li>
 				</template>
 			</AdminListItem>
