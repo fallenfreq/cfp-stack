@@ -218,12 +218,14 @@ const DARK_TOKEN_OVERRIDES: TokenSpec[] = [
 	{ name: '--sf-info_ink', value: '59 130 246', kind: 'color-triplet' },
 	// Surface palette: 0 is near-black, for tints to fade towards; the page is 1, as a black page is
 	// harsh, and each depth a step lighter, as dark shows height by lighter surfaces (DARK_RULES).
+	// 1 to 4 are 10% darker (OKLCH lightness) than first set (owner, 2026-11-29): the danger ink
+	// reached only 2.59:1 on a menu (3) and 2.11:1 on a modal; on 3 now, it's 3.01:1.
 	{ name: '--sf-surface_page', value: 'var(--sf-surface-1)', kind: 'color-triplet' },
 	{ name: '--sf-surface-0', value: '5 10 16', kind: 'color-triplet' },
-	{ name: '--sf-surface-1', value: '31 38 47', kind: 'color-triplet' },
-	{ name: '--sf-surface-2', value: '47 57 68', kind: 'color-triplet' },
-	{ name: '--sf-surface-3', value: '58 69 82', kind: 'color-triplet' },
-	{ name: '--sf-surface-4', value: '71 82 96', kind: 'color-triplet' },
+	{ name: '--sf-surface-1', value: '26 32 40', kind: 'color-triplet' },
+	{ name: '--sf-surface-2', value: '40 49 58', kind: 'color-triplet' },
+	{ name: '--sf-surface-3', value: '50 59 71', kind: 'color-triplet' },
+	{ name: '--sf-surface-4', value: '61 71 83', kind: 'color-triplet' },
 	{ name: '--sf-surface-5', value: '93 107 122', kind: 'color-triplet' },
 	{ name: '--sf-surface-6', value: '118 133 148', kind: 'color-triplet' },
 	{ name: '--sf-surface-7', value: '148 163 177', kind: 'color-triplet' },
@@ -979,9 +981,9 @@ const words = (selector: RuleSelector, color: string): RuleSpec[] => [
 		value: 'rgb(from var(--sfx-text-color) r g b / var(--sfx-text-alpha, 1))',
 	},
 ]
-/** A colour's words on the page: the colour mixed half with the text colour, its chroma doubled. */
-const colourWords = (role: string) =>
-	`oklch(from color-mix(in oklab, rgb(var(--sf-${role})) 50%, rgb(var(--sf-fg_primary))) l calc(c * 2) h)`
+/** A colour's words: the colour mixed with the text colour, half by default, its chroma doubled. */
+const colourWords = (role: string, percent = 50) =>
+	`oklch(from color-mix(in oklab, rgb(var(--sf-${role})) ${percent}%, rgb(var(--sf-fg_primary))) l calc(c * 2) h)`
 const BRAND_WORDS = colourWords('primary')
 
 /** Each colour, and the role its fill, ink and words come from: featured's are the brand's. */
@@ -1003,6 +1005,11 @@ const tintOf = (color: string, percent: number, base: string) =>
 	`color-mix(in oklab, ${color} ${percent}%, rgb(var(${base})))`
 /** Being on is its colour's tint, the brand's when it has none (sf-system.md, "Fill parts"). */
 const CURRENT_TINT_COLOR = 'rgb(var(--sfx-tint-color, var(--sf-primary)))'
+// Picked looks as being on does: a toggle that's on and a chosen option share one look, as in
+// Material, Fluent and Spectrum, and two looks that only just differed read as a mistake (owner,
+// 2026-11-29). The classes still say different things. A swatch, whose colour hides a tint,
+// keeps a line when picked.
+const ON_STATES = ['sf-on-current', 'sf-on-selected'] as const
 const TINT_REST = 10
 /** Hover and press, each 10% more of the colour than the step before. */
 const TINT_STEPS = [
@@ -1030,12 +1037,14 @@ const tintRules = (base: string): RuleSpec[] => [
 			),
 		]
 	}),
-	...([['sf-on-current', 0], ...TINT_STEPS] as const).map(
-		([state, more]): RuleSpec => ({
-			classNames: state === 'sf-on-current' ? [state] : [state, 'sf-on-current'],
-			cssProperty: 'background',
-			value: underFill(tintOf(CURRENT_TINT_COLOR, TINT_REST + more, base)),
-		}),
+	...ON_STATES.flatMap((on) =>
+		([[undefined, 0], ...TINT_STEPS] as const).map(
+			([step, more]): RuleSpec => ({
+				classNames: step ? [step, on] : [on],
+				cssProperty: 'background',
+				value: underFill(tintOf(CURRENT_TINT_COLOR, TINT_REST + more, base)),
+			}),
+		),
 	),
 ]
 
@@ -1050,8 +1059,10 @@ const tintRules = (base: string): RuleSpec[] => [
 // box, as sl-over places a box; a box placed by layout (sl-over, sl-pin-*) keeps its own place, as
 // sl-layout comes later. A parent that hides overflow (a scrolling bar) cuts the glow off.
 const ON_GLOW = 'rgb(var(--sfx-ink-color, var(--sf-primary_ink))'
-const litWhenOn = (loudness: string): RuleSpec[] => {
-	const on: [string, ...string[]] = ['sf-on-current', loudness]
+const litWhenOn = (loudness: string): RuleSpec[] =>
+	ON_STATES.flatMap((state) => litWhen(state, loudness))
+const litWhen = (state: string, loudness: string): RuleSpec[] => {
+	const on: [string, ...string[]] = [state, loudness]
 	const glow = (cssProperty: string, value: string): RuleSpec => ({
 		classNames: on,
 		pseudo: '::before',
@@ -1935,17 +1946,23 @@ const ROOT_RULES: RuleSpec[] = [
 	// A busy button stays focusable (so it isn't disabled); it dims like a disabled one.
 	{ classNames: ['sf-is-loading'], cssProperty: 'opacity', value: '0.4' },
 	// An error or warning shows with the line alone, fields too: dashed for an error, dotted for a
-	// warning, so it doesn't rest on colour alone. The element's own edge stays as it is.
-	{ classNames: ['sf-is-error'], cssProperty: '--sfx-line-color', value: 'var(--sf-danger_ink)' },
-	{ classNames: ['sf-is-error'], cssProperty: '--sfx-line-style', value: 'dashed' },
-	...drawsLine(['sf-is-error']),
-	{
-		classNames: ['sf-is-warning'],
-		cssProperty: '--sfx-line-color',
-		value: 'var(--sf-warning_ink)',
-	},
-	{ classNames: ['sf-is-warning'], cssProperty: '--sfx-line-style', value: 'dotted' },
-	...drawsLine(['sf-is-warning']),
+	// warning, so it doesn't rest on colour alone. The line lies wholly inside the box, over its
+	// edge, so a box that scrolls can't cut it off and it never meets a neighbour (owner,
+	// 2026-11-29; standing outside, it was cut off in a scrolling popover). A field's own edge goes
+	// clear under it, so the gaps between dashes are empty; it keeps its width, so nothing moves.
+	// Any other edge (a Card's, an author's border) stays as it is.
+	...(
+		[
+			['sf-is-error', 'var(--sf-danger_ink)', 'dashed'],
+			['sf-is-warning', 'var(--sf-warning_ink)', 'dotted'],
+		] as const
+	).flatMap(([state, color, style]): RuleSpec[] => [
+		{ classNames: [state], cssProperty: '--sfx-line-color', value: color },
+		{ classNames: [state], cssProperty: '--sfx-line-style', value: style },
+		{ classNames: [state], cssProperty: '--sfx-line-gap', value: `calc(0px - ${LINE_WIDTH})` },
+		...drawsLine([state]),
+		{ classNames: ['sf-field', state], cssProperty: 'border-color', value: 'transparent' },
+	]),
 	// sf-is-contained × sf-is-overlay — contained wins over the overlay's surface and edge
 	// (alphabetical emission order would let sf-is-overlay win at equal specificity).
 	{
@@ -2312,15 +2329,8 @@ const ROOT_RULES: RuleSpec[] = [
 	// interactive (no cursor change). Use for muted-but-clickable elements at any loudness tier.
 	{ classNames: ['sf-is-disabled'], cssProperty: 'opacity', value: '0.4' },
 
-	// Picked draws the line; targeted makes it wide and faint, in whatever colour it has. Each says
-	// one thing, so every combination with the others (an error, picked) shows.
-	...drawsLine(['sf-on-selected']),
-	// Picked words: the element's own (a colour's, or a fill's on a loud box), else the brand's.
-	{
-		classNames: ['sf-on-selected'],
-		cssProperty: 'color',
-		value: `var(--sfx-text-color, ${BRAND_WORDS})`,
-	},
+	// Targeted makes the line wide and faint, in whatever colour it has, so a targeted block with
+	// an error keeps its dashes and colour.
 	{
 		classNames: ['sf-on-targeted'],
 		cssProperty: '--sfx-line-width',
@@ -2333,33 +2343,29 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 	...drawsLine(['sf-on-targeted']),
 
-	// Current state — tinted fill (toolbar toggles, breadcrumb leaf, keyboard-highlighted menu item).
-	// Reads as "this option is on right now" — distinct from sf-on-selected's outline chip.
-	// The words are the element's own, else the brand's, as picked's. The tint (tintRules) and the
-	// edge are its colour's, else the brand's: the tint as a tinted box's, so an on button and a
-	// box in its colour match, and the edge in the ink, as every coloured edge is. Being on never
-	// takes a fill away, as a context never does: a loud or tinted box keeps its fill, its words
-	// and its fill's edge, and lights up instead (litWhenOn).
-	{
-		classNames: ['sf-on-current'],
-		cssProperty: 'border-color',
-		value: 'var(--sfx-fill-border-color, rgb(var(--sfx-ink-color, var(--sf-primary_ink))))',
-	},
-	{
-		classNames: ['sf-on-current'],
-		cssProperty: 'color',
-		value: `var(--sfx-text-color, ${BRAND_WORDS})`,
-	},
+	// Being on, and picked, which looks the same (ON_STATES) — a toolbar toggle, the breadcrumb's
+	// leaf, a keyboard-highlighted menu item, a chosen size. The words are the element's own, else
+	// the brand's. The tint (tintRules) and the edge are its colour's, else the brand's: the tint as
+	// a tinted box's, so an on button and a box in its colour match, and the edge in the ink, as
+	// every coloured edge is. Being on never takes a fill away, as a context never does: a loud or
+	// tinted box keeps its fill, its words and its fill's edge, and lights up instead (litWhenOn).
+	...ON_STATES.flatMap((on): RuleSpec[] => [
+		{
+			classNames: [on],
+			cssProperty: 'border-color',
+			value: 'var(--sfx-fill-border-color, rgb(var(--sfx-ink-color, var(--sf-primary_ink))))',
+		},
+		{ classNames: [on], cssProperty: 'color', value: `var(--sfx-text-color, ${BRAND_WORDS})` },
+		// Hover says the words again: hover × loudness-3 is as strong and sorts before it in the
+		// stylesheet, and on its own would give a loud link with no fill light words on this tint.
+		{
+			classNames: ['sf-on-hover', on],
+			cssProperty: 'color',
+			value: `var(--sfx-text-color, ${BRAND_WORDS})`,
+		},
+	]),
 	...litWhenOn('sf-loudness-2'),
 	...litWhenOn('sf-loudness-3'),
-
-	// Hover × current says the words again: hover × loudness-3 is as strong and sorts before it in
-	// the stylesheet, and on its own would give a loud link with no fill light words on this tint.
-	{
-		classNames: ['sf-on-hover', 'sf-on-current'],
-		cssProperty: 'color',
-		value: `var(--sfx-text-color, ${BRAND_WORDS})`,
-	},
 
 	// Ancestor state: the brand's words, no fill. Reads as "on the trail to current"; the
 	// current item has the same words in a tinted box, other items the text colour. Full
@@ -2875,6 +2881,8 @@ const ROOT_RULES: RuleSpec[] = [
 		value: 'var(--sf-alpha-5)',
 	},
 	...drawsLine(['sf-swatch', 'sf-on-hover']),
+	// A picked swatch draws the line in full: its colour hides the tint picked otherwise shows.
+	...drawsLine(['sf-swatch', 'sf-on-selected']),
 	// A picked swatch keeps its full line under the pointer: clicking it again changes nothing.
 	{
 		classNames: ['sf-swatch', 'sf-on-hover', 'sf-on-selected'],
@@ -3116,14 +3124,30 @@ const ROOT_RULES: RuleSpec[] = [
 ]
 
 // Dark shows height by lighter surfaces, a step a depth up from the page, where light makes all
-// that's raised white; and its fields are the page's colour (sf-system.md, "Surfaces"). Its quiet
-// words are a step stronger, as at light's 70% they'd fall short on a modal, its lightest surface
-// (4.40:1). Its tints are made from the page (tintRules).
+// that's raised white; and its fields are the page's colour (sf-system.md, "Surfaces"). A modal
+// takes a menu's surface, not a step lighter: the scrim sets it apart, and its shadow and edge
+// do, as in light, so the danger ink and red words keep their contrast on it (owner, 2026-11-29).
+// Its quiet words are a step stronger (80%): at light's 70% they were 4.40:1 on the lighter modal
+// first set; on today's lightest surface 70% is 5.83:1 (to look at, sf-system-todo.md).
+// Its tints are made from the page (tintRules).
 const DARK_RULES: RuleSpec[] = [
 	...tintRules('--sf-surface_page'),
 	{ classNames: ['sf-loudness-1'], cssProperty: '--sfx-text-alpha', value: 'var(--sf-alpha-8)' },
-	...(['1', '2', '3'] as const).flatMap((depth): RuleSpec[] => {
-		const shade = `var(--sf-surface-${Number(depth) + 1})`
+	// Red's words take less red: half red was 4.07:1 on a menu. The other colours' words reach
+	// 4.5:1 there at half (info, the lowest, 4.58:1).
+	{
+		classNames: ['sf-variant-danger'],
+		cssProperty: '--sfx-text-color',
+		value: colourWords('danger', 40),
+	},
+	...(
+		[
+			['1', 2],
+			['2', 3],
+			['3', 3],
+		] as const
+	).flatMap(([depth, step]): RuleSpec[] => {
+		const shade = `var(--sf-surface-${step})`
 		return [
 			{ classNames: [`sf-depth-${depth}`], cssProperty: '--sfx-surface-color', value: shade },
 			{

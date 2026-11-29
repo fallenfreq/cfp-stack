@@ -286,44 +286,42 @@ contract, not a hard-coded token.)
 The line round an element (an outline, so it moves nothing) says several things at once, each
 with one part of it, so no combination hides another (owner, 2026-11-21):
 
-| Part      | Says                                                               | Passed by                      |
-| --------- | ------------------------------------------------------------------ | ------------------------------ |
-| Colour    | the danger ink an error, warning ink a warning, else the brand ink | `sf-is-error`, `sf-is-warning` |
-| Dashes    | dashed an error, dotted a warning, else solid                      | `sf-is-error`, `sf-is-warning` |
-| Thickness | thick (`--sf-stroke-3`) targeted, else thin (`--sf-stroke-2`)      | `sf-on-targeted`               |
-| Strength  | half see-through targeted, else full                               | `sf-on-targeted`               |
-| Gap       | a gap (`--sf-stroke-2`) round a swatch, else none: over the edge   | `sf-swatch`                    |
+| Part      | Says                                                                                                               | Passed by                                   |
+| --------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
+| Colour    | the danger ink an error, warning ink a warning, else the brand ink                                                 | `sf-is-error`, `sf-is-warning`              |
+| Dashes    | dashed an error, dotted a warning, else solid                                                                      | `sf-is-error`, `sf-is-warning`              |
+| Thickness | thick (`--sf-stroke-3`) targeted, else thin (`--sf-stroke-2`)                                                      | `sf-on-targeted`                            |
+| Strength  | half see-through targeted, else full                                                                               | `sf-on-targeted`                            |
+| Gap       | a gap (`--sf-stroke-2`) round a swatch; wholly inside an error or warning, over the edge; else none: over the edge | `sf-swatch`, `sf-is-error`, `sf-is-warning` |
 
 Each class passes its part (`--sfx-line-color`, `--sfx-line-style`, `--sfx-line-width`,
 `--sfx-line-alpha`, `--sfx-line-gap`), and each class that means something about the line also
-draws it, from all the parts there, with the defaults above (`sf-on-selected` passes nothing: it
-only draws, so a picked thing has a thin solid line; a colour swatch draws it faint while
-hovered, a hint, and full again when it's the picked one). Every one draws the same line, so it
+draws it, from all the parts there, with the defaults above (a colour swatch draws it faint while
+hovered, a hint, and full when it's the picked one, as its colour hides picked's tint). Every one draws the same line, so it
 doesn't matter which rule wins, and no other combination needs its own rule. A swatch that can be
 pressed keeps a margin as wide as its gap, all round, so set the smallest spacing apart its
 picked line and focus ring stay off the next one; a colour shown inside a button has none, so it
 doesn't grow the button (owner, 2026-11-25). The dashes repeat the colour on purpose, so a warning doesn't
-rest on colour alone. Picked's words are the element's own, else the brand's, as current's
-("Text parts").
+rest on colour alone.
 
 Why (owner, 2026-11-25, chosen from a side-by-side mock-up of the served stylesheet): an error or
 warning is full strength, so it reaches 3:1 wherever it is (half see-through it was 2.0–2.5:1).
 Wide and faint is what says "targeted", in whatever colour the line has: a targeted block with an
-error keeps its dashes and colour, and picked is told apart by its thin solid line and its words.
-The line lies over the element's 1px edge (just inside its box where it has none), so a picked
-chip shows one line and its neighbours 4px away stay clear. The edge isn't changed: under dashes
-or a faint line it shows as a thinner, lighter line, which reads fine, and a Card's, a divider's
-or an author's border is never hidden. A swatch alone keeps a gap, so the line doesn't meet its
+error keeps its dashes and colour.
+The line lies over the element's 1px edge (just inside its box where it has none), so its
+neighbours 4px away stay clear. The edge isn't changed, but a field's under an error or warning:
+under a faint line it shows as a thinner, lighter line, which reads fine, and a Card's, a
+divider's or an author's border is never hidden. A swatch alone keeps a gap, so the line doesn't meet its
 colour. The line is an outline, not a thicker coloured border, because a border is part of the
 box's size: thickening it would move the page, and most blocks have none to colour.
 
 The parts are registered as not inherited (`@property`, in the fixed reset), like the layout
 channels: a targeted box doesn't thicken the lines inside it.
 
-**Nothing changes an edge for a state.** An error or warning shows with the line only, on fields
-too; it used to colour the element's edge as well, which showed two lines (owner, 2026-11-25).
-Fields have no rules of their own here: they show errors and warnings as everything else does,
-and focus too, but while typed into (below), so a theme has one way to draw each state.
+**A state changes no edge but a field's.** An error or warning shows with the line only; it used
+to colour the element's edge as well, which showed two lines (owner, 2026-11-25). A field's own
+edge goes clear under it, keeping its width, so nothing moves. Fields show focus as everything
+else does, but while typed into (below).
 
 **Keyboard focus** is a 2px ring in the text colour (owner, 2026-11-21; then, the brand colour fell
 short of 3:1 on white, and the text colour reads on any theme's page). With no line it is the
@@ -399,7 +397,8 @@ A theme changes a fill by setting its part, never `background`:
   colour's, made as a tinted box's, and its edge is the colour's ink: each colour passes both as
   parts (`--sfx-tint-color`, `--sfx-ink-color`), the brand's when there are none. A box with a
   fill keeps its fill's edge too, and shows it's on by a glow round it in its colour's ink, drawn
-  by its `::before`, which takes the ink part from the box.
+  by its `::before`, which takes the ink part from the box. Picked (`sf-on-selected`) looks the
+  same; a swatch draws the line instead (Line parts).
 
 ### Text parts
 
@@ -420,7 +419,7 @@ nothing entered yet beside quiet words of the same strength, the editor's "Untit
 
 Quiet is dimmed, never past what can be read: quiet words reach 4.5:1 and a quiet icon or the drag
 handle 3:1 on the page, a bar, a menu and a modal (owner, 2026-11-28). At 60% and 40% they were
-3.94:1 and 2.32:1 on light's page; dark's words take 80%, as 70% is 4.40:1 on its modal. Picked and current read the colour, `var(--sfx-text-color, <the brand's words>)`: a coloured
+3.94:1 and 2.32:1 on light's page; dark's words take 80%. Picked and current read the colour, `var(--sfx-text-color, <the brand's words>)`: a coloured
 thing keeps its colour and a loud one its fill's words, one rule each; current says it again
 with hover, or the loud hover rule below would win on a loud link that is on. Under the pointer a loud
 thing turns dark, so its words are its fill's, or light where it has no fill of its own (an
@@ -527,7 +526,7 @@ classes that read it, so an author's choice follows a theme that points it elsew
 
 **Coloured words** are neither: each colour's words are the colour mixed half with the text
 colour, chroma doubled (`oklch(from color-mix(in oklab, <colour> 50%, <text>) l calc(c * 2) h)`),
-which reaches 4.5:1 on the page in both themes. The brand's words (links in running text,
+which reaches 4.5:1 on the page in both themes; dark's red takes 40%, to reach it on a menu. The brand's words (links in running text,
 `sf-variant-primary` and `-featured`, `sf-on-current`, `sf-on-ancestor`) take the same rule;
 plain lilac on white is 2.04:1. Quiet brand words are the brand's words at quiet's 70%, 3.01:1,
 short of 4.5:1 for now. A menu's parent item (`sf-on-ancestor`) was the brand at 70%,
@@ -701,10 +700,10 @@ rules say dark's; a depth's shade is read only by its rules, so it needs no toke
   white card ("Floating boxes"). Fields are white. Words only ever sit on white or the page, so a
   colour's words that read on the page read everywhere (a menu's parent item measured 4.37:1 on
   the old grey menu). Darker greys are for lines and fills.
-- Dark: the page is shade 1 (`rgb(31,38,47)`), as a black page is harsh, keeping near-black for
-  tints to fade towards; each depth a step lighter (shades 2 to 4; 1.30, 1.20, 1.23 between
-  neighbours), as shadows barely show on dark, so its shadows are also stronger (40%). Fields are
-  the page's colour.
+- Dark: the page is shade 1 (`rgb(26,32,40)`), as a black page is harsh, keeping near-black for
+  tints to fade towards; depths 1 and 2 each a step lighter (shades 2 and 3; 1.24, 1.16 between
+  neighbours), as shadows barely show on dark, so its shadows are also stronger (40%); depth 3
+  takes depth 2's shade. Fields are the page's colour.
 
 A surface on a surface isn't held to a contrast; a control's edge is, and a field has its 3:1 edge.
 
@@ -1054,7 +1053,7 @@ colour, elevation are the theme's calls.
 Who sets a class can change (an author writes `sf-is-nested`, code adds `sf-on-selected`);
 what it's about doesn't, and the layers follow it. So a fact that must stay visible while a
 person acts can't rely on its rule winning: the line's parts carry an error's colour and dashes
-through a picked or targeted line, whichever rule wins (Line parts).
+through a targeted line, whichever rule wins (Line parts).
 
 `sf-on-disabled` and `sf-is-disabled` show the difference. The first is a control the
 browser has disabled (`:disabled`): it can't be used. The second only looks disabled because
@@ -1130,8 +1129,8 @@ sf-on-dragging   being dragged (code-set)
 ```
 
 `sf-on-selected` or `sf-on-targeted`: is this choosing a setting, or gathering things to act
-on? Both can be one or several. Each draws its own part of the line (Line parts), so an element
-can be both.
+on? Both can be one or several. Picked draws a tint and targeted the line (Line parts), so an
+element can be both.
 
 ```css
 @layer sf-state {

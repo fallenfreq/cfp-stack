@@ -256,8 +256,6 @@ Each goes back to the to-do when this step lands:
 
 - Coloured words on a hover tint dip below 4.5:1 (Portfolio under the pointer 4.42:1, the node
   path's current block 4.19:1).
-- A picked danger chip among plain ones is hard to tell from the others: whether picked's line
-  should take the chip's colour (owner disagrees with keeping it lilac; to look at).
 - The quote's stripe in the ink.
 - Quiet brand words (`sf-loudness-1`) short of 4.5:1.
 - The drag handle's icon, 2.36:1.
@@ -343,4 +341,9 @@ Each goes back to the to-do when this step lands:
   avatar (its words at 60% on its fill; none in the app). The new checks fail on v2.98.2 (picked
   loud brand button 2.72:1 light, 1.30:1 dark; amber under the pointer turned plain).
 
-Next: the forced-colours focus gap, then the picked danger chip's line.
+- 2026-11-29 (v2.120.0, owner, from a mock-up of the served stylesheet): dark's surfaces 10% darker,
+  a modal on a menu's; dark's red words 40% red; an error's or warning's line wholly inside the
+  box, a field's edge clear under it; picked looks as on, a swatch keeping its line. So a picked
+  danger chip takes red's tint and edge, which closes its "Later" item.
+
+Next: the forced-colours focus gap.

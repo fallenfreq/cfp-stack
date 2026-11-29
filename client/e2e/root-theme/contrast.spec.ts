@@ -38,21 +38,21 @@ const CASES: {
 	inPage?: boolean
 }[] = [
 	{
-		name: "a picked block's line",
+		name: "a picked block's words, on its tint",
 		html: '<p class="sf-on-selected">Picked</p>',
-		part: 'outline',
-		least: 3,
+		part: 'words',
+		least: 4.5,
 		inPage: true,
 	},
 	{
-		name: "a picked block's line with a warning",
+		name: "a picked block's warning line",
 		html: '<p class="sf-on-selected sf-is-warning">Warned</p>',
 		part: 'outline',
 		least: 3,
 		inPage: true,
 	},
 	{
-		name: "a picked block's line with an error",
+		name: "a picked block's error line",
 		html: '<p class="sf-on-selected sf-is-error">Wrong</p>',
 		part: 'outline',
 		least: 3,
@@ -120,6 +120,14 @@ const CASES: {
 		html: '<div class="sf sf-drag-handle">⠿</div>',
 		part: 'words',
 		least: 3,
+	},
+	// Coloured words (sf-system.md, "Fill and ink"): red, the darkest, as an error's message or a
+	// menu's Delete row.
+	{
+		name: 'red words',
+		html: '<p class="sf-variant-danger">Enter a full email address.</p>',
+		part: 'words',
+		least: 4.5,
 	},
 	{
 		name: 'a link in a paragraph',
@@ -270,9 +278,11 @@ const measure = (page: Page, part: Part) =>
 		let under: string[]
 		if (part === 'outline') {
 			const own = getComputedStyle(box)
-			// No line drawn: nothing to see.
+			// No line drawn: nothing to see. A line wholly inside the box (an error's or a warning's)
+			// lies on the box's own background; one reaching past it, on what the box sits on.
 			color = own.outlineStyle === 'none' ? 'transparent' : own.outlineColor
-			under = behind(box.parentElement)
+			const inside = parseFloat(own.outlineOffset) + parseFloat(own.outlineWidth) <= 0
+			under = behind(inside ? box : box.parentElement)
 		} else if (part === 'cursor') {
 			// In the field, on its own background; with no colour of its own, its words'.
 			box.focus()

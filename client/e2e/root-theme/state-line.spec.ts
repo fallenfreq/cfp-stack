@@ -1,11 +1,15 @@
 import { expect, test } from '../fixtures'
 import { settle, steadyRequests } from '../helpers'
 
-// Where the root theme's line sits, and picked's words (sf-system.md, "Line parts"): the line lies
-// over the element's 1px edge, big or small, a swatch alone keeps a gap, and a state never
-// changes the edge. Picked words are the brand's words; a coloured chip keeps its own.
+// Where the root theme's line sits, and how picked looks (sf-system.md, "Line parts", "Fill
+// parts"): the line lies over the element's 1px edge, big or small; an error's or a warning's
+// wholly inside the box; a swatch alone keeps a gap. A state changes no edge but a field's, which
+// goes clear under an error or warning and keeps its width. Picked looks as on does; a coloured
+// chip keeps its own words.
 
-test('the line lies over the edge, and the edge stays as it is', async ({ page }) => {
+test('the line lies over the edge, an error inside it, and only a field gives up its edge', async ({
+	page,
+}) => {
 	await steadyRequests(page)
 	await page.goto('/')
 	await settle(page)
@@ -25,14 +29,26 @@ test('the line lies over the edge, and the edge stays as it is', async ({ page }
 		const look = (html: string) => {
 			host.innerHTML = html
 			const own = getComputedStyle(host.firstElementChild!)
-			return { offset: own.outlineOffset, edge: own.borderTopColor, words: drawn(own.color) }
+			return {
+				line: own.outlineStyle,
+				offset: own.outlineOffset,
+				width: own.outlineWidth,
+				edge: own.borderTopColor,
+				edgeWidth: own.borderTopWidth,
+				fill: drawn(own.backgroundColor),
+				words: drawn(own.color),
+			}
 		}
 		const token = (name: string) => getComputedStyle(host).getPropertyValue(name).trim()
 		return {
 			edge: token('--sf-stroke-1'),
 			gap: token('--sf-stroke-2'),
-			picked: look('<p class="sf-on-selected">Picked</p>'),
-			pickedChip: look('<button class="sf sf-chip sf-size-xs sf-on-selected">Large</button>'),
+			targeted: look('<p class="sf-on-targeted">Targeted</p>'),
+			targetedChip: look(
+				'<button class="sf sf-chip sf-size-xs sf-on-targeted">Large</button>',
+			),
+			blockWithError: look('<p class="sf-is-error">Wrong</p>'),
+			targetedWithError: look('<p class="sf-on-targeted sf-is-error">Wrong</p>'),
 			pickedSwatch: look('<button class="sf-swatch sf-on-selected"></button>'),
 			card: look('<div class="sf-depth-1 sf-loudness-1">A card</div>'),
 			cardWithError: look('<div class="sf-depth-1 sf-loudness-1 sf-is-error">A card</div>'),
@@ -42,7 +58,9 @@ test('the line lies over the edge, and the edge stays as it is', async ({ page }
 			),
 			field: look('<input class="sf sf-field" />'),
 			fieldWithError: look('<input class="sf sf-field sf-is-error" />'),
-			current: look('<button class="sf sf-chip sf-on-current">Large</button>'),
+			fieldWithWarning: look('<input class="sf sf-field sf-is-warning" />'),
+			pickedChip: look('<button class="sf sf-chip sf-size-xs sf-on-selected">Large</button>'),
+			current: look('<button class="sf sf-chip sf-size-xs sf-on-current">Large</button>'),
 			dangerChip: look('<button class="sf sf-chip sf-variant-danger">Delete</button>'),
 			pickedDangerChip: look(
 				'<button class="sf sf-chip sf-variant-danger sf-on-selected">Delete</button>',
@@ -51,15 +69,27 @@ test('the line lies over the edge, and the edge stays as it is', async ({ page }
 	})
 
 	// Over the edge on a block and on a small chip; a swatch keeps its gap.
-	expect(measured.picked.offset).toBe(`-${measured.edge}`)
-	expect(measured.pickedChip.offset).toBe(`-${measured.edge}`)
+	expect(measured.targeted.offset).toBe(`-${measured.edge}`)
+	expect(measured.targetedChip.offset).toBe(`-${measured.edge}`)
 	expect(measured.pickedSwatch.offset).toBe(measured.gap)
-	// An error or warning shows with the line; the edge keeps its own colour.
+	// An error's line lies wholly inside the box, a thick one too.
+	expect(measured.blockWithError.offset).toBe(`-${measured.blockWithError.width}`)
+	expect(measured.targetedWithError.offset).toBe(`-${measured.targetedWithError.width}`)
+	// A Card's and a chip's edge stay as they are; a field's goes clear, as wide as before.
 	expect(measured.cardWithError.edge).toBe(measured.card.edge)
 	expect(measured.chipWithWarning.edge).toBe(measured.chip.edge)
-	expect(measured.fieldWithError.edge).toBe(measured.field.edge)
-	// Picked words: the brand's words, as the current item's; a danger chip keeps its red.
-	expect(measured.pickedChip.words).toBe(measured.current.words)
+	for (const field of [measured.fieldWithError, measured.fieldWithWarning]) {
+		expect(field.edge).toBe('rgba(0, 0, 0, 0)')
+		expect(field.edgeWidth).toBe(measured.field.edgeWidth)
+	}
+	// Picked looks as on: its tint, edge and words, and no line; a danger chip keeps its red.
+	expect(measured.pickedChip).toMatchObject({
+		line: 'none',
+		fill: measured.current.fill,
+		edge: measured.current.edge,
+		words: measured.current.words,
+	})
+	expect(measured.pickedChip.fill).not.toBe(measured.chip.fill)
 	expect(measured.pickedDangerChip.words).toBe(measured.dangerChip.words)
 })
 

@@ -12,10 +12,12 @@ what the page can't keep ("Ideas").
 The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
 (owner, 2026-11-28): no code review yet; the owner may ask for one. Parked from them:
 
-- **Dark's coloured words on a bar**: the editor path bar's picked chip is 3.74:1 (4.01 before);
-  joins contrast on white's coloured words item, with whatever the contrast check's new bar cases
-  report. With it, dark's red on its lighter surfaces: a field's error line is 2.59:1 on a menu
-  and 2.11:1 on a modal (the contrast check fails there until it's fixed).
+- **Dark's coloured words on a bar**: the editor path bar's picked chip was 3.74:1 (4.01 before),
+  measured before v2.120.0 darkened dark's surfaces; measure it again. Joins contrast on white's
+  coloured words item.
+- **Dark's quiet words could go back to 70%** (light's): they take 80% because 70% was 4.40:1 on
+  the lighter modal first set; on v2.120.0's lightest surface (a menu, and a modal) 70% is 5.83:1.
+  The owner's call.
 - **To check**: leaving the editor after typing only a new page name didn't ask "Leave without
   saving?" (seen 2026-11-28; may be by design).
 
@@ -408,13 +410,6 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 
 ## Ideas, not decided
 
-- **On and picked look alike** (owner, 2026-11-29: odd, parked). On quiet and plain boxes, on is
-  a faint tint with an ink edge and picked a line with brand words, so they only just differ.
-  The meaning is standard (ARIA's `aria-pressed` and `aria-selected`), but Material, Fluent and
-  Spectrum draw a toggle that's on and a chosen option with one "selected" look; a difference
-  comes from the component (a tab's underline), not two looks in the theme. Picked's line was
-  decided in the line work and is shared with targeted and errors. Picked is only in the editor's
-  toolbar pickers today, whose chips don't say they're chosen to a screen reader yet (above).
 - **A box says what it has; later rules read it** (owner, 2026-11-23: a pattern for theme authors
   and the theme editor). The line parts and the fill part (`sf-system.md`, "Fill parts") are
   this already. Rules that undo a later layer and put it back could follow it:
