@@ -984,6 +984,61 @@ const colourWords = (role: string) =>
 	`oklch(from color-mix(in oklab, rgb(var(--sf-${role})) 50%, rgb(var(--sf-fg_primary))) l calc(c * 2) h)`
 const BRAND_WORDS = colourWords('primary')
 
+/** Each colour, and the role its fill, ink and words come from: featured's are the brand's. */
+const COLOURS = [
+	['featured', 'primary'],
+	['primary', 'primary'],
+	['danger', 'danger'],
+	['warning', 'warning'],
+	['success', 'success'],
+	['info', 'info'],
+] as const
+
+// A tint: a colour mixed into the theme's tint base, 10% at rest and 10% more for each of hover
+// and press; featured a step stronger, so a featured card stands out on the grey page as on white.
+// Each theme makes its tints from its own base: light's white, as what's raised is; dark's page,
+// so a tint sits just below what's raised and the colour's words on it keep 4.5:1 (owner,
+// 2026-11-29; mixed into near-black, a tint was a dark hole in a panel).
+const tintOf = (color: string, percent: number, base: string) =>
+	`color-mix(in oklab, ${color} ${percent}%, rgb(var(${base})))`
+/** Being on is its colour's tint, the brand's when it has none (sf-system.md, "Fill parts"). */
+const CURRENT_TINT_COLOR = 'rgb(var(--sfx-tint-color, var(--sf-primary)))'
+const TINT_REST = 10
+/** Hover and press, each 10% more of the colour than the step before. */
+const TINT_STEPS = [
+	['sf-on-hover', 10],
+	['sf-on-active', 20],
+] as const
+// A tinted box's tint is its fill part, which the root theme draws (sf-system.md, "Fill parts").
+const tintRules = (base: string): RuleSpec[] => [
+	...COLOURS.flatMap(([variant, role]): RuleSpec[] => {
+		const rest = variant === 'featured' ? TINT_REST + 10 : TINT_REST
+		const color = `rgb(var(--sf-${role}))`
+		const tinted: [string, string] = ['sf-loudness-2', `sf-variant-${variant}`]
+		return [
+			{
+				classNames: tinted,
+				cssProperty: '--sfx-fill-color',
+				value: tintOf(color, rest, base),
+			},
+			...TINT_STEPS.map(
+				([state, more]): RuleSpec => ({
+					classNames: [state, ...tinted],
+					cssProperty: 'background',
+					value: tintOf(color, rest + more, base),
+				}),
+			),
+		]
+	}),
+	...([['sf-on-current', 0], ...TINT_STEPS] as const).map(
+		([state, more]): RuleSpec => ({
+			classNames: state === 'sf-on-current' ? [state] : [state, 'sf-on-current'],
+			cssProperty: 'background',
+			value: underFill(tintOf(CURRENT_TINT_COLOR, TINT_REST + more, base)),
+		}),
+	),
+]
+
 // Layout primitives become query containers only when something inside them collapses.
 // A container ignores its own content when sizing its width, so an unconditional
 const ROOT_RULES: RuleSpec[] = [
@@ -1924,117 +1979,52 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// Variants — semantic colour only: each passes its words, read at quiet's strength when quiet
 	// (muted, no fill). Fill weight comes from loudness × variant compounds below. Bare variant
-	// with no loudness class = coloured text, no fill.
-	...(['featured', 'primary', 'danger', 'warning', 'success', 'info'] as const).flatMap(
-		(variant) =>
-			words(
-				{ classNames: [`sf-variant-${variant}`] },
-				variant === 'featured' ? BRAND_WORDS : colourWords(variant),
-			),
-	),
+	// with no loudness class = coloured text, no fill. Each also passes the colour its tint is made
+	// from and its ink, which being on reads (sf-system.md, "Fill parts").
+	...COLOURS.flatMap(([variant, role]): RuleSpec[] => [
+		...words({ classNames: [`sf-variant-${variant}`] }, colourWords(role)),
+		{
+			classNames: [`sf-variant-${variant}`],
+			cssProperty: '--sfx-tint-color',
+			value: `var(--sf-${role})`,
+		},
+		{
+			classNames: [`sf-variant-${variant}`],
+			cssProperty: '--sfx-ink-color',
+			value: `var(--sf-${role}_ink)`,
+		},
+	]),
 
-	// Loudness-2 × variant: tinted fill + a border in the colour's ink, which reaches 3:1 on the
-	// page (a border faded towards white vanished on the grey page), no shadow. Featured keeps the
-	// surrounding text colour; danger/warning/success keep their variant colour.
-	// Featured a step stronger than the other tints (25%), so a featured card stands out on the
-	// grey page as well as on white (owner, 2026-11-28).
-	...fill(
-		{ classNames: ['sf-loudness-2', 'sf-variant-featured'] },
-		'color-mix(in oklab, rgb(var(--sf-primary)) 25%, rgb(var(--sf-surface-0)))',
+	// Loudness-2 × variant: a tint (tintRules) + a border in the colour's ink, which reaches 3:1 on
+	// the page (a border faded towards white vanished on the grey page), no shadow. Featured and the
+	// brand keep the surrounding text colour; the others keep their colour's words.
+	...tintRules('--sf-surface-0'),
+	...COLOURS.flatMap(([variant, role]): RuleSpec[] => [
+		{
+			classNames: ['sf-loudness-2', `sf-variant-${variant}`],
+			cssProperty: 'background',
+			value: 'var(--sfx-fill-color)',
+		},
+		...fillBorder(
+			{ classNames: ['sf-loudness-2', `sf-variant-${variant}`] },
+			`rgb(var(--sf-${role}_ink))`,
+		),
+		{
+			classNames: ['sf-loudness-2', `sf-variant-${variant}`],
+			cssProperty: 'box-shadow',
+			value: 'none',
+		},
+	]),
+	...(['featured', 'primary'] as const).map(
+		(variant): RuleSpec => ({
+			classNames: ['sf-loudness-2', `sf-variant-${variant}`],
+			cssProperty: 'color',
+			value: 'inherit',
+		}),
 	),
-	...fill(
-		{ classNames: ['sf-loudness-2', 'sf-variant-primary'] },
-		'color-mix(in oklab, rgb(var(--sf-primary)) 15%, rgb(var(--sf-surface-0)))',
-	),
-	...fillBorder(
-		{ classNames: ['sf-loudness-2', 'sf-variant-featured'] },
-		'rgb(var(--sf-primary_ink))',
-	),
-	...fillBorder(
-		{ classNames: ['sf-loudness-2', 'sf-variant-primary'] },
-		'rgb(var(--sf-primary_ink))',
-	),
-	{
-		classNames: ['sf-loudness-2', 'sf-variant-featured'],
-		cssProperty: 'box-shadow',
-		value: 'none',
-	},
-	{
-		classNames: ['sf-loudness-2', 'sf-variant-primary'],
-		cssProperty: 'box-shadow',
-		value: 'none',
-	},
-	{
-		classNames: ['sf-loudness-2', 'sf-variant-featured'],
-		cssProperty: 'color',
-		value: 'inherit',
-	},
-	{
-		classNames: ['sf-loudness-2', 'sf-variant-primary'],
-		cssProperty: 'color',
-		value: 'inherit',
-	},
-	...fill(
-		{ classNames: ['sf-loudness-2', 'sf-variant-danger'] },
-		'color-mix(in oklab, rgb(var(--sf-danger)) 15%, rgb(var(--sf-surface-0)))',
-	),
-	...fillBorder(
-		{ classNames: ['sf-loudness-2', 'sf-variant-danger'] },
-		'rgb(var(--sf-danger_ink))',
-	),
-	{
-		classNames: ['sf-loudness-2', 'sf-variant-danger'],
-		cssProperty: 'box-shadow',
-		value: 'none',
-	},
-	...fill(
-		{ classNames: ['sf-loudness-2', 'sf-variant-warning'] },
-		'color-mix(in oklab, rgb(var(--sf-warning)) 15%, rgb(var(--sf-surface-0)))',
-	),
-	...fillBorder(
-		{ classNames: ['sf-loudness-2', 'sf-variant-warning'] },
-		'rgb(var(--sf-warning_ink))',
-	),
-	{
-		classNames: ['sf-loudness-2', 'sf-variant-warning'],
-		cssProperty: 'box-shadow',
-		value: 'none',
-	},
-	...fill(
-		{ classNames: ['sf-loudness-2', 'sf-variant-success'] },
-		'color-mix(in oklab, rgb(var(--sf-success)) 15%, rgb(var(--sf-surface-0)))',
-	),
-	...fill(
-		{ classNames: ['sf-loudness-2', 'sf-variant-info'] },
-		'color-mix(in oklab, rgb(var(--sf-info)) 15%, rgb(var(--sf-surface-0)))',
-	),
-	...fillBorder(
-		{ classNames: ['sf-loudness-2', 'sf-variant-success'] },
-		'rgb(var(--sf-success_ink))',
-	),
-	...fillBorder({ classNames: ['sf-loudness-2', 'sf-variant-info'] }, 'rgb(var(--sf-info_ink))'),
-	{
-		classNames: ['sf-loudness-2', 'sf-variant-success'],
-		cssProperty: 'box-shadow',
-		value: 'none',
-	},
-	{
-		classNames: ['sf-loudness-2', 'sf-variant-info'],
-		cssProperty: 'box-shadow',
-		value: 'none',
-	},
 
 	// Loudness-3 × variant: solid fill + that colour's fg_on_* words, in bold.
-	...(
-		[
-			['featured', 'primary'],
-			['primary', 'primary'],
-			['danger', 'danger'],
-			['warning', 'warning'],
-			['success', 'success'],
-			['info', 'info'],
-		] as const
-	).flatMap(([variant, role]): RuleSpec[] => {
+	...COLOURS.flatMap(([variant, role]): RuleSpec[] => {
 		const loud: RuleSelector = { classNames: ['sf-loudness-3', `sf-variant-${variant}`] }
 		return [
 			...fill(loud, `rgb(var(--sf-${role}))`),
@@ -2145,73 +2135,6 @@ const ROOT_RULES: RuleSpec[] = [
 		classNames: ['sf-on-active', 'sf-loudness-2'],
 		cssProperty: 'background',
 		value: 'rgb(from currentColor r g b / var(--sf-alpha-3))',
-	},
-	// Hover and press on a loudness-2 fill: a stronger shade of its own colour, each 10% past the
-	// one before (featured from its 25%, the others from 15%).
-	{
-		classNames: ['sf-on-hover', 'sf-loudness-2', 'sf-variant-featured'],
-		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-primary)) 35%, rgb(var(--sf-surface-0)))',
-	},
-	{
-		classNames: ['sf-on-hover', 'sf-loudness-2', 'sf-variant-primary'],
-		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-primary)) 25%, rgb(var(--sf-surface-0)))',
-	},
-	{
-		classNames: ['sf-on-hover', 'sf-loudness-2', 'sf-variant-danger'],
-		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-danger)) 25%, rgb(var(--sf-surface-0)))',
-	},
-	{
-		classNames: ['sf-on-hover', 'sf-loudness-2', 'sf-variant-warning'],
-		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-warning)) 25%, rgb(var(--sf-surface-0)))',
-	},
-	{
-		classNames: ['sf-on-hover', 'sf-loudness-2', 'sf-variant-success'],
-		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-success)) 25%, rgb(var(--sf-surface-0)))',
-	},
-	{
-		classNames: ['sf-on-hover', 'sf-loudness-2', 'sf-variant-info'],
-		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-info)) 25%, rgb(var(--sf-surface-0)))',
-	},
-	{
-		classNames: ['sf-on-active', 'sf-loudness-2', 'sf-variant-featured'],
-		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-primary)) 45%, rgb(var(--sf-surface-0)))',
-	},
-	{
-		classNames: ['sf-on-active', 'sf-loudness-2', 'sf-variant-primary'],
-		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-primary)) 35%, rgb(var(--sf-surface-0)))',
-	},
-	{
-		classNames: ['sf-on-active', 'sf-loudness-2', 'sf-variant-danger'],
-		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-danger)) 35%, rgb(var(--sf-surface-0)))',
-	},
-	{
-		classNames: ['sf-on-active', 'sf-loudness-2', 'sf-variant-warning'],
-		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-warning)) 35%, rgb(var(--sf-surface-0)))',
-	},
-	{
-		classNames: ['sf-on-active', 'sf-loudness-2', 'sf-variant-success'],
-		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-success)) 35%, rgb(var(--sf-surface-0)))',
-	},
-	{
-		classNames: ['sf-on-active', 'sf-loudness-2', 'sf-variant-info'],
-		cssProperty: 'background',
-		value: 'color-mix(in oklab, rgb(var(--sf-info)) 35%, rgb(var(--sf-surface-0)))',
-	},
-	{
-		classNames: ['sf-on-active', 'sf-on-current'],
-		cssProperty: 'background',
-		value: underFill('rgb(from currentColor r g b / var(--sf-alpha-3))'),
 	},
 
 	// Hover × loudness-3 — darken the solid fill rather than overlaying fg_primary tint.
@@ -2365,18 +2288,15 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// Current state — tinted fill (toolbar toggles, breadcrumb leaf, keyboard-highlighted menu item).
 	// Reads as "this option is on right now" — distinct from sf-on-selected's outline chip.
-	// The words are the element's own, else the brand's, as picked's; the tint and edge are drawn
-	// from them, so a colour keeps its role while on. Being on never takes a fill away, as a
-	// context never does: a loud or tinted box keeps its fill and its words.
-	{
-		classNames: ['sf-on-current'],
-		cssProperty: 'background',
-		value: underFill('rgb(from currentColor r g b / var(--sf-alpha-1))'),
-	},
+	// The words are the element's own, else the brand's, as picked's. The tint (tintRules) and the
+	// edge are its colour's, else the brand's: the tint as a tinted box's, so an on button and a
+	// box in its colour match, and the edge in the ink, as every coloured edge is. Being on never
+	// takes a fill away, as a context never does: a loud or tinted box keeps its fill and its
+	// words, and shows it's on by its edge.
 	{
 		classNames: ['sf-on-current'],
 		cssProperty: 'border-color',
-		value: 'rgb(from currentColor r g b / var(--sf-alpha-4))',
+		value: 'rgb(var(--sfx-ink-color, var(--sf-primary_ink)))',
 	},
 	{
 		classNames: ['sf-on-current'],
@@ -2384,14 +2304,8 @@ const ROOT_RULES: RuleSpec[] = [
 		value: `var(--sfx-text-color, ${BRAND_WORDS})`,
 	},
 
-	// Hover × current — intensify the current tint on the currently-selected item. It says the
-	// words again: hover × loudness-3 is as strong and sorts before it in the stylesheet, and on
-	// its own would give a loud link with no fill light words on this tint.
-	{
-		classNames: ['sf-on-hover', 'sf-on-current'],
-		cssProperty: 'background',
-		value: underFill('rgb(from currentColor r g b / var(--sf-alpha-2))'),
-	},
+	// Hover × current says the words again: hover × loudness-3 is as strong and sorts before it in
+	// the stylesheet, and on its own would give a loud link with no fill light words on this tint.
 	{
 		classNames: ['sf-on-hover', 'sf-on-current'],
 		cssProperty: 'color',
@@ -3154,8 +3068,9 @@ const ROOT_RULES: RuleSpec[] = [
 // Dark shows height by lighter surfaces, a step a depth up from the page, where light makes all
 // that's raised white; and its fields are the page's colour (sf-system.md, "Surfaces"). Its quiet
 // words are a step stronger, as at light's 70% they'd fall short on a modal, its lightest surface
-// (4.40:1).
+// (4.40:1). Its tints are made from the page (tintRules).
 const DARK_RULES: RuleSpec[] = [
+	...tintRules('--sf-surface_page'),
 	{ classNames: ['sf-loudness-1'], cssProperty: '--sfx-text-alpha', value: 'var(--sf-alpha-8)' },
 	...(['1', '2', '3'] as const).flatMap((depth): RuleSpec[] => {
 		const shade = `var(--sf-surface-${Number(depth) + 1})`

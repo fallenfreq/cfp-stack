@@ -186,6 +186,7 @@ different roles. The prefix rule:
 | Line part        | `--sfx-line-width`, `--sfx-line-color`        | The class whose meaning it carries; never inherited        | Each class that draws the line   |
 | Fill part        | `--sfx-fill-color`, `--sfx-fill-border-color` | The class that gives a box its fill; never inherited       | Each surface and context         |
 | Text part        | `--sfx-text-color`, `--sfx-text-alpha`        | A colour or a fill; quiet and hover; never inherited       | Picked, current, loud hover      |
+| Colour part      | `--sfx-tint-color`, `--sfx-ink-color`         | A colour (`sf-variant-*`); never inherited                 | Current                          |
 
 ### Theme tokens
 
@@ -394,7 +395,9 @@ A theme changes a fill by setting its part, never `background`:
 - Hover and press paint over the fill with the root's colours (`sf-state`, a later layer), so
   a theme restyles them too.
 - Being on (`sf-on-current`) draws its tint as `var(--sfx-fill-color, <the tint>)`, so a box
-  with a fill keeps it while on, as with a context (owner, 2026-11-26).
+  with a fill keeps it while on, as with a context (owner, 2026-11-26). The tint is its
+  colour's, made as a tinted box's, and its edge is the colour's ink: each colour passes both as
+  parts (`--sfx-tint-color`, `--sfx-ink-color`), the brand's when there are none.
 
 ### Text parts
 
@@ -428,7 +431,8 @@ under the pointer, on a tint in its colour. Picked's words used to beat a loud f
 lilac, 2.72:1).
 
 Limits, none in the app: a plain loud button that is on doesn't darken under the pointer; a filled
-box that is on looks nearly as it does off (only its edge changes); a quiet coloured avatar's
+box that is on looks nearly as it does off (only its edge changes), and a tinted one as it does
+off (its edge is already its ink); a quiet coloured avatar's
 words are at quiet's strength on its fill. Coloured words on a hover tint can dip under 4.5:1 (Portfolio
 4.42:1).
 
@@ -930,10 +934,7 @@ how to express it at each size.
 On a box, loudness steps the same box up: a variant alone colours the text,
 `sf-loudness-2` adds a tint and a border in that colour, `sf-loudness-3` fills it solid
 with the matching `fg_on_*` text in bold. The loudness-2 shades are solid: the colour mixed
-into shade 0 (`--sf-surface-0`), the end of the neutral range away from the text (white in light,
-near-black in dark), so they look the same on any surface and follow dark mode; in dark they sit
-a little darker than the page (owner, 2026-11-28). The mix is 15%, and featured's 25%, so a
-featured card stands out on the grey page as well as on white (owner, 2026-11-28). Coloured text is the colour moved halfway to the normal text's brightness with
+into a base each theme picks, so they look the same on any surface. Coloured text is the colour moved halfway to the normal text's brightness with
 its colourfulness kept, so it reads on light and dark alike. One colour value per role
 serves both modes. Hover and press step each fill a little further without losing it.
 A floating or contained box keeps its fill ("Fill parts"): the tint is solid, so the page
@@ -941,7 +942,8 @@ doesn't show through, and a floating tint keeps its depth's shadow (read through
 `--sfx-depth-shadow`).
 
 **Quiet is a shade of the text around it.** Quiet text, quiet icons and hover and press
-tints are made from the text colour where they sit (`currentColor`), not from the theme's
+tints (except on a tinted box or one that is on, which step up their colour's tint) are made
+from the text colour where they sit (`currentColor`), not from the theme's
 `fg_primary`. So a quiet close button on a solid red box is a faded version of that box's
 white text, and on a card a faded version of the card's text. Each box sets only its own
 text colour: a solid fill its `fg_on_*`, a `sf-depth-*` surface the theme's `fg_primary`, so
