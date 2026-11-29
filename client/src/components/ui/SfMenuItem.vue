@@ -1,11 +1,13 @@
 <template>
-	<component :is="root.is" v-bind="root.attrs" class="menu-item sf-menu-item sf-is-contained">
-		<!-- The row's arrangement is on a box of its own, so the element's own display (a link's,
-		     from the theme) can't undo it. -->
-		<span class="menu-item__row sf-gap-xs">
-			<slot />
-			<span v-if="$slots['end']" class="menu-item__end"><slot name="end" /></span>
-		</span>
+	<!-- One line of pieces (an icon, the words, then `end` at the far end), squeezed to fit, so
+	     only the words wrap, beside the icon. -->
+	<component
+		:is="root.is"
+		v-bind="root.attrs"
+		class="menu-item sf-menu-item sf-is-contained sl-cluster sl-squeeze sl-align-x-start sf-gap-xs"
+	>
+		<slot />
+		<span v-if="$slots['end']" class="menu-item__end"><slot name="end" /></span>
 	</component>
 </template>
 
@@ -67,20 +69,11 @@ const root = computed((): { is: Component | string; attrs: Record<string, unknow
 
 <style scoped>
 @layer ui {
-	/* Fills its line in the menu; words read from the start. */
+	/* Fills its line in the menu; words wrap, reading from the start. */
 	.menu-item {
 		inline-size: 100%;
 		text-align: start;
 		white-space: normal;
-	}
-
-	/* One line of pieces (an icon, the words, then `end` at the far end); only the words wrap,
-	   beside the icon. */
-	.menu-item__row {
-		display: flex;
-		align-items: center;
-		gap: var(--sf-gap);
-		inline-size: 100%;
 	}
 	.menu-item__end {
 		display: inline-flex;

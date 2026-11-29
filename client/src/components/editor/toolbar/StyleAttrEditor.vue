@@ -3,7 +3,8 @@
 		<!-- A dialog left in place, shown in the panel and modal for full screen: modal, it's drawn
 		     in the top layer, over the panel and out of its scroll area's fade (a mask, which
 		     would cut a fixed box to the panel). Not teleported: a tap on a teleported overlay
-		     would count as outside the panel and close it. -->
+		     would count as outside the panel and close it. In the panel a screen reader still
+		     hears it as a dialog ("Style"). -->
 		<dialog
 			ref="wrap"
 			open

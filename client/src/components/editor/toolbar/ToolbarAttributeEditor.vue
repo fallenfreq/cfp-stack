@@ -1,6 +1,4 @@
 <template>
-	<!-- A limit of its own: a panel taller than the room below its trigger runs off the screen
-	     (SfPopover's limit is the screen less the trigger), out of reach under the stuck toolbar. -->
 	<ToolbarPanelItem
 		icon="tune"
 		:tooltip="buttonName"

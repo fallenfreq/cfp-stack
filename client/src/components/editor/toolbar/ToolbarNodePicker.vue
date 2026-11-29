@@ -1,7 +1,4 @@
 <template>
-	<!-- A limit of its own: a panel taller than the room below its trigger runs off the screen
-	     (SfPopover's limit is the screen less the trigger), out of reach under the stuck toolbar;
-	     Insert's 18 rows did on a laptop. -->
 	<ToolbarPanelItem
 		v-model:open="open"
 		:icon="iconName"

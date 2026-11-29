@@ -98,6 +98,25 @@ test('a Card that scrolls sideways keeps each item on one line', async ({ page }
 	}
 })
 
+test('a Card that squeezes keeps its items on one line, their words wrapping', async ({ page }) => {
+	await setShellWidth(page, breakpoints()['sm']! - 40)
+	const card = page.locator('#squeeze-card')
+	const items = card.locator(':scope > [data-node-view-content] > p')
+	await expect(items).toHaveCount(3)
+	expect(
+		await card.evaluate((el) => el.scrollWidth <= el.clientWidth),
+		'nothing past the card',
+	).toBe(true)
+	const boxes = await Promise.all((await items.all()).map(box))
+	for (const [i, item] of boxes.entries())
+		expect(
+			Math.abs(item.top - boxes[0]!.top),
+			`item ${i + 1} on the first's line`,
+		).toBeLessThanOrEqual(1)
+	const lineHeight = parseFloat(await css(items.first(), 'line-height'))
+	expect(boxes[0]!.height, "the first item's words wrap").toBeGreaterThan(lineHeight * 1.5)
+})
+
 test('an image set to cover fills its Card', async ({ page }) => {
 	const card = await box(page.locator('#cover-card'))
 	const image = page.locator('#cover-card img')

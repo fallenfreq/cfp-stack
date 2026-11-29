@@ -36,6 +36,7 @@ export const SL_COMBINED = `@property --sfx-bleed-width {
 
 @layer sl-layout {
 	.sl-cluster.sl-scroll-x { flex-wrap: nowrap; }
+	.sl-cluster.sl-squeeze { flex-wrap: nowrap; }
 	${forBlocks('.sl-cluster.sl-scroll-x > *')} { flex-shrink: 0; }
 	${forBlocks('.sl-inset > .sl-bleed')} { grid-column: full; }
 	${forBlocks('.sl-inset > .sl-bleed.sl-inset')} { --sfx-inset-margin: inherit; --sfx-inset-width: inherit; }

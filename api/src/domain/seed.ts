@@ -857,6 +857,12 @@ const VOCABULARY: VocabSpec[] = [
 			'Horizontal scroll area. Pair with the overflow composable for sf-is-overflow-*.',
 	},
 	{
+		name: 'sl-squeeze',
+		kind: 'layout',
+		description:
+			'With sl-cluster: its items stay on one line, narrowing to fit; words in them wrap, icons and controls keep their size.',
+	},
+	{
 		name: 'sl-scroll-y',
 		kind: 'layout',
 		description:

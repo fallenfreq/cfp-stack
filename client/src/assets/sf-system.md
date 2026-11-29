@@ -1393,7 +1393,10 @@ element. Use `sl-pin-*` instead of writing sticky CSS; add `sf-boundary-*` if th
 element has a separator. Nothing else — no classes for how hidden content is shown.
 `sl-scroll-x` on an `sl-cluster` keeps it to one line and its items at their natural
 width: scrolling replaces wrapping and squeezing. A swipe that reaches the end stops there
-rather than scrolling the page.
+rather than scrolling the page. `sl-squeeze` on an `sl-cluster` keeps its items on one line too,
+narrowing them to fit: words in them wrap, while icons and controls keep their size (an icon
+beside a sentence, a menu's row). So a cluster too wide for its box wraps its items (the
+default), scrolls or squeezes (owner, 2026-11-29).
 
 Wrap the scroll area in `sl-scroll-frame` when its edges should be able to show more than
 the fade — the theme's indicators, or your own edge controls positioned on the frame. The

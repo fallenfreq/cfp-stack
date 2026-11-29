@@ -102,7 +102,8 @@
 						>
 					</li>
 					<li><SfMenuItem disabled>Settings</SfMenuItem></li>
-					<!-- A setting (Dark mode), apart from the actions above. -->
+					<!-- A setting (Dark mode), apart from the actions above. In pink mode the switch is
+					     disabled but its row still lights up, as a label can't be disabled. -->
 					<li aria-hidden="true"><hr class="sf" /></li>
 					<li>
 						<SfMenuItem as="label">
