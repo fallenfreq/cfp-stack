@@ -397,7 +397,9 @@ A theme changes a fill by setting its part, never `background`:
 - Being on (`sf-on-current`) draws its tint as `var(--sfx-fill-color, <the tint>)`, so a box
   with a fill keeps it while on, as with a context (owner, 2026-11-26). The tint is its
   colour's, made as a tinted box's, and its edge is the colour's ink: each colour passes both as
-  parts (`--sfx-tint-color`, `--sfx-ink-color`), the brand's when there are none.
+  parts (`--sfx-tint-color`, `--sfx-ink-color`), the brand's when there are none. A box with a
+  fill keeps its fill's edge too, and shows it's on by a glow round it in its colour's ink, drawn
+  by its `::before`, which takes the ink part from the box.
 
 ### Text parts
 
@@ -932,7 +934,7 @@ small pill and on a full-width hero section both signal the same intent; the the
 how to express it at each size.
 
 On a box, loudness steps the same box up: a variant alone colours the text,
-`sf-loudness-2` adds a tint and a border in that colour, `sf-loudness-3` fills it solid
+`sf-loudness-2` gives it a tint and a border in that colour with the text around it, `sf-loudness-3` fills it solid
 with the matching `fg_on_*` text in bold. The loudness-2 shades are solid: the colour mixed
 into a base each theme picks, so they look the same on any surface. Coloured text is the colour moved halfway to the normal text's brightness with
 its colourfulness kept, so it reads on light and dark alike. One colour value per role

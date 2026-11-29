@@ -5,8 +5,7 @@ still true. The spec is `sf-system.md`; what was done, and why, is in the commit
 
 ## Current state (resume here)
 
-Next: being on must never look like being off ("Contrast on white: agreed, to build", its "Next:").
-Then contrast on white, its next item (`docs/plans/contrast-on-white.md`, "Later, one at a
+Next: contrast on white, its next item (`docs/plans/contrast-on-white.md`, "Later, one at a
 time"), one per session; one review of the whole once they're done. Waiting: pasting warns of
 what the page can't keep ("Ideas").
 
@@ -354,9 +353,6 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
     - **Left for later:** pink mode isn't redone. Quiet brand words (the brand's words at 60%,
       2.52:1) stay short of 4.5:1. Coloured words on a hover tint dip below 4.5:1 (Portfolio
       4.42:1, the node path's current block 4.19:1). The drag handle's icon is 2.36:1.
-    - **Next:** being on must never look like being off (owner, 2026-11-29). A filled box that is
-      on looks nearly as it does off, a tinted one exactly so (its edge is already its ink), and
-      neither shows under the pointer that pressing turns it off.
 
 - **`sf-on-*` state rules.** Every state has its bare rule; `sf-on-hover` has no border channel
   yet.
@@ -412,6 +408,13 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 
 ## Ideas, not decided
 
+- **On and picked look alike** (owner, 2026-11-29: odd, parked). On quiet and plain boxes, on is
+  a faint tint with an ink edge and picked a line with brand words, so they only just differ.
+  The meaning is standard (ARIA's `aria-pressed` and `aria-selected`), but Material, Fluent and
+  Spectrum draw a toggle that's on and a chosen option with one "selected" look; a difference
+  comes from the component (a tab's underline), not two looks in the theme. Picked's line was
+  decided in the line work and is shared with targeted and errors. Picked is only in the editor's
+  toolbar pickers today, whose chips don't say they're chosen to a screen reader yet (above).
 - **A box says what it has; later rules read it** (owner, 2026-11-23: a pattern for theme authors
   and the theme editor). The line parts and the fill part (`sf-system.md`, "Fill parts") are
   this already. Rules that undo a later layer and put it back could follow it:

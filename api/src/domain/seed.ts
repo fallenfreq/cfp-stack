@@ -1039,6 +1039,46 @@ const tintRules = (base: string): RuleSpec[] => [
 	),
 ]
 
+// Being on, for a box with a fill (tinted or loud). It keeps its fill, so it can't show on by a
+// tint, and shading the fill read as off or as hovered (owner, 2026-11-29). It lights up instead:
+// a glow round it in its colour's ink, the brand's when it has none, dimmed under the pointer as a
+// step towards off. The glow is an outer shadow on a see-through copy of the box's shape
+// (::before), so it lights only round the box, never its fill or words, and leaves the box's own
+// box-shadow to focus and depth. Each layer's spread is negative: its shape sits behind the box,
+// so its brightest part is hidden and what shows past the edge is already soft, with no line at
+// the edge. The ink part isn't inherited, so the copy takes it from the box. Placed against the
+// box, as sl-over places a box; a box placed by layout (sl-over, sl-pin-*) keeps its own place, as
+// sl-layout comes later. A parent that hides overflow (a scrolling bar) cuts the glow off.
+const ON_GLOW = 'rgb(var(--sfx-ink-color, var(--sf-primary_ink))'
+const litWhenOn = (loudness: string): RuleSpec[] => {
+	const on: [string, ...string[]] = ['sf-on-current', loudness]
+	const glow = (cssProperty: string, value: string): RuleSpec => ({
+		classNames: on,
+		pseudo: '::before',
+		cssProperty,
+		value,
+	})
+	return [
+		{ classNames: on, cssProperty: 'position', value: 'relative' },
+		glow('content', '""'),
+		glow('position', 'absolute'),
+		glow('inset', '0'),
+		glow('border-radius', 'inherit'),
+		glow('pointer-events', 'none'),
+		glow('--sfx-ink-color', 'inherit'),
+		glow(
+			'box-shadow',
+			`0 0 16px -3px ${ON_GLOW}), 0 0 32px -4px ${ON_GLOW} / 0.65), 0 0 56px -6px ${ON_GLOW} / 0.35)`,
+		),
+		{
+			classNames: ['sf-on-hover', ...on],
+			pseudo: '::before',
+			cssProperty: 'opacity',
+			value: '0.45',
+		},
+	]
+}
+
 // Layout primitives become query containers only when something inside them collapses.
 // A container ignores its own content when sizing its width, so an unconditional
 const ROOT_RULES: RuleSpec[] = [
@@ -2003,8 +2043,10 @@ const ROOT_RULES: RuleSpec[] = [
 	]),
 
 	// Loudness-2 × variant: a tint (tintRules) + a border in the colour's ink, which reaches 3:1 on
-	// the page (a border faded towards white vanished on the grey page), no shadow. Featured and the
-	// brand keep the surrounding text colour; the others keep their colour's words.
+	// the page (a border faded towards white vanished on the grey page), no shadow. Every colour
+	// keeps the surrounding text colour: the tint and edge say the colour, so a featured card's copy
+	// or a warning box's message reads as ordinary text, well past 4.5:1 where coloured words on a
+	// tint fell short (owner, 2026-11-29). Being on gives it its colour's words.
 	...tintRules('--sf-surface-0'),
 	...COLOURS.flatMap(([variant, role]): RuleSpec[] => [
 		{
@@ -2021,14 +2063,12 @@ const ROOT_RULES: RuleSpec[] = [
 			cssProperty: 'box-shadow',
 			value: 'none',
 		},
-	]),
-	...(['featured', 'primary'] as const).map(
-		(variant): RuleSpec => ({
+		{
 			classNames: ['sf-loudness-2', `sf-variant-${variant}`],
 			cssProperty: 'color',
 			value: 'inherit',
-		}),
-	),
+		},
+	]),
 
 	// Loudness-3 × variant: solid fill + that colour's fg_on_* words, in bold.
 	...COLOURS.flatMap(([variant, role]): RuleSpec[] => {
@@ -2298,18 +2338,20 @@ const ROOT_RULES: RuleSpec[] = [
 	// The words are the element's own, else the brand's, as picked's. The tint (tintRules) and the
 	// edge are its colour's, else the brand's: the tint as a tinted box's, so an on button and a
 	// box in its colour match, and the edge in the ink, as every coloured edge is. Being on never
-	// takes a fill away, as a context never does: a loud or tinted box keeps its fill and its
-	// words, and shows it's on by its edge.
+	// takes a fill away, as a context never does: a loud or tinted box keeps its fill, its words
+	// and its fill's edge, and lights up instead (litWhenOn).
 	{
 		classNames: ['sf-on-current'],
 		cssProperty: 'border-color',
-		value: 'rgb(var(--sfx-ink-color, var(--sf-primary_ink)))',
+		value: 'var(--sfx-fill-border-color, rgb(var(--sfx-ink-color, var(--sf-primary_ink))))',
 	},
 	{
 		classNames: ['sf-on-current'],
 		cssProperty: 'color',
 		value: `var(--sfx-text-color, ${BRAND_WORDS})`,
 	},
+	...litWhenOn('sf-loudness-2'),
+	...litWhenOn('sf-loudness-3'),
 
 	// Hover × current says the words again: hover × loudness-3 is as strong and sorts before it in
 	// the stylesheet, and on its own would give a loud link with no fill light words on this tint.
