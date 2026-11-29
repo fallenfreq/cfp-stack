@@ -981,6 +981,14 @@ const words = (selector: RuleSelector, color: string): RuleSpec[] => [
 		value: 'rgb(from var(--sfx-text-color) r g b / var(--sfx-text-alpha, 1))',
 	},
 ]
+// A colour's words and its icon, which quiet doesn't fade: quiet says less by dropping the edge
+// and fill, as other systems' muted text is neutral. Faded, they fell to 2.90:1 (light's brand
+// words) and 1.82:1 (dark's red icon on a menu); at full they pass on every surface (owner,
+// 2026-11-29).
+const fullWords = (selector: RuleSelector, color: string): RuleSpec[] => [
+	{ ...selector, cssProperty: '--sfx-text-color', value: color },
+	{ ...selector, cssProperty: 'color', value: 'var(--sfx-text-color)' },
+]
 /** A colour's words: the colour mixed with the text colour, half by default, its chroma doubled. */
 const colourWords = (role: string, percent = 50) =>
 	`oklch(from color-mix(in oklab, rgb(var(--sf-${role})) ${percent}%, rgb(var(--sf-fg_primary))) l calc(c * 2) h)`
@@ -1233,7 +1241,7 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// Loudness bare rules — apply at any depth; compounds below refine per-surface behaviour.
 	// loudness-1: muted foreground (low-attention text/element). It passes its strength, which a
-	// colour's words read too. Border cleared so text-only tier has no visible chrome. Pairs with
+	// colour's words don't read (fullWords). Border cleared so text-only tier has no visible chrome. Pairs with
 	// sf-on-hover, which passes full strength, for dim-at-rest, full-on-hover pattern. Strong enough
 	// to read on every surface (sf-system.md, "Text parts").
 	{ classNames: ['sf-loudness-1'], cssProperty: '--sfx-text-alpha', value: 'var(--sf-alpha-7)' },
@@ -2034,12 +2042,12 @@ const ROOT_RULES: RuleSpec[] = [
 		value: 'var(--sfx-depth-radius, 0)',
 	},
 
-	// Variants — semantic colour only: each passes its words, read at quiet's strength when quiet
-	// (muted, no fill). Fill weight comes from loudness × variant compounds below. Bare variant
+	// Variants — semantic colour only: each passes its words, at full strength even when quiet
+	// (fullWords). Fill weight comes from loudness × variant compounds below. Bare variant
 	// with no loudness class = coloured text, no fill. Each also passes the colour its tint is made
 	// from and its ink, which being on reads (sf-system.md, "Fill parts").
 	...COLOURS.flatMap(([variant, role]): RuleSpec[] => [
-		...words({ classNames: [`sf-variant-${variant}`] }, colourWords(role)),
+		...fullWords({ classNames: [`sf-variant-${variant}`] }, colourWords(role)),
 		{
 			classNames: [`sf-variant-${variant}`],
 			cssProperty: '--sfx-tint-color',
@@ -2053,7 +2061,7 @@ const ROOT_RULES: RuleSpec[] = [
 		// An icon is drawn, not read, so a coloured one is its colour's ink, like the logo and the
 		// switch: the words, mixed with the text colour, looked grey beside them in light and
 		// paler in dark (owner, 2026-11-29). An icon in a line of text keeps the text's colour.
-		...words(
+		...fullWords(
 			{ classNames: ['sf-icon', `sf-variant-${variant}`] },
 			`rgb(var(--sf-${role}_ink))`,
 		),
@@ -2087,13 +2095,14 @@ const ROOT_RULES: RuleSpec[] = [
 		},
 	]),
 
-	// Loudness-3 × variant: solid fill + that colour's fg_on_* words, in bold.
+	// Loudness-3 × variant: solid fill + that colour's fg_on_* words. A fill doesn't change the
+	// weight, as a plain loud button's doesn't: its words pass at normal weight (white on blue, the
+	// lowest, 5.17:1; owner, 2026-11-29). A loud span is still bold, as loud words.
 	...COLOURS.flatMap(([variant, role]): RuleSpec[] => {
 		const loud: RuleSelector = { classNames: ['sf-loudness-3', `sf-variant-${variant}`] }
 		return [
 			...fill(loud, `rgb(var(--sf-${role}))`),
 			...words(loud, `rgb(var(--sf-fg_on_${role}))`),
-			{ ...loud, cssProperty: 'font-weight', value: 'var(--sf-weight-3)' },
 		]
 	}),
 
@@ -3127,12 +3136,10 @@ const ROOT_RULES: RuleSpec[] = [
 // that's raised white; and its fields are the page's colour (sf-system.md, "Surfaces"). A modal
 // takes a menu's surface, not a step lighter: the scrim sets it apart, and its shadow and edge
 // do, as in light, so the danger ink and red words keep their contrast on it (owner, 2026-11-29).
-// Its quiet words are a step stronger (80%): at light's 70% they were 4.40:1 on the lighter modal
-// first set; on today's lightest surface 70% is 5.83:1 (to look at, sf-system-todo.md).
+// Its quiet words take light's 70%: 5.88:1 on its lightest surface, a menu or a modal.
 // Its tints are made from the page (tintRules).
 const DARK_RULES: RuleSpec[] = [
 	...tintRules('--sf-surface_page'),
-	{ classNames: ['sf-loudness-1'], cssProperty: '--sfx-text-alpha', value: 'var(--sf-alpha-8)' },
 	// Red's words take less red: half red was 4.07:1 on a menu. The other colours' words reach
 	// 4.5:1 there at half (info, the lowest, 4.58:1).
 	{

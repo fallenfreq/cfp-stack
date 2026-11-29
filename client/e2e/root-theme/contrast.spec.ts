@@ -115,6 +115,29 @@ const CASES: {
 		part: 'words',
 		least: 3,
 	},
+	// Quiet doesn't fade a colour, its words or its icon (sf-system.md, "Text parts").
+	...(
+		[
+			['brand', 'primary'],
+			['red', 'danger'],
+			['amber', 'warning'],
+			['green', 'success'],
+			['blue', 'info'],
+		] as const
+	).flatMap(([colour, variant]) => [
+		{
+			name: `quiet ${colour} words`,
+			html: `<button class="sf sf-loudness-1 sf-variant-${variant}">Back</button>`,
+			part: 'words' as const,
+			least: 4.5,
+		},
+		{
+			name: `a quiet ${colour} icon`,
+			html: `<span class="material-symbols-rounded sf-icon sf-loudness-1 sf-variant-${variant}">close</span>`,
+			part: 'words' as const,
+			least: 3,
+		},
+	]),
 	{
 		name: 'a drag handle',
 		html: '<div class="sf sf-drag-handle">⠿</div>',

@@ -15,9 +15,6 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 - **Dark's coloured words on a bar**: the editor path bar's picked chip was 3.74:1 (4.01 before),
   measured before v2.120.0 darkened dark's surfaces; measure it again. Joins contrast on white's
   coloured words item.
-- **Dark's quiet words could go back to 70%** (light's): they take 80% because 70% was 4.40:1 on
-  the lighter modal first set; on v2.120.0's lightest surface (a menu, and a modal) 70% is 5.83:1.
-  The owner's call.
 - **To check**: leaving the editor after typing only a new page name didn't ask "Leave without
   saving?" (seen 2026-11-28; may be by design).
 

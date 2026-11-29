@@ -257,7 +257,6 @@ Each goes back to the to-do when this step lands:
 - Coloured words on a hover tint dip below 4.5:1 (Portfolio under the pointer 4.42:1, the node
   path's current block 4.19:1).
 - The quote's stripe in the ink.
-- Quiet brand words (`sf-loudness-1`) short of 4.5:1.
 - The drag handle's icon, 2.36:1.
 
 ## Progress
@@ -345,5 +344,10 @@ Each goes back to the to-do when this step lands:
   a modal on a menu's; dark's red words 40% red; an error's or warning's line wholly inside the
   box, a field's edge clear under it; picked looks as on, a swatch keeping its line. So a picked
   danger chip takes red's tint and edge, which closes its "Later" item.
+
+- 2026-11-29 (v2.121.0, owner, from the measured surfaces): quiet doesn't fade a colour, its words
+  or its icon (faded, every colour fell short somewhere: light's brand 2.90:1, dark's red icon
+  1.82:1 on a menu), which closes the quiet brand words item; dark's quiet words take light's 70%
+  (5.88:1 at worst); a loud fill's words are no longer bold (5.17:1 at the lowest).
 
 Next: the forced-colours focus gap.
