@@ -9,13 +9,16 @@
 		@update:open="setOpen"
 	>
 		<div class="attr-content sl-stack sf-gap-2xs">
-			<!-- The block's warnings, above the rows where most are fixed. -->
+			<!-- The block's warnings, above the rows where most are fixed: each a box in its type's
+				colour, as the button and the block's line show it. The boxes set them apart, so no
+				divider. -->
 			<template v-if="warnings.length">
 				<!-- Two can read the same (a unit used twice in a style): only text, keyed by place. -->
 				<p
 					v-for="(warning, i) in warnings"
 					:key="i"
-					class="attr-note sf-text-xs sf-size-2xs"
+					class="sf-depth-1 sf-loudness-2 sf-text-xs sf-size-2xs"
+					:class="`sf-variant-${warningVariantOf([warning])}`"
 				>
 					<span class="material-symbols-rounded sf-icon">{{
 						warning.type === 'problem' ? 'warning' : 'lightbulb'
@@ -27,7 +30,6 @@
 				<p v-if="ownClasses.length" class="attr-note sf-loudness-1 sf-text-xs sf-size-2xs">
 					Comes with this block: {{ ownClasses.join(' ') }}
 				</p>
-				<hr class="sf" />
 			</template>
 			<!-- Rows share one name column and one field column; when narrow, names go above. -->
 			<div v-if="allRowCount" class="sl-split sl-collapse-xs sf-gap-xs">

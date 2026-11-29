@@ -183,15 +183,18 @@ const ROOT_TOKENS: TokenSpec[] = [
 	// Colour roles. Each has a fill, which paints a surface (a loud button, a tint), and an ink,
 	// which draws a line or mark on the page and reaches 3:1 on its background (sf-system.md,
 	// "Fill and ink"). An ink that equals its fill points at it, so it follows a theme's fill.
-	{ name: '--sf-primary_ink', value: 'var(--sf-primary-6)', kind: 'color-triplet' },
+	// Brand, danger and info: as colourful as standard colour allows at 4.5:1 on the page; amber
+	// and green darker would turn brown and dull (owner, 2026-11-29). The brand's ink isn't a step
+	// of its scale (those are washed out), so a theme that sets the scale sets the ink too.
+	{ name: '--sf-primary_ink', value: '155 47 255', kind: 'color-triplet' },
 	{ name: '--sf-danger', value: '200 16 58', kind: 'color-triplet' },
-	{ name: '--sf-danger_ink', value: 'var(--sf-danger)', kind: 'color-triplet' },
+	{ name: '--sf-danger_ink', value: '224 0 63', kind: 'color-triplet' },
 	{ name: '--sf-warning', value: '245 158 11', kind: 'color-triplet' },
 	{ name: '--sf-warning_ink', value: '214 110 0', kind: 'color-triplet' },
 	{ name: '--sf-success', value: '34 197 94', kind: 'color-triplet' },
 	{ name: '--sf-success_ink', value: '8 160 72', kind: 'color-triplet' },
 	{ name: '--sf-info', value: '37 99 235', kind: 'color-triplet' },
-	{ name: '--sf-info_ink', value: 'var(--sf-info)', kind: 'color-triplet' },
+	{ name: '--sf-info_ink', value: '28 98 255', kind: 'color-triplet' },
 	// Text on a solid fill of each colour role; set to whatever reads on that fill.
 	{ name: '--sf-fg_on_primary', value: '38 40 36', kind: 'color-triplet' },
 	{ name: '--sf-fg_on_danger', value: '255 255 255', kind: 'color-triplet' },
@@ -1930,7 +1933,8 @@ const ROOT_RULES: RuleSpec[] = [
 			),
 	),
 
-	// Loudness-2 × variant: tinted fill + coloured border, no shadow. Featured keeps the
+	// Loudness-2 × variant: tinted fill + a border in the colour's ink, which reaches 3:1 on the
+	// page (a border faded towards white vanished on the grey page), no shadow. Featured keeps the
 	// surrounding text colour; danger/warning/success keep their variant colour.
 	// Featured a step stronger than the other tints (25%), so a featured card stands out on the
 	// grey page as well as on white (owner, 2026-11-28).
@@ -1944,11 +1948,11 @@ const ROOT_RULES: RuleSpec[] = [
 	),
 	...fillBorder(
 		{ classNames: ['sf-loudness-2', 'sf-variant-featured'] },
-		'color-mix(in oklab, rgb(var(--sf-primary)) 70%, rgb(var(--sf-surface-0)))',
+		'rgb(var(--sf-primary_ink))',
 	),
 	...fillBorder(
 		{ classNames: ['sf-loudness-2', 'sf-variant-primary'] },
-		'color-mix(in oklab, rgb(var(--sf-primary)) 70%, rgb(var(--sf-surface-0)))',
+		'rgb(var(--sf-primary_ink))',
 	),
 	{
 		classNames: ['sf-loudness-2', 'sf-variant-featured'],
@@ -1976,7 +1980,7 @@ const ROOT_RULES: RuleSpec[] = [
 	),
 	...fillBorder(
 		{ classNames: ['sf-loudness-2', 'sf-variant-danger'] },
-		'color-mix(in oklab, rgb(var(--sf-danger)) 70%, rgb(var(--sf-surface-0)))',
+		'rgb(var(--sf-danger_ink))',
 	),
 	{
 		classNames: ['sf-loudness-2', 'sf-variant-danger'],
@@ -1989,7 +1993,7 @@ const ROOT_RULES: RuleSpec[] = [
 	),
 	...fillBorder(
 		{ classNames: ['sf-loudness-2', 'sf-variant-warning'] },
-		'color-mix(in oklab, rgb(var(--sf-warning)) 70%, rgb(var(--sf-surface-0)))',
+		'rgb(var(--sf-warning_ink))',
 	),
 	{
 		classNames: ['sf-loudness-2', 'sf-variant-warning'],
@@ -2006,12 +2010,9 @@ const ROOT_RULES: RuleSpec[] = [
 	),
 	...fillBorder(
 		{ classNames: ['sf-loudness-2', 'sf-variant-success'] },
-		'color-mix(in oklab, rgb(var(--sf-success)) 70%, rgb(var(--sf-surface-0)))',
+		'rgb(var(--sf-success_ink))',
 	),
-	...fillBorder(
-		{ classNames: ['sf-loudness-2', 'sf-variant-info'] },
-		'color-mix(in oklab, rgb(var(--sf-info)) 70%, rgb(var(--sf-surface-0)))',
-	),
+	...fillBorder({ classNames: ['sf-loudness-2', 'sf-variant-info'] }, 'rgb(var(--sf-info_ink))'),
 	{
 		classNames: ['sf-loudness-2', 'sf-variant-success'],
 		cssProperty: 'box-shadow',

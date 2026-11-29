@@ -474,7 +474,7 @@ underscores (`--sf-fg_primary`); single-word names don't (`--sf-primary`).
 --sf-warning         warning colour role (sf-variant-warning): its fill
 --sf-success         success colour role (sf-variant-success): its fill
 --sf-info            info colour role (sf-variant-info): its fill
---sf-primary_ink     the brand's ink: lines, focus edges, marks (a step of the brand scale)
+--sf-primary_ink     the brand's ink: lines, focus edges, marks
 --sf-danger_ink      danger's ink (an error's line)
 --sf-warning_ink     warning's ink
 --sf-success_ink     success's ink
@@ -506,17 +506,14 @@ focus edge, the switch's knob, a tick box (owner, 2026-11-24). An ink reaches 3:
 background (WCAG 1.4.11); a bright fill can't, and a fill dark enough to would make every loud
 button and tint heavy. "Ink" names the job, not a border: a theme needn't draw borders at all.
 
-Where an ink equals its fill, the root theme points it at the fill (`--sf-danger_ink:
-var(--sf-danger)`), so a theme that changes the fill moves the ink with it. Where they differ
-(amber and green on white), a theme that changes the fill sets the ink too, as it sets `fg_on_*`;
-the root theme is always active, so an unset ink can't fall back to anything. The brand's fill and
-ink are steps of its scale (4 and 6 in the root theme), so a theme that sets the scale moves both.
+Where an ink equals its fill, the root theme points it at the fill, so a theme that changes the
+fill moves the ink with it. Where they differ, a theme that changes the fill sets the ink too, as
+it sets `fg_on_*`; the root theme is always active, so an unset ink can't fall back to anything.
 Pointing works because the theme class sits on `<html>` with `:root`, so `var()` resolves with
 the active theme's values.
 
-Every colour has an ink even where nothing in the root theme draws with it yet (success, info): a
-theme or component author drawing a green or blue line needs one, and it's the common case for a
-builder (owner, 2026-11-24). Every colour is offered in the colour tools by its own name, one that
+Every colour has an ink: a theme or component author drawing a green or blue line needs one, and
+it's the common case for a builder (owner, 2026-11-24). Every colour is offered in the colour tools by its own name, one that
 points at another included (the brand, the inks, the page's surface, the border colour), with
 classes that read it, so an author's choice follows a theme that points it elsewhere later
 (owner, 2026-11-28). A colour with a strength beside it (`--sf-border_alpha` beside

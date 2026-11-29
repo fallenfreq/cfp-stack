@@ -295,6 +295,9 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 
 ## Theme and classes
 
+- **Parked: inks in wide colour** (owner, 2026-11-29, liked best in the ink mock): light inks as
+  colourful as a wide-colour (Display P3) screen allows, as dark's coloured words already are.
+  Stored RGB triplets can't hold them; an ink worked out in the browser (`oklch(from …)`) could.
 - **Classes that are true but missing** (owner, 2026-11-28): the slash menu, the map demo's
   suggestions and the multi-drag picture floated without `sf-is-overlay`, and so lost the floating
   edge when it moved off depth 2. Others are likely missing elsewhere: go through the components
