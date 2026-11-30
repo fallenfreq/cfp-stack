@@ -12,8 +12,8 @@
 			>
 				<FontAwesomeIcon size="xl" :icon="faGithub" />
 			</a>
+			<DarkModeSwitch />
 		</div>
-		<DarkModeSwitch />
 	</footer>
 </template>
 
