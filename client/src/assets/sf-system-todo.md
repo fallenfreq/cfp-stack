@@ -363,14 +363,20 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   its words never wrap, but for the block picker's and the Attributes panel's rows, which wrap.
 - **A button in a page holding only an icon isn't checked for `sf-icon`.** The app's components
   put it on (`SfIconButton`, `ToolbarButton`'s `icon`, the nav); an author's button without it
-  isn't square. CSS can't see text, the validator can: a warning could say so.
-- **SVG icons aren't drawn larger.** Only the icon font's setup (`material-symbols.css`) reads
-  `--sf-icon_scale`; the footer's GitHub logo (Font Awesome) keeps its own size.
+  is wider than tall. CSS can't see text, the validator can: a warning could say so.
 - **An icon's line is drawn larger with it.** Icons are drawn `--sf-icon_scale` times their room
   (`scale`), so a warned or picked icon in a page has its line 1.5 times as thick and as far out as
   other blocks' (from the review, 2026-11-30; not shown in the editor).
-- **Two components draw a Material Symbol:** `SfIcon` (by the app's names) and `MaterialIcon`
-  (any symbol); one may do.
+- **Icon libraries and components** (owner, 2026-11-30: wants to know before adding icons from
+  other libraries). Material Symbols is the one set (the whole font, self-hosted); Font Awesome
+  is left only for the footer's GitHub logo (`BasicFooter.vue`, `FontAwesomeIcon` and its brand
+  icons). Icons are drawn four ways: `SfIcon` (the app's own names, each mapped to a Material
+  name, so a name's source could change: the June idea of one component for any library),
+  `MaterialIcon` (any Material name: the nav, toolbar, switch, scroll hint), a span with the font's
+  class (page content), and `FontAwesomeIcon` directly (the footer). An icon from another library
+  would go through `SfIcon`, a name mapping to a Material name or an SVG; only the font's setup
+  (`material-symbols.css`) reads `--sf-icon_scale`, so an SVG would also need drawing larger, and
+  `SfIcon` and `MaterialIcon` might become one.
 - **Tags and status with no fill keep their padding.** A counter has padding only with a fill
   (2026-11-30); whether an unfilled tag or status should lose it too is open.
 - **A theme doc.** How the root theme draws (e.g. quiet fades a colour a box takes from the one
