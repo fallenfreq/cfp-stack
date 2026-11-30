@@ -1,7 +1,7 @@
 <template>
 	<div
 		v-if="targetPos !== null && pixelPos"
-		class="floating-drag-handle-wrapper sf sf-drag-handle sf-depth-2 sf-size-2xs sf-is-overlay sf-on-hover"
+		class="floating-drag-handle-wrapper sf sf-icon sf-drag-handle sf-depth-2 sf-size-2xs sf-is-overlay sf-on-hover"
 		:class="{
 			'is-fading': store.isFading,
 			'sf-on-dragging': isDragging,
@@ -16,7 +16,7 @@
 		@mouseenter="store.lockFade"
 		@mouseleave="store.unlockFade"
 	>
-		<SfIcon name="drag-handle" style="width: 10px; height: 16px" />
+		<SfIcon name="drag-handle" />
 	</div>
 </template>
 

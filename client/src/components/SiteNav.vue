@@ -29,10 +29,10 @@
 						<button
 							v-bind="trigger"
 							type="button"
-							class="nav-icon-btn sf sf-is-contained sf-size-sm sf-on-hover sf-on-active"
+							class="nav-icon-btn sf sf-icon sf-is-contained sf-size-sm sf-on-hover sf-on-active"
 							aria-label="Menu"
 						>
-							<MaterialIcon class="sf-text-2xl">menu</MaterialIcon>
+							<MaterialIcon>menu</MaterialIcon>
 						</button>
 					</SfTooltip>
 				</template>

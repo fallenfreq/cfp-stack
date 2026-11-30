@@ -32,14 +32,16 @@ interface ButtonItemBase {
 	tooltip: string
 }
 
-/** An icon button. */
+/** An icon button: the name of its Material Symbol, or of the one it shows now. */
 type IconButtonItem = ButtonItemBase & {
-	label: (editor: Editor, context: ToolbarItemContext) => VNodeChild
+	icon: string | ((editor: Editor, context: ToolbarItemContext) => string)
+	label?: never
 }
 
 /** A button with words, which are its name. */
 type TextButtonItem = ButtonItemBase & {
 	label: string
+	icon?: never
 }
 
 type ButtonItemOptions = IconButtonItem | TextButtonItem
@@ -61,10 +63,6 @@ export function toolbarCustomItem(
 	)
 }
 
-function isIconItem(o: ButtonItemOptions): o is IconButtonItem {
-	return typeof o.label !== 'string'
-}
-
 export function toolbarButtonItem(options: ButtonItemOptions): ToolbarItem {
 	return toolbarItem(options.id, options.show, (editor, context) => {
 		const props = {
@@ -74,8 +72,11 @@ export function toolbarButtonItem(options: ButtonItemOptions): ToolbarItem {
 			disabled: options.disabled?.(editor, context) ?? false,
 			onClick: () => options.action(editor, context),
 		}
-		return isIconItem(options)
-			? h(ToolbarButton, props, () => options.label(editor, context))
-			: h(ToolbarButton, { ...props, label: options.label })
+		if (options.icon === undefined) return h(ToolbarButton, { ...props, label: options.label })
+		const { icon } = options
+		return h(ToolbarButton, {
+			...props,
+			icon: typeof icon === 'string' ? icon : icon(editor, context),
+		})
 	})
 }

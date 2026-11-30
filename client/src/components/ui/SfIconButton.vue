@@ -1,7 +1,7 @@
 <template>
 	<SfTooltip :text="tooltip">
 		<!-- An icon has no words, so the tooltip is also the button's name. -->
-		<SfButton :size="size" :aria-label="tooltip" v-bind="$attrs">
+		<SfButton class="sf-icon" :size="size" :aria-label="tooltip" v-bind="$attrs">
 			<SfIcon :name="icon" />
 		</SfButton>
 	</SfTooltip>

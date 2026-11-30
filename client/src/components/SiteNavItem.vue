@@ -5,10 +5,10 @@
 				<button
 					v-bind="trigger"
 					type="button"
-					:class="[barClass, { 'sf-on-ancestor': isAncestor(item, route.path) }]"
+					:class="[barClassOf(item), { 'sf-on-ancestor': isAncestor(item, route.path) }]"
 					:aria-label="item.iconOnly ? item.title : undefined"
 				>
-					<NavIcon v-if="item.iconOnly" :icon="item.icon" class="sf-text-2xl" />
+					<NavIcon v-if="item.iconOnly" :icon="item.icon" />
 					<template v-else>
 						{{ item.title }}
 						<MaterialIcon>expand_more</MaterialIcon>
@@ -26,21 +26,21 @@
 		<RouterLink
 			v-if="item.to"
 			:to="item.to"
-			:class="barClass"
+			:class="barClassOf(item)"
 			exact-active-class="sf-on-current"
 			:aria-label="item.iconOnly ? item.title : undefined"
 		>
-			<NavIcon v-if="item.iconOnly" :icon="item.icon" class="sf-text-2xl" />
+			<NavIcon v-if="item.iconOnly" :icon="item.icon" />
 			<template v-else>{{ item.title }}</template>
 		</RouterLink>
 		<button
 			v-else
 			type="button"
-			:class="barClass"
+			:class="barClassOf(item)"
 			:aria-label="item.iconOnly ? item.title : undefined"
 			@click="item.action?.()"
 		>
-			<NavIcon v-if="item.iconOnly" :icon="item.icon" class="sf-text-2xl" />
+			<NavIcon v-if="item.iconOnly" :icon="item.icon" />
 			<template v-else>{{ item.title }}</template>
 		</button>
 	</SfTooltip>
@@ -54,5 +54,9 @@ import { isAncestor, NavIcon, type NavItem } from './navItems'
 defineProps<{ item: NavItem }>()
 const route = useRoute()
 
-const barClass = 'sl-cluster sf-gap-2xs sf sf-is-contained sf-size-sm sf-on-hover sf-on-active'
+// An item is one line of words, or holds only its icon.
+const barClassOf = (item: NavItem) => [
+	'sl-cluster sf-gap-2xs sf sf-is-contained sf-size-sm sf-on-hover sf-on-active',
+	item.iconOnly ? 'sf-icon' : 'sf-single-line',
+]
 </script>

@@ -63,9 +63,11 @@
 
 			<span v-if="isAtDefault" class="attr-default-badge sf-loudness-1">default</span>
 
-			<ToolbarButton :tooltip="`Remove ${attrKey}`" @click="emit('remove', attrKey)">
-				<ToolbarIcon>close</ToolbarIcon>
-			</ToolbarButton>
+			<ToolbarButton
+				:tooltip="`Remove ${attrKey}`"
+				icon="close"
+				@click="emit('remove', attrKey)"
+			/>
 		</div>
 	</div>
 </template>
@@ -74,7 +76,6 @@
 import { onMounted, onUnmounted, ref, useId } from 'vue'
 import StyleAttrEditor from './StyleAttrEditor.vue'
 import ToolbarButton from './ToolbarButton.vue'
-import ToolbarIcon from './ToolbarIcon.vue'
 
 const props = defineProps<{
 	attrKey: string

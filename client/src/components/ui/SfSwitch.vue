@@ -55,6 +55,13 @@ const on = defineModel<boolean>({ default: false })
 		display: inline-flex;
 		justify-self: center;
 	}
+	/* The switch sizes its icons to its track and knob, so they aren't drawn larger than their
+	   text as other icons are (material-symbols.css). */
+	.switch-mark > *,
+	.switch-knob > * {
+		scale: none;
+		margin-inline: 0;
+	}
 	.switch-mark-off {
 		grid-column: 1;
 	}

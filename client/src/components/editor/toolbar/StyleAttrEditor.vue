@@ -23,7 +23,7 @@
 				<!-- Out of the Tab order so Tab goes from field to field. -->
 				<SfButton
 					v-if="!fullscreen"
-					class="style-fs-open sf-is-contained"
+					class="style-fs-open sf-icon sf-is-contained"
 					size="2xs"
 					:loudness="1"
 					aria-label="Full screen"
@@ -35,7 +35,7 @@
 				</SfButton>
 				<SfButton
 					v-if="fullscreen"
-					class="style-fs-close sf-is-contained"
+					class="style-fs-close sf-icon sf-is-contained"
 					size="2xs"
 					:loudness="1"
 					aria-label="Exit full screen"

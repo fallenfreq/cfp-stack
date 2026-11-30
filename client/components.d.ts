@@ -76,7 +76,6 @@ declare module 'vue' {
     ToolbarColorControl: typeof import('./src/components/editor/toolbar/ToolbarColorControl.vue')['default']
     ToolbarCornersControl: typeof import('./src/components/editor/toolbar/ToolbarCornersControl.vue')['default']
     ToolbarFontControl: typeof import('./src/components/editor/toolbar/ToolbarFontControl.vue')['default']
-    ToolbarIcon: typeof import('./src/components/editor/toolbar/ToolbarIcon.vue')['default']
     ToolbarImageUrlControl: typeof import('./src/components/editor/toolbar/ToolbarImageUrlControl.vue')['default']
     ToolbarLinkControl: typeof import('./src/components/editor/toolbar/ToolbarLinkControl.vue')['default']
     ToolbarNodePicker: typeof import('./src/components/editor/toolbar/ToolbarNodePicker.vue')['default']

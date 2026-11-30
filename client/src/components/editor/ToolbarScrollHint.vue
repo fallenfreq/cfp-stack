@@ -2,7 +2,7 @@
 	<Transition name="hint-fade">
 		<SfButton
 			v-if="direction !== null"
-			class="toolbar-scroll-hint sf-depth-2 sf-is-overlay"
+			class="toolbar-scroll-hint sf-icon sf-depth-2 sf-is-overlay"
 			size="xs"
 			aria-label="Scroll to toolbar"
 			:style="hintStyle"

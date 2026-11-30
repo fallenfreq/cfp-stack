@@ -7,7 +7,7 @@ still true. The spec is `sf-system.md`; what was done, and why, is in the commit
 
 Next: contrast on white, its next item (`docs/plans/contrast-on-white.md`, "Later, one at a
 time"), one per session; one review of the whole once they're done. Waiting: pasting warns of
-what the page can't keep ("Ideas"). Also next: icon-only buttons ("Theme and classes").
+what the page can't keep ("Ideas").
 
 The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
 (owner, 2026-11-28): no code review yet; the owner may ask for one. Parked from them:
@@ -359,13 +359,18 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   size's padding, so words are one line (`sf-single-line`) and icons 1em. Left in the editor's
   page row (measured 2026-11-21): the page's name is 38px to the buttons' 34, as a browser keeps a
   text field's line at the font's own height (about 20px) whatever `line-height` says; the theme
-  could give fields less padding at each size. Code view is 36px, as `ToolbarIcon` wears
-  `sf-text-lg`. Every `SfButton` could wear `sf-single-line`, as its words never wrap, but for
-  the block picker's and the Attributes panel's rows, which wrap.
-- **Icon-only buttons** (owner, 2026-11-29; next, in a fresh session). A theme can't tell an
-  icon-only button (`SfIconButton`) from one with words (CSS can't see text), so it can't draw it
-  tighter; a marker naming it would let it, and fix "⋮"'s mark sitting off its dots too. Settle
-  what each actor decides (component author or theme) before any mechanism.
+  could give fields less padding at each size. Every `SfButton` could wear `sf-single-line`, as
+  its words never wrap, but for the block picker's and the Attributes panel's rows, which wrap.
+- **A button in a page holding only an icon isn't checked for `sf-icon`.** The app's components
+  put it on (`SfIconButton`, `ToolbarButton`'s `icon`, the nav); an author's button without it
+  isn't square. CSS can't see text, the validator can: a warning could say so.
+- **SVG icons aren't drawn larger.** Only the icon font's setup (`material-symbols.css`) reads
+  `--sf-icon_scale`; the footer's GitHub logo (Font Awesome) keeps its own size.
+- **An icon's line is drawn larger with it.** Icons are drawn `--sf-icon_scale` times their room
+  (`scale`), so a warned or picked icon in a page has its line 1.5 times as thick and as far out as
+  other blocks' (from the review, 2026-11-30; not shown in the editor).
+- **Two components draw a Material Symbol:** `SfIcon` (by the app's names) and `MaterialIcon`
+  (any symbol); one may do.
 - **Tags and status with no fill keep their padding.** A counter has padding only with a fill
   (2026-11-30); whether an unfilled tag or status should lose it too is open.
 - **A theme doc.** How the root theme draws (e.g. quiet fades a colour a box takes from the one
@@ -378,8 +383,6 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   room, a box as wide as the name (a hidden copy it takes the size of), and cut short past the
   room. Look at saying this with sf/sl classes instead (overflow, scroll and single-line classes
   exist), or whether a class is missing.
-- **Icons:** decide whether in-text icons want `1.1em` (`material-symbols.css`): rounded glyphs
-  look smaller.
 - **Raw tokens in component CSS.** A few components still read colour tokens directly
   (`rgb(var(--sf-…))`), the escape hatch. Move each to vocabulary classes (`sf-variant-*`,
   `sf-on-*`, `sf-depth-*`) once the right class exists, one component at a time; not to utility

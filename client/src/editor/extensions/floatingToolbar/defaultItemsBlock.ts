@@ -12,7 +12,6 @@ import {
 	blockNodeEntries,
 	canReplaceNodeType,
 	EXCLUDED_NODE_TYPES,
-	icon,
 	isFormattableTextblock,
 	isInTable,
 	isListNode,
@@ -226,7 +225,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'undo',
 		tooltip: 'Undo',
-		label: icon('undo'),
+		icon: 'undo',
 		show: () => true,
 		disabled: (editor) => !editor.can().undo(),
 		action: (editor) => editor.chain().focus().undo().run(),
@@ -234,7 +233,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'redo',
 		tooltip: 'Redo',
-		label: icon('redo'),
+		icon: 'redo',
 		show: () => true,
 		disabled: (editor) => !editor.can().redo(),
 		action: (editor) => editor.chain().focus().redo().run(),
@@ -244,7 +243,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'bold',
 		tooltip: 'Bold',
-		label: icon('format_bold'),
+		icon: 'format_bold',
 		show: isFormattableTextblock,
 		active: (editor) => editor.isActive('bold'),
 		action: (editor) => editor.chain().focus().toggleBold().run(),
@@ -252,7 +251,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'italic',
 		tooltip: 'Italic',
-		label: icon('format_italic'),
+		icon: 'format_italic',
 		show: isFormattableTextblock,
 		active: (editor) => editor.isActive('italic'),
 		action: (editor) => editor.chain().focus().toggleItalic().run(),
@@ -260,7 +259,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'strike',
 		tooltip: 'Strikethrough',
-		label: icon('format_strikethrough'),
+		icon: 'format_strikethrough',
 		show: isFormattableTextblock,
 		active: (editor) => editor.isActive('strike'),
 		action: (editor) => editor.chain().focus().toggleStrike().run(),
@@ -268,7 +267,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'inline-code',
 		tooltip: 'Inline Code',
-		label: icon('code'),
+		icon: 'code',
 		show: isFormattableTextblock,
 		active: (editor) => editor.isActive('code'),
 		action: (editor) => editor.chain().focus().toggleCode().run(),
@@ -278,7 +277,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'code-block',
 		tooltip: getNodeAlias('codeBlock'),
-		label: icon('data_object'),
+		icon: 'data_object',
 		show: isTextblock,
 		active: (editor) => editor.isActive('codeBlock'),
 		action: (editor) => editor.chain().focus().toggleCodeBlock().run(),
@@ -286,7 +285,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'heading-1',
 		tooltip: getHeadingName(1),
-		label: icon('format_h1'),
+		icon: 'format_h1',
 		show: isParagraphOrHeading,
 		active: (_editor, ctx) =>
 			ctx.activeNode.type.name === 'heading' && ctx.activeNode.attrs['level'] === 1,
@@ -295,7 +294,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'heading-2',
 		tooltip: getHeadingName(2),
-		label: icon('format_h2'),
+		icon: 'format_h2',
 		show: isParagraphOrHeading,
 		active: (_editor, ctx) =>
 			ctx.activeNode.type.name === 'heading' && ctx.activeNode.attrs['level'] === 2,
@@ -304,7 +303,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'heading-3',
 		tooltip: getHeadingName(3),
-		label: icon('format_h3'),
+		icon: 'format_h3',
 		show: isParagraphOrHeading,
 		active: (_editor, ctx) =>
 			ctx.activeNode.type.name === 'heading' && ctx.activeNode.attrs['level'] === 3,
@@ -313,7 +312,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'blockquote',
 		tooltip: getNodeAlias('blockquote'),
-		label: icon('format_quote'),
+		icon: 'format_quote',
 		show: isParagraphOrHeading,
 		active: (editor, ctx) => {
 			const { $pos, depth } = resolveActivePos(editor, ctx)
@@ -324,7 +323,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'bullet-list',
 		tooltip: getNodeAlias('bulletList'),
-		label: icon('format_list_bulleted'),
+		icon: 'format_list_bulleted',
 		show: isParagraphOrHeading,
 		active: (editor, ctx) => {
 			const { $pos, depth } = resolveActivePos(editor, ctx)
@@ -339,7 +338,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'ordered-list',
 		tooltip: getNodeAlias('orderedList'),
-		label: icon('format_list_numbered'),
+		icon: 'format_list_numbered',
 		show: isParagraphOrHeading,
 		active: (editor, ctx) => {
 			const { $pos, depth } = resolveActivePos(editor, ctx)
@@ -353,7 +352,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'task-list',
 		tooltip: getNodeAlias('taskList'),
-		label: icon('checklist'),
+		icon: 'checklist',
 		show: isParagraphOrHeading,
 		active: (editor, ctx) => {
 			const { $pos, depth } = resolveActivePos(editor, ctx)
@@ -394,7 +393,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'unwrap-node',
 		tooltip: 'Unwrap',
-		label: icon('move_up'),
+		icon: 'move_up',
 		show: (editor, ctx) => {
 			if (ctx.activeNode.type.isTextblock || ctx.activeNode.type.isLeaf) return false
 			if (ctx.activeNode.childCount === 0) return false
@@ -416,7 +415,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'delete-node',
 		tooltip: 'Delete Node',
-		label: icon('delete'),
+		icon: 'delete',
 		show: (_e, ctx) => ctx.activeNode.type.name !== 'doc',
 		action: (editor, ctx) => {
 			const { selection } = editor.state
@@ -440,7 +439,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'format',
 		tooltip: 'Format Code',
-		label: icon('auto_fix_high'),
+		icon: 'auto_fix_high',
 		show: (_editor, ctx) => ctx.activeNode.type.name === 'codeBlock',
 		action: (editor) => prettifySelectedCode(editor),
 	}),
@@ -449,7 +448,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'list-bullet',
 		tooltip: getNodeAlias('bulletList'),
-		label: icon('format_list_bulleted'),
+		icon: 'format_list_bulleted',
 		show: isListNode,
 		active: (_editor, ctx) => ctx.activeNode.type.name === 'bulletList',
 		action: (editor, ctx) => changeTargetList(editor, ctx, 'bulletList'),
@@ -457,7 +456,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'list-ordered',
 		tooltip: getNodeAlias('orderedList'),
-		label: icon('format_list_numbered'),
+		icon: 'format_list_numbered',
 		show: isListNode,
 		active: (_editor, ctx) => ctx.activeNode.type.name === 'orderedList',
 		action: (editor, ctx) => changeTargetList(editor, ctx, 'orderedList'),
@@ -465,7 +464,7 @@ export const blockItems = [
 	toolbarButtonItem({
 		id: 'list-task',
 		tooltip: getNodeAlias('taskList'),
-		label: icon('checklist'),
+		icon: 'checklist',
 		show: isListNode,
 		active: (_editor, ctx) => ctx.activeNode.type.name === 'taskList',
 		action: (editor, ctx) => changeTargetList(editor, ctx, 'taskList'),

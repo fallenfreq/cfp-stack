@@ -60,6 +60,10 @@ const ROOT_TOKENS: TokenSpec[] = [
 	// the margins grow; bands (sl-bleed) still reach the screen edges. A theme decision; a
 	// very large length turns the limit off.
 	{ name: '--sf-width_page', value: '80rem', kind: 'length' },
+	// Icon size: an icon is drawn this many times the size of its text, in its text's room
+	// (material-symbols.css draws it). Material's symbols sit small in their square, so they're
+	// drawn larger (owner, 2026-11-30).
+	{ name: '--sf-icon_scale', value: '1.5', kind: 'number' },
 
 	// Leading
 	{ name: '--sf-leading-none', value: '1', kind: 'number' },
@@ -390,7 +394,7 @@ const VOCABULARY: VocabSpec[] = [
 		name: 'sf-icon',
 		kind: 'element',
 		description:
-			'Content is a single icon. Scales with context font-size (1em); no line-height bleed. Theme can override size or add colour treatment.',
+			'Content is a single icon: worn by the icon, and by a box holding only an icon. An icon takes the room of its text (1em) however large it is drawn (--sf-icon_scale), so a box holding one is no taller than one holding a line of words. No line-height bleed.',
 	},
 	{
 		name: 'sf-single-line',
@@ -1255,13 +1259,8 @@ const ROOT_RULES: RuleSpec[] = [
 		value: 'rgb(from currentColor r g b / var(--sfx-text-alpha))',
 	},
 	{ classNames: ['sf-loudness-1'], cssProperty: 'border-color', value: 'transparent' },
-	// A quiet icon sits a step below quiet text, in any colour: a glyph carries more ink than a
-	// line of text in the same colour.
-	{
-		classNames: ['sf-icon', 'sf-loudness-1'],
-		cssProperty: '--sfx-text-alpha',
-		value: 'var(--sf-alpha-6)',
-	},
+	// A quiet icon is as quiet as quiet words, so a quiet icon button matches a quiet button with
+	// words beside it (owner, 2026-11-30).
 
 	// loudness-3 solid fill is button-only — see button.sf.sf-loudness-3 compound in the
 	// element baseline section. For depth-1 surfaces, loudness-3 means stronger shadow + border
@@ -2064,7 +2063,8 @@ const ROOT_RULES: RuleSpec[] = [
 		},
 		// An icon is drawn, not read, so a coloured one is its colour's ink, like the logo and the
 		// switch: the words, mixed with the text colour, looked grey beside them in light and
-		// paler in dark (owner, 2026-11-29). An icon in a line of text keeps the text's colour.
+		// paler in dark (owner, 2026-11-29). A box holding only an icon (it wears sf-icon) is drawn
+		// the same way; an icon in a line of text keeps the text's colour.
 		...fullWords(
 			{ classNames: ['sf-icon', `sf-variant-${variant}`] },
 			`rgb(var(--sf-${role}_ink))`,
@@ -2391,9 +2391,9 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 
 	// ─── Content-type markers ─────────────────────────────────────────────────
-	// sf-icon: line-height:1 removes bleed so padding drives vertical spacing.
-	// font-size inherits from context (no explicit rule); theme sets font-size on sf-icon
-	// if a specific scale is wanted.
+	// sf-icon: line-height:1 removes bleed so padding drives vertical spacing. How large an icon is
+	// drawn is the --sf-icon_scale token's, not a font-size here: a box holding only an icon wears
+	// sf-icon too.
 	{ classNames: ['sf-icon'], cssProperty: 'line-height', value: '1' },
 
 	// sf-single-line: removes the half-leading that inflates apparent vertical spacing
@@ -2423,28 +2423,29 @@ const ROOT_RULES: RuleSpec[] = [
 		value: 'var(--sf-spacing-sm)',
 	},
 
-	// sf-drag-handle: dim icon at rest, as a quiet icon; its edge is floating's. Hover/drag state
-	// compounds below in sf-state layer override the active treatment.
+	// sf-drag-handle: dim icon at rest, as quiet as a quiet icon (quiet words' strength); its edge
+	// is floating's. Hover/drag state compounds below in sf-state layer override the active
+	// treatment.
 	{
 		classNames: ['sf-drag-handle'],
 		cssProperty: 'color',
-		value: 'rgb(from currentColor r g b / var(--sf-alpha-6))',
+		value: 'rgb(from currentColor r g b / var(--sf-alpha-7))',
 	},
 	// A depth sets the text colour; a drag handle on one stays dim.
 	{
 		classNames: ['sf-drag-handle', 'sf-depth-1'],
 		cssProperty: 'color',
-		value: 'rgb(from currentColor r g b / var(--sf-alpha-6))',
+		value: 'rgb(from currentColor r g b / var(--sf-alpha-7))',
 	},
 	{
 		classNames: ['sf-drag-handle', 'sf-depth-2'],
 		cssProperty: 'color',
-		value: 'rgb(from currentColor r g b / var(--sf-alpha-6))',
+		value: 'rgb(from currentColor r g b / var(--sf-alpha-7))',
 	},
 	{
 		classNames: ['sf-drag-handle', 'sf-depth-3'],
 		cssProperty: 'color',
-		value: 'rgb(from currentColor r g b / var(--sf-alpha-6))',
+		value: 'rgb(from currentColor r g b / var(--sf-alpha-7))',
 	},
 	// sf-drag-handle × sf-is-contained — sits in toolbar slot; drops its shadow. Its hover tint
 	// keeps the round corners on the toolbar's outside and is square at its end, against the

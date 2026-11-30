@@ -1,4 +1,3 @@
-import ToolbarIcon from '@/components/editor/toolbar/ToolbarIcon.vue'
 import ToolbarNodePicker, {
 	type NodePickerItem,
 } from '@/components/editor/toolbar/ToolbarNodePicker.vue'
@@ -20,7 +19,7 @@ import {
 import { Fragment, type NodeType } from '@tiptap/pm/model'
 import type { Editor } from '@tiptap/vue-3'
 import { h } from 'vue'
-import { blockNodeEntries, icon } from './defaultItemsShared'
+import { blockNodeEntries } from './defaultItemsShared'
 import { toolbarButtonItem, toolbarCustomItem, toolbarItem } from './toolbarItemFactory'
 import type { ToolbarItemContext } from './types'
 
@@ -140,11 +139,10 @@ export const multiSelectItems = [
 	toolbarButtonItem({
 		id: 'sel-add',
 		tooltip: 'Toggle selection',
-		label: (_, ctx) => {
-			const inSel =
-				ctx.nodePos !== null && useMultiSelectStore().positions.includes(ctx.nodePos)
-			return h(ToolbarIcon, null, () => (inSel ? 'check_box' : 'check_box_outline_blank'))
-		},
+		icon: (_, ctx) =>
+			ctx.nodePos !== null && useMultiSelectStore().positions.includes(ctx.nodePos)
+				? 'check_box'
+				: 'check_box_outline_blank',
 		show: (_, ctx) => ctx.nodePos !== null,
 		active: (_, ctx) =>
 			ctx.nodePos !== null && useMultiSelectStore().positions.includes(ctx.nodePos),
@@ -160,7 +158,7 @@ export const multiSelectItems = [
 	toolbarButtonItem({
 		id: 'sel-prev',
 		tooltip: 'Add previous sibling',
-		label: icon('keyboard_arrow_up'),
+		icon: 'keyboard_arrow_up',
 		show: (editor, ctx) =>
 			useMultiSelectStore().positions.length > 0
 			&& ctx.nodePos !== null
@@ -174,7 +172,7 @@ export const multiSelectItems = [
 	toolbarButtonItem({
 		id: 'sel-next',
 		tooltip: 'Add next sibling',
-		label: icon('keyboard_arrow_down'),
+		icon: 'keyboard_arrow_down',
 		show: (editor, ctx) =>
 			useMultiSelectStore().positions.length > 0
 			&& ctx.nodePos !== null
@@ -188,7 +186,7 @@ export const multiSelectItems = [
 	toolbarButtonItem({
 		id: 'sel-all-siblings',
 		tooltip: 'Add all siblings',
-		label: icon('select_all'),
+		icon: 'select_all',
 		show: (editor, ctx) => {
 			if (useMultiSelectStore().positions.length === 0 || ctx.nodePos === null) return false
 			const positions = useMultiSelectStore().positions
@@ -209,7 +207,7 @@ export const multiSelectItems = [
 	toolbarButtonItem({
 		id: 'sel-all-children',
 		tooltip: 'Add all children',
-		label: icon('unfold_more'),
+		icon: 'unfold_more',
 		show: (editor, ctx) =>
 			useMultiSelectStore().positions.length > 0
 			&& ctx.nodePos !== null
@@ -236,7 +234,7 @@ export const multiSelectItems = [
 	toolbarButtonItem({
 		id: 'sel-move-before',
 		tooltip: 'Move before target',
-		label: icon('vertical_align_top'),
+		icon: 'vertical_align_top',
 		show: () => useMultiSelectStore().positions.length > 0,
 		disabled: (editor, ctx) => !selMovePlace(editor, ctx, 'before'),
 		action: (editor, ctx) => selMove(editor, ctx, 'before'),
@@ -245,7 +243,7 @@ export const multiSelectItems = [
 	toolbarButtonItem({
 		id: 'sel-move-after',
 		tooltip: 'Move after target',
-		label: icon('vertical_align_bottom'),
+		icon: 'vertical_align_bottom',
 		show: () => useMultiSelectStore().positions.length > 0,
 		disabled: (editor, ctx) => !selMovePlace(editor, ctx, 'after'),
 		action: (editor, ctx) => selMove(editor, ctx, 'after'),
@@ -254,7 +252,7 @@ export const multiSelectItems = [
 	toolbarButtonItem({
 		id: 'sel-replace',
 		tooltip: 'Replace target',
-		label: icon('find_replace'),
+		icon: 'find_replace',
 		show: () => useMultiSelectStore().positions.length > 0,
 		disabled: (editor, ctx) => !selMovePlace(editor, ctx, 'replace'),
 		action: (editor, ctx) => selMove(editor, ctx, 'replace'),
@@ -273,7 +271,7 @@ export const multiSelectItems = [
 	toolbarButtonItem({
 		id: 'sel-delete',
 		tooltip: 'Delete selected',
-		label: icon('delete'),
+		icon: 'delete',
 		show: () => useMultiSelectStore().positions.length > 0,
 		action: (editor) => {
 			const blocks = blocksToMove(editor.state.doc, useMultiSelectStore().positions)
@@ -295,7 +293,7 @@ export const multiSelectItems = [
 	toolbarButtonItem({
 		id: 'sel-clear',
 		tooltip: 'Clear selection',
-		label: icon('close'),
+		icon: 'close',
 		show: () => useMultiSelectStore().positions.length > 0,
 		action: (editor) => editor.commands.clearMultiSelect(),
 	}),

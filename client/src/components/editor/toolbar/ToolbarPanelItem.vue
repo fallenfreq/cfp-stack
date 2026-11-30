@@ -10,9 +10,12 @@
 		<template #trigger="trigger">
 			<!-- A custom trigger spreads the slot props onto its own button. -->
 			<slot name="trigger" v-bind="trigger">
-				<ToolbarButton v-bind="trigger" :tooltip="tooltip" :variant="variant">
-					<ToolbarIcon>{{ icon }}</ToolbarIcon>
-				</ToolbarButton>
+				<ToolbarButton
+					v-bind="trigger"
+					:tooltip="tooltip"
+					:variant="variant"
+					:icon="icon"
+				/>
 			</slot>
 		</template>
 		<slot />

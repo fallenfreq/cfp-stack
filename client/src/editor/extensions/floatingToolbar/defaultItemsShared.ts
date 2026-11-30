@@ -1,11 +1,7 @@
-import ToolbarIcon from '@/components/editor/toolbar/ToolbarIcon.vue'
 import { getHeadingName, getNodeAlias } from '@/utils/editor/nodeRegistry'
 import { NodeSelection, TextSelection } from '@tiptap/pm/state'
 import type { Editor } from '@tiptap/vue-3'
-import { h } from 'vue'
 import type { ToolbarItemContext } from './types'
-
-export const icon = (name: string) => () => h(ToolbarIcon, null, () => name)
 
 // Block conversion ops must match what NodePath points at.
 export const isTextblock = (_e: Editor, ctx: ToolbarItemContext) => ctx.activeNode.type.isTextblock

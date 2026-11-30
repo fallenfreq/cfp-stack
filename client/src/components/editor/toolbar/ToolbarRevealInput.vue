@@ -1,8 +1,6 @@
 <template>
 	<div class="toolbar-reveal">
-		<ToolbarButton :tooltip="tooltip" @click="toggle">
-			<ToolbarIcon>{{ iconName }}</ToolbarIcon>
-		</ToolbarButton>
+		<ToolbarButton :tooltip="tooltip" :icon="iconName" @click="toggle" />
 		<template v-if="revealed">
 			<input
 				ref="inputEl"
@@ -14,12 +12,8 @@
 				@keydown.enter.prevent="apply"
 				@keydown.escape.prevent="collapse"
 			/>
-			<ToolbarButton tooltip="Apply" @click="apply">
-				<ToolbarIcon>check</ToolbarIcon>
-			</ToolbarButton>
-			<ToolbarButton v-if="onRemove" tooltip="Remove link" @click="remove">
-				<ToolbarIcon>link_off</ToolbarIcon>
-			</ToolbarButton>
+			<ToolbarButton tooltip="Apply" icon="check" @click="apply" />
+			<ToolbarButton v-if="onRemove" tooltip="Remove link" icon="link_off" @click="remove" />
 		</template>
 	</div>
 </template>
@@ -27,7 +21,6 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
 import ToolbarButton from './ToolbarButton.vue'
-import ToolbarIcon from './ToolbarIcon.vue'
 
 const props = defineProps<{
 	iconName: string

@@ -13,7 +13,7 @@
 		     fixed-position instance) overlays this exactly when targeting the selected
 		     node; the ghost SVG is always visible as a placeholder behind it. -->
 		<div class="toolbar-slot sf-is-contained sf-boundary-right" aria-hidden="true">
-			<SfIcon name="drag-handle" style="width: 10px; height: 16px" />
+			<SfIcon name="drag-handle" />
 		</div>
 		<OverflowRow class="toolbar-overflow" :refresh-key="toolbarRefreshKey">
 			<component

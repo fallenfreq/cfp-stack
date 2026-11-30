@@ -11,8 +11,8 @@
 
 /* The icon font's own setup, as the weakest rule (:where, lowest layer) so [hidden],
    sl-hide-*, the theme and components can all change it. The font picks its small- or
-   large-size drawing from the size it's shown at (font-optical-sizing), and its weight
-   from font-weight. */
+   large-size drawing from its text's size (font-optical-sizing; the scale below doesn't
+   count), and its weight from font-weight. */
 @layer reset {
 	:where(.material-symbols-rounded) {
 		font-family: 'Material Symbols Rounded';
@@ -32,5 +32,15 @@
 		   above the text beside it; this lowers it onto the text's line. No effect in a flex
 		   row. */
 		vertical-align: -0.2em;
+		/* Drawn the theme's --sf-icon_scale times its text, in its text's room: no taller than a
+		   line of words, so the box around it doesn't grow, and with room at its sides so it
+		   clears the words beside it. Drawn, not sized, so a text size on the icon still applies. */
+		scale: var(--sf-icon_scale, 1);
+		margin-inline: calc((var(--sf-icon_scale, 1) - 1) / 2 * 1em);
+	}
+	/* A box holding only an icon (sf-icon) has no words to clear: the icon spills into the
+	   box's padding on every side alike, so the box stays square. */
+	:where(.sf-icon) > :where(.material-symbols-rounded) {
+		margin-inline: 0;
 	}
 }

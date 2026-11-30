@@ -404,10 +404,10 @@ A theme changes a fill by setting its part, never `background`:
 
 A box's words say two things, each a part, as the line's and the fill's do (owner, 2026-11-25):
 
-| Part                          | Says                                                                                 | Passed by                                                                                            |
-| ----------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Colour (`--sfx-text-color`)   | what the words are: a colour's words (an icon's: its ink), or those for a fill       | each colour (`sf-variant-*`); each fill                                                              |
-| Strength (`--sfx-text-alpha`) | how strong: 70% quiet, 60% a quiet icon, full when hovered or a quiet field typed in | `sf-loudness-1`, `sf-icon` with it, `sf-on-hover`, an `input` or `textarea` with `sf-field` typed in |
+| Part                          | Says                                                                           | Passed by                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| Colour (`--sfx-text-color`)   | what the words are: a colour's words (an icon's: its ink), or those for a fill | each colour (`sf-variant-*`); each fill                                           |
+| Strength (`--sfx-text-alpha`) | how strong: quiet, or full when hovered or a quiet field typed in              | `sf-loudness-1`, `sf-on-hover`, an `input` or `textarea` with `sf-field` typed in |
 
 A fill is a loud button, chip, tag, status or counter, a loud colour, an avatar or the switch's
 knob; it passes its `fg_on_*` (or `fg_inverted`). A fill draws its words at the strength passed; a
@@ -417,8 +417,7 @@ nothing entered yet beside quiet words of the same strength, the editor's "Untit
 2026-11-28).
 
 Quiet is dimmed, never past what can be read: quiet words reach 4.5:1 and a quiet icon or the drag
-handle 3:1 on the page, a bar, a menu and a modal (owner, 2026-11-28). At 60% and 40% they were
-3.94:1 and 2.32:1 on light's page. Picked and current read the colour, `var(--sfx-text-color, <the brand's words>)`: a coloured
+handle 3:1 on the page, a bar, a menu and a modal (owner, 2026-11-28). Picked and current read the colour, `var(--sfx-text-color, <the brand's words>)`: a coloured
 thing keeps its colour and a loud one its fill's words, one rule each; current says it again
 with hover, or the loud hover rule below would win on a loud link that is on. Under the pointer a loud
 thing turns dark, so its words are its fill's, or light where it has no fill of its own (an
@@ -493,6 +492,7 @@ underscores (`--sf-fg_primary`); single-word names don't (`--sf-primary`).
 --sf-surface_page    the page's surface, read by what isn't on a depth (light 2, dark 1)
 --sf-shadow          shadow colour
 --sf-spacing_page    page margin: room at the screen's edges and around the header and footer
+--sf-icon_scale      how many times its text's size an icon is drawn, in its text's room
 ```
 
 A theme changes the value; every reference picks it up.
@@ -818,8 +818,11 @@ sf-menu-item     a row in a menu: a command, a link, a group's heading, or a
                  setting (a label holding its control). With sf on a <button>,
                  <a> or <summary> (button.sf-menu-item refines the row); on its
                  own on a <label>, whose floor it is
-sf-icon          content is a single icon (font icon or SVG). line-height:1
-                 removes leading so padding drives vertical spacing
+sf-icon          content is a single icon (font icon or SVG): worn by the icon,
+                 and by a box holding only an icon. An icon takes the room of its
+                 text (1em) however large it is drawn (--sf-icon_scale), so a box
+                 holding one is no taller than one holding a line of words.
+                 line-height:1 removes leading so padding drives vertical spacing
 sf-single-line   content is a single line of text. line-height:1 removes the
                  half-leading that would otherwise inflate vertical spacing
 sf-text-block    non-semantic wrapper (<span>/<div>) holds text — declares
@@ -947,7 +950,7 @@ from the text colour where they sit (`currentColor`), not from the theme's
 white text, and on a card a faded version of the card's text. Each box sets only its own
 text colour: a solid fill its `fg_on_*`, a `sf-depth-*` surface the theme's `fg_primary`, so
 a card inside a coloured box has normal text again. No rule redefines a theme token.
-Quiet passes its strength rather than a colour (70%, an icon 60%; "Text parts"), which a
+Quiet passes its strength rather than a colour ("Text parts"), which a
 colour's words don't read, and hover passes full strength.
 A marker with its own colour that is worn with a depth (`sf-drag-handle`) needs a compound
 with that depth, since depth sits in the higher layer.
