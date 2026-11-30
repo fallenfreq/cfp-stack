@@ -37,18 +37,15 @@ const navItems = computed<NavItem[]>(() => {
 				},
 			],
 		},
-		...(signedIn.value
-			? [
-					{
-						title: 'Demo',
-						icon: 'science',
-						children: [
-							{ title: 'Editor', icon: 'edit_note', to: '/demo/editor' },
-							{ title: 'Map', icon: 'map', to: '/demo/map' },
-						],
-					},
-				]
-			: []),
+		{
+			title: 'Demo',
+			icon: 'science',
+			// The editor demo is open to anyone; the map needs sign-in (router/index.ts).
+			children: [
+				{ title: 'Editor', icon: 'edit_note', to: '/demo/editor' },
+				...(signedIn.value ? [{ title: 'Map', icon: 'map', to: '/demo/map' }] : []),
+			],
+		},
 		{
 			title: 'Account',
 			icon: markRaw(AccountIcon),
