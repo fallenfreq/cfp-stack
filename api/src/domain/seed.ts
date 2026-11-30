@@ -984,7 +984,9 @@ const words = (selector: RuleSelector, color: string): RuleSpec[] => [
 // A colour's words and its icon, which quiet doesn't fade: quiet says less by dropping the edge
 // and fill, as other systems' muted text is neutral. Faded, they fell to 2.90:1 (light's brand
 // words) and 1.82:1 (dark's red icon on a menu); at full they pass on every surface (owner,
-// 2026-11-29).
+// 2026-11-29). Only a colour a box wears: one it takes from the box around it is just its words,
+// which quiet fades, so a quiet thing in a colour wears the colour too (the parts don't pass
+// inward, so nothing else could tell; owner, 2026-11-30).
 const fullWords = (selector: RuleSelector, color: string): RuleSpec[] => [
 	{ ...selector, cssProperty: '--sfx-text-color', value: color },
 	{ ...selector, cssProperty: 'color', value: 'var(--sfx-text-color)' },
@@ -993,6 +995,8 @@ const fullWords = (selector: RuleSelector, color: string): RuleSpec[] => [
 const colourWords = (role: string, percent = 50) =>
 	`oklch(from color-mix(in oklab, rgb(var(--sf-${role})) ${percent}%, rgb(var(--sf-fg_primary))) l calc(c * 2) h)`
 const BRAND_WORDS = colourWords('primary')
+/** A compact unit's padding (chip, tag, status, counter): its size's, else a small default. */
+const UNIT_PADDING = 'var(--sf-padding, var(--sf-spacing-2xs))'
 
 /** Each colour, and the role its fill, ink and words come from: featured's are the brand's. */
 const COLOURS = [
@@ -2766,21 +2770,30 @@ const ROOT_RULES: RuleSpec[] = [
 	// Each is its own element type. A chip stands for an input, attribute or action (an entered
 	// item, a filter, a choice, a suggestion); tag, status and counter are the read-only labels
 	// for a category, a state and a count. Any element may wear them (a span, a button, a
-	// link), so the bare rules are the floor. The root theme draws all four the same (a theme
-	// may tell them apart); they carry only their shape. Colour and weight come from the shared
-	// loudness × variant rules. With no variant, loudness-3 still means the loudest unit, so
-	// they get the neutral solid fill the shared rules give only buttons. Wearers add
-	// sf-single-line; display is structural (reset); wrapping is the layout's.
+	// link), so the bare rules are the floor. The root theme draws all four the same but for a
+	// counter's padding (a theme may tell them apart); they carry only their shape. Colour and
+	// weight come from the shared loudness × variant rules. With no variant, loudness-3 still
+	// means the loudest unit, so they get the neutral solid fill the shared rules give only
+	// buttons. Wearers add sf-single-line; display is structural (reset); wrapping is the layout's.
 	...(['sf-chip', 'sf-tag', 'sf-status', 'sf-counter'] as const).flatMap((unit): RuleSpec[] => [
 		{ classNames: [unit], cssProperty: 'border-radius', value: 'var(--sf-radius-3)' },
-		{
-			classNames: [unit],
-			cssProperty: 'padding',
-			value: 'var(--sf-padding, var(--sf-spacing-2xs))',
-		},
 		...fill({ classNames: [unit, 'sf-loudness-3'] }, 'rgb(var(--sf-fg_primary))'),
 		...words({ classNames: [unit, 'sf-loudness-3'] }, 'rgb(var(--sf-fg_inverted))'),
 	]),
+	...(['sf-chip', 'sf-tag', 'sf-status'] as const).map(
+		(unit): RuleSpec => ({ classNames: [unit], cssProperty: 'padding', value: UNIT_PADDING }),
+	),
+	// Padding gives a fill room, so a counter has it only with one: loud, or tinted in a colour.
+	// One with none is a number among words, and in a button it made the button taller than the
+	// rest of its bar (34px to 42px).
+	{ classNames: ['sf-counter', 'sf-loudness-3'], cssProperty: 'padding', value: UNIT_PADDING },
+	...COLOURS.map(
+		([variant]): RuleSpec => ({
+			classNames: ['sf-counter', 'sf-loudness-2', `sf-variant-${variant}`],
+			cssProperty: 'padding',
+			value: UNIT_PADDING,
+		}),
+	),
 	// A loud chip keeps a faint edge in its words' colour, as a loud button does.
 	...loudEdge({ classNames: ['sf-chip', 'sf-loudness-3'] }, 'var(--sf-alpha-3)'),
 	// A chip you press or follow is still a chip: it keeps the chip's own shape and edge over

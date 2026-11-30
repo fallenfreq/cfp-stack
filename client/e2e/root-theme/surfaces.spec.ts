@@ -186,6 +186,34 @@ for (const mode of MODES)
 		expect.soft(edges.tinted, 'a tinted mark, its coloured edge').toEqual(edges.tintedStill)
 	})
 
+// Padding gives a fill room: a counter has it only with one, so a quiet count doesn't make its
+// button taller than one with words.
+test('a counter has padding only with a fill', async ({ page }) => {
+	await steadyRequests(page)
+	await page.goto('/')
+	const sizes = await page.evaluate(() => {
+		const cases = document.createElement('div')
+		cases.className = 'sf-depth-1'
+		cases.innerHTML = `
+			<button id="words" class="sf sf-loudness-1 sf-size-xs sf-single-line">Save</button>
+			<button id="count" class="sf sf-loudness-1 sf-size-xs sf-single-line"
+				><span class="sf-counter sf-single-line sf-loudness-1">9</span></button>
+			<span id="loud" class="sf-counter sf-loudness-3">3</span>
+			<span id="tinted" class="sf-counter sf-loudness-2 sf-variant-danger">3</span>`
+		document.body.prepend(cases)
+		const box = (id: string) => document.getElementById(id)!
+		return {
+			words: box('words').offsetHeight,
+			count: box('count').offsetHeight,
+			loud: getComputedStyle(box('loud')).paddingTop,
+			tinted: getComputedStyle(box('tinted')).paddingTop,
+		}
+	})
+	expect.soft(sizes.count, 'a quiet count, its button as tall as words').toBe(sizes.words)
+	expect.soft(sizes.loud, 'a loud counter, padded').not.toBe('0px')
+	expect.soft(sizes.tinted, 'a tinted counter, padded').not.toBe('0px')
+})
+
 // A loud button's faint edge is in its words' colour, as its fill is the text colour; it goes with
 // the fill, so floating or contained keeps it (sf-system.md, "Fill parts").
 for (const mode of MODES)

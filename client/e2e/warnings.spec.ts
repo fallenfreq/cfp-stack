@@ -118,15 +118,26 @@ test("the count and the Attributes button take a problem's colour over a suggest
 	const onMenu = page.locator('.editor-top-bar .sf-badge.sf-is-overlay')
 	const suggestion = '<p id="suggested" style="color: red">A suggestion</p>'
 
+	// The number in the count is the count's colour, quiet as it is.
+	const numberInCountColour = async () => {
+		const [own, number] = await count.evaluate((button) => [
+			getComputedStyle(button).color,
+			getComputedStyle(button.querySelector('.sf-counter')!).color,
+		])
+		expect(number).toBe(own)
+	}
+
 	await setPage(suggestion)
 	await selectBlock(page, 'suggested')
 	for (const pointer of [count, onMenu, attributes(page)])
 		await expect(pointer).toHaveClass(/\bsf-variant-warning\b/)
+	await numberInCountColour()
 
 	await setPage(`${suggestion}<p id="problem" style="width: 10cqw">A problem</p>`)
 	await selectBlock(page, 'suggested')
 	await expect(count).toHaveClass(/\bsf-variant-danger\b/)
 	await expect(onMenu).toHaveClass(/\bsf-variant-danger\b/)
+	await numberInCountColour()
 	await expect(attributes(page)).toHaveClass(/\bsf-variant-warning\b/)
 	await selectBlock(page, 'problem')
 	await expect(attributes(page)).toHaveClass(/\bsf-variant-danger\b/)

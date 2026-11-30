@@ -49,7 +49,9 @@
 					aria-hidden="true"
 				/>
 			</div>
-			<!-- The page's warnings (pageWarnings.ts): each press selects the next block with one. -->
+			<!-- The page's warnings (pageWarnings.ts): each press selects the next block with one. The
+			     number is a count, quiet as the button is; it wears the warnings' colour too, as quiet
+			     fades the words a box takes from the one around it. -->
 			<SfTooltip v-if="shownWarnings" text="Next warning" class="sl-hide-below-xs">
 				<SfButton
 					size="xs"
@@ -61,7 +63,11 @@
 					@click="goToNextWarning"
 				>
 					<span class="material-symbols-rounded sf-icon">warning</span>
-					{{ warningCount }}
+					<span
+						class="sf-counter sf-single-line sf-loudness-1"
+						:class="warningVariant && `sf-variant-${warningVariant}`"
+						>{{ warningCount }}</span
+					>
 				</SfButton>
 			</SfTooltip>
 			<SfButton

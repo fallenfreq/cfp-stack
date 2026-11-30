@@ -7,7 +7,7 @@ still true. The spec is `sf-system.md`; what was done, and why, is in the commit
 
 Next: contrast on white, its next item (`docs/plans/contrast-on-white.md`, "Later, one at a
 time"), one per session; one review of the whole once they're done. Waiting: pasting warns of
-what the page can't keep ("Ideas").
+what the page can't keep ("Ideas"). Also next: icon-only buttons ("Theme and classes").
 
 The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
 (owner, 2026-11-28): no code review yet; the owner may ask for one. Parked from them:
@@ -362,6 +362,15 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   could give fields less padding at each size. Code view is 36px, as `ToolbarIcon` wears
   `sf-text-lg`. Every `SfButton` could wear `sf-single-line`, as its words never wrap, but for
   the block picker's and the Attributes panel's rows, which wrap.
+- **Icon-only buttons** (owner, 2026-11-29; next, in a fresh session). A theme can't tell an
+  icon-only button (`SfIconButton`) from one with words (CSS can't see text), so it can't draw it
+  tighter; a marker naming it would let it, and fix "⋮"'s mark sitting off its dots too. Settle
+  what each actor decides (component author or theme) before any mechanism.
+- **Tags and status with no fill keep their padding.** A counter has padding only with a fill
+  (2026-11-30); whether an unfilled tag or status should lose it too is open.
+- **A theme doc.** How the root theme draws (e.g. quiet fades a colour a box takes from the one
+  around it, not one it wears) isn't SF spec, so it lives in `seed.ts`'s comments for now; the
+  spec kept getting it (owner, 2026-11-30).
 - **"⋮"'s badge is for sight only.** Where the row is narrow, the warnings are in "⋮" and its
   badge shows how many, but its name stays "Editor actions": a name can't follow the row's width.
   A screen reader finds the warnings by opening the menu.
