@@ -263,6 +263,14 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 - **Backspace after a quote** (TipTap's own, since 3.32) puts the cursor at the end of the line
   joined to the quote's last line, not where they meet. With code last in the quote, a span in the
   line splits it there: the words before it join the code, the rest stay a line in the quote.
+- **The slash menu** (`SlashCommands.vue`, owner, 2026-12-02):
+    - **What screen readers hear.** The highlighted row is `current`, so SfButton gives it
+      `aria-current`: read as the current item, not the one Enter picks, and the menu has no
+      name. The pattern for a list driven from a text field: the editor names the highlighted
+      option (`aria-activedescendant`), the rows are options.
+    - **Icons**, as the toolbar's Change Type shows beside the same blocks.
+    - **Placed by hand** (`suggestion.ts`, absolute, `z-index: 1000`), not anchored like the
+      other popovers (SfPopover).
 
 ## Popovers and browsers
 
@@ -303,8 +311,6 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   suggestions and the multi-drag picture floated without `sf-is-overlay`, and so lost the floating
   edge when it moved off depth 2. Others are likely missing elsewhere: go through the components
   for what each box is (floats, contained, sticky, an edge) against the classes it wears.
-  The slash menu's rows (`SlashCommands.vue`) are menu rows but plain boxes with their own
-  padding, not `SfMenuItem`: they miss the menu row's look, its wider sides among it.
   A span or div holding only text says `sf-text-block` (or `sf-single-line`, one line). In a
   page only an inline span with a depth can miss it (boxes hold blocks): a warning there is
   possible, low value so far (owner, 2026-12-02).

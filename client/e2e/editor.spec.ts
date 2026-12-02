@@ -3174,7 +3174,10 @@ test('a block whose type changes keeps its own id, class and style', async ({ pa
 			change: async () => {
 				await cursorInView(page, 'kt-sl-1p', 'One'.length)
 				await page.keyboard.type(' /Ordered')
-				await page.locator('.dropdown-menu .menu-item', { hasText: 'orderedList' }).click()
+				await page
+					.locator('.slash-menu')
+					.getByRole('button', { name: 'orderedList', exact: true })
+					.click()
 			},
 			made: listAs('kt-sl', 'orderedList', 'listItem'),
 		},
