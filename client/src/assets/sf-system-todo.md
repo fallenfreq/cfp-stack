@@ -127,6 +127,8 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 
 ## Editor
 
+- **Icons for the table's toolbar buttons** (owner, 2026-12-02): "+ Row ↑", "Del Col" and the
+  rest are words; the owner would like icons there instead, if Material has fitting ones.
 - **Exit's limits.** It opens the entry before the editor's in the tab's history, so after an
   in-page jump (`#…`) it goes back to the editor itself, and arriving through sign-in (a new
   history) it goes home. Exit to a page's Preview shows its last copy until it's read again. A
@@ -301,6 +303,11 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   suggestions and the multi-drag picture floated without `sf-is-overlay`, and so lost the floating
   edge when it moved off depth 2. Others are likely missing elsewhere: go through the components
   for what each box is (floats, contained, sticky, an edge) against the classes it wears.
+  The slash menu's rows (`SlashCommands.vue`) are menu rows but plain boxes with their own
+  padding, not `SfMenuItem`: they miss the menu row's look, its wider sides among it.
+  A span or div holding only text says `sf-text-block` (or `sf-single-line`, one line). In a
+  page only an inline span with a depth can miss it (boxes hold blocks): a warning there is
+  possible, low value so far (owner, 2026-12-02).
 - **Contrast on white: agreed, to build** (owner, 2026-11-24; mock-up measured live in light and
   dark: https://claude.ai/artifact/CorPbLwW7JpucyPQ36Na6Q). The reasons go into the spec as it
   lands (`sf-system.md`, "Line parts", and a new section on fill and ink).
@@ -400,6 +407,11 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   is 1–2px out about 1 run in 100 (2026-11-27). Likely the font arriving late: the bar grows
   88→90px then, and `openSeeded`'s `document.fonts.ready` can resolve before a box asks for its
   font (`fontLoaded` in `helpers.ts` waits for one box's).
+- **A racing check:** "a picker taller than its limit fades where there is more"
+  (`editor.spec.ts`) reads the fade the moment the picker's first row shows, but a script turns
+  the fade on after layout, about a frame later (measured 2026-12-02). It failed 4 in 5 in Chrome
+  on a slowed Mac (8% battery), never on mains power. Fix: wait for it (`expect.poll`), as the
+  check's "the fade moved" does.
 - Checks of the root theme's own look (not behaviour every theme keeps) go in
   `client/e2e/root-theme/`, which the test theme's runs skip (owner, 2026-11-23). Sort the
   existing checks into it.

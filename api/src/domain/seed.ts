@@ -394,7 +394,7 @@ const VOCABULARY: VocabSpec[] = [
 		name: 'sf-icon',
 		kind: 'element',
 		description:
-			'Content is a single icon: worn by the icon, and by a box holding only an icon. An icon takes the room of its text (1em) however large it is drawn (--sf-icon_scale), so a box holding one is no taller than one holding a line of words. No line-height bleed.',
+			'Content is a single icon or picture, no words: worn by the icon, and by a box holding only an icon or picture. An icon takes the room of its text (1em) however large it is drawn (--sf-icon_scale), so a box holding one is no taller than one holding a line of words. No line-height bleed.',
 	},
 	{
 		name: 'sf-single-line',
@@ -1000,7 +1000,55 @@ const colourWords = (role: string, percent = 50) =>
 	`oklch(from color-mix(in oklab, rgb(var(--sf-${role})) ${percent}%, rgb(var(--sf-fg_primary))) l calc(c * 2) h)`
 const BRAND_WORDS = colourWords('primary')
 /** A compact unit's padding (chip, tag, status, counter): its size's, else a small default. */
-const UNIT_PADDING = 'var(--sf-padding, var(--sf-spacing-2xs))'
+const UNIT_UNSET = 'var(--sf-spacing-2xs)'
+const UNIT_PADDING = `var(--sf-padding, ${UNIT_UNSET})`
+
+// A box of words' padding (owner, 2026-12-02). A line of words has empty room above and below
+// its letters that it hasn't beside them: the font's own, which grows with the text, so the sides
+// get SIDE_ROOM more; and the line height's (1lh less 1em, half each way), which comes off the top
+// and bottom, so on one line the box is as tall as one wearing sf-single-line and wrapped lines
+// keep their line height (padding below zero is zero). The side room is never more than the
+// padding, so a box with none hugs its words. A box holding only an icon or picture (sf-icon) and
+// the switch keep even padding.
+//   Each rule weighs what the padding rule it refines weighs (its conditions are in :where) and
+// is written after it (a longer selector sorts later), so whatever beat that padding beats this.
+// The fallback means what that rule means with no --sf-padding set: none, or a unit's small
+// default.
+const SIDE_ROOM = '0.25em'
+const NONE_UNSET = '0px'
+const WORDS_ONLY = ':where(:not(.sf-icon, .sf-switch))'
+const wordPadding = (selector: RuleSelector, unset: string): RuleSpec[] => {
+	const padding = `var(--sf-padding, ${unset})`
+	return [
+		{ ...selector, cssProperty: 'padding-block', value: `calc(${padding} - (1lh - 1em) / 2)` },
+		{
+			...selector,
+			cssProperty: 'padding-inline',
+			value: `calc(${padding} + min(${SIDE_ROOM}, ${padding}))`,
+		},
+	]
+}
+/** The controls that hold words, and what each one's padding is with no --sf-padding set. */
+const WORD_CONTROLS: readonly [RuleSelector, string][] = [
+	[{ elementSelector: 'button', classNames: ['sf'] }, NONE_UNSET],
+	[{ elementSelector: 'a', classNames: ['sf'] }, NONE_UNSET],
+	[{ elementSelector: 'summary', classNames: ['sf'] }, NONE_UNSET],
+	[{ classNames: ['sf-menu-item'] }, NONE_UNSET],
+	[{ classNames: ['sf-field'] }, NONE_UNSET],
+	[{ classNames: ['sf-chip'] }, UNIT_UNSET],
+	[{ classNames: ['sf-tag'] }, UNIT_UNSET],
+	[{ classNames: ['sf-status'] }, UNIT_UNSET],
+]
+const selectorOf = (selector: RuleSelector) =>
+	`${selector.elementSelector ?? ''}${(selector.classNames ?? []).map((name) => `.${name}`).join('')}`
+/** A box with a depth holds words when it's a control or a text element, or says so. */
+const WORDS_IN_DEPTH = `:where(${[
+	...WORD_CONTROLS.map(([selector]) => selectorOf(selector)),
+	'p',
+	'li',
+	'blockquote',
+	'.sf-text-block',
+].join(', ')})${WORDS_ONLY}`
 
 /** Each colour, and the role its fill, ink and words come from: featured's are the brand's. */
 const COLOURS = [
@@ -2392,8 +2440,8 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// ─── Content-type markers ─────────────────────────────────────────────────
 	// sf-icon: line-height:1 removes bleed so padding drives vertical spacing. How large an icon is
-	// drawn is the --sf-icon_scale token's, not a font-size here: a box holding only an icon wears
-	// sf-icon too.
+	// drawn is the --sf-icon_scale token's, not a font-size here: a box holding only an icon or
+	// picture wears sf-icon too.
 	{ classNames: ['sf-icon'], cssProperty: 'line-height', value: '1' },
 
 	// sf-single-line: removes the half-leading that inflates apparent vertical spacing
@@ -2407,21 +2455,14 @@ const ROOT_RULES: RuleSpec[] = [
 	// Theme can compound with sf-text-* / sf-size-* to tune pairs.
 	{ classNames: ['sf-text-block'], cssProperty: 'line-height', value: 'var(--sf-leading-tight)' },
 
-	// sf-text-block × small sizes: bump inline padding one tier past block padding
-	// to compensate for the built-in em-box air above/below glyphs. At small
-	// padding, that air makes vertical visual space larger than horizontal —
-	// extra inline padding restores symmetry. At sm+ sizes padding is large
-	// enough that glyph air is invisible; no compound needed.
-	{
-		classNames: ['sf-text-block', 'sf-size-2xs'],
-		cssProperty: 'padding-inline',
-		value: 'var(--sf-spacing-xs)',
-	},
-	{
-		classNames: ['sf-text-block', 'sf-size-xs'],
-		cssProperty: 'padding-inline',
-		value: 'var(--sf-spacing-sm)',
-	},
+	// A box of words (wordPadding): each control's padding, and a depth's when it holds words (a
+	// depth's padding is in sf-bundle, which beats the controls').
+	...WORD_CONTROLS.flatMap(([selector, unset]) =>
+		wordPadding({ ...selector, pseudo: WORDS_ONLY }, unset),
+	),
+	...(['sf-depth-0', 'sf-depth-1', 'sf-depth-2', 'sf-depth-3'] as const).flatMap((depth) =>
+		wordPadding({ classNames: [depth], pseudo: WORDS_IN_DEPTH }, NONE_UNSET),
+	),
 
 	// sf-drag-handle: dim icon at rest, as quiet as a quiet icon (quiet words' strength); its edge
 	// is floating's. Hover/drag state compounds below in sf-state layer override the active
@@ -3023,8 +3064,8 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 
 	// select.sf-field — chevron indicator + right-padding to clear it. Element-scoped
-	// so only selects get these; sits in sf-bundle (via sf-field kind), higher
-	// specificity than bare .sf-field so padding-right wins its longhand cascade.
+	// so only selects get these; in sf-element with .sf-field, weightier than its padding rules
+	// (wordPadding's too) so padding-right wins. With no --sf-padding set, the arrow keeps its room.
 	// currentColor via two crossed linear-gradients — URL-referenced SVGs don't inherit
 	// currentColor cross-browser, and a hard-coded hex would fight themes. `appearance: none`
 	// is in the reset layer (structural browser-strip, not theme concern).
@@ -3056,7 +3097,7 @@ const ROOT_RULES: RuleSpec[] = [
 		elementSelector: 'select',
 		classNames: ['sf-field'],
 		cssProperty: 'padding-right',
-		value: 'calc(var(--sf-padding) + var(--sf-spacing-md))',
+		value: 'calc(var(--sf-padding, 0px) + var(--sf-spacing-md))',
 	},
 
 	// ─── Horizontal rule ──────────────────────────────────────────────────────

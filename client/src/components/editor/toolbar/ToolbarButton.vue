@@ -5,7 +5,7 @@
 	<SfTooltip :text="tooltip">
 		<SfButton
 			class="sf-is-contained"
-			:class="{ 'sf-icon': icon !== undefined }"
+			:class="{ 'sf-icon': label === undefined }"
 			size="xs"
 			:aria-label="label === undefined ? tooltip : undefined"
 			v-bind="$attrs"

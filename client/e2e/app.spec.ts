@@ -2358,7 +2358,7 @@ test('a tag box whose save fails is unticked again', async ({ page, themeClass }
 	)
 	await page.goto('/admin/pages')
 	await useTheme(page, themeClass)
-	await page.getByRole('button', { name: /^Tags for Stored/ }).click()
+	await page.getByRole('button', { name: 'Edit tags for Stored' }).click()
 	const box = page.getByRole('checkbox', { name: 'News' })
 	await box.click()
 	await expect(
@@ -2412,7 +2412,7 @@ test('a tag box whose save fails is unticked again, whatever was ticked after it
 	)
 	await page.goto('/admin/pages')
 	await useTheme(page, themeClass)
-	await page.getByRole('button', { name: /^Tags for Stored/ }).click()
+	await page.getByRole('button', { name: 'Edit tags for Stored' }).click()
 	const news = page.getByRole('checkbox', { name: 'News' })
 	const events = page.getByRole('checkbox', { name: 'Events' })
 	await news.click()
@@ -2466,7 +2466,15 @@ test("a tick changes only its own tag, and tags that didn't load can't be change
 	)
 	await page.goto('/admin/pages')
 	await useTheme(page, themeClass)
-	await page.getByRole('button', { name: 'Tags for Stored: News, Events' }).click()
+	// The page's tags show in its row (the closed panel's boxes are named the same).
+	const shownInRow = (name: string) =>
+		page
+			.getByRole('row', { name: /Stored/ })
+			.getByText(name, { exact: true })
+			.filter({ visible: true })
+	await expect(shownInRow('News')).toBeVisible()
+	await expect(shownInRow('Events')).toBeVisible()
+	await page.getByRole('button', { name: 'Edit tags for Stored' }).click()
 	await page.getByRole('checkbox', { name: 'Shop' }).click()
 	await expect.poll(() => sent).toEqual([{ pageId: 1, tagId: 3, tagged: true }])
 
@@ -2475,7 +2483,7 @@ test("a tick changes only its own tag, and tags that didn't load can't be change
 	await expect(
 		page.getByRole('row', { name: /Stored/ }).getByText("Couldn't be loaded"),
 	).toBeVisible()
-	await expect(page.getByRole('button', { name: /^Tags for Stored/ })).toHaveCount(0)
+	await expect(page.getByRole('button', { name: 'Edit tags for Stored' })).toHaveCount(0)
 })
 
 // Save sent every field as the form had loaded it: a field changed elsewhere since went back, and a

@@ -738,7 +738,7 @@ independent of that — a depth-2 dropdown can be any loudness.
 picks which properties express each step — padding, border weight, gap, or a
 combination. Whether size changes padding is the theme's choice; **how** is not: any
 padding a theme gives `sf-depth-*` / `sf-size-*` goes through `--sf-padding`
-(`padding: var(--sf-padding)`), never a hard-coded `padding`. Layout reads it — an inset
+(read from it), never a hard-coded `padding`. Layout reads it — an inset
 card uses it as its margins — so a theme that pads directly breaks alignment silently.
 Shape stays _out_ of size: a compact breadcrumb and a compact pill both want the same
 scale but different radii, so `border-radius` comes from the element's own rule (bare
@@ -818,10 +818,11 @@ sf-menu-item     a row in a menu: a command, a link, a group's heading, or a
                  setting (a label holding its control). With sf on a <button>,
                  <a> or <summary> (button.sf-menu-item refines the row); on its
                  own on a <label>, whose floor it is
-sf-icon          content is a single icon (font icon or SVG): worn by the icon,
-                 and by a box holding only an icon. An icon takes the room of its
-                 text (1em) however large it is drawn (--sf-icon_scale), so a box
-                 holding one is no taller than one holding a line of words.
+sf-icon          content is a single icon (font icon or SVG) or picture, no
+                 words: worn by the icon, and by a box holding only an icon or
+                 picture. An icon takes the room of its text (1em) however large
+                 it is drawn (--sf-icon_scale), so a box holding one is no taller
+                 than one holding a line of words.
                  line-height:1 removes leading so padding drives vertical spacing
 sf-single-line   content is a single line of text. line-height:1 removes the
                  half-leading that would otherwise inflate vertical spacing

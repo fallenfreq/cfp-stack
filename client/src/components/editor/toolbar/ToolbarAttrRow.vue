@@ -131,7 +131,8 @@ onUnmounted(() => {
 <style scoped>
 @layer ui {
 	.attr-row {
-		/* Same size as the panel's add buttons, so row content lines up with their labels. */
+		/* In by the size's padding, as a box of that size holds its content. A button's words may
+		   sit further in: that's the theme's. */
 		padding-inline: var(--sf-padding);
 	}
 

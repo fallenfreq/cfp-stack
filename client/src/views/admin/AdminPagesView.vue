@@ -37,69 +37,72 @@
 					<span v-if="!tagsLoaded" class="sf-text-xs sf-loudness-1">
 						{{ tagsLoadFailed ? "Couldn't be loaded" : 'Loading…' }}
 					</span>
-					<SfPopover v-else class="sf-size-xs">
-						<template #trigger="trigger">
-							<SfButton
-								v-bind="trigger"
-								class="tags-cell sl-cluster sf-gap-2xs sf-is-contained"
-								size="2xs"
-								:aria-label="tagsLabel(page)"
-							>
-								<span
-									v-if="!pageTags.get(page.pageId)?.length"
-									class="sf-text-xs sf-loudness-1"
-									>—</span
-								>
-								<template v-else>
-									<span
-										v-for="t in (pageTags.get(page.pageId) ?? []).slice(0, 2)"
-										:key="t.tagId"
-										class="sf-tag sf-single-line sf-size-2xs sf-loudness-2 sf-variant-primary"
-										>{{ t.name }}</span
-									>
-									<span
-										v-if="(pageTags.get(page.pageId)?.length ?? 0) > 2"
-										class="sf-counter sf-single-line sf-size-2xs sf-loudness-1"
-										>+{{ (pageTags.get(page.pageId)?.length ?? 0) - 2 }}</span
-									>
-								</template>
-							</SfButton>
-						</template>
-						<div class="sl-stack sf-gap-xs">
+					<div v-else class="sl-cluster sf-gap-2xs">
+						<span
+							v-if="!pageTags.get(page.pageId)?.length"
+							class="sf-text-xs sf-loudness-1"
+							>—</span
+						>
+						<template v-else>
 							<span
-								:id="`tags-label-${page.pageId}`"
-								class="sf-text-sm sf-loudness-1"
+								v-for="t in (pageTags.get(page.pageId) ?? []).slice(0, 2)"
+								:key="t.tagId"
+								class="sf-tag sf-single-line sf-size-2xs sf-loudness-2 sf-variant-primary"
+								>{{ t.name }}</span
 							>
-								Tags
-							</span>
-							<div
-								v-if="allTags?.length"
-								role="group"
-								:aria-labelledby="`tags-label-${page.pageId}`"
-								class="sl-stack sf-gap-2xs"
-								@change="onTagsChange(page.pageId, $event)"
+							<span
+								v-if="(pageTags.get(page.pageId)?.length ?? 0) > 2"
+								class="sf-counter sf-single-line sf-size-2xs sf-loudness-1"
+								>+{{ (pageTags.get(page.pageId)?.length ?? 0) - 2 }}</span
 							>
-								<label
-									v-for="t in allTags"
-									:key="t.tagId"
-									class="sl-cluster sf-gap-xs"
+						</template>
+						<SfPopover class="sf-size-xs">
+							<template #trigger="trigger">
+								<SfIconButton
+									v-bind="trigger"
+									icon="edit"
+									tooltip="Edit tags"
+									size="2xs"
+									class="sf-is-contained"
+									:aria-label="`Edit tags for ${page.name || page.slug}`"
+								/>
+							</template>
+							<div class="sl-stack sf-gap-xs">
+								<span
+									:id="`tags-label-${page.pageId}`"
+									class="sf-text-sm sf-loudness-1"
 								>
-									<input
-										type="checkbox"
-										class="sf"
-										:value="t.tagId"
-										:checked="
-											pageTags
-												.get(page.pageId)
-												?.some((a) => a.tagId === t.tagId)
-										"
-									/>
-									{{ t.name }}
-								</label>
+									Tags
+								</span>
+								<div
+									v-if="allTags?.length"
+									role="group"
+									:aria-labelledby="`tags-label-${page.pageId}`"
+									class="sl-stack sf-gap-2xs"
+									@change="onTagsChange(page.pageId, $event)"
+								>
+									<label
+										v-for="t in allTags"
+										:key="t.tagId"
+										class="sl-cluster sf-gap-xs"
+									>
+										<input
+											type="checkbox"
+											class="sf"
+											:value="t.tagId"
+											:checked="
+												pageTags
+													.get(page.pageId)
+													?.some((a) => a.tagId === t.tagId)
+											"
+										/>
+										{{ t.name }}
+									</label>
+								</div>
+								<p v-else class="sf-text-sm">No tags yet.</p>
 							</div>
-							<p v-else class="sf-text-sm">No tags yet.</p>
-						</div>
-					</SfPopover>
+						</SfPopover>
+					</div>
 				</template>
 				<template #actions>
 					<li>
@@ -186,12 +189,6 @@ const crud = useListItemActions({
 	deleteMessage: (_id, name) => `Delete "${name}"? This cannot be undone.`,
 })
 
-// The name says which tags the page has, since the tags alone aren't read out.
-const tagsLabel = (page: { pageId: number; name: string; slug: string }) => {
-	const names = (pageTags.value.get(page.pageId) ?? []).map((t) => t.name).join(', ')
-	return `Tags for ${page.name || page.slug}: ${names || 'none'}`
-}
-
 // Each tick saves only its own box, so it can't change the page's other tags (docs/database.md,
 // "A write sends only what changed"). Saves for one page run one after another, in the order
 // ticked. A failed save says why, and its box goes back to what the server has: what the box's
@@ -238,15 +235,3 @@ const onTagsChange = (pageId: number, event: Event) => {
 // A new page opens in the editor, and is made at its first Save, which asks its name.
 const onNewPage = () => router.push({ name: 'editor' })
 </script>
-
-<style scoped>
-@layer ui {
-	/* Arrangement comes from sl-cluster, chrome from SfButton;
-	   the min width keeps an empty cell easy to tap. */
-	.tags-cell {
-		min-width: 48px;
-		/* Tags start at the left, in line with the column heading. */
-		justify-content: start;
-	}
-}
-</style>
