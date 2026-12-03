@@ -1,20 +1,24 @@
 <template>
 	<!-- A list of options for what's typed after the slash: the cursor stays in the editor, the
-	     arrow keys and the pointer move the highlight, Enter or a press picks. -->
-	<div class="slash-menu sf-depth-2 sf-size-xs sf-is-overlay">
-		<SfOptionList
-			v-if="items.length"
-			:id="listId"
-			v-model:highlighted="highlighted"
-			label="Commands"
-			:options="items"
-			:option-key="(item) => item.title"
-			@pick="pick"
-		>
-			<template #default="{ option }">{{ option.title }}</template>
-		</SfOptionList>
-		<div v-else class="slash-empty sf-loudness-1 sf-size-xs">No Commands</div>
-	</div>
+	     arrow keys and the pointer move the highlight, Enter or a press picks. Open while TipTap
+	     shows it (suggestion.ts), placed against what's typed; in the page from the start, so it
+	     can open. -->
+	<Teleport to="body">
+		<SfPopover class="slash-menu sf-size-xs" :anchor="anchor" :open="true">
+			<SfOptionList
+				v-if="items.length"
+				:id="listId"
+				v-model:highlighted="highlighted"
+				label="Commands"
+				:options="items"
+				:option-key="(item) => item.title"
+				@pick="pick"
+			>
+				<template #default="{ option }">{{ option.title }}</template>
+			</SfOptionList>
+			<div v-else class="slash-empty sf-loudness-1 sf-size-xs">No Commands</div>
+		</SfPopover>
+	</Teleport>
 </template>
 
 <script lang="ts" setup>
@@ -35,6 +39,12 @@ const { highlighted, highlightedId, pick, onKeyDown } = useHighlightedOption(
 	() => props.items,
 	(item) => item.command({ editor: props.editor, range: props.range }),
 )
+
+// The editor draws the span anew as it's typed in, so the CSS names it, not script.
+const anchor = {
+	name: '--slash-typed',
+	element: () => props.editor.view.dom.querySelector('.slash-typed'),
+}
 
 // The editor keeps the focus, so while a row is highlighted it names the row and the list, and a
 // screen reader reads the row the arrows reach. Taken off before each change and when the menu
@@ -57,18 +67,21 @@ watchPostEffect((onCleanup) => {
 defineExpose({ onKeyDown })
 </script>
 
-<style scoped>
+<style>
 @layer ui {
-	/* A minimum width, so it doesn't narrow and widen as typing filters it. */
-	.slash-menu {
-		overflow-y: auto;
-		min-width: 200px;
-		scrollbar-width: none;
-	}
-	.slash-menu::-webkit-scrollbar {
-		display: none;
+	.slash-typed {
+		anchor-name: --slash-typed;
 	}
 
+	/* A minimum width, so it doesn't narrow and widen as typing filters it. */
+	.slash-menu {
+		min-width: 200px;
+	}
+}
+</style>
+
+<style scoped>
+@layer ui {
 	.slash-empty {
 		padding: var(--sf-padding);
 		text-align: center;

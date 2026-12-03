@@ -268,9 +268,8 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
       highlighted option on (its accessibility tree); what VoiceOver says isn't heard yet. If
       silent, the menu also speaks the highlighted row through `announce()`.
     - **Icons**, as the toolbar's Change Type shows beside the same blocks (SfOptionList's slot).
-    - **Placed by hand** (`suggestion.ts`, absolute, `z-index: 1000`), not anchored like the
-      other popovers (SfPopover). TipTap 3.32's suggestion takes `placement`, `flip`,
-      `floatingUi` and `container`, so it may place the menu itself.
+- **The map demo's place suggestions are placed by hand** (`GoogleAutocomplete.vue`, absolute,
+  `z-index: 1`), not by SfPopover as the slash menu is.
 
 ## Popovers and browsers
 

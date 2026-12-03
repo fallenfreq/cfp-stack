@@ -81,18 +81,23 @@ export function useAnchorFallback(
 		}
 		frame = requestAnimationFrame(follow)
 	}
-	const onBeforeToggle = (event: Event) => {
-		if ((event as ToggleEvent).newState !== 'open') return
+	const start = () => {
 		placedFor = ''
 		fitted = null
 		if (!frame) frame = requestAnimationFrame(follow)
 	}
+	const onBeforeToggle = (event: Event) => {
+		if ((event as ToggleEvent).newState === 'open') start()
+	}
 
+	// A box can be open before it's watched (one opened as it's put in the page): it's followed
+	// from then.
 	watch(
 		box,
 		(el, old) => {
 			old?.removeEventListener('beforetoggle', onBeforeToggle)
 			el?.addEventListener('beforetoggle', onBeforeToggle)
+			if (el?.matches(':popover-open')) start()
 		},
 		{ immediate: true },
 	)

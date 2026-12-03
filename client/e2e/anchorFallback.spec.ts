@@ -102,6 +102,27 @@ const CASES: { name: string; open: (page: Page) => Promise<void> }[] = [
 			await settle(page)
 		},
 	},
+	// A popover with no button, opened as it's put in the page, placed against what's typed,
+	// which the editor draws anew with each letter. Last: the words it types stay.
+	{
+		name: 'the slash menu',
+		open: async (page) => {
+			await page
+				.locator('.tiptap p')
+				.nth(12)
+				.evaluate((el) => {
+					const editor =
+						document.querySelector<TiptapEditorHTMLElement>('.tiptap')!.editor!
+					editor
+						.chain()
+						.focus()
+						.setTextSelection(editor.view.posAtDOM(el, el.childNodes.length))
+						.run()
+					window.scrollBy(0, el.getBoundingClientRect().top - innerHeight * 0.4)
+				})
+			await page.keyboard.type(' /h')
+		},
+	},
 ]
 
 /** Where each case's box lands, with the CSS placing it or the script. */

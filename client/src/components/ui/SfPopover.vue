@@ -1,10 +1,10 @@
 <template>
-	<slot name="trigger" v-bind="trigger" />
+	<slot v-if="!anchor" name="trigger" v-bind="trigger" />
 	<div
 		v-bind="$attrs"
 		:id="id"
 		ref="box"
-		popover="auto"
+		:popover="anchor ? 'manual' : 'auto'"
 		class="popover-box sf-depth-2 sf-is-overlay"
 		:data-align="align"
 		:style="boxStyle"
@@ -39,9 +39,16 @@ import { computed, onMounted, ref, useId, watch } from 'vue'
 // class (sl-stack…): it would show the closed popover. Nest the layout inside instead.
 // It's as tall as its content, up to the screen less its trigger; past that its content
 // scrolls, with the theme's fade where there's more.
+// Given an anchor, it has no trigger: it's placed against that element by the same rules, and
+// only v-model:open opens and closes it (a manual popover: Esc and a click outside don't), for
+// a box its owner opens and closes, such as the editor's slash menu.
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(
 	defineProps<{
+		// What it's placed against when no trigger of its own opens it: the anchor-name the
+		// consumer's CSS gives that element, and the element itself, for browsers without
+		// anchor positioning.
+		anchor?: { name: string; element: () => Element | null }
 		// Which edge of the trigger the box lines up with.
 		align?: 'start' | 'end'
 		// Close when a link or button inside is clicked — for menus of actions.
@@ -53,11 +60,12 @@ const props = withDefaults(
 )
 
 const id = useId()
-const anchor = `--${id}`
-const trigger = { popovertarget: id, style: `anchor-name: ${anchor}` }
+const triggerAnchor = `--${id}`
+const trigger = { popovertarget: id, style: `anchor-name: ${triggerAnchor}` }
 // The limit is always written, so a popover inside another doesn't take on its limit.
 const boxStyle = computed(
-	() => `position-anchor: ${anchor}; --popover-max-height: ${props.maxHeight ?? '100dvh'}`,
+	() =>
+		`position-anchor: ${props.anchor?.name ?? triggerAnchor}; --popover-max-height: ${props.maxHeight ?? '100dvh'}`,
 )
 
 const open = defineModel<boolean>('open', { default: false })
@@ -90,7 +98,10 @@ onMounted(sync)
 // Browsers without anchor positioning get the CSS's placement from script, with its spacing.
 useAnchorFallback(
 	box,
-	() => document.querySelector(`[popovertarget="${CSS.escape(id)}"]`),
+	() =>
+		props.anchor
+			? props.anchor.element()
+			: document.querySelector(`[popovertarget="${CSS.escape(id)}"]`),
 	() => ({
 		side: 'bottom',
 		align: props.align,

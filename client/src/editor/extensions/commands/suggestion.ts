@@ -184,31 +184,20 @@ const suggestionOptions: Omit<SuggestionOptions<SlashItem>, 'editor'> = {
 			.filter((item) => item.title.toLowerCase().startsWith(query.toLowerCase()))
 			.slice(0, 7)
 	},
+	// What's typed from the slash; the menu is placed against it (SlashCommands.vue).
+	decorationClass: 'slash-typed',
+	// The menu puts itself in the page and places itself (SlashCommands.vue).
 	render: () => {
 		let component: VueRenderer | null = null
-		let container: HTMLElement | null = null
 		let listId = ''
 
 		return {
 			onStart: (props) => {
-				container = document.createElement('div')
-				document.body.appendChild(container)
-
 				listId = `slash-menu-${++menusOpened}`
 				component = new VueRenderer(SlashCommands, {
 					props: menuProps(props, listId),
 					editor: props.editor,
 				})
-
-				container.appendChild(component.element as HTMLElement)
-
-				const rect = props.decorationNode?.getBoundingClientRect()
-				if (rect) {
-					container.style.position = 'absolute'
-					container.style.zIndex = '1000'
-					container.style.left = `${rect.left + window.scrollX}px`
-					container.style.top = `${rect.bottom + window.scrollY + 10}px`
-				}
 			},
 
 			onUpdate: (props) => {
@@ -217,14 +206,6 @@ const suggestionOptions: Omit<SuggestionOptions<SlashItem>, 'editor'> = {
 				// "No Commands" and back on every keystroke.
 				if (props.loading) return
 				component?.updateProps(menuProps(props, listId))
-
-				if (container) {
-					const rect = props.decorationNode?.getBoundingClientRect()
-					if (rect) {
-						container.style.left = `${rect.left + window.scrollX}px`
-						container.style.top = `${rect.bottom + window.scrollY + 10}px`
-					}
-				}
 			},
 
 			onKeyDown: (props) => {
@@ -238,11 +219,6 @@ const suggestionOptions: Omit<SuggestionOptions<SlashItem>, 'editor'> = {
 			onExit: () => {
 				component?.destroy()
 				component = null
-
-				if (container) {
-					container.remove()
-					container = null
-				}
 			},
 		}
 	},
