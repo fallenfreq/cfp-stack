@@ -1,63 +1,59 @@
 <template>
-	<!-- The cursor stays in the editor: the arrow keys move the highlight (current, which Enter
-	     picks) and a press on a row doesn't take the focus. -->
+	<!-- A list of options for what's typed after the slash: the cursor stays in the editor, the
+	     arrow keys and the pointer move the highlight, Enter or a press picks. -->
 	<div class="slash-menu sf-depth-2 sf-size-xs sf-is-overlay">
-		<SfMenu v-if="items.length">
-			<li v-for="(item, index) in items" :key="item.title">
-				<SfMenuItem
-					:current="index === selectedIndex"
-					@mousedown.prevent
-					@click="selectItem(index)"
-				>
-					{{ item.title }}
-				</SfMenuItem>
-			</li>
-		</SfMenu>
+		<SfOptionList
+			v-if="items.length"
+			:id="listId"
+			v-model:highlighted="highlighted"
+			label="Commands"
+			:options="items"
+			:option-key="(item) => item.title"
+			@pick="pick"
+		>
+			<template #default="{ option }">{{ option.title }}</template>
+		</SfOptionList>
 		<div v-else class="slash-empty sf-loudness-1 sf-size-xs">No Commands</div>
 	</div>
 </template>
 
 <script lang="ts" setup>
-import { ref, watch } from 'vue'
+import { useHighlightedOption } from '@/composables/useHighlightedOption'
+import type { SlashItem } from '@/editor/extensions/commands/suggestion'
+import type { SuggestionProps } from '@tiptap/suggestion'
+import { watchPostEffect } from 'vue'
 
-const props = defineProps<{
-	items: { title: string; command: (args: { editor: any; range: any }) => void }[]
-	editor: any
-	range: any
-}>()
+const props = defineProps<
+	Pick<SuggestionProps<SlashItem>, 'items' | 'editor' | 'range'> & {
+		// Set once, when the menu opens (suggestion.ts).
+		listId: string
+	}
+>()
 
-const selectedIndex = ref(0)
-
-watch(
+const { highlighted, highlightedId, pick, onKeyDown } = useHighlightedOption(
+	props.listId,
 	() => props.items,
-	() => {
-		selectedIndex.value = 0
-	},
+	(item) => item.command({ editor: props.editor, range: props.range }),
 )
 
-const selectItem = (index: number) => {
-	const item = props.items[index]
-	if (item) {
-		item.command({ editor: props.editor, range: props.range })
-	}
-}
+// The editor keeps the focus, so while a row is highlighted it names the row and the list, and a
+// screen reader reads the row the arrows reach. Taken off before each change and when the menu
+// closes; after the update, so the row it names is in the page.
+watchPostEffect((onCleanup) => {
+	const id = highlightedId.value
+	if (!id) return
+	const field = props.editor.view.dom
+	field.setAttribute('aria-controls', props.listId)
+	field.setAttribute('aria-activedescendant', id)
+	field.setAttribute('aria-autocomplete', 'list')
+	onCleanup(() => {
+		field.removeAttribute('aria-controls')
+		field.removeAttribute('aria-activedescendant')
+		field.removeAttribute('aria-autocomplete')
+	})
+})
 
-const onKeyDown = (event: KeyboardEvent) => {
-	if (props.items.length === 0) return false
-
-	if (event.key === 'ArrowDown') {
-		selectedIndex.value = (selectedIndex.value + 1) % props.items.length
-		return true
-	} else if (event.key === 'ArrowUp') {
-		selectedIndex.value = (selectedIndex.value - 1 + props.items.length) % props.items.length
-		return true
-	} else if (event.key === 'Enter') {
-		selectItem(selectedIndex.value)
-		return true
-	}
-	return false
-}
-
+// TipTap passes the editor's keys in through here (suggestion.ts).
 defineExpose({ onKeyDown })
 </script>
 

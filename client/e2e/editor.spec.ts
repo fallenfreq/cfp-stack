@@ -981,6 +981,65 @@ test("typing doesn't fill the toolbar's closed menus", async ({ page }) => {
 	await expect((await openMenu(page, 'change_circle')).getByRole('button').first()).toBeVisible()
 })
 
+// The slash menu is a list of options: the cursor stays in the editor, which names the list and
+// its highlighted option for screen readers; the arrows and a moving pointer move the one
+// highlight, Enter picks it.
+const openSlashMenu = async (page: Page) => {
+	await cursorInParagraph(page)
+	await page.keyboard.type(' /')
+	const list = page.getByRole('listbox', { name: 'Commands' })
+	return { list, selected: list.getByRole('option', { selected: true }) }
+}
+
+test('the slash menu is a list of options the editor names for screen readers', async ({
+	page,
+}) => {
+	const { list, selected } = await openSlashMenu(page)
+	const editor = page.locator('.tiptap')
+	await expect(selected).toHaveText(['paragraph'])
+	await expect(editor).toBeFocused()
+	// What the editor names is the list shown and its selected row, each the only one with its id.
+	const named = async (attribute: string) =>
+		page.locator(`[id="${await editor.getAttribute(attribute)}"]`)
+	await expect(await named('aria-controls')).toHaveRole('listbox')
+	await expect(await named('aria-controls')).toHaveAccessibleName('Commands')
+	await expect(await named('aria-activedescendant')).toHaveText(['paragraph'])
+	await expect(editor).toHaveAttribute('aria-autocomplete', 'list')
+
+	await page.keyboard.press('ArrowDown')
+	await expect(selected).toHaveText(['heading 1'])
+	await expect(await named('aria-activedescendant')).toHaveText(['heading 1'])
+	await page.keyboard.press('ArrowUp')
+	await page.keyboard.press('ArrowUp')
+	await expect(selected).toHaveText([(await list.getByRole('option').last().textContent()) ?? ''])
+
+	await page.keyboard.press('Escape')
+	await expect(list).toBeHidden()
+	for (const attribute of ['aria-controls', 'aria-activedescendant', 'aria-autocomplete'])
+		await expect(editor).not.toHaveAttribute(attribute)
+})
+
+test('in the slash menu a moving pointer moves the one highlight, and Enter picks it', async ({
+	page,
+}) => {
+	const { list, selected } = await openSlashMenu(page)
+	await list.getByRole('option', { name: 'heading 3', exact: true }).hover()
+	await expect(selected).toHaveText(['heading 3'])
+	// Typing changes the list under the pointer, which hasn't moved: the first row is highlighted.
+	await page.keyboard.type('h')
+	await expect(selected).toHaveText(['heading 1'])
+	await list.getByRole('option', { name: 'heading 2', exact: true }).hover()
+	await page.keyboard.press('Enter')
+	await expect(list).toBeHidden()
+	expect(
+		await page.evaluate(() => {
+			const { $from } =
+				document.querySelector<TiptapEditorHTMLElement>('.tiptap')!.editor!.state.selection
+			return `${$from.parent.type.name} ${$from.parent.attrs['level']}`
+		}),
+	).toBe('heading 2')
+})
+
 test('a class given to a to-do item while editing shows at once', async ({ page }) => {
 	const item = page.locator('#task-plain')
 	const before = await taskItemLayout(item)
@@ -3175,8 +3234,8 @@ test('a block whose type changes keeps its own id, class and style', async ({ pa
 				await cursorInView(page, 'kt-sl-1p', 'One'.length)
 				await page.keyboard.type(' /Ordered')
 				await page
-					.locator('.slash-menu')
-					.getByRole('button', { name: 'orderedList', exact: true })
+					.getByRole('listbox', { name: 'Commands' })
+					.getByRole('option', { name: 'orderedList', exact: true })
 					.click()
 			},
 			made: listAs('kt-sl', 'orderedList', 'listItem'),

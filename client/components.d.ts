@@ -54,6 +54,7 @@ declare module 'vue' {
     SfIconButton: typeof import('./src/components/ui/SfIconButton.vue')['default']
     SfMenu: typeof import('./src/components/ui/SfMenu.vue')['default']
     SfMenuItem: typeof import('./src/components/ui/SfMenuItem.vue')['default']
+    SfOptionList: typeof import('./src/components/ui/SfOptionList.vue')['default']
     SfOverflowMenu: typeof import('./src/components/ui/SfOverflowMenu.vue')['default']
     SfPageShell: typeof import('./src/components/ui/SfPageShell.vue')['default']
     SfPopover: typeof import('./src/components/ui/SfPopover.vue')['default']

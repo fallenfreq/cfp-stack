@@ -814,10 +814,11 @@ sf-badge         a mark saying there's something there to look at, with nothing
                  (sf-counter sf-is-overlay), so counts are styled in one place.
                  It keeps the theme's size: a row or stack short of room
                  doesn't squash it, as it has no content to hold it open
-sf-menu-item     a row in a menu: a command, a link, a group's heading, or a
-                 setting (a label holding its control). With sf on a <button>,
-                 <a> or <summary> (button.sf-menu-item refines the row); on its
-                 own on a <label>, whose floor it is
+sf-menu-item     a row in a menu: a command, a link, a group's heading, a
+                 setting (a label holding its control), or an option in a list
+                 of suggestions. With sf on a <button>, <a> or <summary>
+                 (button.sf-menu-item refines the row); without sf on a <label>
+                 or an <li role="option">, whose floor it is
 sf-icon          content is a single icon (font icon or SVG) or picture, no
                  words: worn by the icon, and by a box holding only an icon or
                  picture. An icon takes the room of its text (1em) however large
@@ -887,7 +888,7 @@ anything left that's specific to this category?
   bare `<button>`'s rule setting `border-radius: var(--sf-radius-2)`: a residual the
   composable axes can't express.
 - **`sf-menu-item` — accepted** (owner, 2026-11-29). A menu's rows are buttons, links, group
-  headings and labels holding a control; HTML has `<menu>` and `<li>` but no element for the
+  headings, labels holding a control and options; HTML has `<menu>` and `<li>` but no element for the
   row you press inside an item, and a theme can't style "inside a menu". Rows often want
   corners and an edge of their own, as chips do, and a label row needs a floor: the bare
   marker gives it a button's, so its words line up with the other rows'. How a row sits (it

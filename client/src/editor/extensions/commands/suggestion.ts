@@ -1,18 +1,20 @@
 import SlashCommands from '@/components/editor/SlashCommands.vue'
 import { editorComponents } from '@/config/editor/editorComponents'
 import { getHeadingName, getNodeAlias } from '@/utils/editor/nodeRegistry'
-import { type SuggestionOptions } from '@tiptap/suggestion'
-import { VueRenderer, type Editor, type Range } from '@tiptap/vue-3'
+import { type Editor, type Range } from '@tiptap/core'
+import { type SuggestionOptions, type SuggestionProps } from '@tiptap/suggestion'
+import { VueRenderer } from '@tiptap/vue-3'
 
 type Command = (props: { editor: Editor; range: Range }) => void
-interface Item {
+// A row of the slash menu (SlashCommands.vue).
+export interface SlashItem {
 	title: string
 	command: Command
 }
 
 // The menu names each block as the node path does (getNodeAlias); bold, italic and a link, which
 // aren't blocks, go by what they do.
-const editorComponentItems: Item[] = Object.values(editorComponents).map((value) => ({
+const editorComponentItems: SlashItem[] = Object.values(editorComponents).map((value) => ({
 	title: getNodeAlias(value.uuid),
 	command: ({ editor, range }) => {
 		if (value.content.startsWith('inline')) {
@@ -45,10 +47,24 @@ const promptForLinkURL = (callback: (url: string) => void) => {
 	if (url) callback(url)
 }
 
-const suggestionOptions: Omit<SuggestionOptions, 'editor'> = {
-	items: ({ query }: { query: string }): Item[] => {
-		const generateHeadingItems = (): Item[] => {
-			const items: Item[] = []
+// Each menu opened gets its own list id: Vue counts its ids (useId) per render root, and TipTap
+// renders each menu as a root of its own.
+let menusOpened = 0
+
+// The menu's own props alone, checked against them (VueRenderer takes any): TipTap's other
+// suggestion props would land on the menu as attributes.
+const menuProps = (props: SuggestionProps<SlashItem>, listId: string) =>
+	({
+		items: props.items,
+		editor: props.editor,
+		range: props.range,
+		listId,
+	}) satisfies InstanceType<typeof SlashCommands>['$props']
+
+const suggestionOptions: Omit<SuggestionOptions<SlashItem>, 'editor'> = {
+	items: ({ query }: { query: string }): SlashItem[] => {
+		const generateHeadingItems = (): SlashItem[] => {
+			const items: SlashItem[] = []
 			for (let i = 1; i <= 3; i++) {
 				items.push({
 					title: getHeadingName(i),
@@ -64,7 +80,7 @@ const suggestionOptions: Omit<SuggestionOptions, 'editor'> = {
 			return items
 		}
 
-		const items: Item[] = [
+		const items: SlashItem[] = [
 			{
 				title: getNodeAlias('paragraph'),
 				command: ({ editor, range }) =>
@@ -171,18 +187,16 @@ const suggestionOptions: Omit<SuggestionOptions, 'editor'> = {
 	render: () => {
 		let component: VueRenderer | null = null
 		let container: HTMLElement | null = null
+		let listId = ''
 
 		return {
 			onStart: (props) => {
 				container = document.createElement('div')
 				document.body.appendChild(container)
 
+				listId = `slash-menu-${++menusOpened}`
 				component = new VueRenderer(SlashCommands, {
-					props: {
-						items: props.items,
-						editor: props.editor,
-						range: props.range,
-					},
+					props: menuProps(props, listId),
 					editor: props.editor,
 				})
 
@@ -198,7 +212,11 @@ const suggestionOptions: Omit<SuggestionOptions, 'editor'> = {
 			},
 
 			onUpdate: (props) => {
-				component?.updateProps(props)
+				// While it works the items out TipTap sends an update without them (loading), then
+				// one with them; ours come at once, so the first would only swap the list for
+				// "No Commands" and back on every keystroke.
+				if (props.loading) return
+				component?.updateProps(menuProps(props, listId))
 
 				if (container) {
 					const rect = props.decorationNode?.getBoundingClientRect()

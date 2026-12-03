@@ -370,7 +370,7 @@ const VOCABULARY: VocabSpec[] = [
 		kind: 'element',
 		cascadeOrder: MODIFIER_ORDER,
 		description:
-			"A row in a menu: a command, a link, a group's heading, or a setting (a label holding its control). Any element: with sf on a <button>, <a> or <summary> (compounds like button.sf-menu-item refine the row), on its own on a <label>, which it gives a floor.",
+			'A row in a menu: a command, a link, a group\'s heading, a setting (a label holding its control), or an option in a list of suggestions. Any element: with sf on a <button>, <a> or <summary> (compounds like button.sf-menu-item refine the row), without sf on a <label> or an <li role="option">, which it gives a floor.',
 	},
 	{
 		name: 'sf-switch',
@@ -2859,9 +2859,9 @@ const ROOT_RULES: RuleSpec[] = [
 	// ─── sf-menu-item ─────────────────────────────────────────────────────────
 	// A row in a menu. On a button, link or group heading the element's rules are the floor and
 	// outrank these, so rows look like contained buttons (a group heading, which has no pointer of
-	// its own, takes this one). On a label holding a control, which has no baseline, these bare
-	// rules are the floor: a button's, so the row lines up with the others and follows the size
-	// classes as they do.
+	// its own, takes this one). On a label holding a control or an option in a list of
+	// suggestions, which have no baseline, these bare rules are the floor: a button's, so the row
+	// lines up with the others and follows the size classes as they do.
 	...(
 		[
 			['border-radius', 'var(--sf-radius-2)'],

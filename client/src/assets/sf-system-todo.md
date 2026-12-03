@@ -264,13 +264,13 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   joined to the quote's last line, not where they meet. With code last in the quote, a span in the
   line splits it there: the words before it join the code, the rest stay a line in the quote.
 - **The slash menu** (`SlashCommands.vue`, owner, 2026-12-02):
-    - **What screen readers hear.** The highlighted row is `current`, so SfButton gives it
-      `aria-current`: read as the current item, not the one Enter picks, and the menu has no
-      name. The pattern for a list driven from a text field: the editor names the highlighted
-      option (`aria-activedescendant`), the rows are options.
-    - **Icons**, as the toolbar's Change Type shows beside the same blocks.
+    - **Listen with VoiceOver**, in Chrome and Safari: type `/`, arrow down. Chrome passes the
+      highlighted option on (its accessibility tree); what VoiceOver says isn't heard yet. If
+      silent, the menu also speaks the highlighted row through `announce()`.
+    - **Icons**, as the toolbar's Change Type shows beside the same blocks (SfOptionList's slot).
     - **Placed by hand** (`suggestion.ts`, absolute, `z-index: 1000`), not anchored like the
-      other popovers (SfPopover).
+      other popovers (SfPopover). TipTap 3.32's suggestion takes `placement`, `flip`,
+      `floatingUi` and `container`, so it may place the menu itself.
 
 ## Popovers and browsers
 
