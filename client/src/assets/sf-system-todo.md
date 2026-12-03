@@ -438,6 +438,13 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 
 ## Ideas, not decided
 
+- **Pressing clears the hover look** (owner, 2026-12-03). With a mouse, pressing would show the
+  box as at rest, so a click shows as a change, and dark's red and blue pressed on a menu or modal
+  (4.07, 3.82:1) would pass. Simple with a mouse: hover's pseudo-class becomes "over and not
+  pressed", and the pressed rules go. Touch has no hover, so a tap would show nothing: it needs
+  the tint while pressed instead, and hover looks only where hover exists (which also ends the
+  tint that stays after a tap). The stylesheet builder writes each rule for every device today.
+  Rejected: a pressed tint in the page's colour (gone on the page, faint grey or darker elsewhere).
 - **A box says what it has; later rules read it** (owner, 2026-11-23: a pattern for theme authors
   and the theme editor). The line parts and the fill part (`sf-system.md`, "Fill parts") are
   this already. Rules that undo a later layer and put it back could follow it:
