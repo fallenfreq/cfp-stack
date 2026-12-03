@@ -966,6 +966,8 @@ const loudEdge = (selector: RuleSelector, alpha: string): RuleSpec[] => [
 const underFill = (background: string) => `var(--sfx-fill-color, ${background})`
 /** A floating box's surface: its depth's (sf-system.md, "Floating boxes"). */
 const FLOATING_SURFACE = 'rgb(var(--sfx-surface-color, var(--sf-surface_page)))'
+/** How far a colour's words step towards the text colour under the pointer and pressed. */
+const HOVER_STEP = '25%'
 /** The hover look's tint: the words' colour, faint. */
 const HOVER_TINT = 'rgb(from currentColor r g b / var(--sf-alpha-1))'
 /** A stuck bar's shadow: soft, below it only (sf-system.md, "Stuck bars"). */
@@ -995,9 +997,10 @@ const fullWords = (selector: RuleSelector, color: string): RuleSpec[] => [
 	{ ...selector, cssProperty: '--sfx-text-color', value: color },
 	{ ...selector, cssProperty: 'color', value: 'var(--sfx-text-color)' },
 ]
-/** A colour's words: the colour mixed with the text colour, half by default, its chroma doubled. */
+/** A colour's words: the colour mixed with the text colour, half by default, its chroma doubled;
+ * then stepped towards the text colour by the step hover and pressed pass (HOVER_STEP). */
 const colourWords = (role: string, percent = 50) =>
-	`oklch(from color-mix(in oklab, rgb(var(--sf-${role})) ${percent}%, rgb(var(--sf-fg_primary))) l calc(c * 2) h)`
+	`color-mix(in oklab, oklch(from color-mix(in oklab, rgb(var(--sf-${role})) ${percent}%, rgb(var(--sf-fg_primary))) l calc(c * 2) h) calc(100% - var(--sfx-text-step, 0%)), rgb(var(--sf-fg_primary)))`
 const BRAND_WORDS = colourWords('primary')
 /** A compact unit's padding (chip, tag, status, counter): its size's, else a small default. */
 const UNIT_UNSET = 'var(--sf-spacing-2xs)'
@@ -2224,6 +2227,20 @@ const ROOT_RULES: RuleSpec[] = [
 	// than setting the words, as resetting them took every colour's away (sf-system.md, "Text
 	// parts").
 	{ classNames: ['sf-on-hover'], cssProperty: '--sfx-text-alpha', value: '1' },
+	// Under the pointer and pressed, coloured words step a quarter of the way towards the text
+	// colour, so they keep 4.5:1 on the tint (at full colour light's green fell to 3.60:1
+	// pressed, dark's blue 3.22:1), and colours keep their full strength at rest. A plain thing
+	// that's on has the brand's words, so it steps towards how it looks off. The step passes down,
+	// so a coloured count inside a button steps with it. Accepted: dark's red and blue pressed on a
+	// menu or modal, 4.07 and 3.82:1, as the tint is made from the words and lightens with them
+	// (owner, 2026-12-03).
+	...(['sf-on-hover', 'sf-on-active'] as const).map(
+		(state): RuleSpec => ({
+			classNames: [state],
+			cssProperty: '--sfx-text-step',
+			value: HOVER_STEP,
+		}),
+	),
 	{ classNames: ['sf-on-hover'], cssProperty: 'background', value: HOVER_TINT },
 	// A floating box keeps its surface under the tint, as what it floats over would show through
 	// the tint alone; one contained in another (the drag handle in the toolbar's slot) has none.

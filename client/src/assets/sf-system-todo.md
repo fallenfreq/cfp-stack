@@ -5,16 +5,13 @@ still true. The spec is `sf-system.md`; what was done, and why, is in the commit
 
 ## Current state (resume here)
 
-Next: contrast on white, its next item (`docs/plans/contrast-on-white.md`, "Later, one at a
-time"), one per session; one review of the whole once they're done. Waiting: pasting warns of
-what the page can't keep ("Ideas").
+Next: contrast on white's last item, the forced-colours focus gap
+(`docs/plans/contrast-on-white.md`); then one review of the whole. Waiting: pasting warns of what
+the page can't keep ("Ideas").
 
 The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
 (owner, 2026-11-28): no code review yet; the owner may ask for one. Parked from them:
 
-- **Dark's coloured words on a bar**: the editor path bar's picked chip was 3.74:1 (4.01 before),
-  measured before v2.120.0 darkened dark's surfaces; measure it again. Joins contrast on white's
-  coloured words item.
 - **To check**: leaving the editor after typing only a new page name didn't ask "Leave without
   saving?" (seen 2026-11-28; may be by design).
 
@@ -358,12 +355,11 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
       warnings count, "Next warning" and the node path show the same.
     - **Text parts** (owner, 2026-11-26, v2.99.0, `sf-system.md` "Text parts"): a colour or fill
       passes its words, quiet and hover their strength; picked and current read the words, one
-      rule each; hovered colours keep their colour; being on keeps a fill.
+      rule each; hovered colours keep their colour, a step towards the text colour (v2.125.0);
+      being on keeps a fill.
     - **Open:** in forced colours (Windows high contrast) a focused element with a line shows no
       focus: the ring is a shadow, which isn't drawn there.
-    - **Left for later:** pink mode isn't redone. Quiet brand words (the brand's words at 60%,
-      2.52:1) stay short of 4.5:1. Coloured words on a hover tint dip below 4.5:1 (Portfolio
-      4.42:1, the node path's current block 4.19:1). The drag handle's icon is 2.36:1.
+    - **Left for later:** pink mode isn't redone.
 
 - **`sf-on-*` state rules.** Every state has its bare rule; `sf-on-hover` has no border channel
   yet.

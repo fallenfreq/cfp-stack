@@ -4,7 +4,8 @@ What remains here is app-level vars: timing, toolbar height, z-index layers.
 */
 
 :root {
-	--transition: background-color 0.5s ease;
+	/* Words fade with their background, so a hover's tint and its words change together. */
+	--transition: background-color 0.5s ease, color 0.5s ease;
 	--toolbar-height: 44px;
 
 	/* Z-index scale — edit here, not per-component. */

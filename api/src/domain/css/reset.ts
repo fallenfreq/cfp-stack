@@ -18,7 +18,8 @@ const LINE_PARTS = [
 const FILL_PARTS = ['--sfx-fill-color', '--sfx-fill-border-color']
 
 // A box's words: their colour, passed by a colour or a fill, and their strength, passed by quiet
-// and hover (sf-system.md, "Text parts").
+// and hover (sf-system.md, "Text parts"). Their step (--sfx-text-step) isn't registered, so it
+// passes down: a coloured word inside a box under the pointer steps with it.
 const TEXT_PARTS = ['--sfx-text-color', '--sfx-text-alpha']
 
 // A colour's tint colour and ink, passed by the colour and read by being on (sf-system.md, "Fill

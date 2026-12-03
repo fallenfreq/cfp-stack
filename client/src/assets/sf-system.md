@@ -186,6 +186,7 @@ different roles. The prefix rule:
 | Line part        | `--sfx-line-width`, `--sfx-line-color`        | The class whose meaning it carries; never inherited        | Each class that draws the line   |
 | Fill part        | `--sfx-fill-color`, `--sfx-fill-border-color` | The class that gives a box its fill; never inherited       | Each surface and context         |
 | Text part        | `--sfx-text-color`, `--sfx-text-alpha`        | A colour or a fill; quiet and hover; never inherited       | Picked, current, loud hover      |
+| Text step        | `--sfx-text-step`                             | Hover and pressed; inherited                               | Each colour's words              |
 | Colour part      | `--sfx-tint-color`, `--sfx-ink-color`         | A colour (`sf-variant-*`); never inherited                 | Current                          |
 
 ### Theme tokens
@@ -402,12 +403,13 @@ A theme changes a fill by setting its part, never `background`:
 
 ### Text parts
 
-A box's words say two things, each a part, as the line's and the fill's do (owner, 2026-11-25):
+A box's words say three things, each a part, as the line's and the fill's do (owner, 2026-11-25):
 
 | Part                          | Says                                                                           | Passed by                                                                         |
 | ----------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
 | Colour (`--sfx-text-color`)   | what the words are: a colour's words (an icon's: its ink), or those for a fill | each colour (`sf-variant-*`); each fill                                           |
 | Strength (`--sfx-text-alpha`) | how strong: quiet, or full when hovered or a quiet field typed in              | `sf-loudness-1`, `sf-on-hover`, an `input` or `textarea` with `sf-field` typed in |
+| Step (`--sfx-text-step`)      | how far a colour's words step towards the text colour                          | `sf-on-hover`, `sf-on-active`                                                     |
 
 A fill is a loud button, chip, tag, status or counter, a loud colour, an avatar or the switch's
 knob; it passes its `fg_on_*` (or `fg_inverted`). A fill draws its words at the strength passed; a
@@ -425,18 +427,19 @@ author's loud link).
 
 Why: hover used to reset the words to the text around it (`color: inherit`, to undo quiet), which
 took every colour's away, so picked, current and hover each needed a rule per colour to put it
-back, 33 in all. Hover now passes full strength and leaves the colour alone: a warning stays amber
-under the pointer, on a tint in its colour. Picked's words used to beat a loud fill's (violet on
-lilac, 2.72:1).
+back, 33 in all. Hover now passes full strength and a step, and leaves the colour: a warning stays
+amber under the pointer, a step towards the text colour, on a tint in its colour. Picked's words
+used to beat a loud fill's (violet on lilac, 2.72:1).
 
 Limits, none in the app: a plain loud button that is on doesn't darken under the pointer; a filled
 box that is on looks nearly as it does off (only its edge changes), and a tinted one as it does
 off (its edge is already its ink); a quiet coloured avatar's
-words are at quiet's strength on its fill. Coloured words on a hover tint can dip under 4.5:1 (Portfolio
-4.42:1).
+words are at quiet's strength on its fill.
 
-A theme changes words by setting the part, never `color`, as with fills. Both parts are
-registered as not inherited: a box inside a red or a quiet one doesn't take its words.
+A theme changes words by setting the part, never `color`, as with fills. The colour and strength
+are registered as not inherited: a box inside a red or a quiet one doesn't take its words. The
+step isn't registered, so it passes down: a coloured count inside a button under the pointer
+steps with the button's words.
 
 ---
 

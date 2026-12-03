@@ -252,12 +252,8 @@ hover tint limit.
 
 ## Later, one at a time
 
-Each goes back to the to-do when this step lands:
-
-- Coloured words on a hover tint dip below 4.5:1 (Portfolio under the pointer 4.42:1, the node
-  path's current block 4.19:1).
-- The quote's stripe in the ink.
-- The drag handle's icon, 2.36:1.
+All done: the quote's stripe in the ink (v2.118.0), the drag handle's icon (v2.107.0), coloured
+words on a hover tint (v2.125.0).
 
 ## Progress
 
@@ -349,5 +345,14 @@ Each goes back to the to-do when this step lands:
   or its icon (faded, every colour fell short somewhere: light's brand 2.90:1, dark's red icon
   1.82:1 on a menu), which closes the quiet brand words item; dark's quiet words take light's 70%
   (5.88:1 at worst); a loud fill's words are no longer bold (5.17:1 at the lowest).
+
+- 2026-12-03 (v2.125.0, owner, from a trial on localhost): under the pointer and pressed, a
+  colour's words step 25% towards the text colour, passed down so a coloured count steps with its
+  button; the tints are unchanged and colours keep their full strength at rest. Tried and dropped:
+  a hover tint made from the colour (dark's sank darker than a bar, unlike its neighbours), less
+  colour in the words at rest, and something on going halfway back to off (barely seen, or its
+  edge changed too much). Lowest now: light 4.67:1 pressed, dark 4.71:1 under the pointer;
+  accepted, dark's red and blue pressed on a menu or modal (4.07, 3.82:1). Words now fade with
+  their background (0.5s, the app's).
 
 Next: the forced-colours focus gap.

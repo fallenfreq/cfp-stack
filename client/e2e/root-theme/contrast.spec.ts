@@ -34,6 +34,8 @@ const CASES: {
 	html: string
 	part: Part
 	least: number
+	/** Where dark falls short of `least`, an accepted limit: what it reaches. */
+	leastInDark?: number
 	pointer?: Pointer
 	inPage?: boolean
 }[] = [
@@ -214,15 +216,72 @@ const CASES: {
 		pointer: 'over',
 	},
 	// On, it keeps the brand's words on its tint under the pointer: hover × loud alone would give
-	// light words there (1:1). 3:1, as words on a hover tint dip below 4.5:1 (light 4.22:1), an
-	// accepted limit (docs/plans/contrast-on-white.md).
+	// light words there (1:1).
 	{
 		name: 'words on a loud link that is on, under the pointer',
 		html: '<a class="sf sf-loudness-3 sf-on-hover sf-on-current">Go</a>',
 		part: 'words',
-		least: 3,
+		least: 4.5,
 		pointer: 'over',
 	},
+	// Under the pointer and pressed, a colour's words step towards the text colour, so they keep
+	// 4.5:1 on the tint (sf-system.md, "Text parts"): a coloured button, one that is on, a plain
+	// thing that is on, and a menu's parent item. Dark's red and blue pressed on a menu or modal
+	// fall short, an accepted limit (seed.ts).
+	...(
+		[
+			['brand', 'primary'],
+			['red', 'danger'],
+			['amber', 'warning'],
+			['green', 'success'],
+			['blue', 'info'],
+		] as const
+	).flatMap(([colour, variant]) =>
+		(['over', 'pressing'] as const).flatMap((pointer) => {
+			const how = pointer === 'over' ? 'under the pointer' : 'pressed'
+			const state = pointer === 'over' ? 'sf-on-hover' : 'sf-on-hover sf-on-active'
+			return [
+				{
+					name: `quiet ${colour} words, ${how}`,
+					html: `<button class="sf sf-loudness-1 sf-is-contained sf-variant-${variant} ${state}">Back</button>`,
+					part: 'words' as const,
+					least: 4.5,
+					leastInDark:
+						pointer === 'pressing' && (variant === 'danger' || variant === 'info')
+							? 3.5
+							: undefined,
+					pointer,
+				},
+				{
+					name: `${colour} words that are on, ${how}`,
+					html: `<button class="sf sf-is-contained sf-variant-${variant} sf-on-current ${state}">Bold</button>`,
+					part: 'words' as const,
+					least: 4.5,
+					pointer,
+				},
+			]
+		}),
+	),
+	...(['over', 'pressing'] as const).flatMap((pointer) => {
+		const how = pointer === 'over' ? 'under the pointer' : 'pressed'
+		const state = pointer === 'over' ? 'sf-on-hover' : 'sf-on-hover sf-on-active'
+		return [
+			{
+				name: `a plain thing that is on, ${how}`,
+				html: `<button class="sf sf-is-contained sf-on-current ${state}">Bold</button>`,
+				part: 'words' as const,
+				least: 4.5,
+				pointer,
+			},
+			{
+				name: `a menu's parent item, ${how}`,
+				html: `<button class="sf sf-is-contained sf-on-ancestor ${state}">Portfolio</button>`,
+				part: 'words' as const,
+				least: 4.5,
+				pointer,
+			},
+		]
+	}),
 	{
 		name: 'words on a loud link being pressed',
 		html: '<a class="sf sf-loudness-3 sf-on-hover sf-on-active">Go</a>',
@@ -344,16 +403,18 @@ for (const mode of MODES)
 				await putPointer(page, c.pointer)
 				const measured = await measure(page, c.part)
 				if (c.pointer === 'pressing') await page.mouse.up()
+				const least = (mode.dark && c.leastInDark) || c.least
 				expect
 					.soft(measured, `${c.name}, on ${surface.name}: ${measured.toFixed(2)}:1`)
-					.toBeGreaterThanOrEqual(c.least)
+					.toBeGreaterThanOrEqual(least)
 			}
 	})
 
-// Under the pointer, coloured words keep their colour at full strength: the editor's quiet amber
-// "Next warning" stays amber (sf-system.md, "Text parts").
+// Under the pointer, coloured words step towards the text colour but stay their colour, and a
+// count in the colour inside the button steps with them: the editor's amber "Next warning" and
+// its count (sf-system.md, "Text parts").
 for (const mode of MODES)
-	test(`a colour's words keep their colour under the pointer, ${mode.name}`, async ({ page }) => {
+	test(`a colour's words step together under the pointer, ${mode.name}`, async ({ page }) => {
 		await steadyRequests(page)
 		await page.goto('/')
 		await page.evaluate(
@@ -362,24 +423,33 @@ for (const mode of MODES)
 		)
 		await show(
 			page,
-			'<button class="sf sf-loudness-1 sf-variant-warning sf-is-contained sf-on-hover">3</button>',
+			'<button class="sf sf-loudness-1 sf-variant-warning sf-is-contained sf-on-hover">Next <span class="sf-counter sf-loudness-1 sf-variant-warning">3</span></button>',
 		)
-		// Its colour at full strength, as an sRGB pixel.
-		const words = () =>
+		// The button's words, its count's and plain words' colour, as sRGB pixels.
+		const colours = () =>
 			page.evaluate(() => {
-				const el = document.getElementById('contrast-case')!.firstElementChild!
+				const button = document.getElementById('contrast-case')!.firstElementChild!
 				const ctx = document.createElement('canvas').getContext('2d')!
-				ctx.fillStyle = `rgb(from ${getComputedStyle(el).color} r g b / 1)`
-				ctx.fillRect(0, 0, 1, 1)
-				return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)]
+				const pixel = (color: string) => {
+					ctx.fillStyle = `rgb(from ${color} r g b / 1)`
+					ctx.fillRect(0, 0, 1, 1)
+					return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)]
+				}
+				return {
+					words: pixel(getComputedStyle(button).color),
+					count: pixel(getComputedStyle(button.querySelector('.sf-counter')!).color),
+					plain: pixel(getComputedStyle(document.body).color),
+				}
 			})
+		const apart = (a: number[], b: number[]) =>
+			Math.max(...a.map((channel, i) => Math.abs(channel - b[i]!)))
 
 		await putPointer(page, undefined)
-		const atRest = await words()
+		const atRest = await colours()
 		await putPointer(page, 'over')
-		const over = await words()
-		// The same colour, give or take a step of rounding in a channel; plain words would be far
-		// off.
-		const apart = Math.max(...over.map((channel, i) => Math.abs(channel - atRest[i]!)))
-		expect(apart, `${over} under the pointer, ${atRest} at rest`).toBeLessThanOrEqual(1)
+		const over = await colours()
+		expect(apart(over.words, atRest.words), 'the words step').toBeGreaterThan(5)
+		expect(apart(over.words, over.plain), 'and stay amber').toBeGreaterThan(40)
+		// The same colour, give or take a step of rounding in a channel.
+		expect(apart(over.count, over.words), 'the count steps with them').toBeLessThanOrEqual(1)
 	})
