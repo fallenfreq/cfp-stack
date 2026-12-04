@@ -5,9 +5,8 @@ still true. The spec is `sf-system.md`; what was done, and why, is in the commit
 
 ## Current state (resume here)
 
-Next: contrast on white (`docs/plans/contrast-on-white.md`): every step is live (v2.126.0);
-one review of the whole, then the plan is deleted. Waiting: pasting warns of what
-the page can't keep ("Ideas").
+Next: the theme system's docs (`docs/plans/theme-system-docs.md`): a fresh review of the plan,
+then step 1, the move. Waiting: pasting warns of what the page can't keep ("Ideas").
 
 The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
 (owner, 2026-11-28): no code review yet; the owner may ask for one. Parked from them:
@@ -20,6 +19,8 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 - **The spec is too big to read** (`sf-system.md`, 1,730 lines; owner, 2026-11-23). Split it
   into an overview file and pages that go deeper, with edge cases and patterns as pages of their
   own. The doc citations `pnpm test` checks follow it.
+- **A review of the whole theme** when the theme editor is built (owner, 2026-12-04), in place
+  of one for contrast on white alone (v2.95.0 to v2.126.0, never reviewed as a whole).
 - **The validator and linter.** Its rules, and where each shows, are in `sf-system.md`,
   "Validator and linter"; new candidates go there. Left for later: the IDE linter, and a theme's
   check when it's saved, once there's a theme editor. The IDE linter's `valid-heading-class`
@@ -440,6 +441,11 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   which size or font is chosen, nor can a check ask for it by role.
 
 ## Ideas, not decided
+
+- **A theme says which root theme it's built on** (owner, 2026-12-04). A site can swap its root
+  theme, and a theme built on ours relies on its `--sfx-` parts, so on another root it breaks
+  quietly. Nothing records the pairing today (`isRoot` is only a flag). WordPress's child themes
+  name their parent (`Template:`), and the site refuses a child without it.
 
 - **Pressing clears the hover look** (owner, 2026-12-03). With a mouse, pressing would show the
   box as at rest, so a click shows as a change, and dark's red and blue pressed on a menu or modal
