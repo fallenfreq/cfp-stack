@@ -6,7 +6,8 @@
 
 		<div class="cp-row cp-families">
 			<button
-				class="cp-chip cp-chip-clear sf-swatch sf-size-2xs sf-on-hover"
+				class="cp-chip sf-swatch sf-size-2xs sf-on-hover"
+				:style="{ background: NO_COLOR_STRIPE }"
 				:title="noneLabel"
 				@mousedown.prevent
 				@click="$emit('remove')"
@@ -62,6 +63,11 @@ import {
 import { computed, ref, watch } from 'vue'
 
 const { families, alphaSteps, findShade } = useColorPalette()
+
+// Passed on the element, as the other swatches pass their colour, so a theme's background for a
+// swatch (under the pointer) can't replace it. Inside the edge, so it doesn't show through it.
+const NO_COLOR_STRIPE =
+	'linear-gradient(45deg, transparent 45%, rgb(var(--sf-danger_ink) / var(--sf-alpha-7)) 45%, rgb(var(--sf-danger_ink) / var(--sf-alpha-7)) 55%, transparent 55%) padding-box'
 
 const props = withDefaults(
 	defineProps<{
@@ -182,16 +188,6 @@ const commit = () => {
 		width: 22px;
 		height: 22px;
 		cursor: pointer;
-	}
-
-	.cp-chip-clear {
-		background-image: linear-gradient(
-			45deg,
-			transparent 45%,
-			rgb(var(--sf-danger_ink) / var(--sf-alpha-7)) 45%,
-			rgb(var(--sf-danger_ink) / var(--sf-alpha-7)) 55%,
-			transparent 55%
-		);
 	}
 
 	.cp-range {

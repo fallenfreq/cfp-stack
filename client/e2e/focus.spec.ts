@@ -17,6 +17,7 @@ test.beforeEach(async ({ page, themeClass }) => {
 			'<input id="start" class="sf sf-field" aria-label="Start">'
 			+ '<button id="picked" class="sf sf-swatch sf-size-2xs sf-on-selected" aria-label="Picked colour"></button>'
 			+ '<button id="plain" class="sf">Plain</button>'
+			+ '<button id="warned" class="sf sf-is-warning">Warned</button>'
 			+ '<input id="field" class="sf sf-field sf-on-focus sf-is-error" aria-label="With an error">'
 		document.body.append(row)
 	})
@@ -69,18 +70,22 @@ const focusShows = async (page: Page, browserName: string) => {
 	await page.locator('#start').focus()
 	expect(await focusLook(page, 'start')).toMatchObject({ noRing: true })
 
-	// Picked: the swatch's solid line where it was, the ring just outside it.
-	const restingOffset = (await focusLook(page, 'picked')).offset
+	// A picked swatch draws no line, so focus is the outline, in the text colour.
 	await tabTo(page, browserName, 'picked')
-	expect(await focusLook(page, 'picked')).toMatchObject({
-		ringOutside: true,
-		outline: 'solid',
-		offset: restingOffset,
-	})
+	expect(await focusLook(page, 'picked')).toMatchObject({ outlineInText: true })
 
 	// No line: the outline, in the text colour.
 	await tabTo(page, browserName, 'plain')
 	expect(await focusLook(page, 'plain')).toMatchObject({ outlineInText: true })
+
+	// A warning's dotted line where it was, the ring just outside it.
+	const restingOffset = (await focusLook(page, 'warned')).offset
+	await tabTo(page, browserName, 'warned')
+	expect(await focusLook(page, 'warned')).toMatchObject({
+		ringOutside: true,
+		outline: 'dotted',
+		offset: restingOffset,
+	})
 
 	// A field with an error: its dashed line, and no ring.
 	await tabTo(page, browserName, 'field')

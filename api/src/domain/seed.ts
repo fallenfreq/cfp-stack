@@ -1075,7 +1075,7 @@ const CURRENT_TINT_COLOR = 'rgb(var(--sfx-tint-color, var(--sf-primary)))'
 // Picked looks as being on does: a toggle that's on and a chosen option share one look, as in
 // Material, Fluent and Spectrum, and two looks that only just differed read as a mistake (owner,
 // 2026-11-29). The classes still say different things. A swatch, whose colour hides a tint,
-// keeps a line when picked.
+// shows a dot when picked (sf-swatch).
 const ON_STATES = ['sf-on-current', 'sf-on-selected'] as const
 const TINT_REST = 10
 /** Hover and press, each 10% more of the colour than the step before. */
@@ -2941,10 +2941,10 @@ const ROOT_RULES: RuleSpec[] = [
 		value: 'var(--sf-stroke-1) solid rgb(var(--sf-border_color) / var(--sf-alpha-2))',
 	},
 	{ classNames: ['sf-swatch'], cssProperty: 'border-radius', value: 'var(--sf-radius-1)' },
-	// Its line stands apart, so a lilac line round a lilac swatch still shows (Line parts).
+	// Its line and focus stand apart, so they don't meet its colour (Line parts).
 	{ classNames: ['sf-swatch'], cssProperty: '--sfx-line-gap', value: 'var(--sf-stroke-2)' },
 	// The gap is its own, so it keeps room for it, all round as it can't tell a row from a column:
-	// set the smallest spacing apart, a picked line stays off the next swatch. Only one that can be
+	// set the smallest spacing apart, a line or focus stays off the next swatch. Only one that can be
 	// pressed, so can be picked or tabbed to (a colour shown inside a button doesn't grow it).
 	{
 		classNames: ['sf-swatch'],
@@ -2953,23 +2953,54 @@ const ROOT_RULES: RuleSpec[] = [
 		value: 'var(--sf-stroke-2)',
 	},
 
-	// Swatch hover — the line keeps the swatch's own colour intact (bare sf-on-hover bg tint
-	// would be masked by the inline background-color anyway; the line gives real feedback).
-	// Faint: a hint, so it doesn't look picked.
+	// Tabbed to, the outline keeps the gap, so it doesn't touch the colour.
+	{
+		classNames: ['sf-swatch'],
+		pseudo: ':focus-visible',
+		cssProperty: 'outline-offset',
+		value: 'var(--sfx-line-gap)',
+	},
+
+	// Swatch hover — a line, as the swatch's own colour hides a tint. In the text colour, as a
+	// swatch's marks are, so it doesn't clash with the colours; faint, a hint, so it isn't read as
+	// picked or focus.
 	{
 		classNames: ['sf-swatch', 'sf-on-hover'],
-		cssProperty: '--sfx-line-alpha',
-		value: 'var(--sf-alpha-5)',
+		cssProperty: '--sfx-line-color',
+		value: 'var(--sf-fg_primary)',
 	},
+	{ classNames: ['sf-swatch', 'sf-on-hover'], cssProperty: '--sfx-line-alpha', value: '0.25' },
 	...drawsLine(['sf-swatch', 'sf-on-hover']),
-	// A picked swatch draws the line in full: its colour hides the tint picked otherwise shows.
-	...drawsLine(['sf-swatch', 'sf-on-selected']),
-	// A picked swatch keeps its full line under the pointer: clicking it again changes nothing.
+	// A picked swatch is a dot in the middle, not a line, so it still shows while tabbed to, the
+	// outline being focus's (as React Aria's and ServiceNow's swatch pickers). The surface colour
+	// edged in the text colour shows on any colour. The edge is a border, not a shadow: high
+	// contrast drops shadows. It keeps the swatch's own faint edge, not picked's brand edge.
+	{ classNames: ['sf-swatch', 'sf-on-selected'], cssProperty: 'position', value: 'relative' },
 	{
-		classNames: ['sf-swatch', 'sf-on-hover', 'sf-on-selected'],
-		cssProperty: '--sfx-line-alpha',
-		value: '1',
+		classNames: ['sf-swatch', 'sf-on-selected'],
+		cssProperty: 'border-color',
+		value: 'rgb(var(--sf-border_color) / var(--sf-alpha-2))',
 	},
+	...(
+		[
+			['content', '""'],
+			['position', 'absolute'],
+			['inset', '0'],
+			['margin', 'auto'],
+			['inline-size', '11px'],
+			['block-size', '11px'],
+			['border-radius', '50%'],
+			['background', 'rgb(var(--sfx-surface-color, var(--sf-surface_page)))'],
+			['border', '1.5px solid rgb(var(--sf-fg_primary))'],
+		] as const
+	).map(
+		([cssProperty, value]): RuleSpec => ({
+			classNames: ['sf-swatch', 'sf-on-selected'],
+			pseudo: '::after',
+			cssProperty,
+			value,
+		}),
+	),
 
 	// ─── sf-avatar ────────────────────────────────────────────────────────────
 	// User / entity identity indicator. Solid-fill compact element for initials,

@@ -110,23 +110,24 @@ content outweighs the nomenclature purity.
 CSS cascade layers fix the override order regardless of source order:
 
 ```css
-@layer reset, ui, sf-element, sf-bundle, sf-variant, sf-context, sf-semantic, sf-utility, sf-state, sl-layout;
+@layer reset, ui, sf-element, sf-bundle, sf-variant, sf-context, sf-semantic, sf-utility, sf-state, sl-layout, high-contrast;
 ```
 
 Layers are declared lowest to highest priority; inline styles override all of them.
 
-| Layer         | Holds                                                                                        |
-| ------------- | -------------------------------------------------------------------------------------------- |
-| `reset`       | Fixed starting point: browser differences evened out, element defaults cleared — lowest      |
-| `ui`          | Component `<style>` blocks — below every system class                                        |
-| `sf-element`  | Bare element rules (`code.sf`, `table.sf`) and element markers (`sf-chip`)                   |
-| `sf-bundle`   | Multi-property bundles (depth, heading, loudness, size, boundary, divide, etc.)              |
-| `sf-variant`  | `sf-variant-*` — override selected bundle properties to express intent                       |
-| `sf-context`  | `sf-is-*` — JS-detected or author-declared runtime conditions (overflow, sticky, edge, etc.) |
-| `sf-semantic` | Single-property semantic token bindings, auto-derived from tokens (e.g. `sf-fg_primary`)     |
-| `sf-utility`  | Single-property bindings to a scale step (e.g. `sf-text-xl`), plus editor palette pairings   |
-| `sf-state`    | `sf-on-*` — interaction modifiers (highest so hover/focus win over utilities)                |
-| `sl-layout`   | `sl-*` — layout behaviour (declared last, so it wins where it sets a property)               |
+| Layer           | Holds                                                                                        |
+| --------------- | -------------------------------------------------------------------------------------------- |
+| `reset`         | Fixed starting point: browser differences evened out, element defaults cleared — lowest      |
+| `ui`            | Component `<style>` blocks — below every system class                                        |
+| `sf-element`    | Bare element rules (`code.sf`, `table.sf`) and element markers (`sf-chip`)                   |
+| `sf-bundle`     | Multi-property bundles (depth, heading, loudness, size, boundary, divide, etc.)              |
+| `sf-variant`    | `sf-variant-*` — override selected bundle properties to express intent                       |
+| `sf-context`    | `sf-is-*` — JS-detected or author-declared runtime conditions (overflow, sticky, edge, etc.) |
+| `sf-semantic`   | Single-property semantic token bindings, auto-derived from tokens (e.g. `sf-fg_primary`)     |
+| `sf-utility`    | Single-property bindings to a scale step (e.g. `sf-text-xl`), plus editor palette pairings   |
+| `sf-state`      | `sf-on-*` — interaction modifiers (highest so hover/focus win over utilities)                |
+| `sl-layout`     | `sl-*` — layout behaviour (above the theme's layers, so it wins where it sets a property)    |
+| `high-contrast` | The app's fixed rules for high contrast, for every theme (High contrast) — highest           |
 
 Bundles are the authoring baseline. Single-property classes (semantic, utility) are
 per-property overrides — they outrank variant because explicit property intent beats
@@ -298,10 +299,10 @@ with one part of it, so no combination hides another (owner, 2026-11-21):
 Each class passes its part (`--sfx-line-color`, `--sfx-line-style`, `--sfx-line-width`,
 `--sfx-line-alpha`, `--sfx-line-gap`), and each class that means something about the line also
 draws it, from all the parts there, with the defaults above (a colour swatch draws it faint while
-hovered, a hint, and full when it's the picked one, as its colour hides picked's tint). Every one draws the same line, so it
+hovered, a hint). Every one draws the same line, so it
 doesn't matter which rule wins, and no other combination needs its own rule. A swatch that can be
 pressed keeps a margin as wide as its gap, all round, so set the smallest spacing apart its
-picked line and focus ring stay off the next one; a colour shown inside a button has none, so it
+line and focus stay off the next one; a colour shown inside a button has none, so it
 doesn't grow the button (owner, 2026-11-25). The dashes repeat the colour on purpose, so a warning doesn't
 rest on colour alone.
 
@@ -338,8 +339,8 @@ the context layer, so a higher-ranked shadow there (an `sf-shadow-*` utility, `s
 compounds) shows instead of the ring. A dropdown is no different: with focus alone it shows the
 outline, with an error the dashed line and the ring outside it. A field typed into shows its
 cursor instead (below). In
-forced colours (Windows high contrast) shadows aren't drawn, so focus on an element with a line
-doesn't show (it used to show as the line stepping out); open in the to-do.
+forced colours (Windows high contrast) the ring isn't drawn, but the line is, in the person's
+highlight colour while focused; on and picked draw their own (High contrast).
 
 The ring's strength is a part, `--sfx-ring-alpha` (full when unset), which both rings read: the
 element default outline and the shadow past a line. A look that shows focus another way sets it to
@@ -399,7 +400,7 @@ A theme changes a fill by setting its part, never `background`:
   parts (`--sfx-tint-color`, `--sfx-ink-color`), the brand's when there are none. A box with a
   fill keeps its fill's edge too, and shows it's on by a glow round it in its colour's ink, drawn
   by its `::before`, which takes the ink part from the box. Picked (`sf-on-selected`) looks the
-  same; a swatch draws the line instead (Line parts).
+  same; a swatch, whose colour hides a tint, shows it its own way.
 
 ### Text parts
 
@@ -1151,6 +1152,34 @@ element can be both.
 	}
 }
 ```
+
+### High contrast
+
+In high contrast (Windows' forced colours) the browser swaps every colour for the person's own
+and keeps only lines and words: fills, tints and shadows go. The colours are the person's, so a
+theme has nothing to say there: the app adds fixed rules for every theme, in the last layer
+(`high-contrast`, `api/src/domain/css/highContrast.ts`), off what the classes mean:
+
+- `sf-on-current` and `sf-on-selected` take the person's selection colours, as their own lists
+  and tabs show them: the fill in `Highlight`, and all the browser would draw in the text colour
+  (words, icons, edges, lines), inside too, in `HighlightText`. Shadows, tints and the glow go; the
+  edge goes clear, so the fill reaches it. The browser leaves them alone
+  (`forced-color-adjust: none`), as it would draw a plate in the background colour behind the
+  words, hiding them on the fill, so these rules do its job instead. Focus is the outline in the
+  text colour, outside the fill; with a line (`sf-is-error`, `sf-is-warning`, `sf-on-targeted`),
+  which lies on the fill, it's a ring outside the line.
+- `sf-thumb` is drawn in the text colour (`CanvasText`). On, it sits on the selection fill, so it
+  takes the selection colours the other way round, its icon in `Highlight`: a switch on and off
+  differ, and its icon shows.
+- `sf-swatch` keeps its colour, as it is the content. Its edge and focus outline take the text
+  colour; focus keeps the swatch's gap and no ring, and the pointer's line is let go. What a
+  theme draws on a swatch (`::before`, `::after`, its children) takes the person's colours, so a
+  mark meant to show there is drawn with a border or outline, not a shadow.
+
+Elsewhere keyboard focus needs no rule: outlines are kept, and Chrome draws a focused element's
+outline in the person's highlight colour, so one whose outline is a line still shows focus. The
+rest is let go there, as on most sites: hover, pressing, dragging, tints, the glow, cards' and
+modals' edges, `sf-on-ancestor`.
 
 ---
 

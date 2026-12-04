@@ -15,6 +15,7 @@ import { type CollapseThreshold, listCollapseThresholds } from './collapseThresh
 import { blockSpacing } from './css/blockSpacing.js'
 import { SF_ELEMENT_DEFAULTS } from './css/elementDefaults.js'
 import { EMBEDS } from './css/embeds.js'
+import { HIGH_CONTRAST } from './css/highContrast.js'
 import { NODE_VIEWS } from './css/nodeViews.js'
 import { RESET } from './css/reset.js'
 import { BLEEDS_FROM_DOCUMENT, SL_COMBINED } from './css/slCombined.js'
@@ -90,6 +91,7 @@ export async function emitStylesheet(db: Db): Promise<string> {
 		blockSpacing(bands),
 		EMBEDS,
 		emitEditorLayer(buckets),
+		HIGH_CONTRAST,
 	]
 	return sections.filter((s) => s.length > 0).join('\n')
 }
@@ -153,7 +155,7 @@ export async function themeSignature(db: Db): Promise<string> {
 // ─── Header ─────────────────────────────────────────────────────────────
 
 const HEADER = `/* Generated from D1 — runtime-emitted, do not cache stale. */
-@layer reset, ui, sf-element, sf-bundle, sf-variant, sf-context, sf-semantic, sf-utility, sf-state, sl-layout;`
+@layer reset, ui, sf-element, sf-bundle, sf-variant, sf-context, sf-semantic, sf-utility, sf-state, sl-layout, high-contrast;`
 
 // ─── Tokens ─────────────────────────────────────────────────────────────
 

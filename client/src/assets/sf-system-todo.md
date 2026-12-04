@@ -5,8 +5,9 @@ still true. The spec is `sf-system.md`; what was done, and why, is in the commit
 
 ## Current state (resume here)
 
-Next: contrast on white's last item, the forced-colours focus gap
-(`docs/plans/contrast-on-white.md`); then one review of the whole. Waiting: pasting warns of what
+Next: contrast on white's last item, "High contrast and swatches"
+(`docs/plans/contrast-on-white.md`): built (v2.126.0) and reviewed, its findings taken; the
+owner's go-ahead; then one review of the whole. Waiting: pasting warns of what
 the page can't keep ("Ideas").
 
 The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
@@ -357,8 +358,11 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
       passes its words, quiet and hover their strength; picked and current read the words, one
       rule each; hovered colours keep their colour, a step towards the text colour (v2.125.0);
       being on keeps a fill.
-    - **Open:** in forced colours (Windows high contrast) a focused element with a line shows no
-      focus: the ring is a shadow, which isn't drawn there.
+    - **Swatches don't tell a screen reader which is picked** (no `aria-pressed`,
+      `ColorPicker.vue`; seen 2026-12-03).
+    - **The switch looks rough in high contrast when off:** Chrome puts a plate behind its icons,
+      so the knob reads as a ring round a square (on, the app's rules draw it, plateless). See how other design systems' switches look there
+      (owner, 2026-12-03).
     - **Left for later:** pink mode isn't redone.
 
 - **`sf-on-*` state rules.** Every state has its bare rule; `sf-on-hover` has no border channel

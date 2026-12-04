@@ -297,3 +297,22 @@ test('a size picked across words in different fonts keeps each its font', async 
 	await expect(spans.nth(0)).toHaveAttribute('class', 'sf-font-1 sf-text-2xl sf-leading-snug')
 	await expect(spans.nth(2)).toHaveAttribute('class', 'sf-font-2 sf-text-2xl sf-leading-snug')
 })
+
+// "No colour" passes its stripe as the other swatches pass their colour, so a theme's look under
+// the pointer can't paint over it; it's drawn inside the swatch's edge, not under it.
+test('"No colour" keeps its stripe under the pointer, inside its edge', async ({ page }) => {
+	await setPage(page, '<p id="words">Some words</p>')
+	await selectWords(page, 'words', 'words')
+	await openColor(page)
+	const none = panel(page).getByRole('button', { name: 'No colour', exact: true })
+	const stripe = () =>
+		none.evaluate((el) => {
+			const own = getComputedStyle(el)
+			return { image: own.backgroundImage, clip: own.backgroundClip }
+		})
+	const resting = await stripe()
+	expect(resting.image).toContain('linear-gradient')
+	expect(resting.clip).toBe('padding-box')
+	await none.hover()
+	expect(await stripe()).toEqual(resting)
+})

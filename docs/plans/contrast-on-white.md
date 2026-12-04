@@ -151,7 +151,7 @@ Checks:
   brand link and the words on a loud brand and a loud amber button.
 - `warnings.spec.ts` compares the line with the inks.
 
-## Text parts (this step)
+## Text parts
 
 Agreed with the owner on 2026-11-25 from a side-by-side built from the served stylesheet
 (https://claude.ai/artifact/9y1RH89nQECdaAPSm2BS1X; owner: "looks good"). Names approved.
@@ -249,6 +249,146 @@ never `color`, as with fills); "Line parts" (picked's words: the element's own, 
 "Quiet is a shade…" (quiet passes its strength, hover full strength); "Fill and ink" (quiet brand
 words). `seed.ts` comments that go untrue. The to-do's "Open" entry loses text parts and gains the
 hover tint limit.
+
+## High contrast and swatches (this step)
+
+Agreed with the owner on 2026-12-03 from a sheet of every state the app shows, drawn normally and
+in high contrast (https://claude.ai/artifact/CtvctSY8KbgyUxQ4xYcKj4), a live trial on
+localhost:5174, and a page of every element that can carry a line in every line
+(`/trial/lines`; worktree `~/cfp-stack-hc-trial`, its rules in `client/src/trial/hc-trial.css`;
+removed when this step is built). High contrast is Windows' forced colours: the browser swaps
+every colour for the person's own, drops fills, tints and shadows, and keeps lines and words.
+
+### What an author sees
+
+| Where                                                           | Today                                 | After                                                                         |
+| --------------------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------- |
+| A picked swatch                                                 | the brand line round it               | a dot: surface colour, edged in the text colour; the swatch's own edge        |
+| A swatch under the pointer                                      | the brand line at 50%                 | the text colour at 25%                                                        |
+| A swatch tabbed to                                              | the outline touching its colour       | the outline 2px off its colour                                                |
+| A swatch tabbed to and under the pointer                        | the brand line at 50%, the ring       | the text colour at 25%, the ring                                              |
+| A picked swatch, tabbed to                                      | brand line, the ring outside          | the dot and the outline                                                       |
+| "No colour" under the pointer                                   | plain grey, its red stripe gone       | its stripe, with the pointer's line                                           |
+| "No colour"'s stripe                                            | shows through its edge at two corners | inside its edge                                                               |
+| High contrast: on and picked (menu rows, chips, links, toggles) | look as at rest                       | filled with the person's selection colour, all inside in its words' colour    |
+| High contrast: the switch                                       | no knob: on and off look the same     | the knob drawn (`CanvasText`; on, `HighlightText` with its icon `Highlight`)  |
+| High contrast: swatches                                         | empty                                 | keep their colour; lines and the dot in the person's colours; no pointer line |
+
+Unchanged: focus everywhere but on a swatch, and on or picked in high contrast (the outline; on something with a line, the ring just
+outside it), the error, warning and targeted lines, the glow, tints and card shadows. In high
+contrast these stay lost, as agreed: the pointer, pressing, dragging, the glow, tints, cards' and
+modals' edges, the parent of the page you're on.
+
+Why (owner, 2026-12-03):
+
+- Focus stays as today. An element has one outline: a line takes it, so focus on something with
+  a line is a ring drawn as a shadow just outside it. High contrast drops the shadow, but Chrome
+  paints a focused element's outline in the person's highlight colour, so a tabbed-to error keeps
+  its dashes in that colour and focus still shows (measured with Playwright in forced colours,
+  buttons, links, dropdowns and fields; Edge is the same engine, Firefox not checked). Focus
+  taking the line's place was tried: it lost the line on fields typed into and on contained
+  fields, and on a button, link or dropdown with a line; everything that works today must keep
+  working.
+- A picked swatch keeps showing while tabbed to, as in React Aria's and ServiceNow's swatch
+  pickers. The dot and its edge use the text colour, so they don't clash with the colours (the
+  owner chose the dot over a grey line, a ring inside and a tick). With no line, a picked swatch
+  leaves the outline to focus.
+- High contrast keeps focus, on and picked, and colour that is the content, as Fluent, Material
+  UI and Firefox do (`Highlight` / `SelectedItem` for selected); everything else is an accepted
+  loss there, as on most sites.
+- On and picked in high contrast (owner, 2026-12-04, after the review): the browser is told to
+  leave them alone (`forced-color-adjust: none`), as it would draw a plate in the background
+  colour behind the words, hiding them on the fill. Then it draws nothing for them, so the rules
+  do its job with the selection colours: the fill `Highlight`, and all it would draw in the text
+  colour (words, icons, edges, lines), inside too, `HighlightText`; shadows and the glow go. That
+  is the standard way (MDN; Microsoft's FAST components). Setting only the element's own colours
+  lost the switch's icon and kept a theme's colours inside; leaving the words to the browser put
+  them on its plate, and an edge alone (no fill) was too close to the text colour in the light
+  palette. Focus is the outline in `CanvasText`, outside the fill; with a line, which lies on the
+  fill, a ring outside the line, as the line's own ring is a shadow in the theme's colours.
+- The high-contrast rules are fixed CSS the app adds for every theme, as the `sl-` layout CSS is:
+  there the colours are the person's, so a theme has nothing of its own to say, and the rules
+  hang off what the classes mean (`sf-on-current`, `sf-on-selected`, `sf-thumb`, `sf-swatch`).
+
+### Which rules change
+
+In `seed.ts`:
+
+| Rule                      | Today                                           | After                                                                                           |
+| ------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Swatch × hover            | line at 50%, brand                              | line in the text colour (`--sfx-line-color`) at 25%                                             |
+| Swatch × picked           | draws the full line                             | no line; `::after` dot (11px, surface colour, a 1.5px text-colour border), `position: relative` |
+| Swatch × hover × picked   | line at full strength                           | the pointer's 25% line, with the dot                                                            |
+| Swatch × picked: edge     | picked's brand edge (the `sf-on-selected` rule) | the swatch's own faint edge                                                                     |
+| Swatch × `:focus-visible` | the page-wide outline, no gap                   | the outline keeps the swatch's gap (`--sfx-line-gap`)                                           |
+
+The gap is the swatch's, so it belongs on the swatch: today a swatch only gets it under the
+pointer or picked, where `drawsLine` draws, and picked no longer draws a line (the review,
+2026-12-03). Under the pointer the hover compound is more specific, so a swatch tabbed to and
+under the pointer keeps today's line and ring.
+
+In `ColorPicker.vue`, the "no colour" swatch passes its stripe on the element, as the colour
+swatches pass their colour and the toolbar's colour button already passes it
+(`ToolbarColorControl.vue`), painted inside its edge (`padding-box`). Today the stripe is in the
+picker's own styles, and the theme's pointer rule replaces the whole background, so under the
+pointer the stripe goes and the swatch turns grey (live too; found by the owner in the trial).
+
+New fixed CSS (`api/src/domain/css/`, added in `generateCss.ts` after the theme's layers, so it
+wins), all inside `@media (forced-colors: active)`:
+
+- `sf-on-current`, `sf-on-selected` (not `sf-thumb`, `sf-swatch`): `forced-color-adjust: none`,
+  `Highlight` behind, `HighlightText` words, a clear edge, the outline `CanvasText`, no shadows.
+  Inside them (children and `::before`, `::after`): words inherit, no background, edges, lines
+  and underlines in the words' colour, no shadows. With `sf-is-error`, `sf-is-warning` or
+  `sf-on-targeted`, the line `HighlightText`, and focus a `CanvasText` ring past it (a shadow,
+  with a `Canvas` gap).
+- `sf-thumb`: `CanvasText`; `sf-thumb sf-on-current`: `HighlightText`, its icon `Highlight`.
+- `sf-swatch`: `forced-color-adjust: none`, its edge `CanvasText`; focus the outline in
+  `CanvasText` with its gap, no ring, under the pointer too; under the pointer and not tabbed
+  to, no line. What's drawn on a swatch
+  (`::before`, `::after`, its children) is `forced-color-adjust: auto`: the colour is the
+  content, its marks take the person's colours. So the rules never name a theme's mark: the root
+  theme's dot comes out `Canvas` edged `CanvasText` by itself, which is why its edge is a border,
+  not a shadow (high contrast drops shadows). Tested with Playwright in both palettes, on lilac,
+  white and near-black swatches (the review, 2026-12-03).
+
+Its layer, file and constant names go to the owner first (new vocabulary).
+
+The trial's `Highlight` fill read as 80% strength: that is Playwright's and Chrome's emulated
+highlight colour itself (`rgba(0, 230, 255, 0.8)`), not our rules.
+
+**Parked** (to-do): the swatches don't tell a screen reader which one is picked (no
+`aria-pressed`).
+
+### Building it
+
+Build, `pnpm typecheck --all`, `pnpm test`, `pnpm test:ui`, seed version 2.126.0 and
+`pnpm seed:local`, a look in Chrome with forced colours emulated (DevTools, Rendering) and
+without, light and dark, one review, the owner's go-ahead, commit. Remove the trial worktree.
+
+Checks. High contrast in Playwright: set `forcedColors` on the context, never a full-page capture
+(it drops forced colours), wait for the fades; WebKit likely can't emulate it, so confirm and, if
+so, run those cases in Chrome only.
+
+- Shared (`client/e2e/`, a new spec for high contrast; run under the root and the test theme, as
+  the fixed rules and the picker's stripe are every theme's): in high contrast a picked chip, a
+  current menu row and the page you're on differ from rest, their words drawn; inside on and
+  picked, nothing but the selection colours (a count, an icon, an error's line); a picked chip,
+  with and without an error, tabbed to differs from at rest; the switch's knob shows off, and on
+  with its icon; a
+  swatch shows its colour, and under the pointer no line; a tabbed-to button with a warning
+  differs from one at rest (guards today's look). In normal colours "no colour" keeps its stripe
+  under the pointer, and none of it on its edge.
+- Root theme (`client/e2e/root-theme/`, its own look): the dot on the lightest and darkest
+  swatches, light and dark, has one of its two parts at 3:1 against the swatch's colour (the
+  review's finding 6: a picked swatch's faint edge has nothing to measure); a picked swatch tabbed
+  to shows the dot and the outline; a swatch tabbed to with the pointer away has its outline 2px
+  off its colour (`state-line.spec.ts`); a field with an error keeps its line while typed into
+  (guards today's look).
+
+The spec: "Line parts" (a swatch's lines in the text colour, picked as the dot), a high-contrast
+section with the reasons above. `seed.ts` comments that go untrue. The to-do's "Open" entry
+closes.
 
 ## Later, one at a time
 
@@ -355,4 +495,55 @@ words on a hover tint (v2.125.0).
   accepted, dark's red and blue pressed on a menu or modal (4.07, 3.82:1). Words now fade with
   their background (0.5s, the app's).
 
-Next: the forced-colours focus gap.
+- 2026-12-03 (owner, from the sheet and the trial): the focus gap was one case of a bigger loss:
+  high contrast keeps only lines and words, so on, picked, the switch and swatches vanished too.
+  Agreed: focus always the outline, the swatch's dot, and fixed high-contrast rules ("High
+  contrast and focus", above). Not yet reviewed.
+
+- 2026-12-03: "High contrast and focus" reviewed (one agent), 6 findings. Taken: a swatch's focus
+  keeps its gap (finding 1). Finding 2 (fields lose their line while typed into) led to a page of
+  every element in every line, which showed focus taking the line's place loses lines that work
+  today; the owner kept today's focus, so the step is the swatches and the high-contrast rules
+  ("High contrast and swatches"), and findings 2 and 3 fall away. Found by the owner in the trial:
+  "no colour" loses its stripe under the pointer, and its stripe shows through its edge.
+  Finding 4 (the switch's icon hidden in high contrast) declined: captured in both palettes, on
+  and off, the icon shows, as Chrome puts a plate behind text there; the switch's rough look in
+  high contrast is parked in the to-do (owner). Finding 5 taken: the fixed rules no longer
+  name the root theme's dot; a swatch's marks take the person's colours. Finding 6 taken: the
+  dot is measured against the swatch's colour. Checks split: the fixed rules' and the picker's
+  in the shared checks, the root theme's look in `root-theme/` (owner).
+
+- 2026-12-04: "High contrast and swatches" built (v2.126.0); names approved (the `high-contrast`
+  layer, `css/highContrast.ts`, `HIGH_CONTRAST`, `e2e/high-contrast.spec.ts`). The layer is in
+  `main.css`'s order too. The "no colour" check went in `colors.spec.ts` with the picker's
+  others. WebKit emulates high contrast, so every case runs in both browsers. `focus.spec.ts`'s
+  ring-outside-a-line case moved from the picked swatch (no line now) to a button with a warning.
+  Checked: typecheck, `pnpm test`; the new checks fail on v2.125.0's stylesheet (live) and the old
+  picker, but those that guard today's look (a warned button tabbed to, a field with an error
+  typed into, a swatch's line and ring off the next). The local dev server's API had stopped
+  rebuilding since 2026-12-02 (a second `pnpm dev` emptied its `.wrangler/tmp` and failed on the
+  port); restarted at the owner's word.
+- 2026-12-04, the look (Playwright captures in Chrome, normal and high contrast, light and dark;
+  Claude in Chrome can't turn on high contrast): high contrast hid the words of everything on or
+  picked (the page you're on, chips, menu rows): Chrome draws a plate in the background colour
+  behind words, and HighlightText on it vanished. The first check read the colours set, not what
+  was drawn, so it passed. Fixed: on and picked are left as set there (`forced-color-adjust:
+none`, as Fluent and Material UI do), with their edge in Highlight, the outline in CanvasText
+  and no ring; their glow is forced, so not drawn. The check now counts the letters' edges in a
+  capture: 4 before (the plate's) in Chrome, it passes now; WebKit draws no plate. The switch, on,
+  loses its plates too, and with them its icon (found by the review, below). Swatches as agreed.
+- 2026-12-04, review (one agent): 5 findings, all from on and picked being left alone with only
+  their own colours set. 1: the switch's icon, on, gone (knob and icon both `HighlightText`);
+  confirmed in captures, every page's bar. 2: on or picked with a line showed no focus, its line
+  `CanvasText` on the fill; confirmed, none in the app. 3: a theme's colours inside kept (a count
+  in lilac with white words); confirmed, none in the app. 4: the switch's check read the colours
+  set; it passed on finding 1. 5: the spec, comments and plan untrue about focus and the switch.
+  A faint sun on the track was the capture's: colours still fading. Taken, the owner choosing
+  the standard way over leaving the words to the browser: the rules do all the browser would,
+  with the selection colours (Which rules change, Why). Checks: inside on and picked, only the
+  selection colours; the knob's middle captured, off and on with its icon; a picked chip with and
+  without an error tabbed to; finishing fades repeats until none are left (a finished colour
+  starts its children's). They fail on the stylesheet before (the icon, the count, focus) in
+  Chrome and WebKit, and the plate check still on the one before the plate's fix; all pass now.
+
+Next: the owner's go-ahead, commit; remove the trial worktree.

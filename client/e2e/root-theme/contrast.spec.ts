@@ -453,3 +453,78 @@ for (const mode of MODES)
 		// The same colour, give or take a step of rounding in a channel.
 		expect(apart(over.count, over.words), 'the count steps with them').toBeLessThanOrEqual(1)
 	})
+
+// A picked swatch's dot shows on any colour the tools offer: one of its two parts, the surface
+// inside or the text colour round it, reaches 3:1 against the swatch (WCAG 1.4.11). Every colour
+// the theme has, in light and dark.
+for (const mode of MODES)
+	test(`a picked swatch's dot can be seen on every colour, ${mode.name}`, async ({ page }) => {
+		await steadyRequests(page)
+		await page.goto('/')
+		await page.evaluate(
+			(dark) => document.documentElement.classList.toggle('theme-dark', dark),
+			mode.dark,
+		)
+		await settle(page)
+		const measured = await page.evaluate(() => {
+			const ctx = document
+				.createElement('canvas')
+				.getContext('2d', { willReadFrequently: true })!
+			const pixel = (color: string) => {
+				ctx.clearRect(0, 0, 1, 1)
+				ctx.fillStyle = color
+				ctx.fillRect(0, 0, 1, 1)
+				return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)]
+			}
+			const luminance = (rgb: number[]) => {
+				const [r, g, b] = rgb.map((v) => {
+					const c = v / 255
+					return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+				})
+				return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+			}
+			const ratio = (a: number[], b: number[]) => {
+				const [lo, hi] = [luminance(a), luminance(b)].sort((x, y) => x - y)
+				return (hi! + 0.05) / (lo! + 0.05)
+			}
+			// The theme's colours: its tokens that hold one (three numbers), as now resolved.
+			const root = getComputedStyle(document.documentElement)
+			const names = new Set<string>()
+			// The theme's own stylesheet; another site's (the fonts) can't be read.
+			const sheet = [...document.styleSheets].find((s) =>
+				s.href?.includes('/styles/sf-system'),
+			)!
+			for (const rule of sheet.cssRules)
+				if (rule instanceof CSSStyleRule && rule.selectorText === ':root')
+					for (const name of rule.style) if (name.startsWith('--sf-')) names.add(name)
+			const colours = [...names].filter((name) =>
+				/^\d+ \d+ \d+$/.test(root.getPropertyValue(name).trim()),
+			)
+
+			const host = document.createElement('div')
+			host.className = 'sf-depth-0'
+			host.innerHTML =
+				'<button class="sf-swatch sf-on-selected" style="width: 24px; height: 24px"></button>'
+			document.body.append(host)
+			const swatch = host.firstElementChild as HTMLElement
+			return colours.map((name) => {
+				swatch.style.background = `rgb(var(${name}))`
+				const dot = getComputedStyle(swatch, '::after')
+				const under = pixel(getComputedStyle(swatch).backgroundColor)
+				return {
+					name,
+					// No dot drawn: nothing to see.
+					best:
+						dot.content === 'none'
+							? 0
+							: Math.max(
+									ratio(pixel(dot.backgroundColor), under),
+									ratio(pixel(dot.borderTopColor), under),
+								),
+				}
+			})
+		})
+		expect(measured.length).toBeGreaterThan(10)
+		for (const { name, best } of measured)
+			expect.soft(best, `on ${name}: ${best.toFixed(2)}:1`).toBeGreaterThanOrEqual(3)
+	})

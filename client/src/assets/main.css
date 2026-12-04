@@ -3,7 +3,7 @@
    declaration becomes a no-op for layers it tries to put earlier.
    `reset` (served with the theme, api/src/domain/css/reset.ts) is lowest, so
    everything the theme and components set wins over it. */
-@layer reset, ui, sf-element, sf-bundle, sf-variant, sf-context, sf-semantic, sf-utility, sf-state, sl-layout;
+@layer reset, ui, sf-element, sf-bundle, sf-variant, sf-context, sf-semantic, sf-utility, sf-state, sl-layout, high-contrast;
 
 @import './base.css';
 @import './material-symbols.css';
