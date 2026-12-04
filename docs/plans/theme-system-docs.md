@@ -14,7 +14,7 @@ is.
 | One 2,063-line file in `client/src/assets/`               | `docs/theme-system/`: an overview and a page per topic                       |
 | The spec beside the root theme's looks and `--sfx-` parts | The spec's pages; the root theme's in `docs/theme-system/root-theme/`        |
 | The editor's top bar and tools inside the spec            | `docs/editor`, one page with the app's other docs                            |
-| Lists of classes written out by hand, again               | Tables made from the class list the database is seeded from (step 2)         |
+| Lists of classes written out by hand, again               | Lists made from the class data (step 2)                                      |
 | Nothing says whom a section is for, bar a few             | Each page says whom it's for; a part for one role leads with the role's name |
 | Nothing keeps it so                                       | Checks, a rule Claude reads, a Claude hook; types on the meanings (step 2)   |
 
@@ -175,20 +175,71 @@ repo holds them:
   Claude hook, as the commit hook type-checks): the drift happened while writing.
   `docs/README.md`, "Decisions", says so.
 
+## Step 2a: the class lists from data
+
+Each class's meaning was written twice, in `seed.ts`'s `VOCABULARY` and by hand in 15 lists on
+the pages, and the two differed for every class; 15 classes were on no list, and nothing checked
+either. Now the meaning is written once, as data, and the lists are made from it. Step 2 goes in
+three parts, one at a time: classes (here), tokens (2b), validator rules (2c).
+
+### What a meaning says
+
+Agreed with the owner on 2026-12-04. Neither copy was the source: each meaning was judged against
+the system and rewritten where both were wrong (`sf-scrim` "darkens and blurs" in both). The 121
+agreed meanings are in `class-meanings.md`, beside this plan.
+
+- **Intent, never a look**, by `vocabulary.md`'s test: "If understanding the class requires
+  knowing what the theme looks like or what the content is, it does not belong." Not how the CSS
+  does it either ("flex", "line-height:1").
+- **Each kind answers one question.** Bundle: which step on its scale. Variant: which role.
+  Context: the element's situation. State: how a person can use it, or is using it. Element
+  marker: what kind of thing HTML lacks, and only what sets it apart from the classes near it.
+  Layout: the arrangement, which no theme changes.
+- **One sentence, then examples**, which may follow it, never stand in for it.
+- **How to wear a class is a rule, not its meaning**: with which classes, on which element, who
+  sets it, the variables that adjust it (`--sl-cols`). It goes in the page's text under the list,
+  where the page doesn't already say it.
+- A look taken out of a meaning is the root theme's, which its rules draw (`seed.ts`'s comments,
+  `docs/theme-system/root-theme/parts.md`); none goes onto a spec page.
+
+### What changes
+
+| File                                      | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shared/vocabulary.ts` (new)              | The class list, moved from `seed.ts`: it's the spec's, whichever root theme, and the database calls it global and the maintainers'. Each entry: name, kind, `description` (the meaning, required by its type), `examples` (optional), `pseudo`, `cascadeOrder`. `CLASS_KINDS` moves with it (`as const`) and `ClassKind` is made from it, not typed again; `api/src/domain/types.ts` re-exports both. Comments keep only what's true now and on no page                                                                                                                                                                                                                                                                   |
+| `shared/package.json`, `shared/README.md` | Exports `./vocabulary`; the README's file list names it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `package.json`, `README.md`               | The `docs:lists` script; the commands table names it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `docs/README.md`, "Where things go"       | A row: a class's meaning is written in `shared/vocabulary.ts`, and the pages' class lists are made from it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `api/src/domain/seed.ts`                  | Reads the list from `shared`; no meaning goes into the database                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `api/src/schemas/theme.ts`, a migration   | `class_vocabulary.description` goes: nothing reads it, and a copy would go stale. A reader to come (a theme editor) reads `shared/vocabulary.ts`. `addVocabularyEntry` and `listVocabulary` (`classRules.ts`) lose it. With the `migrate` skill; the migration must be a plain `DROP COLUMN`, not a rebuild, as the class junction points at the table (`docs/database.md`, "Migrations")                                                                                                                                                                                                                                                                                                                                 |
+| `scripts/docLists.mjs` (new)              | `pnpm docs:lists` writes every list from the data. A list sits between `<!-- begin class list: <names> -->` and `<!-- end class list -->`, as `eslint-doc-generator` marks its rules list; the names say which classes and in what order. It's a `text` block as today: names in a column, each meaning wrapped at 100 characters under its own column. A blank line sits between each marker and the block, as prettier (run on commit and in CI) puts one there                                                                                                                                                                                                                                                         |
+| `test/themeDocs.mjs` (`checkPage`)        | A page's lists are checked with its other checks, so `pnpm test` and the Claude hook both catch a stale list or a name not in the data (naming `pnpm docs:lists`). The data is read from the page's own checkout, so an edit in a worktree is checked against its own data                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `test/docLists.test.mjs` (new)            | The one check across pages: each class is in exactly one list                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| The pages                                 | The 15 lists become generated. The 15 missing classes join a list on the page that explains them: `sf` and `sf-avatar` (`element-markers.md`), `sl-bleed` and `sl-inset-line` (`side-margins.md`), `sl-over` (`placing-over.md`), `sl-row` (`layout.md`, "Rows that share columns"), the shapes and fits (`layout.md`, a new list under "A picture's space before it loads"), `sl-squeeze` (`scroll-areas.md`); `collapse.md`'s two-column block becomes one class a line. Rules taken out of meanings go under their list. "Nine structural patterns" loses its count. `classes.md`'s "A block set to `sf-loudness-1` carries maximum visual weight" becomes `sf-loudness-3`, attention not weight, to match its meaning |
+| `classes.md`, Variants                    | "Variants are not about visual weight — that is loudness's job." becomes: "A variant names a role, not an amount of attention. Its look may add some emphasis of its own (a role shown in colour can read louder than plain text), which is the theme's call. Loudness is the one way to ask for more or less attention, and it steps up the same way under every variant. So pick a variant for what it means, never to make something louder."                                                                                                                                                                                                                                                                          |
+| `context-and-states.md`                   | The `sf-on-*` or `sf-is-*` table moves to the top, above both lists. States are "how a person can use the element, or is using it", in the table and wherever the page defines them (the Context and States openings). The disabled pair's paragraph says what each is for (`sf-on-disabled`: the browser has disabled it; `sf-is-disabled`: out of action here, whatever can still be done with it), and that a disabled element keeps its loudness and variant, the theme showing over them that it's out of action                                                                                                                                                                                                     |
+| `todo.md`                                 | `sf-on-current` marks what's on and the highlighted option alike, so a list with both can't tell them apart; whether `sf-icon`, `sf-single-line` and `sf-text-block` (the content's shape, not a kind of thing) are markers. "Current state (resume here)": next, step 2b                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+
+Not in this part: the utility and semantic classes made from tokens (`sf-radius-3`,
+`sf-fg_primary`), which `classes.md` shows as examples (2b).
+
+**Checks:** `pnpm typecheck --all` and `pnpm test`; the stylesheet the generator makes is the same
+byte for byte before and after (meanings don't reach the CSS, and the move mustn't change a
+class's kind or order); the migration applied locally and the vocabulary's rows and the junction's counted before and after.
+Live: `pnpm migrate:push:api`, as `docs/database.md`, "Applying a migration on live", says, with the owner's go-ahead.
+
 ## Later, one at a time
 
 Each its own session and sign-off:
 
-2. **Reference from data.** The class list in `seed.ts` (`VOCABULARY`) already has a meaning on
-   each class, differing from the spec's ("cards, wells" against "cards, wells, bars"): they're
-   reconciled and the meaning made required by its type. The `--sf-*` tokens get one list in the
-   W3C design tokens format, which a theme editor can read later; `seed.ts`'s `ROOT_TOKENS`
-   reads its names from it or is checked against it both ways, never a third hand-kept list.
-   Each validator rule keeps its description in its code; its entry stays a bold lead under its
-   name, which `test/validatorRules.test.mjs` and citations read. The pages' tables are made from
-   them, and a check fails if a table is stale, a name has no entry or a page names one that
-   doesn't exist. The root theme's looks in today's lists (a token's "root theme: light 0.16",
-   `sf-scrim`'s "darkening + blur") go to the root theme's pages first, not into a meaning.
+2. **Reference from data, the rest.** 2b: the `--sf-*` tokens get one list in the W3C design
+   tokens format, which a theme editor can read later; `seed.ts`'s `ROOT_TOKENS` reads its names
+   from it or is checked against it both ways, never a third hand-kept list. The format writes
+   colours and references its own way, not as `242 234 255` and `var(--sf-primary-4)`, so
+   storing or translating them is a decision for that session. The token lists' root-theme looks
+   ("root theme: light 0.16") come out, as the classes' did. 2c: each validator rule keeps its
+   description in its code; its entry stays a bold lead under its name, which
+   `test/validatorRules.test.mjs` and citations read. Each made with 2a's lists and check.
 3. **Clean each page.** Split the mixed paragraphs on the list; reasons as notes under their
    rules; names, dates and "used to" out (the commits keep them); how-it's-built lines into code
    comments. Then each page reads well on its own: it opens by saying what it covers, goes in a
@@ -220,4 +271,9 @@ Found so far; the move adds the rest.
 
 - **Step 1** (2026-12-04): moved, a throwaway script finding each old paragraph in exactly
   one new file; the guards in place; reviewed, its nine findings fixed, and the hand-typed page
-  and doc lists checked both ways. Next: step 2.
+  and doc lists checked both ways.
+- **Step 2a, planned** (2026-12-04): the 121 meanings agreed kind by kind (`class-meanings.md`);
+  a plan review's twelve findings checked: the mechanical ones fixed in the plan; the disabled
+  pair's meanings rethought with the owner (each says what it's for, so no exception and nothing
+  to merge); the unread description column to go; the variants rule's example without a
+  theme's colours. Next: a short review of what changed, then the build.
