@@ -277,7 +277,6 @@ Found so far; the move adds the rest.
   pair's meanings rethought with the owner (each says what it's for, so no exception and nothing
   to merge); the unread description column to go; the variants rule's example without a
   theme's colours.
-- **Step 2a, built** (2026-12-04): the class data in `shared/vocabulary.ts`, the 15 lists and two
-  new ones made from it, the description column dropped (applied locally; live waits for the
-  push, as old code reads it). The vocabulary rows, the junction and the stylesheet are the same
-  as before. Next: step 2b.
+- **Step 2a, live** (2026-12-04): the class data in `shared/vocabulary.ts`, the 15 lists and two
+  new ones made from it, the description column dropped, locally and on live after the push. The
+  vocabulary rows, the junction and the stylesheet are the same as before. Next: step 2b.
