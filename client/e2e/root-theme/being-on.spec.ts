@@ -2,9 +2,10 @@ import type { Page } from '@playwright/test'
 import { expect, test } from '../fixtures'
 import { settle, steadyRequests } from '../helpers'
 
-// A button that's on never looks as it does off (sf-system.md, "Fill parts"): a tinted or solid
-// one keeps its fill, so it lights up instead, and under the pointer it looks different again, a
-// step towards off. Compared as drawn, the button and the room round it, in light and dark.
+// A button that's on never looks as it does off (docs/theme-system/root-theme/parts.md, "Fill
+// parts"): a tinted or solid one keeps its fill, so it lights up instead, and under the pointer it
+// looks different again, a step towards off. Compared as drawn, the button and the room round it,
+// in light and dark.
 
 const MODES = [
 	{ name: 'light', dark: false },

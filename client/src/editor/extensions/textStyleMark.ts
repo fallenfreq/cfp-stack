@@ -29,7 +29,7 @@ declare module '@tiptap/core' {
 // Text's looks are one mark, each look a setting holding its slot's name, written as its class,
 // and `style` the span's style, which holds only looks (`isTextLooks`). A look span inside another
 // replaces the outer one's looks for its words, as ProseMirror reads it, and the code view says to
-// put the looks on one span (sf-system.md, "Editor integration").
+// put the looks on one span (docs/theme-system/page-format.md, "Looks inside looks").
 export const isLookSpan = (el: HTMLElement) =>
 	el.localName === 'span'
 	&& isTextLooks({

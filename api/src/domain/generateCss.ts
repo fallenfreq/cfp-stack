@@ -241,8 +241,8 @@ function classifyTokens(rootTokens: ThemeToken[]): Buckets {
 		const entry: BucketEntry = { suffix, name: tk.name }
 		if (tk.kind === 'color-triplet') {
 			// A colour that points at another (--sf-primary: var(--sf-primary-4)) is offered by its
-			// own name, so a choice of it follows a theme that points it elsewhere (sf-system.md,
-			// "Fill and ink").
+			// own name, so a choice of it follows a theme that points it elsewhere
+			// (docs/theme-system/tokens.md, "Fill and ink").
 			const alphaName = tk.name.replace(/_color$/, '_alpha')
 			if (alphaName !== tk.name && rootTokens.some((t) => t.name === alphaName))
 				entry.alpha = `var(${alphaName})`
@@ -678,6 +678,7 @@ function emitEditorLayer(b: Buckets): string {
 		sections.push(s)
 	}
 
-	const header = '/* Editor-pairing classes — see sf-system.md "Colours and alpha". */\n'
+	const header =
+		'/* Editor-pairing classes — see docs/theme-system/tokens.md "Colours and alpha". */\n'
 	return `${header}@layer sf-utility {\n${sections.join('\n')}}\n`
 }

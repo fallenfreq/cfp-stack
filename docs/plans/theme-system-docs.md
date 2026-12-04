@@ -1,6 +1,6 @@
 # Plan: the theme system's docs
 
-`client/src/assets/sf-system.md` is one file of 2,063 lines holding the SF spec beside the root
+The spec was one file of 2,063 lines, in `client/src/assets/`, holding the SF spec beside the root
 theme's looks and how it's built, the editor's screens, which code file does what, open work and
 history. It becomes documentation: reference facts kept as data, with one source each, and prose
 as Markdown pages by topic, each saying what kind of content it holds and whom it's for. Checks
@@ -106,8 +106,8 @@ don't exist yet are named here without `.md`, as `pnpm test` reads any `.md` nam
 | `root-theme/README`  | Surfaces (whole), Coloured words, Edges, Bands, Stuck bars, Floating boxes                                                                                                                                                                                                                                                     | Theme, maintainers              |
 | `root-theme/parts`   | Bridges, Line parts, Fill parts, Text parts                                                                                                                                                                                                                                                                                    | Theme, maintainers              |
 | `how-its-built`      | Collapse's files and lists; A document in an inset's TipTap paragraph                                                                                                                                                                                                                                                          | Maintainers                     |
-| `references`         | `sf-references.md`, whole, and How this differs from other approaches                                                                                                                                                                                                                                                          | Maintainers                     |
-| `todo`               | `sf-system-todo.md`, whole, plus Possible fixes, Not yet covered, Corners' "A class for one corner waits", and the IDE linter's and a theme's save (later)                                                                                                                                                                     | Maintainers                     |
+| `references`         | The old references file, whole, and How this differs from other approaches                                                                                                                                                                                                                                                     | Maintainers                     |
+| `todo`               | The old to-do, whole, plus Possible fixes, Not yet covered, Corners' "A class for one corner waits", and the IDE linter's and a theme's save (later)                                                                                                                                                                           | Maintainers                     |
 
 Elsewhere: Editor integration's opening paragraph, the editor's screen, tools changing blocks in
 place, a copy's edges, selecting whole and Where a rule shows' editor part go to `docs/editor`
@@ -191,7 +191,9 @@ Each its own session and sign-off:
    `sf-scrim`'s "darkening + blur") go to the root theme's pages first, not into a meaning.
 3. **Clean each page.** Split the mixed paragraphs on the list; reasons as notes under their
    rules; names, dates and "used to" out (the commits keep them); how-it's-built lines into code
-   comments.
+   comments. Then each page reads well on its own: it opens by saying what it covers, goes in a
+   sensible order, and makes sense without the old file around it (no "above" or "below" that
+   leaned on text now elsewhere).
 4. **Guides per role** where a page's role parts outgrow it (component authors' first: Writing a
    component block).
 
@@ -215,3 +217,7 @@ Found so far; the move adds the rest.
 - Any paragraph naming `--sfx-` parts from more than one of the three groups.
 
 ## Progress
+
+- **Step 1** (2026-12-04): moved, a throwaway script finding each old paragraph in exactly
+  one new file; the guards in place; reviewed, its nine findings fixed, and the hand-typed page
+  and doc lists checked both ways. Next: step 2.

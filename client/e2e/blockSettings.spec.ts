@@ -4,7 +4,7 @@ import { expect, test } from './fixtures'
 import { box, openTests, selectBlock, settle } from './helpers'
 
 // A tool changes a block's settings in place: a block selected whole stays selected, and keeps
-// its other settings (client/src/assets/sf-system.md, "Editor integration").
+// its other settings (docs/editor.md).
 
 test.beforeEach(async ({ page, themeClass }) => {
 	await openTests(page, themeClass)

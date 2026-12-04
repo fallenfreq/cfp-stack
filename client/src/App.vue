@@ -124,7 +124,8 @@ const navItems = computed<NavItem[]>(() => {
 		   still as pictures above it load, works only with a size container somewhere not around
 		   the editor (one around it, such as main or html, doesn't do). The site's nav was one, and
 		   the editor hides it. This box is beside the page and empty, so no query finds it. Remove
-		   once WebKit is fixed (sf-system-todo.md, "Safari's scroll anchoring in the editor"). */
+		   once WebKit is fixed (docs/theme-system/todo.md, "Safari's scroll anchoring in the
+		   editor"). */
 		container-type: inline-size;
 	}
 }

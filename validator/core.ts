@@ -1,5 +1,5 @@
-// What a rule is, what it gives, and running rules (client/src/assets/sf-system.md, "Validator and
-// linter", "The shape"): rules that read elements, as hast, and rules that read CSS, as CSSTree.
+// What a rule is, what it gives, and running rules (validator/README.md, "The shape"): rules that
+// read elements, as hast, and rules that read CSS, as CSSTree.
 import { type CssNode, parse } from '@eslint/css-tree'
 import type { Element, Root } from 'hast'
 
@@ -7,8 +7,7 @@ import type { Element, Root } from 'hast'
 export interface Rule<Tree, Node> {
 	/**
 	 * Its entry in the spec's list of rules, `no-duplicate-id`, which names the section that gives
-	 * its reason, so the reason is written once (client/src/assets/sf-system.md, "Validator and
-	 * linter").
+	 * its reason, so the reason is written once (docs/theme-system/validator-rules.md).
 	 */
 	name: string
 	/** ESLint's: a problem, or a suggestion that only points out the usual way. */

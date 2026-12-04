@@ -8,14 +8,20 @@ paths:
     - api/functions_src/styles/**
     - api/scripts/seed.mjs
     - api/test/nodeViewSelectors.test.mjs
+    - docs/theme-system/**
+    - docs/editor.md
 ---
 
-The theme system's spec is `client/src/assets/sf-system.md`; its open work, and where to resume,
-`client/src/assets/sf-system-todo.md`, "Current state (resume here)".
+The theme system's spec is `docs/theme-system/README.md` and its pages; its open work, and where
+to resume, `docs/theme-system/todo.md`, "Current state (resume here)".
 
+- Before writing in its docs, find the paragraph's kind and write it in that kind's home
+  (`docs/README.md`, "The theme system's docs"): no names, dates or history on any page, and on
+  spec pages no code file names or `--sfx-` parts but the three the app reads
+  (`--sfx-line-width`, `--sfx-line-gap`, `--sfx-ring-alpha`).
 - Classes (and comments) state meaning; the theme decides the look.
 - Theme, component and content authors work without knowing about each other
-  (`client/src/assets/sf-system.md`, "Three actors").
+  (`docs/theme-system/README.md`, "Three actors").
 - A layout fix gets a layout check, its case on `/editor?seed=tests` (`client/README.md`,
   "Checks").
 - No compat code below the browser floor (`client/README.md`).

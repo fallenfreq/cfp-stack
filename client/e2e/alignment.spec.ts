@@ -1,7 +1,8 @@
 import { expect, test } from './fixtures'
 import { box, openTests } from './helpers'
 
-// On every layout, x is sideways and y is up and down (sf-system.md, "Layout primitives").
+// On every layout, x is sideways and y is up and down (docs/theme-system/layout.md, "Layout
+// primitives").
 
 const center = (b: { left: number; width: number }) => b.left + b.width / 2
 const middle = (b: { top: number; height: number }) => b.top + b.height / 2

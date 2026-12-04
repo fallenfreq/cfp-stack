@@ -5,7 +5,7 @@ import { openTests, selectBlock, settle } from './helpers'
 
 // The colour tools (text, a block's background, a shadow's colour) offer the theme's colours only,
 // and write them as classes; a colour not from the theme is kept until one replaces it
-// (client/src/assets/sf-system.md, "Colours and alpha").
+// (docs/theme-system/page-format.md, "The colour tools offer the theme's colours only").
 
 test.beforeEach(async ({ page, themeClass }) => {
 	await openTests(page, themeClass)

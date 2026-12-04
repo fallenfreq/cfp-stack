@@ -1,0 +1,85 @@
+---
+kind: spec
+for: [theme, component, content, maintainers]
+---
+
+# Vocabulary
+
+## Vocabulary governance
+
+The vocabulary must remain small and stable. Growth is the primary failure mode.
+
+**The test:** does the meaning survive theme changes?
+
+| Class                  | Belongs? | Why                                                                    |
+| ---------------------- | -------- | ---------------------------------------------------------------------- |
+| `sf-variant-danger`    | Yes      | Danger is intent                                                       |
+| `sf-on-hover`          | Yes      | Hover is a state                                                       |
+| `sf-depth-1`           | Yes      | Visual layer position coordinates perceived hierarchy                  |
+| `sf-variant-subtle`    | No       | Redundant — loudness covers attention weight                           |
+| `sl-columns`           | Yes      | Columns is structure                                                   |
+| `sf-fg_primary`        | Yes      | Shared semantic value                                                  |
+| `sf-loudness-1`        | Yes      | Attention hierarchy is intent, not a visual treatment                  |
+| `sf-is-overflow-right` | Yes      | Runtime condition set by JS, not authored intent                       |
+| `sf-is-edge-top`       | Yes      | Viewport-flush context — theme decides corner treatment                |
+| `sf-boundary-top`      | Yes      | Boundary signals edge-treatment intent, not a CSS property             |
+| `sf-divide-y`          | Yes      | Divide signals separation between children                             |
+| `sf-variant-alt-1`     | Yes      | "Look distinct from the default" is portable intent; theme decides how |
+| `sf-variant-glass`     | No       | Glass is a visual treatment, not intent                                |
+| `sf-variant-card`      | No       | Card is an implementation concept                                      |
+| `sl-sidebar`           | No       | Sidebar names content, not structure                                   |
+
+If understanding the class requires knowing what the theme looks like or what the
+content is, it does not belong.
+
+A further constraint: HTML element selectors are a valid and intended theming surface.
+Where the element type already encodes both semantic role and styling surface —
+`<button>`, `<table>`, `<input>` — the theme targets the element directly. Element
+types AND-chain with sf classes exactly as classes AND-chain with each other —
+`button.sf-variant-danger` is a button carrying danger intent, the same pattern as
+`.sf-depth-1.sf-variant-featured`. All go in `sf-bundle`; element selectors (0-0-1)
+lose to class selectors (0-1-0) in the same layer, so bare element rules naturally
+sit below class bundles. With classes present, the layer follows the highest-kind
+class as normal.
+
+The sf vocabulary fills the gap where element type alone is insufficient:
+`sf-heading-*` exists because h1–h6 encode document outline position, not visual
+prominence, and the two can diverge. `sf-variant-danger` exists because a `<button>`
+alone does not encode destructive intent.
+
+The classes shown here are the current vocabulary; new bundle families, variants, and
+states join through the same admission test.
+
+**Second-level test for bundle families:** does the semantic role and the visual
+treatment ever need to diverge? `sf-heading-*` exists because they do — a nested h1
+may need heading-2 treatment. Body text has no such split; a `<p>` is prose, and its
+visual weight is a utility question (`sf-text-lg` for a lead paragraph), not a bundle.
+Add a bundle family only when the divergence is real.
+
+Slot labels come in three kinds. **Named** (`xs/sm/md/lg`, `tight/normal/wide`) encode
+intrinsic magnitudes — themes scale values; ordering is locked by the name's physical
+meaning. **Numbered, semantically positioned** (`depth-0..3`, `heading-1..3`, `loudness-1..3`)
+encode an external concept (z-stack position, document hierarchy, attention hierarchy);
+the ordering is meaningful by what it maps to. **Numbered, arbitrary** (`primary-1..N`,
+`alpha-1..N`, `weight-1..N`) are pure slot positions — the theme decides values; adjacent
+slots imply no ordering.
+
+The rule for new numbered scales: if the direction comes from outside the system (HTML
+convention, z-stack intuition), number it and let the external ordering carry the
+meaning. If the direction is native to the concept, name it — a name makes the direction
+explicit and doesn't invite the "why does 5 mean more than 3" question. Existing scales
+(loudness) predate this principle and stay numbered; the cost of renaming stored
+content outweighs the nomenclature purity.
+
+## Naming convention
+
+| Class                           | Kind     | Example                          | Meaning                                            |
+| ------------------------------- | -------- | -------------------------------- | -------------------------------------------------- |
+| `sf-{family}-*`                 | Bundle   | `sf-depth-1`, `sf-heading-2`     | Multi-property bundle                              |
+| `sf-variant-*`                  | Variant  | `sf-variant-featured`            | Bundle modifier expressing intent                  |
+| `sf-on-*`                       | State    | `sf-on-hover`                    | Interaction modifier                               |
+| `sf-is-*`                       | Context  | `sf-is-overflow-right`           | JS-detected or author-declared condition           |
+| `sf-*_*` (underscore)           | Semantic | `sf-fg_primary`                  | One property, mirrors a composite token name       |
+| `sf-*-*` (hyphen, scale step)   | Utility  | `sf-text-xl`                     | One property, explicit scale step                  |
+| `sf-boundary-*` / `sf-divide-*` | Bundle   | `sf-boundary-top`, `sf-divide-y` | Separation intent on own sides or between children |
+| `sl-*`                          | Layout   | `sl-columns`                     | Structural arrangement                             |

@@ -1,10 +1,10 @@
 // High contrast (Windows' forced colours): the browser swaps every colour for the person's own,
 // drops fills, tints and shadows, and keeps lines and words. These rules keep what must still
 // show there: on and picked, the switch's knob, and colour that is the content (a swatch).
-// Everything else is left to the browser, as on most sites (sf-system.md, "High contrast"). The
-// colours are the person's, so a theme has nothing to say here: the rules are the app's, for
-// every theme, and hang off what the classes mean. In the last layer, so they win over a theme's
-// rules whatever their weight.
+// Everything else is left to the browser, as on most sites (docs/theme-system/high-contrast.md,
+// "High contrast"). The colours are the person's, so a theme has nothing to say here: the rules are
+// the app's, for every theme, and hang off what the classes mean. In the last layer, so they win
+// over a theme's rules whatever their weight.
 export const HIGH_CONTRAST = `@layer high-contrast {
 	@media (forced-colors: active) {
 		/* On and picked: the person's selection colours, as their own lists and tabs show them.

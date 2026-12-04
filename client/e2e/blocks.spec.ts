@@ -13,8 +13,9 @@ import {
 
 // A block rendered by a component is two boxes: the component's own box (the block, wearing its
 // classes) and a content box holding its blocks. These check that layout rules reach through the
-// content box as they do for plain blocks (sf-system.md, "Component blocks"). Looks are the
-// theme's, so a block is compared with a plain twin rather than with a particular look.
+// content box as they do for plain blocks (docs/theme-system/component-blocks.md, "Component
+// blocks"). Looks are the theme's, so a block is compared with a plain twin rather than with a
+// particular look.
 
 test.beforeEach(async ({ page, themeClass }) => {
 	await openTests(page, themeClass)
@@ -175,7 +176,7 @@ test("in a Card used as an inset, a block or a video set to bleed reaches the ca
 
 // Depth 0 is the page's surface: a size pads it, as it pads a Card, and with none it isn't
 // padded; an inset on it is a plain inset, the page's margin at its sides, its size padding only
-// its top and bottom (sf-system.md, "Chrome padding").
+// its top and bottom (docs/theme-system/context-and-states.md, "Chrome padding").
 test("a box on the page's surface is padded by its size, and an inset on it has the page's margin", async ({
 	page,
 }) => {

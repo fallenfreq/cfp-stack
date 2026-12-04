@@ -1,12 +1,18 @@
+---
+kind: open-work
+for: [maintainers]
+---
+
 # sf/sl System — Open Work
 
 The theme system's open work: what isn't done, ideas not yet decided, and known issues that are
-still true. The spec is `sf-system.md`; what was done, and why, is in the commit messages.
+still true. The spec is `docs/theme-system/README.md`; what was done, and why, is in the commit
+messages.
 
 ## Current state (resume here)
 
-Next: the theme system's docs (`docs/plans/theme-system-docs.md`): a fresh review of the plan,
-then step 1, the move. Waiting: pasting warns of what the page can't keep ("Ideas").
+Next: the theme system's docs (`docs/plans/theme-system-docs.md`): step 1, the move, is done
+and reviewed; next, step 2. Waiting: pasting warns of what the page can't keep ("Ideas").
 
 The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
 (owner, 2026-11-28): no code review yet; the owner may ask for one. Parked from them:
@@ -16,19 +22,25 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 
 ## Bigger work
 
-- **The spec is too big to read** (`sf-system.md`, 1,730 lines; owner, 2026-11-23). Split it
-  into an overview file and pages that go deeper, with edge cases and patterns as pages of their
-  own. The doc citations `pnpm test` checks follow it.
 - **A review of the whole theme** when the theme editor is built (owner, 2026-12-04), in place
   of one for contrast on white alone (v2.95.0 to v2.126.0, never reviewed as a whole).
-- **The validator and linter.** Its rules, and where each shows, are in `sf-system.md`,
-  "Validator and linter"; new candidates go there. Left for later: the IDE linter, and a theme's
-  check when it's saved, once there's a theme editor. The IDE linter's `valid-heading-class`
+- **The validator and linter.** Its rules are in `docs/theme-system/validator-rules.md`, and new
+  candidates go there; the editor runs them (`docs/editor.md`, "The editor"). Left for later:
+  the two places below. The IDE linter's `valid-heading-class`
   would flag the prompt's label, which wears `sf-heading-2` on purpose (`PromptModal.vue`): the
   rule becomes pages only, or the label changes. Its reader takes a component's classes from the
   component's file, as the editor takes them from its drawn root: those written on its root, and
   one set by a setting (`:class`) only as one that may be set. Whether a component's layout
   classes must be written, not set by a setting, is settled with it.
+- **An IDE linter** (later) checks pages, screens and components written in files, with every
+  rule that can break there. It's a thin ESLint plugin: its element and CSS rules call the core,
+  ESLint's Vue and HTML parsers read the code, and ESLint shows the results and holds the
+  settings. The component store runs it when a component is added. It checks code, so nothing
+  checks the page as drawn.
+- **A theme's save** (later, once there's a theme editor) checks its rules with the rules that
+  read CSS, and refuses a selector outside the closed set (`valid-selector-shape`). A candidate:
+  a fill's background or a tint's border set directly instead of through its part, as a
+  context would then change that fill (root-theme/parts.md, "Fill parts").
 - **The toolbar's context should carry its block's place** (not designed). `ToolbarItemContext`
   holds the block and its depth, but not its position or parent, so the block tools find them
   again with `resolveActivePos` (14 calls in `defaultItemsBlock.ts` and `defaultItemsShared.ts`).
@@ -63,7 +75,7 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 - **What stacking layouts measure differs between page content and the app interface**
   (parked 2026-11-22). In a page, nothing inside a box sized by its contents (a Cluster's item, a
   box aligned sideways, a floating box aligned sideways) is measured; in the app, only known
-  spots are left out and the author gives a box a width (`sf-system.md`, "Container-responsive
+  spots are left out and the author gives a box a width (`docs/theme-system/collapse.md`, "Container-responsive
   collapse"). So one component acts differently in each: a dropdown component in a Cluster on a
   page would stack its panel by the page's layout, not its own width; Columns in such a box
   stack by different boxes in each. A likely fix, to measure: one rule for both, "nothing inside
@@ -95,6 +107,28 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 - **The class picker** offers only gap, padding, radius and collapse.
 - **The `* { transition }` fade** in `main.css` is a look (motion). A theme token would move it
   to the theme: new vocabulary, undecided.
+
+Not yet covered in side margins (side-margins.md):
+
+- **Theme choice.** Whether an element actually goes edge to edge (and when) is decided
+  by the component today. Making it a theme decision needs a meaning marker plus a way
+  for rules to depend on width.
+
+**Possible fixes (not yet done)** for nested scroll areas (scroll-areas.md, "Caveat — nested
+scroll areas"):
+
+- _Composable reports pinned edges_ — works in today's browsers. `useScrollOverflow`
+  already runs on every scroll area; it can find the pinned elements whose nearest scroll
+  area is its own element and report `sf-is-pinned-*` facts on the scroll area alongside
+  `sf-is-overflow-*`. Fade and padding rules then compound two classes on one element
+  (no `:has()`), and the pinned-element treatment reads a bridge variable that every
+  `sl-scroll-*` resets, so the nearest scroll area always wins. Authors bind one class
+  object from the composable instead of listing classes. Trade-off: the flush pinned edge
+  waits for JS, so a small layout shift on load.
+- _CSS scroll-state container queries_ (`container-type: scroll-state`,
+  `@container scroll-state(scrollable: right)`) resolve against the nearest scroll area
+  natively, removing the caveat and the JS composable. Chrome/Edge only as of 2026-09;
+  switch once Safari and Firefox ship it. Needs `@container` support in the generator.
 
 ## Component blocks
 
@@ -313,7 +347,7 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   possible, low value so far (owner, 2026-12-02).
 - **Contrast on white: agreed, to build** (owner, 2026-11-24; mock-up measured live in light and
   dark: https://claude.ai/artifact/CorPbLwW7JpucyPQ36Na6Q). The reasons go into the spec as it
-  lands (`sf-system.md`, "Line parts", and a new section on fill and ink).
+  lands (`docs/theme-system/root-theme/parts.md`, "Line parts", and a new section on fill and ink).
     - **Fill and ink.** Each colour has a fill, which paints a surface and stays bright, and an
       ink, which draws on the page: lines, focus edges, the switch's knob, a tick box. An ink
       reaches 3:1 on the theme's background. New tokens (names approved):
@@ -348,13 +382,13 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
       dark 2.24 → 6.61). Buttons and chips (`button.sf`, `a.sf`, `summary.sf`, `sf-chip`): the
       text colour at 30% (light 1.07 → 1.86, dark 1.18 → 2.42); their words mark them out, so
       this is looks, not 3:1. Dividers, cards and tables keep `--sf-border_color`.
-    - **The line and edges** (owner, 2026-11-25, v2.98.1, `sf-system.md` "Line parts"): the line
+    - **The line and edges** (owner, 2026-11-25, v2.98.1, `docs/theme-system/root-theme/parts.md` "Line parts"): the line
       lies over the 1px edge (a swatch keeps a 2px gap, and room for it) and edges never change
       for a state; full
       strength unless targeted, which is wide and faint; focus's ring just outside the line;
       fields have no rules of their own. A targeted line is a hint, so it isn't held to 3:1: the
       warnings count, "Next warning" and the node path show the same.
-    - **Text parts** (owner, 2026-11-26, v2.99.0, `sf-system.md` "Text parts"): a colour or fill
+    - **Text parts** (owner, 2026-11-26, v2.99.0, `docs/theme-system/root-theme/parts.md` "Text parts"): a colour or fill
       passes its words, quiet and hover their strength; picked and current read the words, one
       rule each; hovered colours keep their colour, a step towards the text colour (v2.125.0);
       being on keeps a fill.
@@ -391,9 +425,6 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   `SfIcon` and `MaterialIcon` might become one.
 - **Tags and status with no fill keep their padding.** A counter has padding only with a fill
   (2026-11-30); whether an unfilled tag or status should lose it too is open.
-- **A theme doc.** How the root theme draws (e.g. quiet fades a colour a box takes from the one
-  around it, not one it wears) isn't SF spec, so it lives in `seed.ts`'s comments for now; the
-  spec kept getting it (owner, 2026-11-30).
 - **"⋮"'s badge is for sight only.** Where the row is narrow, the warnings are in "⋮" and its
   badge shows how many, but its name stays "Editor actions": a name can't follow the row's width.
   A screen reader finds the warnings by opening the menu.
@@ -445,6 +476,12 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 
 ## Ideas, not decided
 
+- **A class for one corner** (page-format.md, "Corners") waits until someone needs one: adding
+  it later changes nothing stored.
+- **The system on its own.** The owner may make the repository private and split the system (the
+  editor, the theme system) from the site, versioned, to build other sites with it; whether it
+  stays open source is open.
+
 - **A theme says which root theme it's built on** (owner, 2026-12-04). A site can swap its root
   theme, and a theme built on ours relies on its `--sfx-` parts, so on another root it breaks
   quietly. Nothing records the pairing today (`isRoot` is only a flag). WordPress's child themes
@@ -462,7 +499,7 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   tint that stays after a tap). The stylesheet builder writes each rule for every device today.
   Rejected: a pressed tint in the page's colour (gone on the page, faint grey or darker elsewhere).
 - **A box says what it has; later rules read it** (owner, 2026-11-23: a pattern for theme authors
-  and the theme editor). The line parts and the fill part (`sf-system.md`, "Fill parts") are
+  and the theme editor). The line parts and the fill part (`docs/theme-system/root-theme/parts.md`, "Fill parts") are
   this already. Rules that undo a later layer and put it back could follow it:
   `sf-is-contained × sf-boundary-right` (the separator contained clears), hover and pressed ×
   variant (a theme's fill gives way to the root's colours on hover; words are text parts now),
@@ -474,9 +511,9 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   which wiped a loud button's fill; a contained box keeps its fill now (2026-11-23).
 - **A Badge block for page builders**, wrapping what it marks with the mark on its corner, as
   `SfBadge` does in the app's screens. By hand today: the block and a mark in a plain block
-  (`sf-system.md`, "Placing a box over another").
+  (`docs/theme-system/placing-over.md`, "Placing a box over another").
 - **Moving a placed mark by an amount, for page builders** (owner, 2026-11-27: parked until a
-  page needs it). Component creators use `translate` (`sf-system.md`, "Placing a box over
+  page needs it). Component creators use `translate` (`docs/theme-system/placing-over.md`, "Placing a box over
   another"); page builders have the nine spots only, with no class for an amount.
 - **A picture behind words** (a hero image). `sl-over` can't: a placed box is drawn over the
   box's content, and a placed picture keeps its own size (owner, 2026-11-23: parked).
@@ -492,7 +529,7 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   (`require-picture-size`): its blocks are in a box of its own, which the fill doesn't reach
   (measured in Chrome: 720px, then 1241px with a square picture).
 - **Collapse by a layout's own width.** Layouts that work out their columns from their own width
-  (`sf-references.md`, "Layouts that switch by their own width") would stack without a container
+  (`docs/theme-system/references.md`, "Layouts that switch by their own width") would stack without a container
   query. Plain blocks and component blocks would stack alike, bleeding or not, and most of the
   collapse layer's measuring boxes would go (boxes sized by their content, the popover
   exceptions). It must keep `sl-row` (so the grid version, not flex), gaps, and container queries
@@ -555,13 +592,6 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   lines, 44 at 2,173, mostly readings leaving already does; one read could serve them all.
 
 ## For the docs
-
-**Next for the docs:** split `sf-system.md` into reference (the classes and tokens), explanation
-(the three actors, the vocabulary's rules) and internal design (the validator, editor
-integration). User docs begin with the first one: content authors' help in the editor, guides
-for theme and component authors in the repo, starting from the examples below. The owner may
-make the repository private and split the system (the editor, the theme system) from the site,
-versioned, to build other sites with it; whether it stays open source is open.
 
 Examples worth keeping for page builders and component makers:
 

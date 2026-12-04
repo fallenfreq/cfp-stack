@@ -22,7 +22,8 @@ import { forBlocks, INSET_DOCUMENT, INSET_DOCUMENT_MOUNT } from './slLayout.js'
 //     bar's comes before the pinned edges, so pinning still wins.
 //   Pinned edges — an edge that holds a pinned element has no padding: pinned means flush
 //     to that edge; padding there leaves a strip where content scrolls past beside it.
-//     Other edges keep their padding. Nested caveat: sf-system.md.
+//     Other edges keep their padding. Nested caveat: docs/theme-system/scroll-areas.md,
+//     "Caveat — nested scroll areas".
 
 // A top-level block that bleeds out of a document in an inset. Weighs one class, as sl-bleed
 // does; the collapse layer reads it too.

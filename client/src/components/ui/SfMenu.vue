@@ -5,7 +5,7 @@
 	     as the rows' words say what they are. It's as wide as its items: straight in a popover's
 	     scroll area it never measures width, so items that show or hide by width measure the next
 	     box out (in the editor's "⋮", its bar). To measure a width of its own, put it in a box with
-	     that width (sf-system.md, "A popover is laid out on its own"). -->
+	     that width (docs/theme-system/collapse.md, "A popover is laid out on its own"). -->
 	<menu class="menu-list sl-stack sf-gap-2xs">
 		<slot />
 	</menu>

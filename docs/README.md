@@ -5,42 +5,68 @@ that home, or is generated from it where a copy must exist.
 
 ## The docs
 
-| File                                  | What it is                                                     |
-| ------------------------------------- | -------------------------------------------------------------- |
-| `README.md`                           | The project: what it is, setting it up, the commands           |
-| Each package's `README.md`            | What the package is                                            |
-| `docs/database.md`                    | How the API uses Drizzle and D1                                |
-| `docs/auth.md`                        | Signing in: sessions held by our server                        |
-| `docs/hosting.md`                     | What runs the site in Cloudflare, and the settings             |
-| `client/src/assets/sf-system.md`      | The sf/sl theme system's spec                                  |
-| `client/src/assets/sf-references.md`  | Outside work the theme system draws on                         |
-| `client/src/assets/sf-system-todo.md` | The theme system's open work: a plan, kept by its spec for now |
-| `CLAUDE.md`                           | What Claude needs in every session                             |
+| File                              | What it is                                                     |
+| --------------------------------- | -------------------------------------------------------------- |
+| `README.md`                       | The project: what it is, setting it up, the commands           |
+| Each package's `README.md`        | What the package is                                            |
+| `docs/database.md`                | How the API uses Drizzle and D1                                |
+| `docs/auth.md`                    | Signing in: sessions held by our server                        |
+| `docs/hosting.md`                 | What runs the site in Cloudflare, and the settings             |
+| `docs/theme-system/README.md`     | The sf/sl theme system: the spec, and a page per topic (below) |
+| `docs/theme-system/references.md` | Outside work the theme system draws on                         |
+| `docs/theme-system/todo.md`       | The theme system's known issues and ideas                      |
+| `docs/editor.md`                  | How the editor's screens and tools behave                      |
+| `CLAUDE.md`                       | What Claude needs in every session                             |
 
 ## Where things go
 
-| Kind                                                          | Home                                                                                                         |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| What the project is, setting it up, the commands, the layout  | The root `README.md`                                                                                         |
-| What a package is, its layout, its checks                     | The package's `README.md`                                                                                    |
-| How something works, its rules and why, its decisions         | Its doc, `docs/<topic>.md`                                                                                   |
-| How to do something people do too (apply a migration on live) | Its doc; a skill that does it follows the doc                                                                |
-| What a setting means                                          | Its topic's doc (signing in's: `docs/auth.md`, "Settings"); the files that set it cite that                  |
-| A plan, its progress, what it finds                           | `docs/plans/<topic>.md` while it runs (below)                                                                |
-| Open work                                                     | A plan, or its doc's known issues; not a TODO comment                                                        |
-| Why code is as it is                                          | A `//` comment at the code; a reason that spans files is in its doc, which the comment cites                 |
-| What a caller needs to know                                   | A `/** */` comment on what it calls, which editors show                                                      |
-| History: what something was, which change made it so          | The commit message                                                                                           |
-| A procedure only Claude runs                                  | A small skill in `.claude/skills/`; a bigger one names a skill for each stage                                |
-| What Claude reads before touching some files                  | A path rule in `.claude/rules/`, a few lines naming the doc                                                  |
-| A file Claude must not read, such as the secrets              | A deny rule in `.claude/settings.json`: it blocks the Read tool and shell commands that name the file        |
-| What Claude needs in every session                            | `CLAUDE.md`: the rules for every task and which commands Claude runs when; it cites the READMEs for the rest |
-| What one person's Claude has learnt about working with them   | Claude's memory, outside the repo; anything about the project goes in the repo                               |
-| Help for content authors                                      | The editor                                                                                                   |
-| Guides for theme and component authors                        | Docs here, once there's a first one                                                                          |
+| Kind                                                          | Home                                                                                                                     |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| What the project is, setting it up, the commands, the layout  | The root `README.md`                                                                                                     |
+| What a package is, its layout, its checks                     | The package's `README.md`                                                                                                |
+| How something works, its rules and why, its decisions         | Its doc, `docs/<topic>.md`                                                                                               |
+| How to do something people do too (apply a migration on live) | Its doc; a skill that does it follows the doc                                                                            |
+| What a setting means                                          | Its topic's doc (signing in's: `docs/auth.md`, "Settings"); the files that set it cite that                              |
+| A plan, its progress, what it finds                           | `docs/plans/<topic>.md` while it runs (below)                                                                            |
+| Open work                                                     | A plan, or its doc's known issues (the theme system's: `docs/theme-system/todo.md`); not a TODO comment                  |
+| Why code is as it is                                          | A `//` comment at the code; a reason that spans files is in its doc, which the comment cites                             |
+| What a caller needs to know                                   | A `/** */` comment on what it calls, which editors show                                                                  |
+| History: what something was, which change made it so          | The commit message                                                                                                       |
+| A procedure only Claude runs                                  | A small skill in `.claude/skills/`; a bigger one names a skill for each stage                                            |
+| What Claude reads before touching some files                  | A path rule in `.claude/rules/`, a few lines naming the doc                                                              |
+| A file Claude must not read, such as the secrets              | A deny rule in `.claude/settings.json`: it blocks the Read tool and shell commands that name the file                    |
+| What Claude needs in every session                            | `CLAUDE.md`: the rules for every task and which commands Claude runs when; it cites the READMEs for the rest             |
+| What one person's Claude has learnt about working with them   | Claude's memory, outside the repo; anything about the project goes in the repo                                           |
+| Help for content authors                                      | The editor; the rules their pages follow are the theme system's pages for `content` (below)                              |
+| Guides for theme and component authors                        | The page for its topic, starting with who it's for: `docs/theme-system/component-blocks.md`, "Writing a component block" |
 
 **Plans** run their course: when one is done, what it found that's still open goes to its doc's
 known issues, its lasting facts to their homes, and the plan is deleted. Git keeps it.
+
+### The theme system's docs
+
+Each paragraph is one kind, and the kind has one home. A page in `docs/theme-system/`, and
+`docs/editor.md`, says its kind and its readers in its front matter: `kind:`, and `for:`, a list
+of `theme`, `component`, `content` (the rules a page's HTML follows, for those who write it) and
+`maintainers` (who build the generator, the editor and the validator). `pnpm test` refuses a page
+without them, and counts what doesn't belong on it (`test/themeDocs.mjs`).
+
+| Kind (`kind:`) | Test                                                                                                   | Home                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| Spec (`spec`)  | Would any theme, component or page have to follow it, whichever root theme is underneath?              | `docs/theme-system/`                                   |
+| Why            | Explains a rule                                                                                        | A note under the rule, with no names or dates          |
+| Guide          | Steps or a recipe for theme, component or content authors                                              | The page for its topic, starting with who it's for     |
+| Root theme     | True because our root theme is underneath: its values and looks, and the rules for a theme built on it | `docs/theme-system/root-theme/` (`kind: root-theme`)   |
+| App (`app`)    | How the app's screens and tools behave                                                                 | `docs/editor.md`                                       |
+| How it's built | Which file or function does it; how the generator or validator works inside                            | `docs/theme-system/how-its-built.md` (`kind: built`)   |
+| Open work      | Not done: a follow-up, a possible fix, "not yet covered", "(later)"                                    | `docs/theme-system/todo.md` (`kind: open-work`)        |
+| References     | Outside work the system draws on or could learn from                                                   | `docs/theme-system/references.md` (`kind: references`) |
+| History        | What it was, who decided it and when                                                                   | The commit message                                     |
+
+The app's fixed CSS is sent whatever the root theme, and some `--sfx-` parts are split by who
+relies on them: those the app's own code reads from the root theme are spec (`--sfx-line-width`,
+`--sfx-line-gap`, `--sfx-ring-alpha`); those the fixed CSS keeps to itself are how it's built;
+the rest are our root theme's own.
 
 ## Citing a doc
 
@@ -48,7 +74,8 @@ Code and docs name a section as `(docs/auth.md, "Settings")`: the file's path fr
 root (its name alone, from its own folder or when no other file has it), then headings or bold
 leads, each in quotes. A heading's closing parenthetical can be left out: "Zitadel" names
 "Zitadel (the current provider)". `pnpm test` checks each citation in this form, so a doc moved
-or a section renamed fails until what cites it follows.
+or a section renamed fails until what cites it follows. A folder's `README.md` is cited by its
+path from the root: its name alone finds the root's.
 
 ## Decisions
 
@@ -57,6 +84,9 @@ or a section renamed fails until what cites it follows.
 - **No generated settings docs** (2026-10-06). Five schemas read the settings
   (`api/src/config/envs.ts` and the sign-in's), so none is the one source: a setting's meaning is in
   its topic's doc, which the files that set it cite.
-- **No type-check skill or Claude Code hook** (2026-10-06). Git's commit hook type-checks the
-  packages a commit touches, and `pnpm typecheck` is the one command.
+- **No type-check skill** (2026-10-06). Git's commit hook type-checks the packages a commit
+  touches, and `pnpm typecheck` is the one command.
+- **A Claude Code hook checks a theme system page as Claude edits it** (2026-12-04), changing
+  the 2026-10-06 decision of none: the spec drifted while it was being written, which a check at
+  commit time finds too late (`.claude/hooks/checkDocPage.mjs`).
 - **Sharing a branch with other sessions is a line in `CLAUDE.md`**, not a skill (2026-10-06).

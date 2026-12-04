@@ -3323,8 +3323,8 @@ test('a block whose type changes keeps its own id, class and style', async ({ pa
 })
 
 // Ids the author gives are theirs, even two the same: the validator, once built, warns of those
-// (client/src/assets/sf-system.md, "Validator and linter"). The Attributes panel saves an id as a
-// setting of the block that's there, so the block isn't put in anew.
+// (docs/theme-system/validator-rules.md, "Validator and linter"). The Attributes panel saves an id
+// as a setting of the block that's there, so the block isn't put in anew.
 test('ids the author gives are kept, even two the same', async ({ page }) => {
 	await insertAtEnd(
 		page,
@@ -3783,7 +3783,8 @@ test("code the page can't keep keeps the code view open, saying what", async ({ 
 		['<p>Kept</p><!-- a note -->', "The page can't keep comments: <!-- a note -->."],
 		// Inline code is written with a class of its own.
 		['<p><code class="mine">c</code></p>', "The page can't keep the class mine on <code>."],
-		// A look on other formatting says where it goes (sf-system.md, "Editor integration").
+		// A look on other formatting says where it goes (docs/theme-system/page-format.md, "A look
+		// on other formatting").
 		[
 			'<p><strong class="sf-color-danger">B</strong></p>',
 			"The page can't keep the class sf-color-danger on <strong>. Put it on a span around it.",
@@ -4394,9 +4395,9 @@ test('the editor menu switches dark mode', async ({ page }) => {
 
 // The items in "⋯" stand apart, as in every menu, so one lit up never touches the next. The menu
 // is as wide as its items: it doesn't measure width itself, so it isn't 0 wide, and Code view and
-// the warnings in it go by the bar's width (sf-system.md, "A popover is laid out on its own").
-// Every row is the same height and its contents start on one line: Dark mode's words (a label
-// holding the switch, under a divider) sit level with Code view's and Settings'.
+// the warnings in it go by the bar's width (docs/theme-system/collapse.md, "A popover is laid out
+// on its own"). Every row is the same height and its contents start on one line: Dark mode's words
+// (a label holding the switch, under a divider) sit level with Code view's and Settings'.
 test('the items in "⋯" stand apart and line up', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 })
 	await settle(page)

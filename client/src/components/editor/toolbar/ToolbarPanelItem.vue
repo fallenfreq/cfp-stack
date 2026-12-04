@@ -40,7 +40,7 @@ defineProps<{
 	variant?: ButtonVariant | undefined
 	// A lower limit on the panel's height than the screen's (SfPopover's maxHeight), for the long
 	// panels: one that fits on neither side of its button runs off the top of the screen in
-	// Safari (sf-system-todo.md, "A panel that fits nowhere, in WebKit"), and a short panel
+	// Safari (docs/theme-system/todo.md, "A panel that fits nowhere, in WebKit"), and a short panel
 	// looks better on a big screen too.
 	maxHeight?: string
 }>()

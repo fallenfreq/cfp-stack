@@ -1,0 +1,67 @@
+---
+kind: root-theme
+for: [theme, maintainers]
+---
+
+# The root theme
+
+**Surfaces** (owner, 2026-11-28). Depth 0 is the page's surface (`--sf-surface_page`), the
+shade of the neutral range (shade 0 the end away from the text) that whatever isn't on a depth
+reads too: the page, a focus ring's gap. Light and dark show height differently, as light and dark
+themes usually do, so the root theme's depth rules say light's shades and the dark theme's own
+rules say dark's; a depth's shade is read only by its rules, so it needs no token.
+
+- Light, as apps usually are: a grey page (shade 2, `#f4f4f5`), and everything raised off it white
+  (shade 0), each depth lifted by its shadow; what floats also has an edge, as it can sit over a
+  white card ("Floating boxes"). Fields are white. Words only ever sit on white or the page, so a
+  colour's words that read on the page read everywhere (a menu's parent item measured 4.37:1 on
+  the old grey menu). Darker greys are for lines and fills.
+- Dark: the page is shade 1 (`rgb(26,32,40)`), as a black page is harsh, keeping near-black for
+  tints to fade towards; depths 1 and 2 each a step lighter (shades 2 and 3; 1.24, 1.16 between
+  neighbours), as shadows barely show on dark, so its shadows are also stronger (40%); depth 3
+  takes depth 2's shade. Fields are the page's colour.
+
+A surface on a surface isn't held to a contrast; a control's edge is, and a field has its 3:1 edge.
+
+**Coloured words** are neither: each colour's words are the colour mixed half with the text
+colour, chroma doubled (`oklch(from color-mix(in oklab, <colour> 50%, <text>) l calc(c * 2) h)`),
+which reaches 4.5:1 on the page in both themes; dark's red takes 40%, to reach it on a menu. The brand's words (links in running text,
+`sf-variant-primary` and `-featured`, `sf-on-current`, `sf-on-ancestor`) take the same rule;
+plain lilac on white is 2.04:1. A menu's parent item (`sf-on-ancestor`) was the brand at 70%,
+1.53:1 on the light header; it now shares the current item's words without its tinted box, so
+plain, parent and current still differ (owner, 2026-11-24).
+
+**Edges** follow what they're for (owner, 2026-11-24). A field and the code box
+(`sf-content-frame`) at rest: the text colour at 60%, as an empty field has nothing else to show
+it's there, so its edge needs 3:1 (light 4.08, dark 6.61). Ordinary buttons and chips: the text
+colour at 30%, which is looks, as their words mark them out. Dividers, cards, tables and a stuck
+bar's line: the border colour at the border's strength, as they only separate (owner, 2026-11-28).
+The root theme's border is the text colour at 16% in light (about 1.36:1; 12% read as washed out on
+the grey page) and 12% in dark (owner, 2026-11-28): a faint text colour darkens or lightens whatever
+it's on by the same amount, so a line reads alike on the page, a bar, a menu and a dialog, where a fixed grey vanished on a menu or was too strong on a bar. A theme can set a
+fixed colour at full strength instead. A loud button's and a loud chip's faint edge is its words'
+colour (`--sf-fg_inverted`) at 40% and 30%: its fill is the text colour, so an edge in the text
+colour would vanish into it. It's the fill's border part, so a loud button floating or contained
+keeps it, as a tint keeps its coloured border (parts.md, "Fill parts"). A swatch's edge is the border colour at 20%, so a white swatch shows on
+white.
+
+**Bands**: a box flush with the page's edge on both sides (`sf-is-edge-left sf-is-edge-right`)
+is a band, part of the page's ground rather than lifted off it, so the root theme gives it no
+shadow; its colour against the page marks it out. One flush on one side only (a side panel) keeps
+its shadow, and a stuck bar its stuck shadow (owner, 2026-11-28).
+
+**Stuck bars**: a stuck bar (`sf-is-sticky`) gives up its depth's all-round shadow for a line
+under it in the border colour and a soft shadow below (`0 10px 32px -12px`, the theme's shadow
+colour), so it lifts off what scrolls under it, a Card the same shade as the bar included (owner,
+2026-11-28). The edge is the theme's.
+
+**Floating boxes**: the root theme draws a box over content (`sf-is-overlay`) solid, its depth's
+surface, with no blur: see-through with a blur behind was one more look to balance, and is left
+for now (owner, 2026-11-28). Under the pointer it keeps its surface, with the hover's tint over it,
+as the tint alone let what it floats over show through. A surface that floats (a depth and
+`sf-is-overlay` together; neither says it alone) has an edge, as it can sit over a surface its own
+colour: a 1px border in the border colour, which takes the place of a box's own (a floating
+button's), so nothing floating has two lines round it; a tint keeps its coloured one (owner,
+2026-11-28). What floats with no surface of its own (a caption over an image, a mark over a box)
+has none, nor does a box over the page that doesn't float (a modal, over its backdrop). One
+contained in another (the drag handle in the toolbar's slot) has no surface or edge of its own.

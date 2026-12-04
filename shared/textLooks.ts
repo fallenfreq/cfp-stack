@@ -1,4 +1,4 @@
-// The looks text can take, each one of the theme's fixed slots (client/src/assets/sf-system.md,
+// The looks text can take, each one of the theme's fixed slots (docs/theme-system/tokens.md,
 // "Tokens") written as a class, and which spans are text's looks. The text style mark, the Font
 // tool and the code view's check read them here, as the validator will, so each tells a look from
 // a span's own class the same way. By slot, not prefix: sf-text-block is a wrapper, not a size.

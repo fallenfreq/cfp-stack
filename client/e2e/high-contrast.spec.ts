@@ -3,9 +3,9 @@ import { expect, test } from './fixtures'
 import { settle, steadyRequests, useTheme } from './helpers'
 
 // High contrast (Windows' forced colours) swaps every colour for the person's own and keeps only
-// lines and words. What must still show there does, under every theme (sf-system.md, "High
-// contrast"): on and picked in the person's selection colours, all inside them too, the switch's
-// knob and its icon, a swatch's colour, and focus.
+// lines and words. What must still show there does, under every theme
+// (docs/theme-system/high-contrast.md, "High contrast"): on and picked in the person's selection
+// colours, all inside them too, the switch's knob and its icon, a swatch's colour, and focus.
 
 test.use({ forcedColors: 'active' })
 

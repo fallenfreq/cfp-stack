@@ -1,6 +1,6 @@
-// The rules the editor runs, every one that can break on a page (client/src/assets/sf-system.md,
-// "Validator and linter", "Where a rule shows"), on the page as the rules read it. Loaded on its
-// own once the editor is open (pageWarnings.ts): with the page reader and CSSTree, 68 KB gzipped.
+// The rules the editor runs, every one that can break on a page (docs/editor.md, "The editor"),
+// on the page as the rules read it. Loaded on its own once the editor is open (pageWarnings.ts):
+// with the page reader and CSSTree, 68 KB gzipped.
 import { readPage, type Wears } from '@/editor/readPage'
 import { check, type CssRule, type ElementRule } from '@somefreq-app/validator/core'
 import { maxHideShowRun } from '@somefreq-app/validator/rules/maxHideShowRun'

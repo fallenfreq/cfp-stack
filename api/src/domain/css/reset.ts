@@ -4,8 +4,9 @@
 // first layer declared).
 import { CHANNELS } from '@somefreq-app/shared/layouts'
 
-// The parts of the line round an element, each passed by the class it means (sf-system.md, "Line
-// parts"). Rules only, so they live here rather than with the layout channels.
+// The parts of the line round an element, each passed by the class it means
+// (docs/theme-system/root-theme/parts.md, "Line parts"). Rules only, so they live here rather than
+// with the layout channels.
 const LINE_PARTS = [
 	'--sfx-line-width',
 	'--sfx-line-color',
@@ -14,20 +15,22 @@ const LINE_PARTS = [
 	'--sfx-line-gap',
 ]
 
-// A box's own fill, passed by the class that gives it one (sf-system.md, "Fill parts").
+// A box's own fill, passed by the class that gives it one (docs/theme-system/root-theme/parts.md,
+// "Fill parts").
 const FILL_PARTS = ['--sfx-fill-color', '--sfx-fill-border-color']
 
 // A box's words: their colour, passed by a colour or a fill, and their strength, passed by quiet
-// and hover (sf-system.md, "Text parts"). Their step (--sfx-text-step) isn't registered, so it
-// passes down: a coloured word inside a box under the pointer steps with it.
+// and hover (docs/theme-system/root-theme/parts.md, "Text parts"). Their step (--sfx-text-step)
+// isn't registered, so it passes down: a coloured word inside a box under the pointer steps with
+// it.
 const TEXT_PARTS = ['--sfx-text-color', '--sfx-text-alpha']
 
-// A colour's tint colour and ink, passed by the colour and read by being on (sf-system.md, "Fill
-// parts").
+// A colour's tint colour and ink, passed by the colour and read by being on
+// (docs/theme-system/root-theme/parts.md, "Fill parts").
 const COLOUR_PARTS = ['--sfx-tint-color', '--sfx-ink-color']
 
-// The focus ring's strength, passed by a look that shows focus another way (sf-system.md,
-// "Keyboard focus").
+// The focus ring's strength, passed by a look that shows focus another way
+// (docs/theme-system/root-theme/parts.md, "Keyboard focus").
 const RING_PARTS = ['--sfx-ring-alpha']
 
 // Typeless and with no starting value, so a reader's own default still applies when it's unset.

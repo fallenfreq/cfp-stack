@@ -1,6 +1,6 @@
-// The page as the rules read it (client/src/assets/sf-system.md, "Validator and linter", "The
-// shape"): its blocks as hast elements, each tied to its block, and each block's own style as CSS,
-// with the styles its text is written with.
+// The page as the rules read it (validator/README.md, "The shape"): its blocks as hast elements,
+// each tied to its block, and each block's own style as CSS, with the styles its text is written
+// with.
 import { readStyle } from '@somefreq-app/validator/core'
 import type { Node as PMNode } from '@tiptap/pm/model'
 import type { Element, ElementContent, Root } from 'hast'

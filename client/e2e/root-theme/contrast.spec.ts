@@ -2,11 +2,13 @@ import type { Page } from '@playwright/test'
 import { expect, test } from '../fixtures'
 import { settle, steadyRequests } from '../helpers'
 
-// What the root theme draws on its surfaces can be seen (sf-system.md, "Fill and ink"): a line, a
-// field's edge or its cursor reaches 3:1 on what's behind it, words 4.5:1 (WCAG 1.4.11,
-// 1.4.3). A targeted line is a hint and isn't measured (sf-system.md, "Line parts"). Measured
-// from what the browser draws, in light and dark, with the theme class on <html> as the app sets
-// it, and with a real pointer over the element (and pressing it) where a case says so.
+// What the root theme draws on its surfaces can be seen (docs/theme-system/tokens.md, "Fill and
+// ink"; docs/theme-system/root-theme/README.md, "Edges", "Coloured words"): a line, a field's
+// edge or its cursor reaches 3:1 on what's behind it, words 4.5:1 (WCAG 1.4.11, 1.4.3). A
+// targeted line is a hint and isn't measured (docs/theme-system/root-theme/parts.md, "Line
+// parts"). Measured from what the browser draws, in
+// light and dark, with the theme class on <html> as the app sets it, and with a real pointer over
+// the element (and pressing it) where a case says so.
 
 const MODES = [
 	{ name: 'light', dark: false },
@@ -104,7 +106,8 @@ const CASES: {
 		part: 'hint',
 		least: 4.5,
 	},
-	// Quiet is dimmed, never past what can be read (sf-system.md, "Text parts").
+	// Quiet is dimmed, never past what can be read (docs/theme-system/root-theme/parts.md, "Text
+	// parts").
 	{
 		name: 'quiet words',
 		html: '<button class="sf sf-loudness-1">Back</button>',
@@ -117,7 +120,8 @@ const CASES: {
 		part: 'words',
 		least: 3,
 	},
-	// Quiet doesn't fade a colour, its words or its icon (sf-system.md, "Text parts").
+	// Quiet doesn't fade a colour, its words or its icon (docs/theme-system/root-theme/parts.md,
+	// "Text parts").
 	...(
 		[
 			['brand', 'primary'],
@@ -146,8 +150,8 @@ const CASES: {
 		part: 'words',
 		least: 3,
 	},
-	// Coloured words (sf-system.md, "Fill and ink"): red, the darkest, as an error's message or a
-	// menu's Delete row.
+	// Coloured words (docs/theme-system/root-theme/README.md, "Coloured words"): red, the darkest,
+	// as an error's message or a menu's Delete row.
 	{
 		name: 'red words',
 		html: '<p class="sf-variant-danger">Enter a full email address.</p>',
@@ -193,7 +197,7 @@ const CASES: {
 		part: 'link',
 		least: 4.5,
 	},
-	// Picked keeps a fill's own words (sf-system.md, "Text parts").
+	// Picked keeps a fill's own words (docs/theme-system/root-theme/parts.md, "Text parts").
 	{
 		name: 'words on a picked loud brand button',
 		html: '<button class="sf sf-loudness-3 sf-variant-primary sf-on-selected">Save</button>',
@@ -225,9 +229,9 @@ const CASES: {
 		pointer: 'over',
 	},
 	// Under the pointer and pressed, a colour's words step towards the text colour, so they keep
-	// 4.5:1 on the tint (sf-system.md, "Text parts"): a coloured button, one that is on, a plain
-	// thing that is on, and a menu's parent item. Dark's red and blue pressed on a menu or modal
-	// fall short, an accepted limit (seed.ts).
+	// 4.5:1 on the tint (docs/theme-system/root-theme/parts.md, "Text parts"): a coloured button,
+	// one that is on, a plain thing that is on, and a menu's parent item. Dark's red and blue
+	// pressed on a menu or modal fall short, an accepted limit (seed.ts).
 	...(
 		[
 			['brand', 'primary'],
@@ -412,7 +416,7 @@ for (const mode of MODES)
 
 // Under the pointer, coloured words step towards the text colour but stay their colour, and a
 // count in the colour inside the button steps with them: the editor's amber "Next warning" and
-// its count (sf-system.md, "Text parts").
+// its count (docs/theme-system/root-theme/parts.md, "Text parts").
 for (const mode of MODES)
 	test(`a colour's words step together under the pointer, ${mode.name}`, async ({ page }) => {
 		await steadyRequests(page)

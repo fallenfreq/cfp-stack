@@ -55,8 +55,10 @@ export default defineConfig([
 	{
 		files: ['**/*.md'],
 		plugins: { markdown },
-		// The docs use GitHub's markdown (task lists, tables).
+		// The docs use GitHub's markdown (task lists, tables); the theme system's pages start with
+		// front matter (docs/README.md, "The theme system's docs").
 		language: 'markdown/gfm',
+		languageOptions: { frontmatter: 'yaml' },
 		extends: ['markdown/recommended'],
 	},
 	{

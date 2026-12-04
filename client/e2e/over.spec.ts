@@ -13,8 +13,9 @@ import {
 } from './helpers'
 
 // A placed box (sl-over) sits over the box it's in, where its align words say; a side with no
-// word is filled (sf-system.md, "Placing a box over another"). A floating mark pokes out past
-// its corner by its own margin, the theme's, so each is measured against that margin.
+// word is filled (docs/theme-system/placing-over.md, "Placing a box over another"). A floating mark
+// pokes out past its corner by its own margin, the theme's, so each is measured against that
+// margin.
 
 test.beforeEach(async ({ page, themeClass }) => {
 	await openTests(page, themeClass)

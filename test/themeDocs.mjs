@@ -1,0 +1,105 @@
+// The theme system's pages: each says its kind and its readers, and what doesn't belong on a page
+// of its kind is counted, so it can only go down (docs/README.md, "The theme system's docs"). The
+// tests check every page; the Claude hook checks the page just edited (.claude/hooks/).
+import { readdirSync } from 'node:fs'
+import { join, relative } from 'node:path'
+
+export const KINDS = ['spec', 'root-theme', 'app', 'built', 'open-work', 'references']
+export const READERS = ['theme', 'component', 'content', 'maintainers']
+
+// Whether a path, from the repo's root, is a page these checks hold.
+export const isPage = (path) =>
+	(path.startsWith('docs/theme-system/') && path.endsWith('.md')) || path === 'docs/editor.md'
+
+export function pages(root) {
+	const folder = join(root, 'docs/theme-system')
+	const found = readdirSync(folder, { recursive: true, encoding: 'utf8' })
+		.filter((file) => file.endsWith('.md'))
+		.map((file) => relative(root, join(folder, file)))
+	return [...found, 'docs/editor.md'].sort()
+}
+
+// The front matter's kind and readers, or what's wrong with it. Only `kind:` and `for:`.
+export function frontMatter(text) {
+	const block = /^---\n([\s\S]*?)\n---\n/.exec(text)
+	if (!block) return { problems: ['no front matter: start with ---, kind: and for:, then ---'] }
+	const problems = []
+	const fields = {}
+	for (const line of block[1].split('\n')) {
+		const field = /^(\w+): (.+)$/.exec(line)
+		if (!field || !['kind', 'for'].includes(field[1]))
+			problems.push(`front matter line "${line}"`)
+		else fields[field[1]] = field[2]
+	}
+	const kind = fields.kind
+	if (!KINDS.includes(kind)) problems.push(`kind: "${kind ?? ''}" is none of ${KINDS.join(', ')}`)
+	const list = /^\[(.*)\]$/.exec(fields.for ?? '')
+	const readers = list ? list[1].split(',').map((reader) => reader.trim()) : []
+	if (!readers.length || readers.some((reader) => !READERS.includes(reader)))
+		problems.push(`for: a list of ${READERS.join(', ')}, as [theme, component]`)
+	return { kind, readers, problems }
+}
+
+// What doesn't belong, by kind. History goes to commits whatever the kind. A spec page names no
+// code file, and no `--sfx-` part but the three the app's own code reads from any root theme;
+// `--sfx-*`, the prefix itself, is no part.
+const PATTERNS = {
+	dates: { kinds: KINDS, find: /\b20\d\d-\d\d-\d\d\b/g, why: 'a date: history goes to commits' },
+	owner: { kinds: KINDS, find: /\(owner\b/g, why: '"(owner": who decided goes to commits' },
+	files: {
+		kinds: ['spec'],
+		find: /\b[\w.-]+\.(?:ts|vue)\b/g,
+		why: "a code file's name: which file does it is how-its-built.md's",
+	},
+	sfx: {
+		kinds: ['spec'],
+		find: /--sfx-(?!line-width\b|line-gap\b|ring-alpha\b|\*)[\w-]+/g,
+		why: "an --sfx- part the app doesn't read: the root theme's (root-theme/) or the fixed CSS's",
+	},
+}
+
+// How many of each are on a page today. Above fails; below fails until the number here is
+// lowered, so a fall can't be taken back. Step 3 of docs/plans/theme-system-docs.md brings each
+// to 0.
+export const COUNTS = {
+	'docs/editor.md': { dates: 9, owner: 9 },
+	'docs/theme-system/classes.md': { sfx: 1 },
+	'docs/theme-system/collapse.md': { dates: 2, owner: 2, files: 1 },
+	'docs/theme-system/component-blocks.md': { dates: 2, files: 3 },
+	'docs/theme-system/context-and-states.md': { dates: 1, owner: 1 },
+	'docs/theme-system/custom-properties.md': { files: 1, sfx: 11 },
+	'docs/theme-system/element-markers.md': { dates: 1, owner: 1 },
+	'docs/theme-system/high-contrast.md': { files: 1 },
+	'docs/theme-system/layout.md': { dates: 2, owner: 2, files: 5 },
+	'docs/theme-system/page-format.md': { dates: 8, owner: 7, files: 7 },
+	'docs/theme-system/placing-over.md': { dates: 3, owner: 3 },
+	'docs/theme-system/root-theme/README.md': { dates: 9, owner: 9 },
+	'docs/theme-system/root-theme/parts.md': { dates: 16, owner: 14 },
+	'docs/theme-system/scroll-areas.md': { dates: 1, owner: 1 },
+	'docs/theme-system/todo.md': { dates: 52, owner: 34 },
+	'docs/theme-system/tokens.md': { dates: 3, owner: 3 },
+	'docs/theme-system/validator-rules.md': { files: 2 },
+}
+
+export function count(text, kind) {
+	const counts = {}
+	for (const [name, { kinds, find }] of Object.entries(PATTERNS))
+		if (kinds.includes(kind)) counts[name] = text.match(find)?.length ?? 0
+	return counts
+}
+
+// What's wrong with one page, from the repo's root.
+export function checkPage(path, text) {
+	const { kind, problems } = frontMatter(text)
+	if (problems.length) return problems.map((problem) => `${path}: ${problem}`)
+	const kept = COUNTS[path] ?? {}
+	const out = []
+	for (const [name, found] of Object.entries(count(text, kind))) {
+		const allowed = kept[name] ?? 0
+		if (found > allowed)
+			out.push(`${path}: ${found} of ${PATTERNS[name].why}, more than the ${allowed} kept`)
+		if (found < allowed)
+			out.push(`${path}: ${name} fell to ${found}: lower its count in test/themeDocs.mjs`)
+	}
+	return out
+}

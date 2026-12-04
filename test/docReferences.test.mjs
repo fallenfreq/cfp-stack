@@ -1,7 +1,7 @@
 // From the root: node --test 'test/*.test.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { basename, dirname, posix } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -56,6 +56,24 @@ test('every doc cited is there, and so is each section it names', () => {
 		}
 	}
 	assert.deepEqual(broken, [])
+})
+
+// docs/README.md's table of the docs is typed by hand, so a doc added to docs/ must be added to it
+// (bar the README itself). A path in the table that isn't a doc fails the test above.
+test("docs/README.md's table names every doc in docs/", () => {
+	const readme = readFileSync(ROOT + 'docs/README.md', 'utf8')
+	const table = readme.slice(
+		readme.indexOf('\n## The docs\n'),
+		readme.indexOf('\n## Where things go\n'),
+	)
+	const docs = readdirSync(ROOT + 'docs').filter(
+		(file) => file.endsWith('.md') && file !== 'README.md',
+	)
+	assert.deepEqual(
+		docs.filter((doc) => !table.includes('`docs/' + doc + '`')),
+		[],
+		"a doc missing from docs/README.md's table",
+	)
 })
 
 // The examples below are citations too, so they name real sections.

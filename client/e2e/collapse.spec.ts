@@ -11,10 +11,11 @@ import {
 	shellWidths,
 } from './helpers'
 
-// Collapse and hide/show measure the space around a layout (sf-system.md, "Container-responsive
-// collapse"). Each case names the box it should measure, and the check is the rule itself: it
-// measures that box, and stacks (or hides) exactly when that box is at or below its breakpoint.
-// That holds whatever the theme's spacing, so it runs at several widths and under both themes.
+// Collapse and hide/show measure the space around a layout (docs/theme-system/collapse.md,
+// "Container-responsive collapse"). Each case names the box it should measure, and the check is the
+// rule itself: it measures that box, and stacks (or hides) exactly when that box is at or below its
+// breakpoint. That holds whatever the theme's spacing, so it runs at several widths and under both
+// themes.
 
 const COLUMNS = [
 	{ id: 'a1-columns', name: 'A1: Columns of Cards in a Cover', measures: 'page' },

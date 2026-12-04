@@ -1,7 +1,12 @@
+---
+kind: references
+for: [maintainers]
+---
+
 # sf/sl References
 
-Outside work the system draws on, or could learn from. The spec is `sf-system.md`; open
-work is `sf-system-todo.md`.
+Outside work the system draws on, or could learn from. The spec is `docs/theme-system/README.md`;
+open work is `todo.md`.
 
 ## Layouts that switch by their own width
 
@@ -41,3 +46,23 @@ not its own, so a narrow column on a wide screen never stacks.
 
 [Tailwind v4](https://tailwindcss.com/docs/responsive-design): `@container/name` names a box,
 and `@md/name:` asks that box rather than the nearest one, as `sf-document` does.
+
+## How this differs from other approaches
+
+- **Tailwind** — scale values without meaning. No surface depth, no semantic intent, no
+  theming through content.
+- **Open Props** — design tokens as CSS custom properties without a class vocabulary on
+  top. sf/sl uses similar tokens but adds the class contract that lets content carry
+  styling intent.
+- **BEM** — semantic class names with hardcoded values; CSS custom properties make the
+  old pattern viable.
+- **PrimeVue / shadcn / Material Design** — token vocabularies bound to fixed component
+  sets; outside components can't participate.
+- **Every Layout / CUBE CSS** — methodological influence. `sl-` borrows from Every
+  Layout; CUBE leaves the token and class layering to be specified.
+- **Portable Text / ProseMirror** — document formats for content. This is the equivalent
+  for styling intent: a schema with themes as renderers.
+
+Three things together, none alone unique: content that carries styling intent, three
+actors (theme, component, content) decoupled through a shared vocabulary, and a
+vocabulary small enough to be a stable contract.

@@ -29,7 +29,7 @@ import { computed } from 'vue'
 import ToolbarPanelItem from './ToolbarPanelItem.vue'
 import ToolbarSizeChips from './ToolbarSizeChips.vue'
 
-// The theme's sizes only (client/src/assets/sf-system.md, "Corners"): a size of the block's own,
+// The theme's sizes only (docs/theme-system/page-format.md, "Corners"): a size of the block's own,
 // from a paste or the code view, is kept until a pick replaces it.
 
 const props = defineProps<{ editor: Editor; context: ToolbarItemContext; tooltip: string }>()

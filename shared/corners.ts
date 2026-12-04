@@ -1,6 +1,6 @@
 // The CSS properties that set a box's corners, read by the Corners tool (to find a block's own
 // corner size and take it off) and the validator (to point one out), so each finds the same ones
-// (client/src/assets/sf-system.md, "Corners").
+// (docs/theme-system/page-format.md, "Corners").
 export const CORNER_PROPERTIES = [
 	'border-radius',
 	'border-top-left-radius',

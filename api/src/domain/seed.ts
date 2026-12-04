@@ -91,8 +91,8 @@ const ROOT_TOKENS: TokenSpec[] = [
 	{ name: '--sf-blur-sm', value: '6px', kind: 'length' },
 	{ name: '--sf-blur-md', value: '8px', kind: 'length' },
 
-	// Primary palette: soft lilac. The brand's fill is step 4 and its ink step 6 (sf-system.md,
-	// "Fill and ink").
+	// Primary palette: soft lilac. The brand's fill is step 4 and its ink step 6
+	// (docs/theme-system/tokens.md, "Fill and ink").
 	{ name: '--sf-primary-1', value: '242 234 255', kind: 'color-triplet' },
 	{ name: '--sf-primary-2', value: '230 215 255', kind: 'color-triplet' },
 	{ name: '--sf-primary-3', value: '217 191 255', kind: 'color-triplet' },
@@ -105,7 +105,8 @@ const ROOT_TOKENS: TokenSpec[] = [
 
 	// Surface palette: the neutral range, 0 the end away from the text. In light the page is 2
 	// (--sf-surface_page) and what's raised off it is 0, white, lifted by its shadow; 3 and up are
-	// for lines and fills, as words on them would fall short (sf-system.md, "Surfaces").
+	// for lines and fills, as words on them would fall short
+	// (docs/theme-system/root-theme/README.md, "Surfaces").
 	{ name: '--sf-surface-0', value: '255 255 255', kind: 'color-triplet' },
 	{ name: '--sf-surface-1', value: '250 250 250', kind: 'color-triplet' },
 	{ name: '--sf-surface-2', value: '244 244 245', kind: 'color-triplet' },
@@ -185,11 +186,12 @@ const ROOT_TOKENS: TokenSpec[] = [
 	{ name: '--sf-border_alpha', value: '0.16', kind: 'number' },
 	{ name: '--sf-shadow', value: '0 0 0', kind: 'color-triplet' },
 	// Colour roles. Each has a fill, which paints a surface (a loud button, a tint), and an ink,
-	// which draws a line or mark on the page and reaches 3:1 on its background (sf-system.md,
-	// "Fill and ink"). An ink that equals its fill points at it, so it follows a theme's fill.
-	// Brand, danger and info: as colourful as standard colour allows at 4.5:1 on the page; amber
-	// and green darker would turn brown and dull (owner, 2026-11-29). The brand's ink isn't a step
-	// of its scale (those are washed out), so a theme that sets the scale sets the ink too.
+	// which draws a line or mark on the page and reaches 3:1 on its background
+	// (docs/theme-system/tokens.md, "Fill and ink"). An ink that equals its fill points at it, so
+	// it follows a theme's fill. Brand, danger and info: as colourful as standard colour allows at
+	// 4.5:1 on the page; amber and green darker would turn brown and dull (owner, 2026-11-29). The
+	// brand's ink isn't a step of its scale (those are washed out), so a theme that sets the scale
+	// sets the ink too.
 	{ name: '--sf-primary_ink', value: '155 47 255', kind: 'color-triplet' },
 	{ name: '--sf-danger', value: '200 16 58', kind: 'color-triplet' },
 	{ name: '--sf-danger_ink', value: '224 0 63', kind: 'color-triplet' },
@@ -912,12 +914,12 @@ const VOCABULARY: VocabSpec[] = [
 
 type RuleSpec = ClassOnlyRuleInput | ElementRuleInput
 
-// The line round an element (sf-system.md, "Line parts"): each class that means something about it
-// passes its part, and each draws the same line from all the parts there, so whichever rule wins
-// draws them all. Parts left unset give a thin, solid line in the brand ink lying over the
-// element's 1px edge, which stays as it is (a swatch passes a gap, so the line doesn't meet its
-// colour). With keyboard focus the line takes the place of the focus outline, so it draws the
-// ring itself, just outside the line.
+// The line round an element (docs/theme-system/root-theme/parts.md, "Line parts"): each class that
+// means something about it passes its part, and each draws the same line from all the parts there,
+// so whichever rule wins draws them all. Parts left unset give a thin, solid line in the brand ink
+// lying over the element's 1px edge, which stays as it is (a swatch passes a gap, so the line
+// doesn't meet its colour). With keyboard focus the line takes the place of the focus outline, so
+// it draws the ring itself, just outside the line.
 const LINE_WIDTH = 'var(--sfx-line-width, var(--sf-stroke-2))'
 const LINE_GAP = 'var(--sfx-line-gap, calc(0px - var(--sf-stroke-1)))'
 const drawsLine = (classNames: [string, ...string[]]): RuleSpec[] => [
@@ -937,9 +939,10 @@ const drawsLine = (classNames: [string, ...string[]]): RuleSpec[] => [
 	},
 ]
 
-// A box's own fill (sf-system.md, "Fill parts"): the class that gives it passes the part and
-// draws from it. Surfaces and contexts draw from the part first, so a context never changes a
-// fill, and whichever rule wins draws the same one. A theme changes a fill by setting its part.
+// A box's own fill (docs/theme-system/root-theme/parts.md, "Fill parts"): the class that gives it
+// passes the part and draws from it. Surfaces and contexts draw from the part first, so a context
+// never changes a fill, and whichever rule wins draws the same one. A theme changes a fill by
+// setting its part.
 type RuleSelector =
 	| Omit<ClassOnlyRuleInput, 'cssProperty' | 'value'>
 	| Omit<ElementRuleInput, 'cssProperty' | 'value'>
@@ -964,21 +967,25 @@ const loudEdge = (selector: RuleSelector, alpha: string): RuleSpec[] => [
 ]
 /** A surface's background, or the box's fill when it has one. */
 const underFill = (background: string) => `var(--sfx-fill-color, ${background})`
-/** A floating box's surface: its depth's (sf-system.md, "Floating boxes"). */
+/** A floating box's surface: its depth's (docs/theme-system/root-theme/README.md, "Floating
+ * boxes"). */
 const FLOATING_SURFACE = 'rgb(var(--sfx-surface-color, var(--sf-surface_page)))'
 /** How far a colour's words step towards the text colour under the pointer and pressed. */
 const HOVER_STEP = '25%'
 /** The hover look's tint: the words' colour, faint. */
 const HOVER_TINT = 'rgb(from currentColor r g b / var(--sf-alpha-1))'
-/** A stuck bar's shadow: soft, below it only (sf-system.md, "Stuck bars"). */
+/** A stuck bar's shadow: soft, below it only (docs/theme-system/root-theme/README.md, "Stuck
+ * bars"). */
 const STUCK_SHADOW =
 	'0 10px 32px -12px var(--sf-shadow-color, rgb(var(--sf-shadow) / var(--sf-shadow-opacity)))'
-/** A border: the theme's border colour at its strength (sf-system.md, "Edges"). */
+/** A border: the theme's border colour at its strength (docs/theme-system/root-theme/README.md,
+ * "Edges"). */
 const BORDER = 'rgb(var(--sf-border_color) / var(--sf-border_alpha))'
 
-// A box's words (sf-system.md, "Text parts"): a colour or a fill passes what its words are and
-// draws them at the strength passed (quiet's, or full under the pointer), so a quiet colour needs
-// no rule of its own, and picked and current read the words instead of one rule per colour.
+// A box's words (docs/theme-system/root-theme/parts.md, "Text parts"): a colour or a fill passes
+// what its words are and draws them at the strength passed (quiet's, or full under the pointer), so
+// a quiet colour needs no rule of its own, and picked and current read the words instead of one
+// rule per colour.
 const words = (selector: RuleSelector, color: string): RuleSpec[] => [
 	{ ...selector, cssProperty: '--sfx-text-color', value: color },
 	{
@@ -1070,7 +1077,8 @@ const COLOURS = [
 // 2026-11-29; mixed into near-black, a tint was a dark hole in a panel).
 const tintOf = (color: string, percent: number, base: string) =>
 	`color-mix(in oklab, ${color} ${percent}%, rgb(var(${base})))`
-/** Being on is its colour's tint, the brand's when it has none (sf-system.md, "Fill parts"). */
+/** Being on is its colour's tint, the brand's when it has none
+ * (docs/theme-system/root-theme/parts.md, "Fill parts"). */
 const CURRENT_TINT_COLOR = 'rgb(var(--sfx-tint-color, var(--sf-primary)))'
 // Picked looks as being on does: a toggle that's on and a chosen option share one look, as in
 // Material, Fluent and Spectrum, and two looks that only just differed read as a mistake (owner,
@@ -1083,7 +1091,8 @@ const TINT_STEPS = [
 	['sf-on-hover', 10],
 	['sf-on-active', 20],
 ] as const
-// A tinted box's tint is its fill part, which the root theme draws (sf-system.md, "Fill parts").
+// A tinted box's tint is its fill part, which the root theme draws
+// (docs/theme-system/root-theme/parts.md, "Fill parts").
 const tintRules = (base: string): RuleSpec[] => [
 	...COLOURS.flatMap(([variant, role]): RuleSpec[] => {
 		const rest = variant === 'featured' ? TINT_REST + 10 : TINT_REST
@@ -1302,7 +1311,7 @@ const ROOT_RULES: RuleSpec[] = [
 	// loudness-1: muted foreground (low-attention text/element). It passes its strength, which a
 	// colour's words don't read (fullWords). Border cleared so text-only tier has no visible chrome. Pairs with
 	// sf-on-hover, which passes full strength, for dim-at-rest, full-on-hover pattern. Strong enough
-	// to read on every surface (sf-system.md, "Text parts").
+	// to read on every surface (docs/theme-system/root-theme/parts.md, "Text parts").
 	{ classNames: ['sf-loudness-1'], cssProperty: '--sfx-text-alpha', value: 'var(--sf-alpha-7)' },
 	{
 		classNames: ['sf-loudness-1'],
@@ -1415,7 +1424,8 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// Edges that hold a pinned element drop their fade — the fade would cover the pinned
 	// element, and the pinned element shows the hidden content itself (rules below).
-	// Caveat: :has() also sees pinned elements inside nested scroll areas — see sf-system.md.
+	// Caveat: :has() also sees pinned elements inside nested scroll areas — see
+	// docs/theme-system/scroll-areas.md, "Caveat — nested scroll areas".
 	{
 		classNames: ['sf-is-overflow-right'],
 		pseudo: ':has(.sl-pin-right)',
@@ -1901,8 +1911,9 @@ const ROOT_RULES: RuleSpec[] = [
 	// Overlay context — reads --sfx-surface-color (bridge variable set by each depth bundle) so one
 	// bare rule works at any depth without duplicating colour knowledge. Theme can compound
 	// (e.g. sf-depth-3.sf-is-overlay) to override for specific depths where different treatment is needed.
-	// A context changes a box's surface, never its fill (sf-system.md, "Fill parts"). Solid, so what
-	// it floats over doesn't show through (sf-system.md, "Floating boxes").
+	// A context changes a box's surface, never its fill (docs/theme-system/root-theme/parts.md,
+	// "Fill parts"). Solid, so what it floats over doesn't show through
+	// (docs/theme-system/root-theme/README.md, "Floating boxes").
 	{
 		classNames: ['sf-is-overlay'],
 		cssProperty: 'background',
@@ -1921,12 +1932,13 @@ const ROOT_RULES: RuleSpec[] = [
 	),
 
 	// Sticky context: a stuck bar's edge is a line under it and a soft shadow below, in place of
-	// the depth's all-round shadow, so it lifts off what scrolls under it (sf-system.md, "Stuck
-	// bars"). Edge treatment is the theme's.
+	// the depth's all-round shadow, so it lifts off what scrolls under it
+	// (docs/theme-system/root-theme/README.md, "Stuck bars"). Edge treatment is the theme's.
 	{ classNames: ['sf-is-sticky'], cssProperty: 'box-shadow', value: STUCK_SHADOW },
 	// A box flush with the page's edge on both sides is a band, the page's ground, not lifted off it,
 	// so it has no shadow; one flush on one side (a side panel) keeps its open side's. A stuck bar
-	// keeps its stuck shadow, as it lifts off what scrolls under it (sf-system.md, "Bands").
+	// keeps its stuck shadow, as it lifts off what scrolls under it
+	// (docs/theme-system/root-theme/README.md, "Bands").
 	{
 		classNames: ['sf-is-edge-left', 'sf-is-edge-right'],
 		cssProperty: 'box-shadow',
@@ -1945,7 +1957,7 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// Contained context — element sits inside a container that already delineates it.
 	// Default treatment: drop own chrome (surface, border), never a fill or a tint's border
-	// (sf-system.md, "Fill parts"). Theme is free to override
+	// (docs/theme-system/root-theme/parts.md, "Fill parts"). Theme is free to override
 	// with a subtler treatment (reduced padding, muted colour, etc.). Element-agnostic — fires
 	// on any tag that would otherwise draw its own container.
 	// sf-is-nested — repeated at each level, so the look adds up by itself: a guide line on
@@ -1969,8 +1981,8 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 	// A contained field with a focus look, typed in: a tint of its words' colour, as hover's but
 	// stronger, so it shows on any surface, the page's own included; no edge, as contained has none,
-	// and no ring (sf-system.md, "A contained field shows focus as a field"). A state rule, so hover
-	// doesn't take its place while typing.
+	// and no ring (docs/theme-system/root-theme/parts.md, "A contained field shows focus as a
+	// field"). A state rule, so hover doesn't take its place while typing.
 	...(
 		[
 			['background', underFill('rgb(from currentColor r g b / var(--sf-alpha-2))')],
@@ -1984,10 +1996,10 @@ const ROOT_RULES: RuleSpec[] = [
 		}),
 	),
 	// A field typed into shows focus with its cursor, not the ring, as browsers show focus on one
-	// clicked as well as tabbed to (sf-system.md, "A field typed into shows focus with its
-	// cursor"). Not a select: it has no cursor, and a click doesn't show its ring. A quiet one's
-	// words are at full strength while typed in, as they're what's being written (owner,
-	// 2026-11-27); quiet named here, so the rule is in quiet's layer and wins.
+	// clicked as well as tabbed to (docs/theme-system/root-theme/parts.md, "A field typed into
+	// shows focus with its cursor"). Not a select: it has no cursor, and a click doesn't show its
+	// ring. A quiet one's words are at full strength while typed in, as they're what's being
+	// written (owner, 2026-11-27); quiet named here, so the rule is in quiet's layer and wins.
 	...(['input', 'textarea'] as const).flatMap((elementSelector): RuleSpec[] => [
 		{
 			elementSelector,
@@ -2099,7 +2111,7 @@ const ROOT_RULES: RuleSpec[] = [
 	// Variants — semantic colour only: each passes its words, at full strength even when quiet
 	// (fullWords). Fill weight comes from loudness × variant compounds below. Bare variant
 	// with no loudness class = coloured text, no fill. Each also passes the colour its tint is made
-	// from and its ink, which being on reads (sf-system.md, "Fill parts").
+	// from and its ink, which being on reads (docs/theme-system/root-theme/parts.md, "Fill parts").
 	...COLOURS.flatMap(([variant, role]): RuleSpec[] => [
 		...fullWords({ classNames: [`sf-variant-${variant}`] }, colourWords(role)),
 		{
@@ -2224,8 +2236,8 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// Hover state — the words at full strength (undoing quiet), in their own colour, and a subtle
 	// fill in it, so a coloured thing gets a tint in its colour. It passes the strength rather
-	// than setting the words, as resetting them took every colour's away (sf-system.md, "Text
-	// parts").
+	// than setting the words, as resetting them took every colour's away
+	// (docs/theme-system/root-theme/parts.md, "Text parts").
 	{ classNames: ['sf-on-hover'], cssProperty: '--sfx-text-alpha', value: '1' },
 	// Under the pointer and pressed, coloured words step a quarter of the way towards the text
 	// colour, so they keep 4.5:1 on the tint (at full colour light's green fell to 3.60:1
@@ -2753,8 +2765,8 @@ const ROOT_RULES: RuleSpec[] = [
 	),
 	// A loud button keeps a faint edge in its words' colour: its fill is the text colour, so an
 	// edge in the text colour (a border, or the ordinary 30% edge) would vanish into it. The edge
-	// goes with the fill, as its part, so floating or contained keeps it (sf-system.md, "Fill
-	// parts").
+	// goes with the fill, as its part, so floating or contained keeps it
+	// (docs/theme-system/root-theme/parts.md, "Fill parts").
 	...loudEdge(
 		{ elementSelector: 'button', classNames: ['sf', 'sf-loudness-3'] },
 		'var(--sf-alpha-4)',
@@ -3236,11 +3248,11 @@ const ROOT_RULES: RuleSpec[] = [
 ]
 
 // Dark shows height by lighter surfaces, a step a depth up from the page, where light makes all
-// that's raised white; and its fields are the page's colour (sf-system.md, "Surfaces"). A modal
-// takes a menu's surface, not a step lighter: the scrim sets it apart, and its shadow and edge
-// do, as in light, so the danger ink and red words keep their contrast on it (owner, 2026-11-29).
-// Its quiet words take light's 70%: 5.88:1 on its lightest surface, a menu or a modal.
-// Its tints are made from the page (tintRules).
+// that's raised white; and its fields are the page's colour
+// (docs/theme-system/root-theme/README.md, "Surfaces"). A modal takes a menu's surface, not a step
+// lighter: the scrim sets it apart, and its shadow and edge do, as in light, so the danger ink and
+// red words keep their contrast on it (owner, 2026-11-29). Its quiet words take light's 70%: 5.88:1
+// on its lightest surface, a menu or a modal. Its tints are made from the page (tintRules).
 const DARK_RULES: RuleSpec[] = [
 	...tintRules('--sf-surface_page'),
 	// Red's words take less red: half red was 4.07:1 on a menu. The other colours' words reach

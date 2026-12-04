@@ -150,10 +150,10 @@ test("the count and the Attributes button take a problem's colour over a suggest
 	)
 })
 
-// Each part of a block's line says one thing (sf-system.md, "Line parts"): a targeted block's line
-// is thick and half see-through, and keeps what else is true of it (a problem's colour and
-// dashes, picked's words). Untargeted, a problem's line is full strength. Lines draw in the
-// colours' inks. The blocks inside keep their own lines.
+// Each part of a block's line says one thing (docs/theme-system/root-theme/parts.md, "Line parts"):
+// a targeted block's line is thick and half see-through, and keeps what else is true of it (a
+// problem's colour and dashes, picked's words). Untargeted, a problem's line is full strength.
+// Lines draw in the colours' inks. The blocks inside keep their own lines.
 test('a targeted line keeps what else is true of the block', async ({ page }) => {
 	await page.evaluate(() => {
 		document

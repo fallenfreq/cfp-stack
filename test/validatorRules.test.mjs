@@ -6,7 +6,7 @@ import { sectionNames } from './docs.mjs'
 
 const ROOT = new URL('../', import.meta.url)
 const RULES = new URL('validator/rules/', ROOT)
-const SPEC = new URL('client/src/assets/sf-system.md', ROOT)
+const SPEC = new URL('docs/theme-system/validator-rules.md', ROOT)
 
 // A rule's name is its entry in the spec's list, which names the section that gives its reason.
 test('each rule file holds one rule, named as its own entry in the spec', async () => {
