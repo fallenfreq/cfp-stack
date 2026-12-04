@@ -168,7 +168,6 @@ export interface AddVocabularyEntryInput {
 	name: string
 	kind: ClassKind
 	pseudo?: string | null
-	description?: string | null
 	cascadeOrder?: number
 }
 
@@ -190,7 +189,6 @@ export async function addVocabularyEntry(db: Db, input: AddVocabularyEntryInput)
 			name: input.name,
 			kind: input.kind,
 			pseudo: input.pseudo ?? null,
-			description: input.description ?? null,
 			cascadeOrder,
 			updatedAt: new Date(),
 		})
@@ -199,7 +197,6 @@ export async function addVocabularyEntry(db: Db, input: AddVocabularyEntryInput)
 			set: {
 				kind: input.kind,
 				pseudo: input.pseudo ?? null,
-				description: input.description ?? null,
 				cascadeOrder,
 				updatedAt: new Date(),
 			},

@@ -8,6 +8,7 @@
 		"./headings": "./headings.ts",
 		"./layouts": "./layouts.ts",
 		"./slug": "./slug.ts",
-		"./textLooks": "./textLooks.ts"
+		"./textLooks": "./textLooks.ts",
+		"./vocabulary": "./vocabulary.ts"
 	}
 }

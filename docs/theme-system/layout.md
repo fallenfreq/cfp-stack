@@ -31,22 +31,34 @@ themes to looks is a job for the validator (not built; see validator-rules.md).
 
 ## Layout primitives
 
-Nine structural patterns:
+The structural patterns:
+
+<!-- begin class list: sl-stack sl-cluster sl-columns sl-split sl-center sl-inset sl-cover sl-grid sl-aspect -->
 
 ```text
-sl-stack      vertical stack
-sl-cluster    horizontal wrap
-sl-columns    grid — equal or custom ratio via --sl-cols
-sl-split      one fixed-width side, one flexible side
-sl-center     max-width centering
-sl-inset      vertical stack with side margins a child can reach into (sl-bleed)
-              and content lines up with (sl-inset-line)
-sl-cover      fills at least 100dvh with content centred — empty states,
-              hero sections, standalone forms. Override via --sl-cover-min
-sl-grid       auto-responsive — fills with as many columns as fit at a minimum width
-              (--sl-min, default 250px)
-sl-aspect     aspect-ratio container — ratio configured via --sl-aspect
+sl-stack     Places its blocks one above another
+sl-cluster   Places its items side by side, wrapping onto new lines when they don't fit
+             e.g. a row of buttons, a list of tags
+sl-columns   Places its items in columns side by side, equal or in set proportions
+             e.g. three cards in a row
+sl-split     Two sides, side by side: one keeps its width, the other takes the rest
+             e.g. a menu beside content, a label beside its field
+sl-center    Makes it a centred reading column, no wider than a comfortable line length
+             e.g. an article's text
+sl-inset     Places its blocks one above another inside side margins; its content starts on the
+             margins' inner edge (the line)
+             e.g. a page
+sl-cover     Fills at least the screen's height, its content centred
+             e.g. an empty state, a hero section, a sign-in form
+sl-grid      Places its items in as many equal columns as fit, each at least a set width
+             e.g. a gallery of cards
+sl-aspect    Gives it a shape: a set ratio of width to height, which the author gives
 ```
+
+<!-- end class list -->
+
+`sl-grid` takes its least column width from `--sl-min` (250px when unset), `sl-aspect` its ratio
+from `--sl-aspect`, and `sl-cover` its least height from `--sl-cover-min`.
 
 **One arrangement per box.** A box takes one of the classes that arrange what's inside it:
 `sl-stack`, `sl-cluster`, `sl-columns`, `sl-split`, `sl-grid`, `sl-inset`, `sl-cover` or
@@ -66,14 +78,18 @@ plain block.
 Alignment modifiers compose with any layout. On every layout x is sideways and y is up and
 down. `sl-cover` centres by default.
 
+<!-- begin class list: sl-align-y-start sl-align-y-center sl-align-y-end sl-align-x-start sl-align-x-center sl-align-x-end -->
+
 ```text
-sl-align-y-start   top
-sl-align-y-center  middle
-sl-align-y-end     bottom
-sl-align-x-start   left
-sl-align-x-center  centre
-sl-align-x-end     right
+sl-align-y-start    Puts its content at the top
+sl-align-y-center   Puts its content in the middle, up and down
+sl-align-y-end      Puts its content at the bottom
+sl-align-x-start    Puts its content at the start of the line: the left in left-to-right text
+sl-align-x-center   Puts its content in the middle, sideways
+sl-align-x-end      Puts its content at the end of the line: the right in left-to-right text
 ```
+
+<!-- end class list -->
 
 Aligned sideways, a layout's items take their content's width instead of the full width.
 On a stack, y alignment shows only when the stack is taller than its content. On `sl-over`
@@ -98,10 +114,41 @@ a picture takes a layout too, such as Stack, as it always has (owner, 2026-11-09
 and those fills are listed once in `shared/layouts.ts` (`SHAPES`, `FILLS`), which the fixed
 CSS and the validator read.
 
+<!-- begin class list: sl-aspect-16-9 sl-aspect-4-3 sl-aspect-1-1 sl-aspect-9-16 sl-object-cover sl-object-contain sl-object-fill sl-object-none -->
+
+```text
+sl-aspect-16-9      A wide shape, 16 wide to 9 high
+                    e.g. a video
+sl-aspect-4-3       A shape 4 wide to 3 high
+                    e.g. a photo
+sl-aspect-1-1       As wide as it is tall
+                    e.g. a thumbnail
+sl-aspect-9-16      A tall shape, 9 wide to 16 high
+                    e.g. a phone video
+sl-object-cover     Its picture fills its shape, cropped to fit
+                    e.g. a card's photo
+sl-object-contain   Its picture shows whole inside its shape, leaving space beside it, or above and
+                    below it
+sl-object-fill      Its picture is stretched to fill its shape exactly
+sl-object-none      Its picture shows at its own size, cut off by its shape
+```
+
+<!-- end class list -->
+
 **Rows that share columns** — `sl-row` on a child of a grid layout (`sl-split`,
 `sl-columns`, `sl-grid`) makes it span every column and put its own children on the
 parent's columns. Separate row elements then line up as if their cells were in one grid:
 name/field forms, key/value lists, menus with a shortcut column.
+
+<!-- begin class list: sl-row -->
+
+```text
+sl-row   A row of a grid layout that spans every column and places its own items on the layout's
+         columns, so separate rows line up
+         e.g. a form's names and fields
+```
+
+<!-- end class list -->
 
 ```html
 <div class="sl-split sf-gap-2xs">

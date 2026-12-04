@@ -11,8 +11,8 @@ messages.
 
 ## Current state (resume here)
 
-Next: the theme system's docs (`docs/plans/theme-system-docs.md`): step 1, the move, is done
-and reviewed; next, step 2. Waiting: pasting warns of what the page can't keep ("Ideas").
+Next: the theme system's docs (`docs/plans/theme-system-docs.md`): step 1, the move, and step 2a,
+the class lists from data, are done; next, step 2b, the tokens. Waiting: pasting warns of what the page can't keep ("Ideas").
 
 The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
 (owner, 2026-11-28): no code review yet; the owner may ask for one. Parked from them:
@@ -335,6 +335,11 @@ scroll areas"):
 
 ## Theme and classes
 
+- **`sf-on-current` marks two things alike**: what's on (a pressed toggle, the page you're on) and
+  the highlighted option Enter would pick. A list holding both can't tell them apart. Open:
+  whether the highlighted option needs a class of its own.
+- **Are `sf-icon`, `sf-single-line` and `sf-text-block` markers?** They say the content's shape,
+  not a kind of thing HTML lacks, which is what an element marker names.
 - **Parked: inks in wide colour** (owner, 2026-11-29, liked best in the ink mock): light inks as
   colourful as a wide-colour (Display P3) screen allows, as dark's coloured words already are.
   Stored RGB triplets can't hold them; an ink worked out in the browser (`oklch(from …)`) could.

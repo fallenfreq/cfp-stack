@@ -7,21 +7,37 @@ for: [theme, component, content, maintainers]
 
 Collapse responds to the space around a layout, not the screen width.
 
+<!-- begin class list: sl-collapse-xs sl-collapse-sm sl-collapse-md -->
+
 ```text
-sl-collapse-xs   collapse below xs breakpoint
-sl-collapse-sm   collapse below sm breakpoint
-sl-collapse-md   collapse below md breakpoint
+sl-collapse-xs   Stacks its items into one column when the space around it is at or below the xs
+                 width
+sl-collapse-sm   Stacks its items into one column when the space around it is at or below the sm
+                 width
+sl-collapse-md   Stacks its items into one column when the space around it is at or below the md
+                 width
 ```
+
+<!-- end class list -->
 
 The same widths swap what shows. `sl-hide-below-*` hides an element at or below the width;
 `sl-show-below-*` shows it only then. Pair them to put a menu button in place of a row of
 links.
 
+<!-- begin class list: sl-hide-below-xs sl-hide-below-sm sl-hide-below-md sl-show-below-xs sl-show-below-sm sl-show-below-md -->
+
 ```text
-sl-hide-below-xs   sl-show-below-xs
-sl-hide-below-sm   sl-show-below-sm
-sl-hide-below-md   sl-show-below-md
+sl-hide-below-xs   Hidden when the space around it is at or below the xs width
+                   e.g. a row of links that a menu button replaces
+sl-hide-below-sm   Hidden when the space around it is at or below the sm width
+sl-hide-below-md   Hidden when the space around it is at or below the md width
+sl-show-below-xs   Shown only when the space around it is at or below the xs width
+                   e.g. the menu button that replaces a row of links
+sl-show-below-sm   Shown only when the space around it is at or below the sm width
+sl-show-below-md   Shown only when the space around it is at or below the md width
 ```
+
+<!-- end class list -->
 
 **What is measured.** A box can't measure itself, so it measures the nearest width container
 around it. A width container takes no width from its content, so only these boxes become one:

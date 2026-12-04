@@ -1,3 +1,5 @@
+import { type ClassKind } from '@somefreq-app/shared/vocabulary'
+
 // sf-class kinds. `bundle`/`variant`/`state` live in the sf cascade
 // layers. `layout` is for sl-* classes (the sl-layout layer, after the sf
 // layers). sl- arrangement is fixed CSS (css/slLayout.ts, and css/slCombined.ts for
@@ -7,16 +9,7 @@
 // bare `<button>` or `<nav>`. Rules emit to sf-element (below sf-bundle)
 // alongside bare element rules, so bundles/variants/states layered on top
 // override predictably.
-export type ClassKind = 'bundle' | 'variant' | 'context' | 'state' | 'layout' | 'element'
-
-export const CLASS_KINDS: readonly ClassKind[] = [
-	'bundle',
-	'variant',
-	'context',
-	'state',
-	'layout',
-	'element',
-] as const
+export { CLASS_KINDS, type ClassKind } from '@somefreq-app/shared/vocabulary'
 
 // Token kinds — drive editor introspection (what control to show for
 // each token type) and generator emission rules.

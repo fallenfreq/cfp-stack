@@ -27,6 +27,7 @@ that home, or is generated from it where a copy must exist.
 | How something works, its rules and why, its decisions         | Its doc, `docs/<topic>.md`                                                                                               |
 | How to do something people do too (apply a migration on live) | Its doc; a skill that does it follows the doc                                                                            |
 | What a setting means                                          | Its topic's doc (signing in's: `docs/auth.md`, "Settings"); the files that set it cite that                              |
+| A class's meaning                                             | `shared/vocabulary.ts`; the theme system pages' class lists are made from it (`pnpm docs:lists`)                         |
 | A plan, its progress, what it finds                           | `docs/plans/<topic>.md` while it runs (below)                                                                            |
 | Open work                                                     | A plan, or its doc's known issues (the theme system's: `docs/theme-system/todo.md`); not a TODO comment                  |
 | Why code is as it is                                          | A `//` comment at the code; a reason that spans files is in its doc, which the comment cites                             |

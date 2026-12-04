@@ -12,58 +12,75 @@ something to decorate. Markers sit in their own cascade layer (`sf-element`, bel
 `sf-bundle`) so they behave the way HTML elements do — a baseline that bundles, variants
 and states override predictably, without depending on source order to break ties.
 
+<!-- begin class list: sf sf-chip sf-tag sf-status sf-counter sf-badge sf-menu-item sf-icon sf-single-line sf-text-block sf-switch sf-thumb sf-toast sf-drag-handle sf-swatch sf-avatar sf-field sf-scrim sf-content-frame -->
+
 ```text
-sf-chip          compact unit standing for an input, attribute or action — an
-                 entered item, a filter, a choice, a suggestion. Any element:
-                 static on a <span>, or with sf on a <button> / <a>
-sf-tag           short read-only label naming a category the item belongs to
-sf-status        short read-only label saying what state something is in
-sf-counter       short read-only label holding a count (3 unread, +2 more).
-                 The four compact units are separate element types, so a theme
-                 can draw them alike or tell them apart. Worn with
-                 sf-single-line
-sf-badge         a mark saying there's something there to look at, with nothing
-                 in it, in the line where it's written; over a box with sl-over
-                 (placing-over.md). A count there is a counter
-                 (sf-counter sf-is-overlay), so counts are styled in one place.
-                 It keeps the theme's size: a row or stack short of room
-                 doesn't squash it, as it has no content to hold it open
-sf-menu-item     a row in a menu: a command, a link, a group's heading, a
-                 setting (a label holding its control), or an option in a list
-                 of suggestions. With sf on a <button>, <a> or <summary>
-                 (button.sf-menu-item refines the row); without sf on a <label>
-                 or an <li role="option">, whose floor it is
-sf-icon          content is a single icon (font icon or SVG) or picture, no
-                 words: worn by the icon, and by a box holding only an icon or
-                 picture. An icon takes the room of its text (1em) however large
-                 it is drawn (--sf-icon_scale), so a box holding one is no taller
-                 than one holding a line of words.
-                 line-height:1 removes leading so padding drives vertical spacing
-sf-single-line   content is a single line of text. line-height:1 removes the
-                 half-leading that would otherwise inflate vertical spacing
-sf-text-block    non-semantic wrapper (<span>/<div>) holds text — declares
-                 text-holder intent for containers whose HTML tag doesn't
-                 already imply it. Theme picks the leading
-sf-switch        on/off switch track — worn with sf on a <button role="switch">,
-                 which stays the floor; adds the pill shape and knob gap
-sf-thumb         the knob that moves along a track (switch knob, custom slider
-                 handle); may hold an icon. sf-on-current when its track is on
-sf-toast         a short message that pops up over the page and goes by itself —
-                 worn with sf-depth-*, sf-is-overlay, a loudness and a variant for
-                 its kind. The hook a theme styles toasts by; its own default is
-                 bold text, since a toast is glanced at
-sf-drag-handle   drag affordance — dim at rest, accents to primary on hover
-                 and while dragging
-sf-swatch        small colour-surface tile — palette chip, preview.
-                 Theme decides border/radius/padding; consumers set width/height
-sf-field         editable form-control chrome shared by input/select/textarea —
-                 border, radius, font, padding-bridge
-sf-scrim         modal backdrop — darkening + blur overlay for dialogs/modals.
-                 Chrome only; consumer owns positioning (fixed, inset:0, z-index)
-sf-content-frame frame around focusable content that itself is not focusable —
-                 third-party editor wrappers, contenteditable containers, iframe
-                 hosts. Border + :focus-within primary-border response
+sf                 Gives an HTML element the theme's look for that element
+                   e.g. <button class="sf">
+sf-chip            A small item standing for something a person entered, picked or can act on
+                   e.g. an entered email address, a filter, a suggestion
+sf-tag             A short label, for reading only, naming a category the item belongs to
+                   e.g. "Recipe", "Draft guide"
+sf-status          A short label, for reading only, saying what state something is in
+                   e.g. verified, draft, failed
+sf-counter         A short label, for reading only, holding a count
+                   e.g. 3 unread, +2 more
+sf-badge           A mark with nothing in it, saying there's something to look at; a count is a
+                   counter
+                   e.g. a new message, an update waiting
+sf-menu-item       A row in a menu
+                   e.g. a command, a link, a group's heading, a setting, a suggested option
+sf-icon            Its content is one icon or picture, with no words
+                   e.g. a close button's cross
+sf-single-line     Its content is one line of words
+                   e.g. a chip's or a button's label
+sf-text-block      A <span> or <div> holding running text, which its element doesn't say
+                   e.g. a tooltip's words
+sf-switch          A control that turns one thing on or off
+                   e.g. dark mode
+sf-thumb           The part of a track that moves to show its value
+                   e.g. a switch's knob, a slider's handle
+sf-toast           A short message that appears over the page by itself and goes by itself
+                   e.g. "Saved", "Couldn't connect"
+sf-drag-handle     The part a person grabs to drag its item
+sf-swatch          A sample of a colour
+                   e.g. a colour to pick, a preview
+sf-avatar          Stands for a person or thing by their initials, photo or icon
+sf-field           A control a person types in or picks from a list in
+                   e.g. a text box, a drop-down list, a text area
+sf-scrim           Covers the page behind a modal, which can't be used while the modal is open
+sf-content-frame   A frame round something a person works in that takes focus inside itself; the
+                   frame stands for it, focus included
+                   e.g. a code editor, an embedded page
 ```
+
+<!-- end class list -->
+
+How each is worn:
+
+- A chip, a tag, a status and a counter are separate markers, so a theme can draw them alike or
+  tell them apart. Each is worn with `sf-single-line`; a chip goes on any element, static on a
+  `<span>` or with `sf` on a `<button>` or `<a>`.
+- A badge over a box wears `sl-over`, the align words for its corner and `sf-is-overlay`
+  (`placing-over.md`). A count there is a counter (`sf-counter sf-is-overlay`), so counts are
+  styled in one place. A badge keeps the theme's size: a row or stack short of room doesn't
+  squash it, as it has no content to hold it open.
+- A menu row goes with `sf` on a `<button>`, `<a>` or `<summary>` (`button.sf-menu-item` refines
+  the row), and without `sf` on a `<label>` or an `<li role="option">`, whose floor it is.
+- `sf-icon` is worn by the icon, and by a box holding only an icon or picture. An icon takes the
+  room of its text (1em) however large it is drawn (`--sf-icon_scale`), so a box holding one is
+  no taller than one holding a line of words.
+- `sf-text-block` is for a wrapper whose element doesn't already say it holds text; `<p>`,
+  `<blockquote>` and `<li>` don't need it. The theme picks its line height.
+- A switch is worn with `sf` on a `<button role="switch">`, which stays its floor. `sf-on-current`
+  marks it on, and a thumb's track as on. A thumb may hold an icon.
+- A toast is worn with `sf-depth-*`, `sf-is-overlay`, a loudness, and a variant for its kind. A
+  drag handle wears `sf-depth-*` and `sf-is-overlay`.
+- A swatch's and an avatar's width and height are the component's. An avatar may wear a variant for
+  its colour.
+- `sf-field` goes with `sf` on an `<input>`, `<select>` or `<textarea>`. A checkbox, radio or
+  range wears `sf` alone.
+- A scrim's place on the screen (fixed, over everything) is the component's.
 
 **A marker only declares what's unique to the category.** Everything a chip and a card
 have in common with any other element — background, elevation, density, hover, focus,

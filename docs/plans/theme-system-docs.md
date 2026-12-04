@@ -186,7 +186,7 @@ three parts, one at a time: classes (here), tokens (2b), validator rules (2c).
 
 Agreed with the owner on 2026-12-04. Neither copy was the source: each meaning was judged against
 the system and rewritten where both were wrong (`sf-scrim` "darkens and blurs" in both). The 121
-agreed meanings are in `class-meanings.md`, beside this plan.
+agreed meanings are now in `shared/vocabulary.ts`.
 
 - **Intent, never a look**, by `vocabulary.md`'s test: "If understanding the class requires
   knowing what the theme looks like or what the content is, it does not belong." Not how the CSS
@@ -272,8 +272,12 @@ Found so far; the move adds the rest.
 - **Step 1** (2026-12-04): moved, a throwaway script finding each old paragraph in exactly
   one new file; the guards in place; reviewed, its nine findings fixed, and the hand-typed page
   and doc lists checked both ways.
-- **Step 2a, planned** (2026-12-04): the 121 meanings agreed kind by kind (`class-meanings.md`);
+- **Step 2a, planned** (2026-12-04): the 121 meanings agreed kind by kind;
   a plan review's twelve findings checked: the mechanical ones fixed in the plan; the disabled
   pair's meanings rethought with the owner (each says what it's for, so no exception and nothing
   to merge); the unread description column to go; the variants rule's example without a
-  theme's colours. Next: a short review of what changed, then the build.
+  theme's colours.
+- **Step 2a, built** (2026-12-04): the class data in `shared/vocabulary.ts`, the 15 lists and two
+  new ones made from it, the description column dropped (applied locally; live waits for the
+  push, as old code reads it). The vocabulary rows, the junction and the stylesheet are the same
+  as before. Next: step 2b.

@@ -48,6 +48,7 @@ the API with the client as last built. After a change to `shared/package.json`, 
 | `pnpm typecheck`              | Type-check staged packages (`--all`: every package). Pre-commit runs it |
 | `pnpm test`                   | Tests: `test`, `validator/`, `client/`, `api/` (builds the API first)   |
 | `pnpm test:ui`                | Layout checks in Chrome and WebKit (`client/e2e`, Playwright)           |
+| `pnpm docs:lists`             | Make the theme system pages' class lists from `shared/vocabulary.ts`    |
 | `pnpm preview:components`     | Build the component preview (`--serve`: at http://localhost:4173)       |
 | `pnpm migrate:api`            | Generate Drizzle migration files                                        |
 | `pnpm migrate:push:local:api` | Apply migrations to local D1                                            |

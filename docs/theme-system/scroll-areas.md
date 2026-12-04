@@ -5,15 +5,27 @@ for: [theme, component, content, maintainers]
 
 # Scroll areas and pinned elements
 
+<!-- begin class list: sl-scroll-x sl-scroll-y sl-squeeze sl-scroll-frame sl-pin-top sl-pin-right sl-pin-bottom sl-pin-left -->
+
 ```text
-sl-scroll-x    horizontal scroll area
-sl-scroll-y    vertical scroll area
-sl-pin-top     stays at the top edge of its scroll area while content scrolls under it
-sl-pin-right   …right edge
-sl-pin-bottom  …bottom edge
-sl-pin-left    …left edge
-sl-scroll-frame  box around one scroll area; its edges can carry overlays outside the clip
+sl-scroll-x       A scroll area: content wider than it scrolls sideways
+                  e.g. a row of chips too long for the screen
+sl-scroll-y       A scroll area: content taller than it scrolls up and down
+                  e.g. a long menu
+sl-squeeze        Keeps a cluster's items on one line by narrowing them: words wrap, icons and
+                  controls keep their size
+                  e.g. a menu row
+sl-scroll-frame   A box round one scroll area whose edges can hold things outside the scrolling part
+                  e.g. signs of more content, a carousel's arrows
+sl-pin-top        Stays at its scroll area's top edge while content scrolls under it
+                  e.g. a table's header row
+sl-pin-right      Stays at its scroll area's right edge while content scrolls under it
+sl-pin-bottom     Stays at its scroll area's bottom edge while content scrolls under it
+                  e.g. a footer bar
+sl-pin-left       Stays at its scroll area's left edge while content scrolls under it
 ```
+
+<!-- end class list -->
 
 **Component author:** use `sl-scroll-x` / `sl-scroll-y` instead of writing overflow CSS,
 and bind the `useScrollOverflow` composable's state as `sf-is-overflow-*` on the same

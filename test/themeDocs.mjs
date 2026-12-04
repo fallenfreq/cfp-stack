@@ -1,8 +1,10 @@
-// The theme system's pages: each says its kind and its readers, and what doesn't belong on a page
-// of its kind is counted, so it can only go down (docs/README.md, "The theme system's docs"). The
-// tests check every page; the Claude hook checks the page just edited (.claude/hooks/).
+// The theme system's pages: each says its kind and its readers, what doesn't belong on a page of
+// its kind is counted, so it can only go down (docs/README.md, "The theme system's docs"), and its
+// class lists are as the class data makes them. The tests check every page; the Claude hook checks
+// the page just edited (.claude/hooks/).
 import { readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 export const KINDS = ['spec', 'root-theme', 'app', 'built', 'open-work', 'references']
 export const READERS = ['theme', 'component', 'content', 'maintainers']
@@ -88,12 +90,76 @@ export function count(text, kind) {
 	return counts
 }
 
-// What's wrong with one page, from the repo's root.
-export function checkPage(path, text) {
+// The classes and their meanings (shared/vocabulary.ts), from the checkout a page is in, so a page
+// in a worktree is checked against its own data.
+export async function loadClasses(root) {
+	const url = pathToFileURL(join(root, 'shared/vocabulary.ts'))
+	return (await import(url.href)).VOCABULARY
+}
+
+// A page's class lists are made from the data by `pnpm docs:lists`. A list sits between
+// `<!-- begin class list: <names> -->` and `<!-- end class list -->`; the names say which classes
+// and in what order.
+const CLASS_LIST = /<!-- begin class list: ([^>]*?) -->\n([\s\S]*?)<!-- end class list -->/g
+const WIDTH = 100
+
+// Words filling lines of at most WIDTH characters, each starting with `lead` (the first with
+// `first`, the same length).
+function wrap(words, first, lead) {
+	const lines = []
+	let line = first
+	for (const word of words.split(' ')) {
+		if (line.length > lead.length && line.length + 1 + word.length > WIDTH) {
+			lines.push(line)
+			line = lead
+		}
+		line += (line.length > lead.length ? ' ' : '') + word
+	}
+	return [...lines, line]
+}
+
+// One class a line or more: its name, then its meaning in a column, wrapped, and its examples.
+function classList(names, classes) {
+	const column = Math.max(...names.map((name) => name.length)) + 3
+	const lead = ' '.repeat(column)
+	const lines = names.flatMap((name) => {
+		const { description, examples } = classes.find((entry) => entry.name === name)
+		return [
+			...wrap(description, name.padEnd(column), lead),
+			...(examples ? wrap(examples.join(', '), lead + 'e.g.', lead) : []),
+		]
+	})
+	return ['```text', ...lines, '```'].join('\n')
+}
+
+// The page with each of its class lists made again from the data, or the names that aren't in it.
+export function classLists(text, classes) {
+	const unknown = []
+	const made = text.replace(CLASS_LIST, (whole, list) => {
+		const names = list.split(' ')
+		const missing = names.filter((name) => !classes.some((entry) => entry.name === name))
+		unknown.push(...missing)
+		if (missing.length) return whole
+		return `<!-- begin class list: ${list} -->\n\n${classList(names, classes)}\n\n<!-- end class list -->`
+	})
+	return { made, unknown }
+}
+
+// The names in each of a page's class lists.
+export const listedClasses = (text) =>
+	[...text.matchAll(CLASS_LIST)].map((list) => list[1].split(' '))
+
+// What's wrong with one page, from the repo's root, against the class data.
+export function checkPage(path, text, classes) {
 	const { kind, problems } = frontMatter(text)
 	if (problems.length) return problems.map((problem) => `${path}: ${problem}`)
 	const kept = COUNTS[path] ?? {}
 	const out = []
+	const { made, unknown } = classLists(text, classes)
+	for (const name of unknown)
+		out.push(`${path}: a class list names ${name}, which shared/vocabulary.ts hasn't`)
+	if (!unknown.length && made !== text)
+		out.push(`${path}: a class list isn't as the data makes it: run pnpm docs:lists`)
 	for (const [name, found] of Object.entries(count(text, kind))) {
 		const allowed = kept[name] ?? 0
 		if (found > allowed)

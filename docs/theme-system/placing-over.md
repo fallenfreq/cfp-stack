@@ -10,6 +10,15 @@ for: [theme, component, content, maintainers]
 covers the box, `sl-align-y-end` alone is a bar along its foot, and both words put it on a
 corner.
 
+<!-- begin class list: sl-over -->
+
+```text
+sl-over   Sits over the box it's in, out of the flow; alone it covers the box
+          e.g. a mark on a card's corner, a caption over a picture
+```
+
+<!-- end class list -->
+
 - It sits against the box it's in. The fixed CSS positions that box in the lowest layer, so any
   rule that positions it wins; not a popover or dialog, which the browser places itself. It
   isn't spaced or counted as a block.

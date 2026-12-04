@@ -10,6 +10,17 @@ margins is **the line** — where content starts. `sl-bleed` on a direct child l
 the margins and reach the inset's edges; `sl-inset-line` on any element puts its content
 back on the line.
 
+<!-- begin class list: sl-bleed sl-inset-line -->
+
+```text
+sl-bleed        Reaches across its inset's side margins to its edges
+                e.g. a full-width picture, a band
+sl-inset-line   Puts its content back on the inset's line while its box spans the margins
+                e.g. a band's words lined up with the page's text
+```
+
+<!-- end class list -->
+
 ```html
 <div class="sl-inset">
 	<h1>Title</h1>
