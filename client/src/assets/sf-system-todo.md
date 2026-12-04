@@ -439,6 +439,9 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   lists again.
 - A chip's "chosen" shows only in its look (`SfChip`'s `selected`): a screen reader can't hear
   which size or font is chosen, nor can a check ask for it by role.
+- The fixed reset (`reset.ts`) registers all the `--sfx-` parts, our root theme's own among
+  them, so every site gets them whatever its root theme. Harmless on another root, but they're
+  our root theme's code in the layer every site shares; they belong with the root theme.
 
 ## Ideas, not decided
 
@@ -446,6 +449,10 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   theme, and a theme built on ours relies on its `--sfx-` parts, so on another root it breaks
   quietly. Nothing records the pairing today (`isRoot` is only a flag). WordPress's child themes
   name their parent (`Template:`), and the site refuses a child without it.
+
+- **A prefix for each group of `--sfx-` parts** (owner, 2026-12-04). They fall in three groups
+  (`docs/plans/theme-system-docs.md`, "The kinds of content"): read by the app from any root
+  theme, kept to itself by the fixed CSS, and our root theme's own. One prefix hides which.
 
 - **Pressing clears the hover look** (owner, 2026-12-03). With a mouse, pressing would show the
   box as at rest, so a click shows as a change, and dark's red and blue pressed on a menu or modal
