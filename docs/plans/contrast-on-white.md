@@ -546,4 +546,9 @@ none`, as Fluent and Material UI do), with their edge in Highlight, the outline 
   starts its children's). They fail on the stylesheet before (the icon, the count, focus) in
   Chrome and WebKit, and the plate check still on the one before the plate's fix; all pass now.
 
-Next: the owner's go-ahead, commit; remove the trial worktree.
+- 2026-12-04: committed (95a0768) and pushed at the owner's word; live serves the high-contrast
+  layer, and `pnpm seed:live` put seed 2.126.0 in (the swatch's dot checked on the live
+  stylesheet). Full `pnpm test:ui`: 1305 passed; 3 failed in `anchorFallback.spec.ts`, which pass
+  alone on this build and on v2.125.0 (load, as seen before). The trial worktree is removed.
+
+Next: one review of the whole plan, then this plan is deleted.

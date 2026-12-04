@@ -5,9 +5,8 @@ still true. The spec is `sf-system.md`; what was done, and why, is in the commit
 
 ## Current state (resume here)
 
-Next: contrast on white's last item, "High contrast and swatches"
-(`docs/plans/contrast-on-white.md`): built (v2.126.0) and reviewed, its findings taken; the
-owner's go-ahead; then one review of the whole. Waiting: pasting warns of what
+Next: contrast on white (`docs/plans/contrast-on-white.md`): every step is live (v2.126.0);
+one review of the whole, then the plan is deleted. Waiting: pasting warns of what
 the page can't keep ("Ideas").
 
 The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
