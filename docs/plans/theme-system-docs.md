@@ -551,8 +551,25 @@ Each its own session and sign-off:
 ## Step 3: clean each page
 
 Three passes, each over every page, so a page is read for one question at a time and the same
-question gets the same answer everywhere (owner, 2026-12-05). One page a sitting: its changes as a
-today/after table, agreed, made, checked, committed.
+question gets the same answer everywhere (owner, 2026-12-05).
+
+**How a pass runs** (owner, 2026-12-05). The session is the manager and an agent does each page,
+one page at a time, since pages share files (the root theme's page, `how-its-built.md`, the
+guard's counts in `test/themeDocs.mjs`). The agent reads this step, `docs/README.md`'s kinds
+table, `.claude/rules/theme-system.md` and the page; makes the changes; runs `pnpm test`; and
+returns its today/after table and anything unexpected, without committing. The manager checks the
+diff against the pass's rules and the code it describes, then commits the page and records it
+under Progress. The owner sees only the unexpected:
+
+- a claim found untrue, or a fact the agent couldn't check;
+- content with no clear home, or a move to a page outside the theme docs;
+- a change to what a rule means, or a section renamed that code cites;
+- a judgement the pass's rules don't settle.
+
+Everything else is reported in a line a page. Pushing still waits for the owner's go-ahead. The
+clear-words pass starts with one list of terms across all pages (each word, the CSS or UI name
+that replaces it, and its first-use explanation), which the owner approves as new vocabulary;
+agents then apply it page by page.
 
 1. **Clean**: "A clean page", below. Words change only where a clean rule needs them to.
 2. **Clear words**: each sentence read as a newcomer would, and rewritten where it trips them.
@@ -787,4 +804,10 @@ Found so far; the move adds the rest.
 - **Step 3, scroll areas clean** (2026-12-05): agreed and made; the root theme's looks (fade,
   pinned shadow, frame arrow) to its page, measured from its rules; the overflow composable to
   `how-its-built.md`; the cluster's rules out of the component author's part; the page's guard
-  counts at 0. Next: push with the owner's go-ahead; then placing over, the clean pass.
+  counts at 0. "How a pass runs" agreed: agents do the pages, this session manages. Next: push
+  with the owner's go-ahead; then the clean pass on the rest, placing over first.
+  Left for the clean pass, in this order (layout's parts, then the rest as the pages table
+  lists them): `placing-over`, `README`, `vocabulary`, `cascade-layers`, `tokens`,
+  `element-markers`, `context-and-states`, `high-contrast`, `themes`, `component-blocks`,
+  `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
+  `todo`, and `docs/editor`.
