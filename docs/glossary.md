@@ -210,7 +210,7 @@ More: [theme-system/placing-over.md, "Placing a box over another"](theme-system/
 The custom property through which two classes make one colour together: `sf-bg-primary-5` picks the
 colour, and `sf-bg-alpha-3` how strongly it shows.
 
-More: [theme-system/custom-properties.md, "Composition slots"](theme-system/custom-properties.md).
+More: [theme-system/custom-properties.md, "Pair properties"](theme-system/custom-properties.md).
 
 ### Pinned
 

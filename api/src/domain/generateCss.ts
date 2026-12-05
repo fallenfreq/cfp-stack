@@ -670,6 +670,6 @@ function emitEditorLayer(b: Buckets): string {
 	}
 
 	const header =
-		'/* Editor-pairing classes — see docs/theme-system/custom-properties.md "Composition slots". */\n'
+		'/* Editor-pairing classes — see docs/theme-system/custom-properties.md "Pair properties". */\n'
 	return `${header}@layer sf-utility {\n${sections.join('\n')}}\n`
 }

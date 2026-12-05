@@ -813,7 +813,7 @@ follow.
   "Layout channels".
 - **Pair property** (pair property, pair properties ✓): the custom property through which two
   classes make one colour together: `sf-bg-primary-5` picks the colour, and `sf-bg-alpha-3` how
-  strongly it shows. More: custom-properties.md, "Composition slots".
+  strongly it shows. More: custom-properties.md, "Pair properties".
 
 **Spec: colour**
 
@@ -1316,3 +1316,7 @@ Found so far; the move adds the rest.
 - **Clear words, cascade layers done** (2026-12-05): the layer table and tie rules in plain words
   and CSS's names (compound selector, specificity), checked against the generator. For the next
   clean: two reasons sit in running text ("as CSS ranks a scoped rule first", "So a theme that…").
+- **Clear words, custom properties done** (2026-12-05): "Composition slots" is "Pair properties"
+  (its citations follow); the pair row's "with reset" was untrue of the shadow colour; "a surface
+  sets `--sf-padding` on itself" was the root theme's (depth 0 doesn't), now "a surface's padding
+  reads it", the default left to the root theme's page; a link to tokens.md made a citation.

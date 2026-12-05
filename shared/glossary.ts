@@ -116,7 +116,7 @@ export const GLOSSARY: readonly Term[] = [
 			'The custom property through which two classes make one colour together: `sf-bg-primary-5` picks the colour, and `sf-bg-alpha-3` how strongly it shows.',
 		forms: ['pair property', 'pair properties'],
 		checked: true,
-		more: [doc('docs/theme-system/custom-properties.md', 'Composition slots')],
+		more: [doc('docs/theme-system/custom-properties.md', 'Pair properties')],
 	},
 
 	// The spec: colour
