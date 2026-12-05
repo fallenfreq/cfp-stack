@@ -16,18 +16,9 @@ prefixes coexist on the same node:
 a pattern.
 
 The maintainer defines what `sl-` classes do; a theme changes layout only through the
-tokens they read (gap, page margin, padding, breakpoints). What two `sl-` classes mean
+tokens they read (gap, padding, the page's margin and width). What two `sl-` classes mean
 together (a cluster that scrolls, a bleed inside an inset) is part of that definition,
 not a theme rule.
-
-So their CSS is fixed, emitted by the generator after the root theme's rules: what each class
-does (`api/src/domain/css/slLayout.ts`), image fit (`slObject.ts`), classes together
-(`slCombined.ts`), and collapse, built from the theme's breakpoint tokens. The class names
-are in the DB vocabulary. A theme's own rules on `sl-` classes set looks only — the
-hidden scrollbar on `sl-scroll-x`, a scroll frame's arrows. Nothing enforces that yet: a
-non-root theme's rules are scoped (`@scope`), and a scoped rule beats an unscoped one of
-equal specificity, so a theme rule setting an `sl-` class's layout would win. Holding
-themes to looks is a job for the validator (not built; todo.md, "The validator and linter").
 
 ## Layout primitives
 
@@ -57,14 +48,14 @@ sl-aspect    Gives it a shape: a set ratio of width to height, which the author 
 
 <!-- end class list -->
 
-`sl-grid` takes its least column width from `--sl-min` (250px when unset), `sl-aspect` its ratio
-from `--sl-aspect`, and `sl-cover` its least height from `--sl-cover-min`.
+`sl-grid` takes its least column width from `--sl-min` (250px when unset), `sl-center` its
+widest from `--sl-measure` (65ch when unset), `sl-aspect` its ratio from `--sl-aspect`, and
+`sl-cover` its least height from `--sl-cover-min`.
 
 **One arrangement per box.** A box takes one of the classes that arrange what's inside it:
 `sl-stack`, `sl-cluster`, `sl-columns`, `sl-split`, `sl-grid`, `sl-inset`, `sl-cover` or
-`sl-row` (below), the layouts the fixed CSS lists (`GAP_LAYOUTS` in `shared/layouts.ts`), or
-`sl-scroll-frame`, which wraps one scroll area (scroll-areas.md) and spaces
-nothing with a gap, so it's off that list (`ARRANGEMENTS` there has both). Two on one box
+`sl-row` (below), which space their items with a gap, or `sl-scroll-frame`, which wraps one
+scroll area (scroll-areas.md) and spaces nothing with a gap. Two on one box
 clash where they set the same thing, so the box gets parts of each: Columns that are also a
 frame are one column. For two, put one box in the other. `sl-center` and `sl-aspect-*` don't
 arrange what's inside: one makes the box a centred column, the other gives it a shape, so either
@@ -107,12 +98,10 @@ the page grows when it does, unless it has a size of its own: its width and heig
 HTML (the file's), a shape with a fill (`sl-aspect-*` with `sl-object-cover`, `-contain` or
 `-fill`), or a frame with a shape and a fill that it's the only block of. A shape alone isn't
 enough: the width still comes from the file. A size in the picture's own style doesn't count,
-so there's one way to give a picture its size (owner, 2026-11-09). A frame is a plain box or
-a block with a layout: a Card with none keeps its blocks in a box of its own (only a layout's
-content box steps aside, component-blocks.md), which the fill doesn't reach, so a Card that frames
-a picture takes a layout too, such as Stack, as it always has (owner, 2026-11-09). The shapes
-and those fills are listed once in `shared/layouts.ts` (`SHAPES`, `FILLS`), which the fixed
-CSS and the validator read.
+so there's one way to give a picture its size. A frame is a plain box or a block with a
+layout: a Card with none keeps its blocks in a box of its own (only a layout's content box
+steps aside, component-blocks.md), which the fill doesn't reach, so a Card that frames a
+picture takes a layout too, such as Stack.
 
 <!-- begin class list: sl-aspect-16-9 sl-aspect-4-3 sl-aspect-1-1 sl-aspect-9-16 sl-object-cover sl-object-contain sl-object-fill sl-object-none -->
 
@@ -177,11 +166,14 @@ side holds its width, the other takes the rest.
 
 ## Theme contract
 
-Themes can influence layout **metrics** via the tokens layout primitives read — gap,
-padding, max-width, minimum column width, and the page margin (`--sf-spacing_page`).
-Authors set these through `sf-` utility classes (`sf-gap-md`, `sf-padding-lg`); themes
-decide what each scale step resolves to. Chrome padding must go through `--sf-padding`
+Themes can influence layout **metrics** via the tokens layout primitives read — gap and
+padding, and the page's margin and width (`--sf-spacing_page`, `--sf-width_page`).
+Authors set gap and padding through `sf-` utility classes (`sf-gap-md`, `sf-padding-lg`);
+themes decide what each scale step resolves to. Chrome padding must go through `--sf-padding`
 (classes.md, "Size"), since insets read it.
 
 Themes cannot change layout **behaviour**. `sl-columns` is always a grid. `sl-split` is
-always fixed-plus-flexible. No theme can make `sl-stack` horizontal.
+always fixed-plus-flexible. No theme can make `sl-stack` horizontal. What each `sl-` class
+does is fixed CSS, the same under every theme, in a layer after the theme's
+(cascade-layers.md). A theme's own rules on `sl-` classes set looks only — the hidden
+scrollbar on `sl-scroll-x`, a scroll frame's arrows.

@@ -528,7 +528,10 @@ Each its own session and sign-off:
    API Extractor's release tags: one entry, a status on it). With it, the layer order: typed out
    in three places today (the generator's header, the app's `main.css`, `cascade-layers.md`),
    nothing checking they agree. One list; the header and the page's line made from it; a check
-   that `main.css`'s copy matches, as plain CSS can't import it.
+   that `main.css`'s copy matches, as plain CSS can't import it. With it too, the layout sizes
+   an author sets (`--sl-measure`, `--sl-min`, `--sl-cols`, `--sl-aspect`, `--sl-cover-min`):
+   each once, with its meaning and default; the layout rules' defaults and `layout.md`'s list
+   made from it (the list had drifted: three of five named, one default).
 5. **How the pages group things, with fresh eyes.** The owner's sense (2026-12-05) that pages may
    mix concepts or group them in a way that doesn't make the most sense to a reader. Once the
    pages are clean: read them as each reader would, and regroup where a reader would look
@@ -624,6 +627,18 @@ code names, and its opening is the tools' view (`node.attrs.class`).
 What cites it follows: the three `prefer-theme-*` descriptions to the new section; the colour and
 corner checks' and tools' comments to the editor page's.
 
+### The layout page
+
+| Today                                                                 | After                                                                                                                        |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| A theme changes layout through "breakpoints"                          | Untrue: the collapse widths are the site's, one set, stored with no theme. "Gap, padding, the page's margin and width"       |
+| Theme contract: themes set "max-width, minimum column width"          | Untrue: those are an author's `--sl-measure` and `--sl-min`. The page's width (`--sf-width_page`) instead                    |
+| "So their CSS is fixed": the files, the generator, the DB vocabulary  | The rule (fixed, a layer after the theme's, a theme's rules looks only) under Theme contract; the rest to `how-its-built.md` |
+| Same: "Nothing enforces that yet", as a scoped theme rule would win   | The to-do's `no-layout-on-sl-classes`, as why it's needed                                                                    |
+| One arrangement per box, and a picture's space: the lists' code names | Dropped (the lists' comments cite these sections); `SHAPES` and `FILLS` to `how-its-built.md`                                |
+| A picture's space: two dates, "as it always has"                      | Dropped; "so there's one way to give a picture its size" stays as the why                                                    |
+| The author's sizes: three of five                                     | `--sl-measure` added. The sizes as data joins step 4; whether a theme picks the editor's sizes parked in `todo.md`           |
+
 ## Mixed paragraphs (for step 3)
 
 Found so far; the move adds the rest.
@@ -707,6 +722,8 @@ Found so far; the move adds the rest.
 - **Step 3, classes done** (2026-12-05): no `--sfx-` part left; `pnpm test` passes; committed
   and pushed. The layer order's three copies added to the later parts-as-data step.
 - **Step 3, page format done** (2026-12-05): agreed and made; the page's guard counts at 0; what
-  cited its old sections follows; committed and pushed. Next: the layout page (5 code names, 2
-  dates, and "So their CSS is fixed" under Mixed paragraphs): its today/after table, then the
-  owner agrees it.
+  cited its old sections follows; committed and pushed.
+- **Step 3, layout done** (2026-12-05): agreed and made; two untrue claims fixed (a theme's
+  "breakpoints", its "max-width, minimum column width"); the page's guard counts at 0;
+  committed. Next: push with the owner's go-ahead; then the next page with counts left in
+  `test/themeDocs.mjs`, its today/after table first.

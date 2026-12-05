@@ -5,7 +5,13 @@ for: [maintainers]
 
 # How it's built
 
-The CSS (collapse.md) is generated from the theme's breakpoints (the collapse layer in
+**The `sl-` classes' CSS** (layout.md) is fixed, written by the generator after the root
+theme's rules: what each class does (`api/src/domain/css/slLayout.ts`), image fit
+(`slObject.ts`), classes together (`slCombined.ts`), and collapse (below). The class names are
+in the DB vocabulary. The shapes and the fills that size a picture are listed once in
+`shared/layouts.ts` (`SHAPES`, `FILLS`), which the fixed CSS and the validator read.
+
+The CSS (collapse.md) is generated from the site's collapse widths (the collapse layer in
 `generateCss.ts`); the lists it reads are in `shared/layouts.ts` (`COLLAPSE_HOSTS`, `COLLAPSE_PREFIX`,
 `COLLAPSING_LAYOUTS`, `COLUMN_LAYOUTS`, `HIDE_PREFIX`, `SHOW_PREFIX`) and `slLayout.ts` (`SIZED_BY_CONTENT_SELECTOR`,
 `widthBands`).

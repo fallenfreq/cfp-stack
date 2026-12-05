@@ -34,7 +34,9 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
       line after it is lost. In a page they measure the page wherever the block sits, so this is
       for screens only (collapse.md).
     - `no-layout-on-sl-classes` (a theme's rules): a rule that sets layout on an `sl-` class.
-      Themes set looks only (layout.md).
+      Themes set looks only (layout.md). Nothing holds them to it today: a non-root theme's
+      rules are scoped (`@scope`), and a scoped rule beats an unscoped one of equal
+      specificity, so a theme rule setting an `sl-` class's layout would win.
     - `valid-selector-shape` (a theme's rules): a selector outside a closed set of shapes, as
       selectors are free text today. The shapes that can't reach through component blocks are
       outside it (component-blocks.md).
@@ -533,6 +535,10 @@ scroll areas"):
 
 ## Ideas, not decided
 
+- **Whether a theme picks the editor's layout sizes.** The Centre block's widths (20 to 48rem),
+  the Split block's ratios and the Cover block's compact height (20rem, typed again on several
+  of the app's screens) are values the app picked, in the editor's code. Whether they become a
+  theme's, as spacing is, is undecided.
 - **A class for one corner** (docs/editor.md, "Corners") waits until someone needs one: adding
   it later changes nothing stored.
 - **The system on its own.** The owner may make the repository private and split the system (the
