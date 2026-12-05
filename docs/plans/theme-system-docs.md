@@ -1313,3 +1313,6 @@ Found so far; the move adds the rest.
   content" reason dropped (no pages are stored; the rule numbers it anyway), its question added to
   the to-do's name patterns (owner). "Step" became "scale step" (owner),
   checked, covering class families (`depth-0..3`) too. Next: the next page in "The pages".
+- **Clear words, cascade layers done** (2026-12-05): the layer table and tie rules in plain words
+  and CSS's names (compound selector, specificity), checked against the generator. For the next
+  clean: two reasons sit in running text ("as CSS ranks a scoped rule first", "So a theme that…").
