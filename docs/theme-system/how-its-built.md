@@ -46,6 +46,10 @@ deliberately inherited — lining up with the nearest inset is the point. With n
 readers fall back to the page margin. The inset compounds are per-bundle only in naming which
 classes own padding; the value comes from the padding contract, not a hard-coded token.
 
+**Scroll areas.** `useScrollOverflow` (`client/src/composables/useScrollOverflow.ts`) measures a
+scroll area and says which sides have content hidden past them; a component binds its four
+answers as `sf-is-overflow-*` on the scroll area.
+
 **A page's form, underneath** (page-format.md):
 
 - Text's looks are one TipTap mark, its text style (`textStyleMark.ts`): a setting for each look,

@@ -162,7 +162,7 @@ Not yet covered in side margins (side-margins.md):
   for rules to depend on width.
 
 **Possible fixes (not yet done)** for nested scroll areas (scroll-areas.md, "Caveat — nested
-scroll areas"):
+scroll areas"), to be settled in a session of their own:
 
 - _Composable reports pinned edges_ — works in today's browsers. `useScrollOverflow`
   already runs on every scroll area; it can find the pinned elements whose nearest scroll

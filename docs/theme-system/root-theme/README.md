@@ -88,3 +88,9 @@ button's), so nothing floating has two lines round it; a tint keeps its coloured
 2026-11-28). What floats with no surface of its own (a caption over an image, a mark over a box)
 has none, nor does a box over the page that doesn't float (a modal, over its backdrop). One
 contained in another (the drag handle in the toolbar's slot) has no surface or edge of its own.
+
+**Scroll areas**: a side with hidden content fades out over 60px (a mask on the scroll area). A
+pinned element turns solid, its depth's surface, and casts a shadow onto the content passing
+under it. A framed scroll area that scrolls sideways shows an arrow on the frame's edge. An edge
+that holds a pinned element drops its fade and its arrow: the fade would cover the pinned
+element, which already shows content passing under it.

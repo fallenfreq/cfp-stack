@@ -538,29 +538,39 @@ Each its own session and sign-off:
    elsewhere.
 6. **Guides per role** where a page's role parts outgrow it (component authors' first: Writing a
    component block).
+7. **Examples: how they're stored, tested and used**, before step 3's examples pass. The side
+   margins example and its check (`test/docExamples.test.mjs`) stand until then. To settle: one
+   copy for the docs and the tests, or two (Storybook's stories and Rust's doctests are one,
+   ESLint keeps its docs' examples apart from its rule tests and checks both), as the docs'
+   examples, the layout test cases (`/editor?seed=tests`) and the validator's rule tests each
+   hold HTML today; where an example is required, so a case can't be missed (each validator rule
+   with one example that breaks it and one that doesn't? each layout class a test case?); class
+   names in an example checked against the class data, which the check misses today; and the
+   to-do's "For the docs" examples, which aren't checked.
 
 ## Step 3: clean each page
 
-One page a sitting: its changes as a today/after table, agreed, made, checked, committed. The
-table is followed by the page's new paragraphs as they'll read, for the owner to judge the words.
+Three passes, each over every page, so a page is read for one question at a time and the same
+question gets the same answer everywhere (owner, 2026-12-05). One page a sitting: its changes as a
+today/after table, agreed, made, checked, committed.
 
-"Clear words" (below) came after five pages were done (custom properties, classes, page format,
-layout, collapse), and examples after six (side margins too). Collapse has been reworded for
-clear words; the other pages done get a pass for both after the rest.
+1. **Clean**: "A clean page", below. Words change only where a clean rule needs them to.
+2. **Clear words**: each sentence read as a newcomer would, and rewritten where it trips them.
+   Where CSS or UI already has a name for a thing (a container, a container query), the page uses
+   it, explained where it first appears; a word of our own only where none exists. Plain words
+   don't mean made-up ones (owner, 2026-12-05). The new paragraphs shown as they'll read.
+3. **Examples**: an example under a rule the words alone don't make clear, after the examples
+   session ("Later, one at a time") settles how they're stored, tested and used.
+
+The first six pages (custom properties, classes, page format, layout, collapse, side margins)
+were done before the passes were split: collapse and side margins have had clear words, and side
+margins has its first example. Each takes the passes it hasn't had.
 
 ### A clean page
 
 - **Opens with what it covers**, and goes in an order a reader can follow.
-- **Clear words**: each sentence read as a newcomer would, and rewritten where it trips them.
-  Where CSS or UI already has a name for a thing (a container, a container query), the page
-  uses it, explained where it first appears; a word of our own only where none exists. Plain
-  words don't mean made-up ones (owner, 2026-12-05).
-- **An example under a rule the words alone don't make clear**: a fenced `html` block an author
-  could copy, checked by the validator (`docs/README.md`, "The theme system's docs"). As MDN,
-  Tailwind and Every Layout show a rule. A rendered view needs a docs site; the layout test cases
-  (`/editor?seed=tests`) are the nearest, a later step if wanted.
 - **One kind per paragraph**, in its home (the kinds table); a mixed paragraph is split and each
-  part goes home.
+  part goes home. A part for one role leads with the role's name, and holds only that role's.
 - **`--sfx-` parts by group**: the three the app reads on the spec pages; the root theme's in
   `root-theme/`; the fixed CSS's own in `how-its-built`.
 - **A reason is a note under its rule**, with no names or dates.
@@ -771,5 +781,10 @@ Found so far; the move adds the rest.
   each fenced `html` block in the theme docs through the validator (element rules on the HTML,
   CSS rules on each element's own style), and `html incorrect` must break one. It found the side
   margins example's picture with no size. Fenced `css` blocks aren't checked: the CSS rules say
-  whose CSS they're for, which a block doesn't. Next: push with the owner's go-ahead; then
-  scroll areas, with examples.
+  whose CSS they're for, which a block doesn't.
+- **Passes split** (2026-12-05): clean, clear words and examples, each over every page;
+  examples wait for their own session.
+- **Step 3, scroll areas clean** (2026-12-05): agreed and made; the root theme's looks (fade,
+  pinned shadow, frame arrow) to its page, measured from its rules; the overflow composable to
+  `how-its-built.md`; the cluster's rules out of the component author's part; the page's guard
+  counts at 0. Next: push with the owner's go-ahead; then placing over, the clean pass.
