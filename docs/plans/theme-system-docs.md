@@ -600,8 +600,8 @@ then `docs/editor.md`, with this brief (the page's path filled in), and checks a
 >    page's kind rules kept.
 > 3. In each section a reader can be sent to (a heading's, or a paragraph or list item with a bold
 >    lead), link the first use in running text of each glossary term used in its meaning, to its
->    entry (`../glossary.md#…` from `docs/theme-system/`, `../../glossary.md#…` from
->    `root-theme/`, `glossary.md#…` from `docs/`); not in headings, bold leads, code or the lists
+>    entry, by its path from the page (one folder up from `docs/theme-system/`, two from
+>    `root-theme/`); not in headings, bold leads, code or the lists
 >    made from data. The sentence reads clearly without the link.
 > 4. Add the page to `GLOSSARY_LINKED` in `eslint.config.js` and make
 >    `pnpm exec eslint --flag v10_config_lookup_from_file <page>` pass: rephrase a use not in the
