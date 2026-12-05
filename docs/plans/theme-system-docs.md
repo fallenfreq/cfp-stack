@@ -841,6 +841,6 @@ Found so far; the move adds the rest.
   "membership marker" for one idea; "shape" as a rule's form; "residual", "axes", "the vocab".
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
-  `element-markers`, `context-and-states`, `high-contrast`, `themes`, `component-blocks`,
+  `context-and-states`, `high-contrast`, `themes`, `component-blocks`,
   `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
   `todo`, and `docs/editor`.
