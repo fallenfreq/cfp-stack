@@ -839,8 +839,12 @@ Found so far; the move adds the rest.
   centring, which a marker never carries; the opening's "via bare element rules" waits on
   whether bare element rules stay. For clear words: "class analog", "baseline", "floor" and
   "membership marker" for one idea; "shape" as a rule's form; "residual", "axes", "the vocab".
+- **Step 3, context and states clean** (2026-12-05): an opening; the root theme's chrome
+  padding, contained look and picked/targeted looks to its page (a layout check's citation
+  follows); the `sl-pad-*` follow-up to `todo.md`. For clear words: "chrome", "author-declared",
+  "JS detection", "delineates", "bare fallback"; "picked" and "selected" for one thing.
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
-  `context-and-states`, `high-contrast`, `themes`, `component-blocks`,
+  `high-contrast`, `themes`, `component-blocks`,
   `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
   `todo`, and `docs/editor`.

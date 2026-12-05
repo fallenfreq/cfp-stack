@@ -154,6 +154,8 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 - **The class picker** offers only gap, padding, radius and collapse.
 - **The `* { transition }` fade** in `main.css` is a look (motion). A theme token would move it
   to the theme: new vocabulary, undecided.
+- **Padding as a layout family.** Move padding to an `sl-pad-*` layout family so `sf-flush`
+  isn't needed: an image card becomes bare `sf-depth-1`, a padded card `sf-depth-1 sl-pad-md`.
 
 Not yet covered in side margins (side-margins.md):
 

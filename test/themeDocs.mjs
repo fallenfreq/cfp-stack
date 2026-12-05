@@ -66,7 +66,6 @@ const PATTERNS = {
 export const COUNTS = {
 	'docs/editor.md': { dates: 9, owner: 9 },
 	'docs/theme-system/component-blocks.md': { dates: 2, files: 3 },
-	'docs/theme-system/context-and-states.md': { dates: 1, owner: 1 },
 	'docs/theme-system/high-contrast.md': { files: 1 },
 	'docs/theme-system/root-theme/README.md': { dates: 9, owner: 9 },
 	'docs/theme-system/root-theme/parts.md': { dates: 16, owner: 14 },

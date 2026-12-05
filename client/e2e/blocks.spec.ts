@@ -176,7 +176,7 @@ test("in a Card used as an inset, a block or a video set to bleed reaches the ca
 
 // Depth 0 is the page's surface: a size pads it, as it pads a Card, and with none it isn't
 // padded; an inset on it is a plain inset, the page's margin at its sides, its size padding only
-// its top and bottom (docs/theme-system/context-and-states.md, "Chrome padding").
+// its top and bottom (docs/theme-system/root-theme/README.md, "Chrome padding").
 test("a box on the page's surface is padded by its size, and an inset on it has the page's margin", async ({
 	page,
 }) => {

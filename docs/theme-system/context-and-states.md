@@ -5,6 +5,9 @@ for: [theme, component, content, maintainers]
 
 # Context and states
 
+The context classes, an element's situation, and the state classes, how a person can use it or
+is using it: how to tell them apart, what each means, and how a theme writes their rules.
+
 **`sf-on-*` or `sf-is-*`** is chosen by what the class is about, not by who sets it:
 
 |          | `sf-on-*` (States)                                                                                                                                                                          | `sf-is-*` (Context)                                         |
@@ -16,8 +19,7 @@ for: [theme, component, content, maintainers]
 
 Who sets a class can change (an author writes `sf-is-nested`, code adds `sf-on-selected`);
 what it's about doesn't, and the layers follow it. So a fact that must stay visible while a
-person acts can't rely on its rule winning: the line's parts carry an error's colour and dashes
-through a targeted line, whichever rule wins (root-theme/parts.md, "Line parts").
+person acts can't rely on its rule winning.
 
 `sf-on-disabled` and `sf-is-disabled` show the difference. `sf-on-disabled` is for a control the
 browser has disabled (`:disabled`). `sf-is-disabled` is for something out of action here, whatever
@@ -75,23 +77,13 @@ makes an element sticky; `sf-is-sticky` says it's stuck right now. A field in er
 
 `sf-is-contained` is author-declared (like `sf-is-edge-*`) — the DOM structure is
 static, no JS detection needed. The class only _declares_ the condition; the theme
-decides how to express it. The default expression is to drop the element's own
-chrome (its surface and border) since the parent already delineates, never a fill or a
-tint's border (root-theme/parts.md, "Fill parts"), but a theme is free to soften it differently — reduced padding,
-muted colour, no change at all.
+decides how to express it — dropping the element's own chrome, reduced padding, muted colour,
+no change at all.
 Element-agnostic: applies equally to a `<button>` inside a card, a nested
 card-shaped `<div>`, or anything else that would otherwise draw its own container.
 
-**Chrome padding**: every `sf-depth-*` pads itself by `--sf-padding`, which its size sets
-(`sf-size-*`). Depths 1 to 3 default it to a card's; depth 0, the page's surface, has no default,
-as a page isn't padded unless a size asks, and an inset on it is a plain inset, the page's margin
-at its sides, its size padding only its top and bottom (owner, 2026-11-28).
-
 `sf-flush` opts out of the chrome-class padding default — wear alongside `sf-depth-*`
 when the child touches the container's inner edge (image cards, toolbar slots).
-**Follow-up:** move padding to an `sl-pad-*` layout family
-so `sf-flush` isn't needed — an image card becomes bare `sf-depth-1`, a padded card
-becomes `sf-depth-1 sl-pad-md`.
 
 `sf-is-nested` is also author-declared, and it repeats: each nested level wears it, with
 no level numbers. So its look must add up by itself — an indent inside an indent, a
@@ -143,8 +135,7 @@ sf-on-dragging   It's being dragged
 <!-- end class list -->
 
 `sf-on-selected` or `sf-on-targeted`: is this choosing a setting, or gathering things to act
-on? Both can be one or several. Picked draws a tint and targeted the line (root-theme/parts.md, "Line parts"), so an
-element can be both.
+on? Both can be one or several, and an element can be both.
 
 ```css
 @layer sf-state {

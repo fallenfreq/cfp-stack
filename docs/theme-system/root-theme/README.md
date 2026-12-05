@@ -23,6 +23,11 @@ rules say dark's; a depth's shade is read only by its rules, so it needs no toke
 
 A surface on a surface isn't held to a contrast; a control's edge is, and a field has its 3:1 edge.
 
+**Chrome padding**: every `sf-depth-*` pads itself by `--sf-padding`, which its size sets
+(`sf-size-*`). Depths 1 to 3 default it to a card's; depth 0, the page's surface, has no default,
+as a page isn't padded unless a size asks, and an inset on it is a plain inset, the page's margin
+at its sides, its size padding only its top and bottom.
+
 **Coloured words** are neither: each colour's words are the colour mixed half with the text
 colour, chroma doubled (`oklch(from color-mix(in oklab, <colour> 50%, <text>) l calc(c * 2) h)`),
 which reaches 4.5:1 on the page in both themes; dark's red takes 40%, to reach it on a menu. The brand's words (links in running text,
@@ -95,6 +100,12 @@ button's), so nothing floating has two lines round it; a tint keeps its coloured
 2026-11-28). What floats with no surface of its own (a caption over an image, a mark over a box)
 has none, nor does a box over the page that doesn't float (a modal, over its backdrop). One
 contained in another (the drag handle in the toolbar's slot) has no surface or edge of its own.
+
+**Contained boxes** (`sf-is-contained`) drop their own chrome (its surface and border), since the
+parent already delineates, never a fill or a tint's border (parts.md, "Fill parts").
+
+**Picked and targeted**: picked draws a tint, as being on does (parts.md, "Fill parts"), and
+targeted the line (parts.md, "Line parts"), so an element can show both.
 
 **Scroll areas**: a side with hidden content fades out over 60px (a mask on the scroll area). A
 pinned element turns solid, its depth's surface, and casts a shadow onto the content passing
