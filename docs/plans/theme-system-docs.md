@@ -878,7 +878,12 @@ Found so far; the move adds the rest.
   say a fill. For judgement later: the fixed reset registers the root theme's own parts; the
   default focus outline is fixed CSS, described here as the root theme's. For clear words: the
   Bridges section's words, "passed by" against "set by", "loud hover", "see-through step".
+- **Step 3, how it's built clean** (2026-12-05): an opening; collapse's CSS named, where "the
+  CSS" leaned on its old page; a history line in the present tense; a bleeding inset inherits
+  the inset width; the per-bundle note cites the Bridges warning it answers. For clear words:
+  "publishes its padding", "the padding contract", "inset compounds", "chrome inset", "steps
+  aside", "measured" for `100cqi`, "read by descendants rather than the same element".
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
-  `how-its-built`, `references`,
+  `references`,
   `todo`, and `docs/editor`.

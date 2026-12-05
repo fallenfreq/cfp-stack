@@ -5,13 +5,17 @@ for: [maintainers]
 
 # How it's built
 
+Which code does what in the theme system, and why it's built that way: the fixed `sl-` layout
+CSS and collapse, a document in an inset and the parts the layout CSS keeps to itself, component
+blocks, high contrast, scroll areas, and a page's form underneath.
+
 **The `sl-` classes' CSS** (layout.md) is fixed, written by the generator after the root
 theme's rules: what each class does (`api/src/domain/css/slLayout.ts`), image fit
 (`slObject.ts`), classes together (`slCombined.ts`), and collapse (below). The class names are
 in the DB vocabulary. The shapes and the fills that size a picture are listed once in
 `shared/layouts.ts` (`SHAPES`, `FILLS`), which the fixed CSS and the validator read.
 
-The CSS (collapse.md) is generated from the site's collapse widths (the collapse layer in
+**Collapse's CSS** (collapse.md) is generated from the site's collapse widths (the collapse layer in
 `generateCss.ts`); the lists it reads are in `shared/layouts.ts` (`COLLAPSE_HOSTS`, `COLLAPSE_PREFIX`,
 `COLLAPSING_LAYOUTS`, `COLUMN_LAYOUTS`, `HIDE_PREFIX`, `SHOW_PREFIX`) and `slLayout.ts` (`SIZED_BY_CONTENT_SELECTOR`,
 `widthBands`). The widths split a box's width into bands, each listing the classes hidden in it
@@ -33,17 +37,17 @@ included, goes edge to edge instead of staying centred. That combination isn't s
 **The fixed CSS's own parts.** The layout rules (`slLayout.ts`, `slCombined.ts`) pass three
 `--sfx-` parts among themselves; no theme sets or reads them:
 
-| Part                 | Says                                      | Set by                                                          | Read by                                               |
-| -------------------- | ----------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------- |
-| `--sfx-inset-margin` | the margin before an inset's line         | `sf-depth-1` to `-3` + `sl-inset`; a bleeding inset inherits it | `sl-inset`, `sl-inset-line`, a document (descendants) |
-| `--sfx-inset-width`  | where an inset's content column stops     | `sl-inset` (the page width; a chrome inset's full width)        | the same                                              |
-| `--sfx-bleed-width`  | the width a block in a document bleeds to | a document in an inset (measured)                               | a bleeding block in it                                |
+| Part                 | Says                                      | Set by                                                                                 | Read by                                               |
+| -------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `--sfx-inset-margin` | the margin before an inset's line         | `sf-depth-1` to `-3` + `sl-inset`; a bleeding inset inherits it                        | `sl-inset`, `sl-inset-line`, a document (descendants) |
+| `--sfx-inset-width`  | where an inset's content column stops     | `sl-inset` (the page width; a chrome inset's full width); a bleeding inset inherits it | the same                                              |
+| `--sfx-bleed-width`  | the width a block in a document bleeds to | a document in an inset (measured)                                                      | a bleeding block in it                                |
 
 `--sfx-inset-margin` is set by layout rules and read by descendants rather than the same element:
 a chrome box that is also an inset publishes its padding as the margin for everything inside it,
 so nested insets and `sl-inset-line` elements share its line. Unlike the layout channels it is
 deliberately inherited — lining up with the nearest inset is the point. With no inset above,
-readers fall back to the page margin. The inset compounds are per-bundle only in naming which
+readers fall back to the page margin. The inset compounds are per-bundle (which root-theme/parts.md, "Bridges", warns against) only in naming which
 classes own padding; the value comes from the padding contract, not a hard-coded token.
 
 **Component blocks** (component-blocks.md, "Rules are written for the content tree"): each rule
@@ -61,7 +65,8 @@ answers as `sf-is-overflow-*` on the scroll area.
 
 - Text's looks are one TipTap mark, its text style (`textStyleMark.ts`): a setting for each look,
   holding its slot's name (`danger`, `2`), and `style`, a look written as a value. With a mark per
-  look, the first to read a span kept only its own looks: a colour and a font lost the font.
+  look, the first to read a span would keep only its own looks: a colour and a font would lose
+  the font.
 - Formatting or a span block is decided by one function, `isTextLooks` (`shared/textLooks.ts`).
 - Looks inside looks: ProseMirror's reading stands, and puts a span block's outer looks on the
   block. A pick takes the property it sets out of the style (`setTextLooks`).
