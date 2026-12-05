@@ -67,7 +67,8 @@ without them, and counts what doesn't belong on it (`test/themeDocs.mjs`).
 The app's fixed CSS is sent whatever the root theme, and some `--sfx-` parts are split by who
 relies on them: those the app's own code reads from the root theme are spec (`--sfx-line-width`,
 `--sfx-line-gap`, `--sfx-ring-alpha`); those the fixed CSS keeps to itself are how it's built;
-the rest are our root theme's own.
+the rest are our root theme's own. A part the theme editor comes to use joins the spec then, as
+every theme must work with the editor.
 
 ## Citing a doc
 

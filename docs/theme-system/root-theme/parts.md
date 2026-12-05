@@ -5,18 +5,29 @@ for: [theme, maintainers]
 
 # Parts
 
+The root theme's own `--sfx-` parts, which a theme built on it follows. The app's fixed CSS
+reads three of them from any root theme (custom-properties.md, "Parts the app reads").
+
+| Kind        | Example                                       | Set by                                               | Read by                        |
+| ----------- | --------------------------------------------- | ---------------------------------------------------- | ------------------------------ |
+| Bridge      | `--sfx-surface-color`, `--sfx-depth-shadow`   | Bundle rule                                          | Higher-layer rule              |
+| Line part   | `--sfx-line-width`, `--sfx-line-color`        | The class whose meaning it carries; never inherited  | Each class that draws the line |
+| Fill part   | `--sfx-fill-color`, `--sfx-fill-border-color` | The class that gives a box its fill; never inherited | Each surface and context       |
+| Text part   | `--sfx-text-color`, `--sfx-text-alpha`        | A colour or a fill; quiet and hover; never inherited | Picked, current, loud hover    |
+| Text step   | `--sfx-text-step`                             | Hover and pressed; inherited                         | Each colour's words            |
+| Colour part | `--sfx-tint-color`, `--sfx-ink-color`         | A colour (`sf-variant-*`); never inherited           | Current                        |
+
 ## Bridges
 
 Rule-to-rule contract when a context/state/utility rule needs a value a bundle owns.
 The bundle publishes it as `--sfx-*` alongside its main declaration; the higher-priority
 layer reads it. Neither theme authors nor content authors touch these.
 
-| Variable              | Set by                            | Read by                                   |
-| --------------------- | --------------------------------- | ----------------------------------------- |
-| `--sfx-surface-color` | `sf-depth-*`                      | `sf-is-overlay`                           |
-| `--sfx-depth-radius`  | `sf-depth-*`                      | `sf-is-edge-*` compounds                  |
-| `--sfx-depth-shadow`  | `sf-depth-*`                      | `sf-is-overlay` × loudness × variant      |
-| `--sfx-inset-margin`  | `sf-depth-1` to `-3` + `sl-inset` | `sl-inset`, `sl-inset-line` (descendants) |
+| Variable              | Set by       | Read by                              |
+| --------------------- | ------------ | ------------------------------------ |
+| `--sfx-surface-color` | `sf-depth-*` | `sf-is-overlay`                      |
+| `--sfx-depth-radius`  | `sf-depth-*` | `sf-is-edge-*` compounds             |
+| `--sfx-depth-shadow`  | `sf-depth-*` | `sf-is-overlay` × loudness × variant |
 
 Two authoring rules keep the surface honest:
 
@@ -28,18 +39,9 @@ Two authoring rules keep the surface honest:
   therefore stops publishing the bridge), the consumer degrades to the fallback
   rather than picking up a stale value.
 
-**Exception — `--sfx-inset-margin`.** It is the one bridge set by layout rules (the
-`sf-depth-*` + `sl-inset` compounds) and read by descendants rather than the same element: a chrome box that is also an inset
-publishes its padding as the margin for everything inside it, so nested insets and
-`sl-inset-line` elements share its line. Unlike the layout channels it is deliberately
-inherited — lining up with the nearest inset is the point. With
-no inset above, readers fall back to the page margin.
-
 The alternative — hardcoding the underlying token (`var(--sf-radius-2)`) or writing
 per-bundle compound rules — couples the consumer to the current theme's choice and
-breaks under any theme that expresses the bundle differently. (The inset compounds are
-per-bundle only in naming which classes own padding; the value comes from the padding
-contract, not a hard-coded token.)
+breaks under any theme that expresses the bundle differently.
 
 ## Line parts
 

@@ -19,3 +19,19 @@ pulls out of that padding to the width of TipTap's box around the document, whic
 measured. A block that is both `sl-center` and `sl-bleed`, a Centre block set to bleed
 included, goes edge to edge instead of staying centred. That combination isn't supported
 (validator-rules.md, "no-bleeding-center").
+
+**The fixed CSS's own parts.** The layout rules (`slLayout.ts`, `slCombined.ts`) pass three
+`--sfx-` parts among themselves; no theme sets or reads them:
+
+| Part                 | Says                                      | Set by                                                          | Read by                                               |
+| -------------------- | ----------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------- |
+| `--sfx-inset-margin` | the margin before an inset's line         | `sf-depth-1` to `-3` + `sl-inset`; a bleeding inset inherits it | `sl-inset`, `sl-inset-line`, a document (descendants) |
+| `--sfx-inset-width`  | where an inset's content column stops     | `sl-inset` (the page width; a chrome inset's full width)        | the same                                              |
+| `--sfx-bleed-width`  | the width a block in a document bleeds to | a document in an inset (measured)                               | a bleeding block in it                                |
+
+`--sfx-inset-margin` is set by layout rules and read by descendants rather than the same element:
+a chrome box that is also an inset publishes its padding as the margin for everything inside it,
+so nested insets and `sl-inset-line` elements share its line. Unlike the layout channels it is
+deliberately inherited — lining up with the nearest inset is the point. With no inset above,
+readers fall back to the page margin. The inset compounds are per-bundle only in naming which
+classes own padding; the value comes from the padding contract, not a hard-coded token.

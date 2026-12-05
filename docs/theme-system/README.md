@@ -44,7 +44,7 @@ interpretation; sensible scale choices remain convention.
 
 - `vocabulary.md`: what joins the vocabulary, and how its names are made.
 - `cascade-layers.md`: the layers, and ties within one.
-- `custom-properties.md`: the kinds of custom property, and the prefix rule.
+- `custom-properties.md`: the kinds of custom property, the prefix rule and the parts the app reads.
 - `tokens.md`: the tokens, fill and ink, colours and alpha, when a token belongs.
 - `classes.md`: the `sf-` classes: bundles, variants, semantic and utility.
 - `element-markers.md`: the element markers.

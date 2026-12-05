@@ -5,23 +5,33 @@ for: [theme, component]
 
 # Custom property conventions
 
-Six kinds of CSS custom properties appear across the system. They look alike but play
-different roles. The prefix rule:
+The custom properties a theme or component meets, by kind: they look alike but play different
+roles. The prefix rule:
 
 > `--sf-*` — a value an author could reasonably write inline.
 > `--sfx-*` — only rules write this; internal rule-to-rule contract.
 
-| Kind             | Example                                       | Set by                                                     | Read by                          |
-| ---------------- | --------------------------------------------- | ---------------------------------------------------------- | -------------------------------- |
-| Theme token      | `--sf-primary-5`, `--sf-fg_primary`           | Theme class (`.theme-x { --sf-X: ... }`)                   | Rules across every layer         |
-| Composition slot | `--sf-bg-alpha`, `--sf-shadow-color`          | Utility class (with reset); a page's own style beats it    | Carrier class in the same family |
-| Layout channel   | `--sf-gap`, `--sf-padding`                    | `sf-gap-*` / `sf-padding-*` / `sf-size-*`; never inherited | The element that wears the class |
-| Bridge           | `--sfx-surface-color`, `--sfx-inset-margin`   | Bundle rule (or layout rule, for `--sfx-inset-margin`)     | Higher-layer rule / descendants  |
-| Line part        | `--sfx-line-width`, `--sfx-line-color`        | The class whose meaning it carries; never inherited        | Each class that draws the line   |
-| Fill part        | `--sfx-fill-color`, `--sfx-fill-border-color` | The class that gives a box its fill; never inherited       | Each surface and context         |
-| Text part        | `--sfx-text-color`, `--sfx-text-alpha`        | A colour or a fill; quiet and hover; never inherited       | Picked, current, loud hover      |
-| Text step        | `--sfx-text-step`                             | Hover and pressed; inherited                               | Each colour's words              |
-| Colour part      | `--sfx-tint-color`, `--sfx-ink-color`         | A colour (`sf-variant-*`); never inherited                 | Current                          |
+| Kind               | Example                                | Set by                                                     | Read by                          |
+| ------------------ | -------------------------------------- | ---------------------------------------------------------- | -------------------------------- |
+| Theme token        | `--sf-primary-5`, `--sf-fg_primary`    | Theme class (`.theme-x { --sf-X: ... }`)                   | Rules across every layer         |
+| Composition slot   | `--sf-bg-alpha`, `--sf-shadow-color`   | Utility class (with reset); a page's own style beats it    | Carrier class in the same family |
+| Layout channel     | `--sf-gap`, `--sf-padding`             | `sf-gap-*` / `sf-padding-*` / `sf-size-*`; never inherited | The element that wears the class |
+| Part the app reads | `--sfx-line-width`, `--sfx-ring-alpha` | The root theme's rules; never inherited                    | The app's own CSS                |
+
+Every other `--sfx-` part is a root theme's own (ours: root-theme/parts.md) or kept to itself by
+the app's fixed CSS; no page or component sets one.
+
+## Parts the app reads
+
+Three `--sfx-` parts are read by the app's own CSS, the same under every root theme, so a root
+theme that draws what they describe passes them. Each is registered as not inherited, so a
+box's part doesn't reach the boxes inside it.
+
+| Part               | Says                                                                 | Read by                                                  | Unset           |
+| ------------------ | -------------------------------------------------------------------- | -------------------------------------------------------- | --------------- |
+| `--sfx-line-width` | how wide the line round an element is                                | high contrast's focus ring, drawn outside the line       | `--sf-stroke-2` |
+| `--sfx-line-gap`   | the gap between that line and the element                            | the same ring; a swatch's focus outline in high contrast | no gap          |
+| `--sfx-ring-alpha` | the focus ring's strength: 0 for a look that shows focus another way | the default focus outline                                | full            |
 
 ## Theme tokens
 
@@ -54,16 +64,16 @@ Same-family pairs: `sf-bg-*` + `sf-bg-alpha-*`, `sf-color-*` + `sf-color-alpha-*
 The shadow family is a two-hop: `sf-shadow-<size>` reads `--sf-shadow-color`;
 `sf-shadow-color-*` writes `--sf-shadow-color` as an expression that itself reads
 `--sf-shadow-alpha`; `sf-shadow-alpha-*` fills that inner slot. Because `--sf-shadow-color`
-is a composition slot (not a bridge), a page's own `style="--sf-shadow-color: ..."` beats
-every layer.
+is a composition slot (not a part only rules write), a page's own
+`style="--sf-shadow-color: ..."` beats every layer.
 
 ## Layout channels
 
 Cross the `sf-` / `sl-` subsystem boundary. `sf-gap-md` sets `--sf-gap`; `sl-stack` on the
 same element reads it. Both channels are registered as not inherited (`@property … inherits:
-false`, in the fixed reset, from the list in `shared/layouts.ts`, `CHANNELS`), so a spacing
-class applies to the element that wears it and nothing inside takes it on: a stack inside a
-stack keeps its own gap, and a button inside a spaced row keeps its own.
+false`, in the fixed reset), so a spacing class applies to the element that wears it and nothing
+inside takes it on: a stack inside a stack keeps its own gap, and a button inside a spaced row
+keeps its own.
 
 Every reader gives its own default — `gap: var(--sf-gap, var(--sf-spacing-md))` on the
 layouts, `var(--sf-padding, var(--sf-spacing-2xs))` on the compact units — or none where an

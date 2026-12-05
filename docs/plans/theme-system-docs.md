@@ -520,13 +520,71 @@ live step beyond the push.
 Each its own session and sign-off:
 
 2. **Reference from data, the rest.** 2b and 2c: above.
-3. **Clean each page.** Split the mixed paragraphs on the list; reasons as notes under their
-   rules; names, dates and "used to" out (the commits keep them); how-it's-built lines into code
-   comments. Then each page reads well on its own: it opens by saying what it covers, goes in a
-   sensible order, and makes sense without the old file around it (no "above" or "below" that
-   leaned on text now elsewhere).
-4. **Guides per role** where a page's role parts outgrow it (component authors' first: Writing a
+3. **Clean each page**: "Step 3", below.
+4. **The `--sfx-` parts from data**, as 2a to 2c: each part once, with what it says, who sets
+   and reads it, and its group (spec, root theme, the fixed CSS's own); each page's table made
+   from it by group, and the guard's allowed parts and the reset's registered lists too. A part
+   the theme editor comes to use changes its group, not its page (as Node's stability index and
+   API Extractor's release tags: one entry, a status on it).
+5. **Guides per role** where a page's role parts outgrow it (component authors' first: Writing a
    component block).
+
+## Step 3: clean each page
+
+One page a sitting: its changes as a today/after table, agreed, made, checked, committed.
+
+### A clean page
+
+- **Opens with what it covers**, and goes in an order a reader can follow.
+- **One kind per paragraph**, in its home (the kinds table); a mixed paragraph is split and each
+  part goes home.
+- **`--sfx-` parts by group**: the three the app reads on the spec pages; the root theme's in
+  `root-theme/`; the fixed CSS's own in `how-its-built`.
+- **A reason is a note under its rule**, with no names or dates.
+- **No history**: no dates, `(owner, …)`, "used to" or "was".
+- **No code names on a spec page**: which file does it is `how-its-built`'s or a code comment's.
+- **Stands alone**: no "above" or "below" leaning on text now elsewhere; another page's section
+  cited in the checked form.
+- **True**: counts and lists match what they describe.
+- **Nothing true dropped**: what leaves lands somewhere, and what cites it follows.
+- **The guard's counts** (`test/themeDocs.mjs`) lowered to what the page now has.
+
+### The custom properties page
+
+First, as it breaks the spec's scope: 11 `--sfx-` parts and a file name. Its table mixes the
+three groups. Measured in the fixed CSS (2026-12-05): it reads `--sfx-line-width`,
+`--sfx-line-gap` (high contrast's ring outside a line, a swatch's focus there) and
+`--sfx-ring-alpha` (the default focus outline), and sets and reads `--sfx-inset-margin`,
+`--sfx-inset-width` and `--sfx-bleed-width` itself (the `sl-inset` and `sl-bleed` rules); the
+rest only the root theme sets and reads.
+
+| Today                                                                                                             | After                                                                                                                                                                        |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Opens "Six kinds", over a table of nine                                                                           | Opens with what it covers: the custom properties a theme or component meets, by kind, and the prefix rule                                                                    |
+| Rows: theme token, composition slot, layout channel                                                               | Stay                                                                                                                                                                         |
+| Rows: bridge, line, fill, text, text step and colour parts                                                        | To `docs/theme-system/root-theme/parts.md`, a table at its top of the root theme's parts, without `--sfx-inset-margin`                                                       |
+| `--sfx-inset-margin`: in the bridge row, and in `parts.md`'s Bridges table and its "Exception" paragraph          | To `how-its-built.md`, with `--sfx-inset-width` and `--sfx-bleed-width`: the fixed CSS's own                                                                                 |
+| The three parts the app reads: no spec text; their meaning only in the root theme's Line parts and Keyboard focus | New section, "Parts the app reads" (below), and a row in the table. New text, not new behaviour: the contract was in the code only. The root theme's pages keep their values |
+| Composition slots: "(not a bridge)"                                                                               | "(not a part only rules write)"                                                                                                                                              |
+| Layout channels: "from the list in `shared/layouts.ts`, `CHANNELS`"                                               | Dropped; the reset's code reads the list, and the list cites this section                                                                                                    |
+
+The new section:
+
+> Three `--sfx-` parts are read by the app's own CSS, the same under every root theme, so a root
+> theme that draws what they describe passes them. Each is registered as not inherited, so a
+> box's part doesn't reach the boxes inside it.
+>
+> | Part               | Says                                                                 | Read by                                                  | Unset           |
+> | ------------------ | -------------------------------------------------------------------- | -------------------------------------------------------- | --------------- |
+> | `--sfx-line-width` | how wide the line round an element is                                | high contrast's focus ring, drawn outside the line       | `--sf-stroke-2` |
+> | `--sfx-line-gap`   | the gap between that line and the element                            | the same ring; a swatch's focus outline in high contrast | no gap          |
+> | `--sfx-ring-alpha` | the focus ring's strength: 0 for a look that shows focus another way | the default focus outline                                | full            |
+
+Left for their own pages: `classes.md` says a class "sets by contract" a bridge (`--sfx-*`) and
+names `--sfx-depth-shadow`; bridges are the root theme's.
+
+**Checks:** `pnpm test` (the guard's counts: `custom-properties.md` to 0; citations of moved
+sections land). No code, seed or live step beyond the push.
 
 ## Mixed paragraphs (for step 3)
 
@@ -603,3 +661,8 @@ Found so far; the move adds the rest.
 - **Step 2c, built** (2026-12-05): the 19 descriptions in their rules, the page's two lists made
   from them, the reasons moved, the 11 planned rules and three new items in `todo.md`; the editor's
   rules chunk is 71 KB gzipped. Next: commit and push with the owner's go-ahead, then step 3.
+- **Step 3, started** (2026-12-05): the clean-page list and the custom properties page's changes
+  planned; the three `--sfx-` groups measured in the fixed CSS; agreed. Bridges stay the root
+  theme's until the theme editor uses one (`docs/README.md` says so).
+- **Step 3, custom properties done** (2026-12-05): the page's guard counts at 0; `pnpm test`
+  passes. Next: commit and push with the owner's go-ahead, then the next page.
