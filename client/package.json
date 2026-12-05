@@ -47,6 +47,7 @@
 		"@trpc/client": "11.28.0",
 		"hastscript": "^9.0.3",
 		"lowlight": "^3.3.0",
+		"marked": "^15.0.12",
 		"parse5": "^8.1.1",
 		"pinia": "^3.0.4",
 		"typescript": "6.0.3",

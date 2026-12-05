@@ -230,6 +230,9 @@ importers:
       lowlight:
         specifier: ^3.3.0
         version: 3.3.0
+      marked:
+        specifier: ^15.0.12
+        version: 15.0.12
       parse5:
         specifier: ^8.1.1
         version: 8.1.1
@@ -2726,6 +2729,11 @@ packages:
 
   markdown@0.5.0:
     resolution: {integrity: sha512-ctGPIcuqsYoJ493sCtFK7H4UEgMWAUdXeBhPbdsg1W0LsV9yJELAHRsMmWfTgao6nH0/x5gf9FmsbxiXnrgaIQ==}
+    hasBin: true
+
+  marked@15.0.12:
+    resolution: {integrity: sha512-8dD6FusOQSrpv9Z1rdNMdlSgQOIP880DHqnohobOmYLElGEqAL/JvxvuxZO16r4HtjTlfPRDC1hbvxC9dPN2nA==}
+    engines: {node: '>= 18'}
     hasBin: true
 
   mdast-util-find-and-replace@3.0.2:
@@ -6037,6 +6045,8 @@ snapshots:
   markdown@0.5.0:
     dependencies:
       nopt: 2.1.2
+
+  marked@15.0.12: {}
 
   mdast-util-find-and-replace@3.0.2:
     dependencies:

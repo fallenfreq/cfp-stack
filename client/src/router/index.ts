@@ -28,6 +28,11 @@ const router = createRouter({
 			component: () => import('../views/ContactView.vue'),
 		},
 		{
+			path: '/docs/:path(.*)*',
+			name: 'docs',
+			component: () => import('../views/DocsView.vue'),
+		},
+		{
 			path: '/glossary',
 			name: 'glossary',
 			component: () => import('../views/GlossaryView.vue'),
