@@ -707,4 +707,6 @@ Found so far; the move adds the rest.
 - **Step 3, classes done** (2026-12-05): no `--sfx-` part left; `pnpm test` passes; committed
   and pushed. The layer order's three copies added to the later parts-as-data step.
 - **Step 3, page format done** (2026-12-05): agreed and made; the page's guard counts at 0; what
-  cited its old sections follows. Next: commit and push with the owner's go-ahead.
+  cited its old sections follows; committed and pushed. Next: the layout page (5 code names, 2
+  dates, and "So their CSS is fixed" under Mixed paragraphs): its today/after table, then the
+  owner agrees it.
