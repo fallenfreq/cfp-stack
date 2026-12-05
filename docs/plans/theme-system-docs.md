@@ -830,8 +830,7 @@ Found so far; the move adds the rest.
   theme's pointing of inks at fills to its page; how the colour tools offer colours to
   `docs/editor.md`; the class pair's workings, said already on the custom properties and page
   format pages, dropped here; the brand alias as `--sf-primary-N`. Strengths come from the alpha steps, a step or worked out from one (owner); the
-  root theme's 15 written-in numbers are a to-do. Open with the owner: "bundles don't participate", though a depth's shadow reads the shadow colour.
-  For clear words: "strength class", "see-through step" and "alpha class" for one thing;
+  root theme's 15 written-in numbers are a to-do. "Bundles paint solid and don't participate" dropped: vague, and what's true in it is said elsewhere (owner). For clear words: "strength class", "see-through step" and "alpha class" for one thing;
   "colour role", "runtime modifier var", "class layer", "palette utilities", "carrier", "mode".
 - **Step 3, element markers clean** (2026-12-05): an opening; the root theme's corners to its
   page; "tighter alpha border" dropped, untrue now (a chip's edge on a button is a button's);

@@ -212,7 +212,7 @@ doesn't follow.
 
 Component authors don't reach for the colour class pair
 (page-format.md, "Classes, not values") — they pick the colour token whose value already encodes
-the opacity they want, or compose at the use site. Bundles paint solid and don't participate.
+the opacity they want, or compose at the use site.
 
 ## When a token belongs
 
