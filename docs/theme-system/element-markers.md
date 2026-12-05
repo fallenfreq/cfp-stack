@@ -5,6 +5,9 @@ for: [theme, component]
 
 # Element markers — `sf-element`
 
+The element markers: what each is, how each is worn, what a marker carries and never carries,
+and the test a new one must pass.
+
 Class analog of a bare HTML element rule. HTML has some element categories baked in —
 `<button>`, `<nav>`, `<table>`, `<mark>` — that themes decorate via bare element rules.
 Real UI categories HTML forgot (chip, tag, counter) need class markers to give themes
@@ -92,8 +95,7 @@ done their work.
 
 **Markers stack additively over the underlying element.** `<button class="sf sf-chip">`
 wears both — `button.sf` provides the button baseline;
-`button.sf-chip` compound refines chip-specific properties (r-3 shape, tighter alpha
-border). A theme that hasn't defined the compound still produces a working button — the
+`button.sf-chip` compound refines chip-specific properties. A theme that hasn't defined the compound still produces a working button — the
 element rule is always the floor. Markers never replace the underlying identity; they
 add and refine.
 
@@ -116,9 +118,9 @@ anything left that's specific to this category?
 - **`sf-chip` — accepted.** Chips typically want a shape distinct from whatever the theme
   gives bare buttons (pill when buttons are square, or square when buttons are pill) —
   a category-specific choice not derivable from depth/loudness/size. Same shape as
-  bare `<button>`'s rule setting `border-radius: var(--sf-radius-2)`: a residual the
+  bare `<button>`'s rule setting `border-radius`: a residual the
   composable axes can't express.
-- **`sf-menu-item` — accepted** (owner, 2026-11-29). A menu's rows are buttons, links, group
+- **`sf-menu-item` — accepted.** A menu's rows are buttons, links, group
   headings, labels holding a control and options; HTML has `<menu>` and `<li>` but no element for the
   row you press inside an item, and a theme can't style "inside a menu". Rows often want
   corners and an edge of their own, as chips do, and a label row needs a floor: the bare
@@ -129,7 +131,7 @@ anything left that's specific to this category?
 
 If a marker ends up with zero rules after the axes cover the general case, the marker
 isn't earning its keep — collapse it back into the axes. The exception is a component's
-own marker (`sf-toast` began this way): the axes may cover its default look, but a theme
+own marker: the axes may cover its default look, but a theme
 still needs a name to style that component by, so the marker may start with no rules as
 that hook.
 

@@ -829,11 +829,16 @@ Found so far; the move adds the rest.
 - **Step 3, tokens clean** (2026-12-05): an opening; dates and owner tags dropped; the root
   theme's pointing of inks at fills to its page; how the colour tools offer colours to
   `docs/editor.md`; the class pair's workings, said already on the custom properties and page
-  format pages, dropped here; the brand alias as `--sf-primary-N`. Open with the owner: the pink
-  theme sets no brand ink; literal strengths in the root theme against "compose against
+  format pages, dropped here; the brand alias as `--sf-primary-N`. Open with the owner: literal strengths in the root theme against "compose against
   `--sf-alpha-N`"; "bundles don't participate", though a depth's shadow reads the shadow colour.
   For clear words: "strength class", "see-through step" and "alpha class" for one thing;
   "colour role", "runtime modifier var", "class layer", "palette utilities", "carrier", "mode".
+- **Step 3, element markers clean** (2026-12-05): an opening; the root theme's corners to its
+  page; "tighter alpha border" dropped, untrue now (a chip's edge on a button is a button's);
+  history dropped. Open with the owner: the root theme's `sf-avatar` sets its display and
+  centring, which a marker never carries; the opening's "via bare element rules" waits on
+  whether bare element rules stay. For clear words: "class analog", "baseline", "floor" and
+  "membership marker" for one idea; "shape" as a rule's form; "residual", "axes", "the vocab".
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
   `element-markers`, `context-and-states`, `high-contrast`, `themes`, `component-blocks`,

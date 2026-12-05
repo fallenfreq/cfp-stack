@@ -67,6 +67,9 @@ colour would vanish into it. It's the fill's border part, so a loud button float
 keeps it, as a tint keeps its coloured border (parts.md, "Fill parts"). A swatch's edge is the border colour at 20%, so a white swatch shows on
 white.
 
+**Corners**: a button's are `--sf-radius-2` and a chip's `--sf-radius-3`; a chip on a
+`<button>` or `<a>` keeps its own over the element's.
+
 **The page margin** is the `lg` space step, 24px, so a layout straight in an inset stacks 48px
 late (collapse.md, "Which box is the container"). **The page width** is 80rem.
 
