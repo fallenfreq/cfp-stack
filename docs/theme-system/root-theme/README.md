@@ -71,8 +71,9 @@ again. No rule redefines a theme token. Quiet passes its strength rather than a 
 **Edges** follow what they're for. A field and the code box (`sf-content-frame`) at rest: the
 text colour at 60%, as an empty field has nothing else to show it's there, so its edge needs 3:1
 (light 4.08, dark 6.05). Ordinary buttons and chips: the text colour at 30%, which is looks, as
-their words mark them out. Dividers, cards, tables and a stuck bar's line: the border colour at
-the border's strength, as they only separate. The root theme's border is the text colour at 16%
+their words mark them out. Dividers, boundaries (a border on each side `sf-boundary-*` names),
+cards, tables and a stuck bar's line: the border colour at the border's strength, as they only
+separate. The root theme's border is the text colour at 16%
 in light (about 1.36:1; 12% read as washed out on the grey page) and 12% in dark: a faint text
 colour darkens or lightens whatever it's on by the same amount, so a line reads alike on the page,
 a bar, a menu and a dialog, where a fixed grey vanishes on a menu or is too strong on a bar. A

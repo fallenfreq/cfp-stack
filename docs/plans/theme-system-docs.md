@@ -1326,3 +1326,8 @@ Found so far; the move adds the rest.
   from the start (no colour token holds one): replaced by a rule for component authors, a class
   first, then a token named for its use, a range's step last (owner), on tokens.md for now. The
   class and token data's meanings say "text" for "words", all nine (owner).
+- **Clear words, classes done** (2026-12-05): three untrue claims fixed (loudness "consistent
+  with the rest of the numbered scales", headings run the other way; colour roles missing info; a
+  boundary's "default is a themed border", the root theme's, now on its page). The glossary lint
+  skips citations (owner). Left as written: divide's `> * + *` may be the root theme's selector;
+  "the theme's neutral look".

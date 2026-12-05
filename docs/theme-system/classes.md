@@ -5,21 +5,25 @@ for: [theme, component, content, maintainers]
 
 # sf- classes
 
-The `sf-` classes of four layers: bundles, variants, semantic and utility. Element markers,
-context and states have pages of their own (element-markers.md, context-and-states.md), and the
-layers' order is cascade-layers.md's. The same authoring pattern applies everywhere — defaults
-and theme overrides both live inside the matching `@layer` block:
+The `sf-` classes in four [cascade layers](../glossary.md#cascade-layer):
+[bundles](../glossary.md#bundle), [variants](../glossary.md#variant), semantic and utility.
+[Element markers](../glossary.md#element-marker), [context classes](../glossary.md#context-class)
+and [state classes](../glossary.md#state-class) have pages of their own (element-markers.md,
+context-and-states.md), and the layers' order is in cascade-layers.md. Every
+[theme](../glossary.md#theme) writes its rules for a class the same way: the
+[root theme](../glossary.md#root-theme)'s rules and another theme's own both go inside the
+class's `@layer` block:
 
 ```css
 @layer sf-bundle {
-	/* default — uses tokens for values */
+	/* the root theme's rule: its values from tokens */
 	.sf-depth-1 {
 		background: rgb(var(--sf-surface-2));
 		box-shadow: var(--sf-shadow-md);
 		border-radius: var(--sf-radius-2);
 	}
 
-	/* theme override — same layer; the nearest theme wins */
+	/* another theme's own rule: in the same layer; where themes nest, the nearest one wins */
 	@scope (.theme-flat) {
 		.sf-depth-1 {
 			box-shadow: none;
@@ -29,23 +33,24 @@ and theme overrides both live inside the matching `@layer` block:
 }
 ```
 
-Tokens for values. Class overrides for which properties to use. Theme authors work
-entirely within the shared token vocabulary — no class-specific intermediate tokens.
+A theme gives values through [tokens](../glossary.md#token), and chooses which CSS properties a
+class sets through its own rules for the class. It uses only the spec's tokens, with no token of
+its own in between for one class.
 
-**The vocabulary is the contract; the CSS properties a class expresses are the theme's
-choice.** A `sf-depth-1` may set `background + shadow + radius` in one theme and
-`background + border` in another. Consumers outside the class don't reach for specific
-properties — they either wear the class or read an `--sfx-` part its rules pass
-(custom-properties.md).
+**The vocabulary is the contract; the CSS properties a class sets are the theme's choice.** An
+`sf-depth-1` may set `background`, `box-shadow` and `border-radius` in one
+[theme](../glossary.md#theme), and `background` and `border` in another. Rules outside the class
+don't count on which properties it sets: they wear the class, or read an `--sfx-`
+[part](../glossary.md#part) the class's rules set (custom-properties.md).
 
 ## Bundles — `sf-bundle`
 
-Multi-property classes that establish a coherent set of CSS properties as a unit.
+Classes that each set several CSS properties together, for one meaning.
 
-**Depth** — visual layer position. Tells the theme where an element sits in the perceived
-UI hierarchy so adjacent layers look correct together. A depth-2 dropdown sitting on a
-depth-1 card needs to read as above it — depth coordinates that relationship regardless
-of how CSS implements the actual stacking.
+**Depth**: how far above the page a box seems. It tells the [theme](../glossary.md#theme) where a
+box sits among the boxes around it, so that boxes lying on each other look right together: a
+drop-down menu at [depth](../glossary.md#depth) 2 over a card at depth 1 must look above it,
+however the CSS stacks them.
 
 <!-- begin class list: sf-depth-0 sf-depth-1 sf-depth-2 sf-depth-3 -->
 
@@ -61,12 +66,14 @@ sf-depth-3   Above everything else
 
 <!-- end class list -->
 
-A marker with its own colour that is worn with a depth (`sf-drag-handle`) needs a compound
-with that depth, since depth sits in the higher layer.
+An [element marker](../glossary.md#element-marker) with a colour of its own, worn with a depth
+(`sf-drag-handle`), needs a [compound selector](../glossary.md#compound-selector) with that depth
+for its colour, as depths are in a later [cascade layer](../glossary.md#cascade-layer) than
+markers, so their rules win.
 
-**Headings** — typographic prominence. h1–h6 encode document outline position; these
-classes carry visual prominence, which does not always align — a deeply nested section's
-h1 may need heading-2 treatment:
+**Headings**: how prominent a heading looks. `<h1>` to `<h6>` say where a heading sits in the
+page's outline; these classes say how prominent it looks, and the two don't always match: an
+`<h1>` in a deeply nested section may need to look like `sf-heading-2`:
 
 <!-- begin class list: sf-heading-1 sf-heading-2 sf-heading-3 -->
 
@@ -81,10 +88,10 @@ sf-heading-3   A heading two steps less prominent
 
 <!-- end class list -->
 
-A heading wears one: it has one prominence.
+A heading wears one at most: it has one prominence.
 
-**Loudness** — attention hierarchy among sibling content blocks. Higher number = more
-attention, consistent with the rest of the numbered scales in the system:
+**Loudness**: how much attention a [block](../glossary.md#block) asks for. A higher number asks
+for more:
 
 <!-- begin class list: sf-loudness-1 sf-loudness-2 sf-loudness-3 -->
 
@@ -98,27 +105,32 @@ sf-loudness-3   Asks for the most attention
 
 <!-- end class list -->
 
-Loudness is an absolute scale of attention, not a claim about neighbours. A block set to
-`sf-loudness-3` asks for the most attention on every page it appears, whether or not any
-`sf-loudness-1` or `sf-loudness-2` blocks are present. A block with no loudness class asks for
-moderate attention, as `sf-loudness-2` does. The theme applies the same
-treatment consistently — the block declares its level and the theme decides what each level
+[Loudness](../glossary.md#loudness) is the same on every page, not a comparison with the blocks
+around it. A block with `sf-loudness-3` asks for the most attention wherever it appears, whether
+or not any block near it has `sf-loudness-1` or `sf-loudness-2`. A block with no loudness class
+asks for a moderate amount, as `sf-loudness-2` does. The [theme](../glossary.md#theme) draws each
+level the same way everywhere: the block says its level, and the theme decides what each level
 looks like.
 
-The theme decides which CSS properties express each level — scale, padding, type weight,
-contrast, or a combination. Depth coordinates layering relationships; loudness is
-independent of that — a depth-2 dropdown can be any loudness.
+The theme decides which CSS properties show each level: scale, padding, font weight, contrast, or
+several together. Loudness is separate from [depth](../glossary.md#depth), which says how boxes
+stack: a drop-down menu at depth 2 can have any loudness.
 
-**Size** — form-factor scale. Declares how large or tight the block reads. The theme
-picks which properties express each step — padding, border weight, gap, or a
-combination. Whether size changes padding is the theme's choice; **how** is not: any
-padding a theme gives `sf-depth-*` / `sf-size-*` goes through `--sf-padding`
-(read from it), never a hard-coded `padding`. Layout reads it — an inset
-card uses it as its margins — so a theme that pads directly breaks alignment silently.
-Shape stays _out_ of size: a compact breadcrumb and a compact pill both want the same
-scale but different radii, so `border-radius` comes from the element's own rule (bare
-`<button>`, `<input>`) or an explicit `sf-radius-*` utility. Decoupling lets an author
-pick scale and shape independently rather than getting one when they wanted the other.
+**Size**: how big or compact a [block](../glossary.md#block) is. The
+[theme](../glossary.md#theme) picks which properties show each size: padding, border width, gap,
+or several together.
+
+Whether size changes padding is the theme's choice; **how** is not: any padding a theme gives
+`sf-depth-*` or `sf-size-*` reads the [layout channel](../glossary.md#layout-channel)
+`--sf-padding` (`padding: var(--sf-padding)`), never a fixed value. The layout classes read it
+too: an [inset](../glossary.md#inset) on a card uses it as its side margins. So a theme that sets
+padding directly breaks alignment, with nothing to say so.
+
+Corners stay out of size: a compact breadcrumb and a compact pill want the same size but
+different corners, so `border-radius` comes from the element's
+[base style](../glossary.md#base-style) (a `<button>`'s, an `<input>`'s) or an `sf-radius-*`
+class. So an author picks size and corners separately, and never gets one when they wanted the
+other.
 
 <!-- begin class list: sf-size-2xs sf-size-xs sf-size-sm sf-size-md sf-size-lg sf-size-xl -->
 
@@ -138,16 +150,17 @@ sf-size-xl    The largest
 
 <!-- end class list -->
 
-Size is independent of depth and loudness. A small pill can be `sf-depth-2 sf-loudness-1
-sf-variant-featured sf-size-xs sf-radius-3`; the axes do not constrain each other.
+Size is separate from [depth](../glossary.md#depth) and [loudness](../glossary.md#loudness): a
+small pill can be `sf-depth-2 sf-loudness-1 sf-variant-featured sf-size-xs sf-radius-3`, and none
+of them limits the others.
 
-Absence of `sf-size-*` is a valid, meaningful state. The theme decides what the default
-scale is for any given element type; `sf-size-*` is the author's explicit override.
+No `sf-size-*` class is a valid choice, with a meaning of its own: the theme decides each kind of
+element's own size, and an `sf-size-*` class is the author choosing another.
 
-**Boundary** — visual separation on the element's own sides. The theme decides the full
-treatment; the default is a themed border, but themes may compose multi-property (line
-weight, style, colour, spacing increase). No scale step is involved; the hyphen is a
-positional qualifier, not a scale selector.
+**Boundary**: sets an element apart from what's around it, on its own sides. The
+[theme](../glossary.md#theme) decides how: a border, or several properties together (a line's
+thickness, style and colour, more space). The part after the hyphen names a side, not a
+[scale step](../glossary.md#scale-step).
 
 <!-- begin class list: sf-boundary-top sf-boundary-bottom sf-boundary-left sf-boundary-right sf-boundary-x sf-boundary-y sf-boundary -->
 
@@ -163,11 +176,11 @@ sf-boundary          Set apart from what's around it on every side
 
 <!-- end class list -->
 
-**Divide** — visual separation between an element's children (applied to the parent).
-Targets `> * + *`. `sf-divide-y` pairs naturally with `sl-stack`; `sf-divide-x` with
-`sl-cluster` or `sl-columns`. A child hidden at this width (`sl-hide-below-*`,
-`sl-show-below-*`) doesn't count, so lines go only between shown children: hiding the first
-leaves no line at the top (collapse.md).
+**Divide**: sets an element's children apart from each other, worn by the parent. Its rules are
+for each child after the first (`> * + *`). `sf-divide-y` goes with `sl-stack`, and `sf-divide-x`
+with `sl-cluster` or `sl-columns`. A child hidden at the current width (`sl-hide-below-*`,
+`sl-show-below-*`) doesn't count, so lines go only between the children shown: hiding the first
+leaves no line at the top (collapse.md, "A hidden block leaves nothing behind").
 
 <!-- begin class list: sf-divide-x sf-divide-y -->
 
@@ -178,13 +191,16 @@ sf-divide-y   Its children are set apart from each other, one above another
 
 <!-- end class list -->
 
-New bundle families join this layer through the second-level admission test (vocabulary.md, "Second-level test for bundle families").
+A new family of [bundles](../glossary.md#bundle) joins the
+[vocabulary](../glossary.md#vocabulary), in this [cascade layer](../glossary.md#cascade-layer), by
+passing the second-level test (vocabulary.md, "Second-level test for bundle families").
 
 ## Variants — `sf-variant`
 
-Semantic intent modifiers. The variant overrides only the bundle properties it touches;
-every other bundle property survives. The variant tells the theme what role this element
-plays so it can be expressed appropriately — a star, a colour, a badge, whatever fits.
+Classes saying what role an element plays. A [variant](../glossary.md#variant) changes only the
+[bundle](../glossary.md#bundle) properties it sets itself, and the bundle's other properties
+stay. It tells the [theme](../glossary.md#theme) the element's role, so the theme can show it
+however fits: a star, a colour, a ribbon.
 
 <!-- begin class list: sf-variant-featured sf-variant-primary sf-variant-danger sf-variant-warning sf-variant-success sf-variant-info sf-variant-alt-1 -->
 
@@ -209,32 +225,32 @@ sf-variant-alt-1      Told apart from a sibling, without ranking above it or car
 <!-- end class list -->
 
 A variant names a role, not an amount of attention. Its look may add some emphasis of its own (a
-role shown in colour can read louder than plain text), which is the theme's call. Loudness is the
-one way to ask for more or less attention, and it steps up the same way under every variant. So
-pick a variant for what it means, never to make something louder. Colour roles (primary,
-danger, warning, success) combine with any loudness: `sf-loudness-3` alone is a loud button
-in the theme's neutral form; add `sf-variant-primary` for the brand colour. Featured is not
-a colour role — it claims promotion, a level above a main action. `sf-variant-featured` on a
-small pill and on a full-width hero section both signal the same intent; the theme decides
-how to express it at each size.
+role shown in colour can read louder than plain text), which is the theme's call.
+[Loudness](../glossary.md#loudness) is the one way to ask for more or less attention, and it steps
+up the same way under every variant. So pick a variant for what it means, never to make something
+louder. [Colour roles](../glossary.md#colour-role) (primary, danger, warning, success, info)
+combine with any loudness: `sf-loudness-3` alone is a loud button in the theme's neutral look; add
+`sf-variant-primary` for the brand colour. Featured is not a colour role: it claims promotion, a
+level above a main action. `sf-variant-featured` on a small pill and on a full-width hero section
+says the same thing; the theme decides how to show it at each size.
 
 ## Semantic — `sf-semantic`
 
-Single-property classes that bind one CSS property to a shared semantic token (underscore
-naming, mirroring the token name).
+Classes that each set one CSS property from a [semantic token](../glossary.md#semantic-token),
+named after it, underscores and all:
 
 ```text
 sf-fg_primary    color:        rgb(var(--sf-fg_primary))
 sf-border_color  border-color: rgb(var(--sf-border_color) / var(--sf-border_alpha))
 ```
 
-The author signals "this property should track a theme value"; the theme controls the
-value.
+The author says "this property follows the [theme](../glossary.md#theme)'s value", and the theme
+sets the value.
 
 ## Utility — `sf-utility`
 
-Single-property classes that bind one CSS property to a specific scale step (hyphen
-naming, mirroring the token name).
+Classes that each set one CSS property from one [scale step](../glossary.md#scale-step) of a
+[range token](../glossary.md#range-token), named the same way, with a hyphen before the step:
 
 ```text
 sf-radius-3        border-radius:   var(--sf-radius-3)
@@ -248,12 +264,16 @@ sf-gap-md          --sf-gap:        var(--sf-spacing-md)
 sf-padding-lg      --sf-padding:    var(--sf-spacing-lg)
 ```
 
-`sf-gap-*` and `sf-padding-*` set runtime-state custom properties (`--sf-gap`,
-`--sf-padding`) that layout primitives read — this is how the styling system feeds
-spacing into the layout system without compromising layout's structural fixity. They
-apply to the element that wears them only (custom-properties.md, "Layout channels").
+`sf-gap-*` and `sf-padding-*` set [layout channels](../glossary.md#layout-channel) (`--sf-gap`,
+`--sf-padding`), which the `sl-` layout classes read: that's how an `sf-` class sets a layout's
+spacing, while what the layout does stays [fixed CSS](../glossary.md#fixed-css). They apply only
+to the element that wears them (custom-properties.md, "Layout channels").
 
-`sf-shadow-*` uses `rgb(var(--sf-shadow) / var(--sf-shadow-opacity))` as its default
-colour composition, both theme-controlled. Colour picks follow the same class-pair pattern as
-bg/text/border: `sf-shadow-color-*` + `sf-shadow-alpha-*` (in `sf-utility`). A page's own
-`style="--sf-shadow-color: ..."` sets the same var and beats the layered classes.
+A shadow class (`sf-shadow-md`) draws in `rgb(var(--sf-shadow) / var(--sf-shadow-opacity))`
+unless told otherwise, both [tokens](../glossary.md#token) the [theme](../glossary.md#theme)
+sets. Another colour is picked by a class pair, as a background's, text's or border's is:
+`sf-shadow-color-*` with `sf-shadow-alpha-*` (in `sf-utility`), through the
+[pair property](../glossary.md#pair-property) `--sf-shadow-color`. A page's own
+[inline style](../glossary.md#inline-style) (`style="--sf-shadow-color: ..."`) sets the same
+[custom property](../glossary.md#custom-property), and beats the classes in every
+[cascade layer](../glossary.md#cascade-layer).
