@@ -1307,3 +1307,7 @@ Found so far; the move adds the rest.
   rule proved on collapse.md: 18 first uses to link). Next: the clear-words pass, page by page.
 - **Clear words, the overview done** (2026-12-05): 40 glossary links; its `sf-` line lists the
   real groups; lint on for it. Next: `vocabulary.md`, with "The clear-words agent's brief".
+- **Clear words, vocabulary done** (2026-12-05): 28 glossary links; the test table's and kinds
+  table's cells in plain words, from the class data's meanings. Open for the owner: loudness's
+  "renaming stored content" reason (no pages are stored yet); "step" used for class families
+  (`depth-0..3`) while the glossary's step is a range token's. Next: the next page in "The pages".
