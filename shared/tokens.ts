@@ -186,7 +186,7 @@ export const TOKEN_RANGES = {
 		kind: 'number',
 		steps: ['1', '2', '3', '4', '5', '6', '7'],
 		description:
-			'How see-through a whole element is, its words and pictures included, from barely there (1) to nearly solid (7)',
+			'How see-through a whole element is, its text and pictures included, from barely there (1) to nearly solid (7)',
 		makes: [sets('opacity')],
 	},
 } as const satisfies Record<string, Range>
@@ -212,7 +212,7 @@ const ink = (role: string): Colour => ({
 })
 const wordsOn = (role: string): Colour => ({
 	kind: 'color-triplet',
-	description: `The colour of words on a solid ${role} fill`,
+	description: `The colour of text on a solid ${role} fill`,
 	makes: [COLOUR, colours('color')],
 })
 
@@ -220,13 +220,12 @@ const wordsOn = (role: string): Colour => ({
 export const SEMANTIC_TOKENS = {
 	'--sf-fg_primary': {
 		kind: 'color-triplet',
-		description: 'The colour words are drawn in, unless something says otherwise',
+		description: 'The colour text is drawn in, unless something says otherwise',
 		makes: [COLOUR, colours('color')],
 	},
 	'--sf-fg_inverted': {
 		kind: 'color-triplet',
-		description:
-			'The colour of words on a fill in the text colour, such as a loud plain button',
+		description: 'The colour of text on a fill in the text colour, such as a loud plain button',
 		makes: [COLOUR, colours('color')],
 	},
 	'--sf-surface_page': {
@@ -278,7 +277,7 @@ export const SEMANTIC_TOKENS = {
 	},
 	'--sf-icon_scale': {
 		kind: 'number',
-		description: 'How big an icon is, as a multiple of the size of the words it sits with',
+		description: 'How big an icon is, as a multiple of the size of the text it sits with',
 		makes: [],
 	},
 } as const satisfies Record<`--sf-${string}`, Semantic>

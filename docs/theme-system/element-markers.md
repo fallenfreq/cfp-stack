@@ -33,9 +33,9 @@ sf-badge           A mark with nothing in it, saying there's something to look a
                    e.g. a new message, an update waiting
 sf-menu-item       A row in a menu
                    e.g. a command, a link, a group's heading, a setting, a suggested option
-sf-icon            Its content is one icon or picture, with no words
+sf-icon            Its content is one icon or picture, with no text
                    e.g. a close button's cross
-sf-single-line     Its content is one line of words
+sf-single-line     Its content is one line of text
                    e.g. a chip's or a button's label
 sf-text-block      A <span> or <div> holding running text, which its element doesn't say
                    e.g. a tooltip's words

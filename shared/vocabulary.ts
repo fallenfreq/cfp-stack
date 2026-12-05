@@ -162,13 +162,13 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 	{
 		name: 'sf-icon',
 		kind: 'element',
-		description: 'Its content is one icon or picture, with no words',
+		description: 'Its content is one icon or picture, with no text',
 		examples: ["a close button's cross"],
 	},
 	{
 		name: 'sf-single-line',
 		kind: 'element',
-		description: 'Its content is one line of words',
+		description: 'Its content is one line of text',
 		examples: ["a chip's or a button's label"],
 	},
 	{
@@ -321,7 +321,7 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 		name: 'sf-on-targeted',
 		kind: 'state',
 		description:
-			'Picked out as a whole for the next action to apply to; not a cursor or highlighted words inside it',
+			'Picked out as a whole for the next action to apply to; not a cursor or highlighted text inside it',
 		examples: ['ticked rows', 'chosen files', "the editor's selected blocks"],
 	},
 	{
@@ -700,7 +700,7 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 		name: 'sl-squeeze',
 		kind: 'layout',
 		description:
-			"Keeps a cluster's items on one line by narrowing them: words wrap, icons and controls keep their size",
+			"Keeps a cluster's items on one line by narrowing them: text wraps, icons and controls keep their size",
 		examples: ['a menu row'],
 	},
 	{

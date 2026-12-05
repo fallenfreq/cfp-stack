@@ -16,7 +16,7 @@ sl-scroll-x       A scroll area: content wider than it scrolls sideways
                   e.g. a row of chips too long for the screen
 sl-scroll-y       A scroll area: content taller than it scrolls up and down
                   e.g. a long menu
-sl-squeeze        Keeps a cluster's items on one line by narrowing them: words wrap, icons and
+sl-squeeze        Keeps a cluster's items on one line by narrowing them: text wraps, icons and
                   controls keep their size
                   e.g. a menu row
 sl-scroll-frame   A box round one scroll area whose edges can hold things outside the scrolling part

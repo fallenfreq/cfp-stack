@@ -1324,5 +1324,5 @@ Found so far; the move adds the rest.
   examples (the root theme's); `--sf-shadow-opacity` named as the exception to the naming rule
   (its rename is on the to-do). "The colour token whose value already gives the alpha" was untrue
   from the start (no colour token holds one): replaced by a rule for component authors, a class
-  first, then a token named for its use, a range's step last (owner), on tokens.md for now. Open
-  for the owner: "words" in the class and token data's meanings.
+  first, then a token named for its use, a range's step last (owner), on tokens.md for now. The
+  class and token data's meanings say "text" for "words", all nine (owner).

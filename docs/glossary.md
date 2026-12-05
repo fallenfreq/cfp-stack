@@ -190,7 +190,7 @@ More: [theme-system/layout.md, "Layout primitives"](theme-system/layout.md).
 
 ### Opacity
 
-`--sf-opacity-*`: How see-through a whole element is, its words and pictures included, from barely
+`--sf-opacity-*`: How see-through a whole element is, its text and pictures included, from barely
 there (1) to nearly solid (7).
 
 See also: [Alpha](#alpha).
@@ -312,7 +312,7 @@ More: [theme-system/classes.md, "Depth"](theme-system/classes.md).
 ### Targeted
 
 `sf-on-targeted`: Picked out as a whole for the next action to apply to; not a cursor or highlighted
-words inside it.
+text inside it.
 
 See also: [Selected](#selected), [Current](#current).
 

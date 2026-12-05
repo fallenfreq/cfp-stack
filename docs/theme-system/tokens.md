@@ -63,7 +63,7 @@ range's meaning, its steps, and the classes its steps make.
                   faint line can be drawn in it
                   steps: 1, 2, 3, 4, 5, 6, 7, 8, 9
                   classes: sf-bg-alpha-*, sf-color-alpha-*, sf-border-alpha-*, sf-shadow-alpha-*
---sf-opacity-*    How see-through a whole element is, its words and pictures included, from barely
+--sf-opacity-*    How see-through a whole element is, its text and pictures included, from barely
                   there (1) to nearly solid (7)
                   steps: 1, 2, 3, 4, 5, 6, 7
                   classes: sf-opacity-*
@@ -80,10 +80,10 @@ name of one word stands alone (`--sf-primary`).
 <!-- begin token list: --sf-fg_primary --sf-fg_inverted --sf-surface_page --sf-border_color --sf-border_alpha --sf-shadow --sf-shadow-opacity --sf-primary --sf-danger --sf-warning --sf-success --sf-info --sf-primary_ink --sf-danger_ink --sf-warning_ink --sf-success_ink --sf-info_ink --sf-fg_on_primary --sf-fg_on_danger --sf-fg_on_warning --sf-fg_on_success --sf-fg_on_info --sf-spacing_page --sf-width_page --sf-icon_scale -->
 
 ```text
---sf-fg_primary       The colour words are drawn in, unless something says otherwise
+--sf-fg_primary       The colour text is drawn in, unless something says otherwise
                       classes: sf-bg-fg_primary, sf-color-fg_primary, sf-border-fg_primary,
                       sf-shadow-color-fg_primary, sf-fg_primary
---sf-fg_inverted      The colour of words on a fill in the text colour, such as a loud plain button
+--sf-fg_inverted      The colour of text on a fill in the text colour, such as a loud plain button
                       classes: sf-bg-fg_inverted, sf-color-fg_inverted, sf-border-fg_inverted,
                       sf-shadow-color-fg_inverted, sf-fg_inverted
 --sf-surface_page     The page's own surface, which everything not raised above it sits on
@@ -137,24 +137,24 @@ name of one word stands alone (`--sf-primary`).
                       or field, a tick and a coloured icon
                       classes: sf-bg-info_ink, sf-color-info_ink, sf-border-info_ink,
                       sf-shadow-color-info_ink
---sf-fg_on_primary    The colour of words on a solid primary fill
+--sf-fg_on_primary    The colour of text on a solid primary fill
                       classes: sf-bg-fg_on_primary, sf-color-fg_on_primary, sf-border-fg_on_primary,
                       sf-shadow-color-fg_on_primary, sf-fg_on_primary
---sf-fg_on_danger     The colour of words on a solid danger fill
+--sf-fg_on_danger     The colour of text on a solid danger fill
                       classes: sf-bg-fg_on_danger, sf-color-fg_on_danger, sf-border-fg_on_danger,
                       sf-shadow-color-fg_on_danger, sf-fg_on_danger
---sf-fg_on_warning    The colour of words on a solid warning fill
+--sf-fg_on_warning    The colour of text on a solid warning fill
                       classes: sf-bg-fg_on_warning, sf-color-fg_on_warning, sf-border-fg_on_warning,
                       sf-shadow-color-fg_on_warning, sf-fg_on_warning
---sf-fg_on_success    The colour of words on a solid success fill
+--sf-fg_on_success    The colour of text on a solid success fill
                       classes: sf-bg-fg_on_success, sf-color-fg_on_success, sf-border-fg_on_success,
                       sf-shadow-color-fg_on_success, sf-fg_on_success
---sf-fg_on_info       The colour of words on a solid info fill
+--sf-fg_on_info       The colour of text on a solid info fill
                       classes: sf-bg-fg_on_info, sf-color-fg_on_info, sf-border-fg_on_info,
                       sf-shadow-color-fg_on_info, sf-fg_on_info
 --sf-spacing_page     The room between the screen's edges and the page's content
 --sf-width_page       The widest the page's content gets
---sf-icon_scale       How big an icon is, as a multiple of the size of the words it sits with
+--sf-icon_scale       How big an icon is, as a multiple of the size of the text it sits with
 ```
 
 <!-- end token list -->

@@ -122,7 +122,7 @@ sf-on-selected   Chosen as a setting's value: the picked option of a set; not th
                  on (that's targeted)
                  e.g. a colour swatch, a font size, the open tab
 sf-on-targeted   Picked out as a whole for the next action to apply to; not a cursor or highlighted
-                 words inside it
+                 text inside it
                  e.g. ticked rows, chosen files, the editor's selected blocks
 sf-on-current    The one that's on right now
                  e.g. a pressed toggle, a switch turned on, the page you're on in a menu, the
