@@ -5,6 +5,11 @@ import stylistic from '@stylistic/eslint-plugin'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
+import glossaryLinks from './lint/glossaryLinks.mjs'
+
+// The docs whose glossary words are linked (docs/README.md, "The glossary"): the clear-words pass
+// adds each page as it's done, till every doc is here.
+const GLOSSARY_LINKED = []
 
 // No casts, `any` or `!`, so the types hold everywhere in the files given them. A rule's `check` is
 // written as a function, not a method, as TypeScript lets a method narrow what it's given.
@@ -61,6 +66,15 @@ export default defineConfig([
 		languageOptions: { frontmatter: 'yaml' },
 		extends: ['markdown/recommended'],
 	},
+	...(GLOSSARY_LINKED.length
+		? [
+				{
+					files: GLOSSARY_LINKED,
+					plugins: { docs: { rules: { 'glossary-links': glossaryLinks } } },
+					rules: { 'docs/glossary-links': 'error' },
+				},
+			]
+		: []),
 	{
 		files: ['**/*.{js,mjs,cjs,ts,mts,cts,vue}'],
 		plugins: {

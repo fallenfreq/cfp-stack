@@ -27,6 +27,11 @@ const router = createRouter({
 			name: 'contact',
 			component: () => import('../views/ContactView.vue'),
 		},
+		{
+			path: '/glossary',
+			name: 'glossary',
+			component: () => import('../views/GlossaryView.vue'),
+		},
 		// Earlier portfolio addresses go to the collections that hold that work.
 		{ path: '/portfolio/branding', redirect: '/c/branding' },
 		{ path: '/portfolio/web-design', redirect: '/c/software-development' },

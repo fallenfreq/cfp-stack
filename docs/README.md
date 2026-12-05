@@ -16,6 +16,7 @@ that home, or is generated from it where a copy must exist.
 | `docs/theme-system/references.md` | Outside work the theme system draws on                         |
 | `docs/theme-system/todo.md`       | The theme system's known issues and ideas                      |
 | `docs/editor.md`                  | How the editor's screens and tools behave                      |
+| `docs/glossary.md`                | The docs' words, each defined once (made from its data)        |
 | `CLAUDE.md`                       | What Claude needs in every session                             |
 
 ## Where things go
@@ -27,6 +28,7 @@ that home, or is generated from it where a copy must exist.
 | How something works, its rules and why, its decisions         | Its doc, `docs/<topic>.md`                                                                                                                                                       |
 | How to do something people do too (apply a migration on live) | Its doc; a skill that does it follows the doc                                                                                                                                    |
 | What a setting means                                          | Its topic's doc (signing in's: `docs/auth.md`, "Settings"); the files that set it cite that                                                                                      |
+| What a word the docs use means                                | `shared/glossary.ts`, from which `docs/glossary.md` is made (`pnpm docs:lists`); see "The glossary", below                                                                       |
 | A class's or token's meaning, a validator rule's description  | `shared/vocabulary.ts`, `shared/tokens.ts` and each rule's code (`validator/rules/`); the theme system pages' class, token and rule lists are made from them (`pnpm docs:lists`) |
 | A plan, its progress, what it finds                           | `docs/plans/<topic>.md` while it runs (below)                                                                                                                                    |
 | Open work                                                     | A plan, or its doc's known issues (the theme system's: `docs/theme-system/todo.md`); not a TODO comment                                                                          |
@@ -48,7 +50,8 @@ known issues, its lasting facts to their homes, and the plan is deleted. Git kee
 
 Each paragraph is one kind, and the kind has one home. A page in `docs/theme-system/`, and
 `docs/editor.md`, says its kind and its readers in its front matter: `kind:`, and `for:`, a list
-of `theme`, `component`, `content` (the rules a page's HTML follows, for those who write it) and
+of `theme`, `component`, `content` (the rules a page's HTML follows, for page builders who set
+classes in the Attributes panel or read the code view, and those who write a page's HTML) and
 `maintainers` (who build the generator, the editor and the validator). `pnpm test` refuses a page
 without them, and counts what doesn't belong on it (`test/themeDocs.mjs`).
 
@@ -83,6 +86,21 @@ leads, each in quotes. A heading's closing parenthetical can be left out: "Zitad
 "Zitadel (the current provider)". `pnpm test` checks each citation in this form, so a doc moved
 or a section renamed fails until what cites it follows. A folder's `README.md` is cited by its
 path from the root: its name alone finds the root's.
+
+## The glossary
+
+A word a reader might not know is defined once, in `shared/glossary.ts`, and `docs/glossary.md`
+is made from it; a meaning a class or token already has is shown from its data, never retyped.
+A definition is for everyone who uses the docs: a first sentence anyone can follow, then what
+someone working with it needs exactly, then the CSS or UI name to look it up by.
+
+A page links a word's first use in each section a reader can be sent to (a heading's, or a
+paragraph with a bold lead, as citations land on both) to its entry, as a Markdown link:
+`[container](glossary.md#container)`, by its path from the page. Once a section, not every use,
+and the sentence reads clearly without the link. These are the docs' only Markdown links; a
+section is cited as above, which code comments can do too. `pnpm test` checks every link between
+the docs, its part after `#` included (remark-validate-links), and the docs' lint rule that each
+section links the first use of a word the glossary marks as checked (`lint/glossaryLinks.mjs`).
 
 ## Decisions
 

@@ -568,15 +568,14 @@ under Progress. The owner sees only the unexpected:
 
 Everything else is reported in a line a page. Pushing still waits for the owner's go-ahead. The
 clear-words pass starts with one list of terms across all pages (each word, the CSS or UI name
-that replaces it, and its home: "A glossary", below), which the owner approves as new
+that replaces it, and its glossary term: "A glossary", below), which the owner approves as new
 vocabulary; agents then apply it page by page.
 
 1. **Clean**: "A clean page", below. Words change only where a clean rule needs them to.
 2. **Clear words**: each sentence read as a newcomer would, and rewritten where it trips them.
    Where CSS or UI already has a name for a thing (a container, a container query), the page uses
-   it, defined at its home and linked from each section ("A glossary", below); a word of our own
-   only where none exists. Plain words
-   don't mean made-up ones (owner, 2026-12-05). The new paragraphs shown as they'll read.
+   it, defined once in the glossary and linked from each section ("A glossary", below); a word
+   of our own only where none exists. Plain words don't mean made-up ones (owner, 2026-12-05). The new paragraphs shown as they'll read.
 3. **Examples**: an example under a rule the words alone don't make clear, after the examples
    session ("Later, one at a time") settles how they're stored, tested and used.
 
@@ -600,47 +599,76 @@ margins has its first example. Each takes the passes it hasn't had.
 - **Nothing true dropped**: what leaves lands somewhere, and what cites it follows.
 - **The guard's counts** (`test/themeDocs.mjs`) lowered to what the page now has.
 
-### A glossary (agreed; review findings 2 to 9 still to go through)
+### A glossary (agreed)
 
-The theme docs' words are listed on one page, an index as W3C specs and the Kubernetes docs keep:
-a word is used on many pages, and an explanation on each would be copies that drift. Each word is
-defined once, at its home, and the glossary points there (review finding 1, agreed):
+One glossary for the docs folder, listing every word a reader of the docs might not know,
+whatever part of the system it comes from. A word is used on many pages, and an explanation on
+each would be copies that drift. Agreed with the owner after review findings 1, 4 and 5, which
+first fitted the glossary to the pages; the terms are data instead, as Kubernetes keeps its
+glossary and as the class and token meanings are kept here.
 
-- **Our words with a section** (depth, loudness, fill and ink, inset): the section's opening
-  sentence is the plain definition; the glossary's line links to it. A meaning kept as data
-  (alpha's, in the token data) gives its line from the data, as the class lists are made.
-- **CSS and UI words** (container, specificity, compound selector): the glossary's line explains
-  it in plain words for a reader new to CSS, with MDN (or Material) to read more. MDN is written
-  for developers, so this isn't a copy of it.
-- **Words with no other home** (surface as a box with a depth, flow container, fixed CSS): the
-  glossary's entry is their definition.
+- **Each term is typed data**, beside the class and token data: its name; the word forms the lint
+  rule looks for ("container", "containers"); its plain definition, written once, or taken from
+  the class or token data where the meaning is kept there (alpha's from the token data), never
+  copied; its kind (spec, root theme, editor, or a CSS or UI word); where to read more, if anywhere (the section with its rules, as a checked plain-text citation, or MDN
+  or Material); and whether lint checks it.
+- **Its reader** (review finding 6, agreed with the owner): everyone who uses the docs, from a
+  page builder who sees class names in the Attributes panel or the code view to a theme author,
+  so neither too high level nor too low. A definition opens with one sentence anyone can follow
+  (what the thing does, in everyday words), then what someone working with it needs to know
+  exactly, then the CSS or UI name to look it up by, as MDN's glossary and Kubernetes' short
+  descriptions do. Examples are things everyone has seen (a card, a button). `docs/README.md`'s readers line follows:
+  `content` is for page builders who set classes in the Attributes panel or read the code view,
+  and those who write a page's HTML; help using the editor stays in the editor.
+- **The glossary page is made from the data** by the step that makes the class lists, grouped by
+  kind, as a W3C index puts its own terms apart from those it borrows. Each entry is a heading
+  the generator names from the term, so links to it don't break.
 - **Links**: a word's first use in each section a reader can be sent to (a heading's, or a
-  paragraph with a bold lead, as citations land on both) links to its home; once a section, not
-  every use. The page that is its home explains it instead. The sentence still reads clearly
-  without the link; the glossary isn't a way to keep jargon. Agreed with the owner: readers are
-  sent straight to sections (the validator's rules, citations), so a link only at a page's top
-  would be missed.
+  paragraph with a bold lead, as citations land on both) links to its glossary entry; once a
+  section, not every use. The reader gets the plain definition in one click and the rules from
+  there. The sentence still reads clearly without the link; the glossary isn't a way to keep
+  jargon. Readers are sent straight to sections (the validator's rules, citations), so a link
+  only at a page's top would be missed.
+- **Link form**: Markdown links to the term's entry (`[depth](…#depth)`), checked by
+  remark-validate-links, the remark project's checker for Markdown kept in a repo, the part after
+  `#` included; no checking code of our own. Plain-text citations stay the way pages and code cite
+  a section (`docs/README.md`, "Citing a doc"), as a code comment can't hold a link;
+  `docs/README.md` gains a line saying links are for glossary words, and a row for the glossary.
+  A docs site builder (tooltips, a generated glossary) was weighed and not taken: the docs are
+  read on GitHub, in the editor and by agents, never as a site.
 - **A lint rule checks it** (ESLint's Markdown plugin, which reads the Markdown's structure): in
-  each section, the first use of a glossary word is a link to it, skipping code, headings and the
-  lists made from data. Each entry lists its word's forms. Only words with one meaning in the docs
-  are checked; an entry for an everyday word that keeps other meanings (fill, text, surface,
-  step) is marked not checked, and the pass and its review link those. No script wraps words:
-  it can't tell which meaning a word has. Agreed with the owner, over linking every use (style
-  guides call it overlinking) or wrapping words automatically.
+  each section, the first use of a term's forms links to its entry, skipping code, headings and
+  the lists made from data. Only terms marked checked: those with one meaning in the docs. An
+  everyday word that keeps other meanings (fill, text, surface, step) is linked by the pass and
+  its review. No script wraps words: it can't tell which meaning a word has. Linking every use
+  (overlinking, style guides say) and wrapping words automatically were weighed and not taken.
+- **Unused terms** (review finding 3, agreed): a term no page links to is flagged, once every
+  doc is linked: a test added at the pass's end, as till then most terms have no link.
+- **Built**: the terms in `shared/glossary.ts`, `docs/glossary.md` made from them by
+  `pnpm docs:lists`, the link checker and the lint rule (`lint/glossaryLinks.mjs`) with its cases,
+  and `docs/README.md`, "The glossary"; the site shows it too, at `/glossary`, from the same
+  data (owner). The rule applies to the pages in `GLOSSARY_LINKED`
+  (`eslint.config.js`), empty till the pass: on each page, an agent links its glossary words,
+  adds the page there, and makes `pnpm exec eslint` pass on it. A term's definition or forms
+  change in the data as the pass finds them wanting, never on the page.
 
-Two entries as they'd read (to be corrected: review finding 7):
+Two entries as they'd read (review finding 7, agreed):
 
-> **Compound selector**: a theme rule that applies only when one element has all the things it
-> names. "A button marked as danger" styles danger buttons, not every button or every danger
-> thing. CSS writes it `button.sf-variant-danger`.
+> **Compound selector**: the part of a theme's rule that picks out an element having all of
+> several things at once, such as "a card that is also featured". It's more specific than a rule
+> for a card, or for anything featured, so where they disagree it wins. CSS writes it
+> `.sf-depth-1.sf-variant-featured`.
 
-> **Alpha**: how strongly a colour shows, from not at all to solid. A pale tint is a strong colour
-> at low alpha. It's CSS's name for it, and the theme's alpha steps run from 1 (faint) to 9
-> (nearly solid).
+> **Alpha** (from the token data): How strongly one colour shows, from faint (1) to nearly solid
+> (9), so a tint or a faint line can be drawn in it.
 
-### The terms (proposed, for the owner)
+Opacity is an entry of its own, from its token data, and the two link to each other.
 
-Each word now and the name that replaces it; each gets its home and glossary line once agreed.
+### The terms (approved by the owner)
+
+Each word now and the name that replaces it; each gets its glossary term once agreed. A rename
+that reaches the class or token data says so: it regenerates the lists, and needs no reseed (the
+seed stores no descriptions or examples).
 
 **CSS has a name for it**
 
@@ -667,8 +695,11 @@ Each word now and the name that replaces it; each gets its home and glossary lin
 **UI has a name for it**
 
 - "chrome", "chrome box", "chrome padding", "chrome inset" → **surface**: a box with a depth
-  (`sf-depth-*`), such as a card or a toolbar (Material's word).
-- "band" → **full-width box**: a box running to both sides of the screen.
+  (`sf-depth-*`), such as a card or a toolbar (Material's word), painted from the surface shades
+  (`--sf-surface-*`); one entry says both. "Theming surface", "styling surface" → "something a
+  theme can style", so "surface" never means that.
+- "band" → **full-bleed box**: a box running to both sides of the screen (the side margins page's
+  word). Reaches the data: three class examples.
 - "a mark" (placed on a box), "poke-out" → **badge** or counter, **overhang**; "a layer" (a box
   covering another) → **overlay**. "Mark" stays the editor's formatting; "layer" the cascade's.
 - "the node path", "crumbs" → **breadcrumbs**.
@@ -689,7 +720,9 @@ Each word now and the name that replaces it; each gets its home and glossary lin
 - "picked", "chosen" → **selected**; "on", "being on" → **current**; targeted stays. The editor
   page says once that a block selected in the editor wears `sf-on-targeted`.
 - "the line" (an inset's) → **the inset line**, as `sl-inset-line` says; "the line" stays an
-  element's outline (`--sfx-line-*`).
+  element's outline (`--sfx-line-*`), and "the start of the line" a line of text. Reaches the
+  data: `sl-inset`'s description.
+- "fill" (a picture's, `sl-object-*`) → **fit** (CSS's `object-fit`); "fill" stays a colour's.
 - "scale token", "scale step", "palette step" → **range token**, **step** (the code's words).
 - "slot labels", "slot positions", a look's "slot" → **step names**, **steps**, **theme value**;
   "composition slot" → **pair property**: the custom property through which a class pair makes
@@ -715,6 +748,224 @@ loudness, loud and quiet (Material's emphasis, said once); colour role (Material
 `scroll-state(stuck)`) and pinned (`sl-pin-*`); flow container (Andy Bell's flow); measure
 (typography's line length); problem and suggestion (ESLint's rule types); inset; collapse; root
 theme; fixed CSS; the part kinds.
+
+### The glossary's entries (draft, for the owner)
+
+Each entry: the term and the forms lint looks for (✓ checked; ✗ an everyday word the pass links),
+then its definition in three layers (anyone; whoever works with it; the CSS or UI name), then
+where to read more. "From the data" means the entry shows a class's or token's meaning as kept
+there, not text of its own. Section names are today's; the pass renames some, and the entries
+follow.
+
+**Spec: tokens and custom properties**
+
+- **Token** (token, tokens ✓): a named value a theme sets, such as a colour or a size, which
+  classes read instead of a fixed value. Change the token and everything using it changes. In CSS
+  it's a custom property whose name starts `--sf-`. More: tokens.md, "Tokens".
+- **Range token** (range token, range tokens ✓): a token that comes as a fixed set of steps, such
+  as text sizes from xs to 9xl. The steps are the same in every theme; a theme sets each one's
+  value. Its name ends in its step after a hyphen (`--sf-text-xl`). More: tokens.md, "Tokens".
+- **Step** (step, steps ✗): one value of a range token, named (xs, sm, md) or numbered (1 to 9).
+- **Semantic token** (semantic token, semantic tokens ✓): a single token with a meaning in its
+  name, such as the colour text is drawn in or the page's width. Its name joins words with
+  underscores (`--sf-fg_primary`). More: tokens.md, "Tokens".
+- **Alpha** (alpha ✓): from the data (`--sf-alpha-*`). Links to opacity.
+- **Opacity** (opacity ✓): from the data (`--sf-opacity-*`). Links to alpha.
+- **Custom property** (custom property, custom properties ✓): a named value CSS rules share,
+  written `--name: value` and read with `var(--name)`. Tokens, layout channels and pair
+  properties are all custom properties. More: MDN, "Using CSS custom properties".
+- **Layout channel** (layout channel, layout channels ✓): a custom property a spacing class sets
+  for a layout to read: `sf-gap-md` sets the gap that `sl-stack` spaces its blocks by. It applies
+  to the element wearing the class only, never to what's inside it. More: custom-properties.md,
+  "Layout channels".
+- **Pair property** (pair property, pair properties ✓): the custom property through which two
+  classes make one colour together: `sf-bg-primary-5` picks the colour, and `sf-bg-alpha-3` how
+  strongly it shows. More: custom-properties.md, "Composition slots".
+
+**Spec: colour**
+
+- **Fill** (fill, fills ✗): the colour a coloured box is painted with, such as a loud button, a
+  tint or an avatar. It stays bright, so a thin line in it may not show; that's the ink's job.
+  More: tokens.md, "Fill and ink".
+- **Ink** (ink, inks ✓): a colour's version for lines and marks on the page, such as the line round
+  a field, a tick or a coloured icon. It stands out from the page enough to be seen (3:1, WCAG
+  1.4.11). More: tokens.md, "Fill and ink".
+- **Colour role** (colour role, colour roles ✓): a colour with a meaning: primary (the brand),
+  danger, warning, success or info. A class names the role, and the theme picks its colour.
+  Material's term. More: classes.md, "Variants — sf-variant".
+
+**Spec: classes**
+
+- **Vocabulary** (vocabulary ✓): the classes the system knows, which pages, themes and components
+  all use. Kept small: a class joins only if its meaning holds under any theme. More:
+  vocabulary.md, "Vocabulary governance".
+- **Bundle** (bundle, bundles ✓): a class that sets several looks together for one meaning, such
+  as a depth or a heading's level. Which CSS properties it sets is the theme's choice. More:
+  classes.md, "Bundles — sf-bundle".
+- **Depth** (depth ✗): how far above the page a box seems, from 0 (flat on the page) to 3 (above
+  everything, like a modal). The theme shows it its own way: by shade, shadow or edge. Material
+  calls it elevation. More: classes.md, "Depth".
+- **Surface** (surface, surfaces ✗): a box with a depth, such as the page, a card or a toolbar,
+  and the neutral shades such boxes are painted from (`--sf-surface-*`). Material's term. More:
+  classes.md, "Depth".
+- **Loudness** (loudness, loud, quiet ✓): how much attention a block asks for, from 1 (quiet, like
+  a footnote) to 3 (loud, like a screen's main action), the same on every page. The theme decides
+  how each level looks. Material calls it emphasis. More: classes.md, "Loudness".
+- **Variant** (variant, variants ✗): a class saying what role an element plays (danger,
+  featured, success), which the theme shows in its own way; never a way to make something
+  louder. More: classes.md, "Variants — sf-variant".
+- **Element marker** (element marker, element markers ✓): a class naming a kind of thing HTML has
+  no element for, such as a chip or a tag, so a theme can style it as it styles a button. More:
+  element-markers.md, "Element markers — sf-element".
+- **Base style** (base style, base styles ✓): the look a theme gives an element on its own,
+  before any class: a button's, a field's. Classes on the element build on it. More:
+  element-markers.md, "Element markers — sf-element".
+- **Context class** (context class, context classes ✓): a class saying what situation an element
+  is in, such as touching the screen's edge or loading (`sf-is-*`). Code adds it while it's true,
+  or the author writes it where it's a plain fact. More: context-and-states.md, "Context —
+  sf-context".
+- **State class** (state class, state classes ✓): a class saying how a person can use an element
+  or is using it, such as hovering, pressing or having it selected (`sf-on-*`). It shows over a
+  context class. More: context-and-states.md, "States — sf-state".
+- **Selected**, **targeted**, **current** (✗): from the data (`sf-on-selected`,
+  `sf-on-targeted`, `sf-on-current`).
+
+**Spec: CSS's own terms**
+
+- **Cascade layer** (cascade layer, cascade layers ✓): a named tier of CSS rules; a rule in a
+  later tier wins over one in an earlier tier, however exact the earlier one is. The system's
+  tiers run from the reset up to high contrast. More: cascade-layers.md, "Cascade layers"; MDN,
+  "@layer".
+- **Specificity** (specificity ✓): how exactly a rule picks out an element. Within one cascade
+  layer the more exact rule wins: a rule for "a card that's also featured" beats one for any card.
+  More: MDN, "Specificity".
+- **Compound selector** (compound selector, compound selectors ✓): agreed in "A glossary".
+- **Element selector** (element selector, element selectors ✓): the part of a rule that names an
+  element by its tag, such as `button` or `table`, so it styles every one. CSS calls it a type
+  selector. More: MDN, "Type selectors".
+- **Combinator** (combinator, combinators ✓): the sign in a selector that says how two elements
+  are related: `>` a child, `+` the next sibling, `~` any later sibling. More: MDN, "Combinators".
+- **`display: contents`** (✗, written as code): makes a box draw nothing of its own, so what's
+  inside is laid out as if the box weren't there. A layout block's inner box uses it, so its
+  blocks are the layout's own items. More: component-blocks.md, "Rules are written for the content
+  tree"; MDN, "display".
+- **Inline style** (inline style, inline styles ✓): a value written in an element's own `style`
+  attribute, such as `color: red`. It beats every theme rule, so a theme change doesn't reach it.
+  More: page-format.md, "Theme values, or a value of its own".
+- **Direct child** (direct child, direct children ✓): an element straight inside another, with
+  nothing between.
+- **Out of flow** (out of flow, out of the flow ✓): taken out of the page's normal order, so it
+  pushes nothing aside and nothing makes room for it. More: placing-over.md, "Placing a box over
+  another".
+- **Top layer** (top layer ✓): where the browser draws popovers and dialogs: above the whole page
+  and outside its layout. More: collapse.md, "Container-responsive collapse"; MDN, "Top layer".
+
+**Spec: layout**
+
+- **Container** (container, containers ✓): a box that what's inside it can ask about its width,
+  so a layout stacks when its own space is narrow, not the screen. Only some boxes are containers
+  here. More: collapse.md, "Which box is the container"; MDN, "CSS container queries".
+- **Container query** (container query, container queries ✓): a CSS rule that applies by a
+  container's width rather than the screen's (`@container`). More: collapse.md,
+  "Container-responsive collapse".
+- **Breakpoint** (breakpoint, breakpoints ✓): one of the site's widths (xs, sm, md) at which a
+  layout stacks its items, or an element hides or shows. The same under every theme. More:
+  collapse.md, "Container-responsive collapse".
+- **Collapse** (collapse, collapses, collapsing ✓): a layout stacking its items into one column
+  when its space is at or below a breakpoint. More: collapse.md, "Container-responsive collapse".
+- **Inset** (inset, insets ✓): from the data (`sl-inset`).
+- **Inset line** (inset line ✓): where an inset's content starts: the inner edge of its side
+  margins. `sl-inset-line` puts a box's content back on it. More: side-margins.md, "Side margins
+  and full-bleed".
+- **Bleed** (bleed, bleeds, bleeding ✓): from the data (`sl-bleed`).
+- **Full-bleed box** (full-bleed box, full-bleed boxes ✓): a box running to both sides of the
+  screen, such as a coloured section across a page. More: side-margins.md, "Side margins and
+  full-bleed".
+- **Measure** (measure ✓): the longest a line of text gets in a reading column, 65 characters' width
+  unless set; the typographer's word for line length. More: layout.md, "Layout primitives".
+- **Aspect ratio** (aspect ratio, aspect ratios ✓): a box's width to its height, such as 16:9 for a
+  video (`sl-aspect-*`). More: layout.md, "A picture's space before it loads".
+- **Fit** (fit ✗): how a picture fills its shape: cropped to cover it, whole inside it, stretched,
+  or at its own size (`sl-object-*`; CSS's `object-fit`). More: layout.md, "A picture's space
+  before it loads".
+- **Flow container** (flow container, flow containers ✓): a box whose blocks get the theme's space
+  between them, such as the page, a quote or a list item. A box with a layout spaces its blocks by
+  its own gap instead. After Andy Bell's "flow". More: page-format.md, "Space between blocks".
+- **Scroll area** (scroll area, scroll areas ✓): a box whose content scrolls inside it, sideways or
+  up and down (`sl-scroll-x`, `sl-scroll-y`). More: scroll-areas.md, "Scroll areas and pinned
+  elements".
+- **Pinned** (pinned ✓): kept at its scroll area's edge while content scrolls under it
+  (`sl-pin-*`), like a table's header row. More: scroll-areas.md, "Scroll areas and pinned
+  elements".
+- **Stuck** (stuck ✓): pinned and at the edge right now, with content passing under it
+  (`sf-is-sticky`); CSS's own word. More: context-and-states.md, "Context — sf-context".
+- **Placed box** (placed box, placed boxes ✓): a box set over another with `sl-over`, such as a
+  badge on a card's corner. It isn't spaced or counted as a block. More: placing-over.md,
+  "Placing a box over another".
+- **Overlay** (overlay, overlays ✓): from the data (`sf-is-overlay`).
+- **Overhang** (overhang ✓): how far a badge sticks out past the corner of the box it's on; the
+  theme sets it. More: placing-over.md, "Placing a box over another".
+- **Badge**, **counter** (✓): from the data (`sf-badge`, `sf-counter`).
+
+**Spec: pages and blocks**
+
+- **Block** (block, blocks ✗): one piece of a page: a paragraph, a heading, a picture, a card.
+- **Component block** (component block, component blocks ✓): a block drawn by a component, such as
+  a Card or Columns, rather than a plain HTML element. It's two boxes: its own, and one inside
+  that its blocks go in. More: component-blocks.md, "Component blocks".
+- **Text style** (text style, text styles ✓): one of the looks text can take from the theme: its
+  colour, font, size, line height or letter spacing, written on a span. TipTap's name. More:
+  page-format.md, "Text's looks".
+- **Inline node** (inline node, inline nodes ✓): a `<span>` the editor keeps as an element of its
+  own, with an id or a class, rather than as styled text. ProseMirror's name. More:
+  page-format.md, "Text's looks".
+- **Problem**, **suggestion** (✗): what the editor flags on a page: a problem is wrong, a
+  suggestion worth changing. The theme draws them (`sf-is-error`, `sf-is-warning`). ESLint's names
+  for the two kinds of rule. More: validator-rules.md, "Validator and linter".
+
+**Spec: themes and the system**
+
+- **Theme** (theme, themes ✗): token values and rules that decide how the classes look; a theme
+  sets only what it changes. More: themes.md, "Themes".
+- **Root theme** (root theme ✓): the theme always active under every other, so whatever a theme
+  doesn't set keeps its value. More: docs/theme-system/root-theme/README.md, "The root theme".
+- **Theme class** (theme class ✓): the class that turns a theme on for its element and everything
+  inside, usually on `<html>` (`.theme-editorial`). More: themes.md, "Themes".
+- **Fixed CSS** (fixed CSS ✓): the system's own CSS, the same under every theme: what the layout
+  classes do, high contrast's rules, the reset. A theme can't change it. More: layout.md, "Theme
+  contract".
+- **High contrast** (high contrast ✓): a setting (on Windows) that swaps every colour for the
+  person's own and drops fills and shadows; CSS calls it forced colours. More: high-contrast.md,
+  "High contrast".
+- **Backplate** (backplate ✓): a block of background colour the browser puts behind text in high
+  contrast, so the text can be read. More: high-contrast.md, "High contrast".
+- **Outline offset** (outline offset ✓): the gap between an outline and the element it's round.
+  More: MDN, "outline-offset".
+
+**Root theme**
+
+- **Part** (part, parts ✗): a custom property the root theme's rules pass among themselves
+  (`--sfx-*`), such as a line's thickness; pages and components never set one, and the app reads
+  three. More: docs/theme-system/root-theme/parts.md, "Parts".
+- **Bridge** (bridge, bridges ✓): a part a depth sets so a later rule can read its value, such as
+  its surface's colour. More: docs/theme-system/root-theme/parts.md, "Bridges".
+- **Glow** (glow ✓): the ring of colour round a filled box that is current or selected. More:
+  docs/theme-system/root-theme/parts.md, "Fill parts".
+
+**Editor**
+
+- **Attributes panel** (Attributes panel ✓): the editor's panel listing a block's classes and
+  settings, and why it has a warning. More: editor.md, "The editor".
+- **Code view** (code view ✓): the editor's view of the page as HTML, which can be edited. More:
+  editor.md, "The code view refuses what isn't the page's form".
+- **Breadcrumbs** (breadcrumbs ✓): the row under the editor's top bar naming the blocks around the
+  cursor; a click on one selects it. More: editor.md, "The editor's screen".
+- **Unsaved-changes prompt** (unsaved-changes prompt ✓): the question asked before leaving a page
+  with changes not saved. More: editor.md, "The editor's screen".
+- **Tools** (tools ✗): the editor's controls that set a block's classes: colours, corners, text
+  styles. More: editor.md, "The tools offer the theme's values only".
+- **Node view** (node view, node views ✓): a block the editor draws with a Vue component. TipTap's
+  name. More: component-blocks.md, "Component blocks".
 
 ### The custom properties page
 
@@ -1017,3 +1268,8 @@ Found so far; the move adds the rest.
   code names.
 - **The clean pass is done on every page.** Next: push with the owner's go-ahead; then the
   clear-words pass, starting with one list of terms for the owner to approve.
+- **Clear words, the glossary** (2026-12-05): the terms list approved; a glossary reviewed (nine
+  findings, checked) and agreed as data, as Kubernetes keeps one: each term defined once, or from
+  the class and token data, linked once a section, checked by remark-validate-links and a lint
+  rule for words of one meaning; its reader everyone who uses the docs. Built and tested (the
+  rule proved on collapse.md: 18 first uses to link). Next: the clear-words pass, page by page.

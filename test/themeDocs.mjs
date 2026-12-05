@@ -108,7 +108,7 @@ const WIDTH = 100
 
 // Words filling lines of at most WIDTH characters, each starting with `lead` (the first with
 // `first`, the same length).
-function wrap(words, first, lead) {
+export function wrap(words, first, lead) {
 	const lines = []
 	let line = first
 	for (const word of words.split(' ')) {
