@@ -539,7 +539,7 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 	{
 		name: 'sl-inset-line',
 		kind: 'layout',
-		description: "Puts its content back on the inset's line while its box spans the margins",
+		description: 'Puts its content back on the inset line while its box spans the margins',
 		examples: ["a full-bleed box's text lined up with the page's text"],
 	},
 	{

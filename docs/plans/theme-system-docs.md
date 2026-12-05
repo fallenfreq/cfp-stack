@@ -606,10 +606,19 @@ then `docs/editor.md`, with this brief (the page's path filled in), and checks a
 > 4. Add the page to `GLOSSARY_LINKED` in `eslint.config.js` and make
 >    `pnpm exec eslint --flag v10_config_lookup_from_file <page>` pass: rephrase a use not in the
 >    glossary's meaning, or fix a term's forms or `checked` in `shared/glossary.ts`; never skip.
-> 5. A rename reaching the class, token or glossary data is made there, then `pnpm docs:lists`
->    (`eval "$(fnm env)"` first).
-> 6. Prettier on what changed (wrap prose at 100 yourself), `pnpm test` and the eslint command
->    pass. A renamed heading's citations follow.
+>    The lint skips citations.
+> 5. An approved term reaches the class, token, glossary and validator data too (their
+>    descriptions and examples): make it there, then `pnpm docs:lists` (`eval "$(fnm env)"`
+>    first).
+> 6. Prettier on what changed (wrap prose at 100 yourself; no line you touched passes 100),
+>    `pnpm test` and the eslint command pass. A renamed heading or bold lead's citations follow
+>    (search the whole repo, code comments included).
+>
+> A claim on a spec page that is only true of our root theme (a default it sets, what one of its
+> classes does) is a claim found untrue for the spec: report it, and where a theme-neutral wording
+> keeps the spec's fact, use it and check the root theme's pages already hold the rest. A claim
+> you can't match to the code or data, report rather than reword. Never change a check or lint
+> rule; report what it blocks.
 >
 > Return a few plain lines on what changed, and apart: an untrue claim or one not checked, content
 > with no clear home, a change to a rule's meaning, a judgement the rules don't settle, a glossary
@@ -1343,3 +1352,6 @@ Found so far; the move adds the rest.
   "fit", in the class data and `require-picture-size`'s description too (as "words", owner);
   `sl-inset`'s meaning says "inset line". The hidden scrollbar on `sl-scroll-x` and a frame's
   arrows were the root theme's, now examples, the scrollbar added to the root theme's page.
+- **Clear words, side margins done** (2026-12-05): "the line" is "the inset line", in the class
+  data too; "band" is "full-bleed box". `sl-inset-line` "whatever the box's own width" was untrue
+  (its padding is worked out from the full width), now said as the reason to use it on one.
