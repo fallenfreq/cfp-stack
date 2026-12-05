@@ -395,8 +395,8 @@ scroll areas"), to be settled in a session of their own:
   theme's link look, which text links wear (the editor writes it); a link drawn as a button
   wears a new marker, its name for the owner (a link can't sit in a `<button>`: interactive
   elements don't nest). Today's link-buttons: the home page's call to action, the nav bar, menu
-  rows. Then element-markers.md's opening ("via bare element rules") and cascade-layers.md's
-  `sf-element` row follow.
+  rows. Then element-markers.md's opening ("themes style them with element selectors") and
+  cascade-layers.md's `sf-element` row follow.
 - **Are `sf-icon`, `sf-single-line` and `sf-text-block` markers?** They say the content's shape,
   not a kind of thing HTML lacks, which is what an element marker names.
 - **The vocabulary's name patterns**: a class's name doesn't tell its kind

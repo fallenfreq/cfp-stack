@@ -1331,3 +1331,5 @@ Found so far; the move adds the rest.
   boundary's "default is a themed border", the root theme's, now on its page). The glossary lint
   skips citations (owner). Left as written: divide's `> * + *` may be the root theme's selector;
   "the theme's neutral look".
+- **Clear words, element markers done** (2026-12-05): no untrue claims; the to-do's quote of its
+  opening follows. Kept: "on" for a switch (the switch's own word, and `sf-on-current`'s meaning).

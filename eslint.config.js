@@ -16,6 +16,7 @@ const GLOSSARY_LINKED = [
 	'docs/theme-system/custom-properties.md',
 	'docs/theme-system/tokens.md',
 	'docs/theme-system/classes.md',
+	'docs/theme-system/element-markers.md',
 ]
 
 // No casts, `any` or `!`, so the types hold everywhere in the files given them. A rule's `check` is
