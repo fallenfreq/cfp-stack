@@ -812,15 +812,15 @@ Found so far; the move adds the rest.
   wasn't how classes are kept; the editor's node field left to `docs/editor.md`. For clear words:
   "content nodes", "a plain node" and "serialise" are the editor's words, and the `sf-` line's
   four groups don't match the layers.
-- **Step 3, vocabulary clean in part** (2026-12-05): an opening; bare element rules in
+- **Step 3, vocabulary clean** (2026-12-05): an opening; bare element rules in
   `sf-element`, not `sf-bundle`; the vocabulary is what the spec's pages list; the numbered
   steps with no order are the typefaces' (primary, alpha and weight are ordered); `sf-flush` and
-  `sf-boundary` in the naming table. Open with the owner: the naming table reads a class's kind
-  from its name, which token-made classes break, and element markers have no row; the slot-label
-  rule numbers scales whose direction is their own. For clear words: "AND-chain" (a compound
+  `sf-boundary` in the naming table. The naming table by kind with examples, not name patterns,
+  and element markers in it. The patterns themselves, the slot-label rule's too, are a to-do
+  (owner). For clear words: "AND-chain" (a compound
   selector), "bundle", "slot labels", "interaction modifier", "viewport-flush", "JS-detected".
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
-  then the rest as the pages table lists them): `vocabulary` (the two open points), `cascade-layers`, `tokens`,
+  then the rest as the pages table lists them): `cascade-layers`, `tokens`,
   `element-markers`, `context-and-states`, `high-contrast`, `themes`, `component-blocks`,
   `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
   `todo`, and `docs/editor`.

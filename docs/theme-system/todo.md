@@ -387,6 +387,10 @@ scroll areas"), to be settled in a session of their own:
   whether the highlighted option needs a class of its own.
 - **Are `sf-icon`, `sf-single-line` and `sf-text-block` markers?** They say the content's shape,
   not a kind of thing HTML lacks, which is what an element marker names.
+- **The vocabulary's name patterns**: a class's name doesn't tell its kind
+  (`sf-bg-fg_primary` is a utility with an underscore; a marker like `sf-menu-item` reads as a
+  family and a step), and the numbered-steps rule (vocabulary.md, "Vocabulary governance") numbers
+  primary, alpha and weight, whose direction is their own. Look at the patterns as a whole.
 - **A theme's export in the W3C design tokens format** (2025.10), for passing a whole theme to
   other tools. It can't hold 7 of our values as they are: a dimension is px or rem only (the 3
   tracking steps are em), a shadow requires a colour (the 4 shadow shapes have none), and the 36

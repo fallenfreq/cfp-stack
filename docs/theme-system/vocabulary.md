@@ -73,13 +73,17 @@ numbered; the cost of renaming stored content outweighs the nomenclature purity.
 
 ## Naming convention
 
-| Class                                          | Kind     | Example                          | Meaning                                            |
-| ---------------------------------------------- | -------- | -------------------------------- | -------------------------------------------------- |
-| `sf-{family}-*`                                | Bundle   | `sf-depth-1`, `sf-heading-2`     | Multi-property bundle                              |
-| `sf-variant-*`                                 | Variant  | `sf-variant-featured`            | Bundle modifier expressing intent                  |
-| `sf-on-*`                                      | State    | `sf-on-hover`                    | Interaction modifier                               |
-| `sf-is-*`, `sf-flush`                          | Context  | `sf-is-overflow-right`           | JS-detected or author-declared condition           |
-| `sf-*_*` (underscore)                          | Semantic | `sf-fg_primary`                  | One property, mirrors a composite token name       |
-| `sf-*-*` (hyphen, scale step)                  | Utility  | `sf-text-xl`                     | One property, explicit scale step                  |
-| `sf-boundary`, `sf-boundary-*` / `sf-divide-*` | Bundle   | `sf-boundary-top`, `sf-divide-y` | Separation intent on own sides or between children |
-| `sl-*`                                         | Layout   | `sl-columns`                     | Structural arrangement                             |
+A class's kind is told by where the spec's pages list it, not by the shape of its name:
+`sf-bg-fg_primary` is a utility, though it has an underscore.
+
+| Kind     | Examples                                        | Meaning                                                     |
+| -------- | ----------------------------------------------- | ----------------------------------------------------------- |
+| Element  | `sf`, `sf-chip`                                 | Marks an element, or a UI category HTML has no element for  |
+| Bundle   | `sf-depth-1`, `sf-heading-2`                    | Multi-property bundle                                       |
+| Bundle   | `sf-boundary`, `sf-boundary-top`, `sf-divide-y` | Separation intent on own sides or between children          |
+| Variant  | `sf-variant-featured`                           | Bundle modifier expressing intent                           |
+| State    | `sf-on-hover`                                   | Interaction modifier                                        |
+| Context  | `sf-is-overflow-right`, `sf-flush`              | JS-detected or author-declared condition                    |
+| Semantic | `sf-fg_primary`                                 | One property, mirrors a composite token name                |
+| Utility  | `sf-text-xl`, `sf-bg-danger`                    | One property: a scale step, a theme colour or a colour pair |
+| Layout   | `sl-columns`                                    | Structural arrangement                                      |
