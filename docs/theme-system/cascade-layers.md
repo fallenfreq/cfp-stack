@@ -52,7 +52,7 @@ per-property by specificity and don't need to live in a layer.
 ## Ties within a layer
 
 When two classes on one element set the same property in the same layer, with equal
-specificity, **a modifier beats the thing it modifies**, whatever the class names:
+specificity, **a modifier beats the thing it modifies**, whatever order the names sort in:
 `sl-split sl-align-y-end` aligns to the end, and `sf-size-xs` sets the padding of an
 `sf-depth-1` card. For `sf-` classes, each class carries an order number (default 0)
 that settles these ties; modifiers such as `sf-size-*` carry a higher one. The number
@@ -63,6 +63,10 @@ layouts they modify.
 
 Themes restyle classes; they don't outrank combinations. A theme's rule for a class
 beats the root rule for the same class, and the nearest theme wins when themes nest.
+The order number settles ties within the root's rules and within one theme's: a theme's
+rule beats the root's in the same layer whatever their numbers, as CSS ranks a scoped
+rule first. So a theme that restyles what a modifier changes (a depth's padding, which a
+size sets) restyles the modifier too, in its own rules.
 A theme rule doesn't beat a more specific root combination
 (`.sf-depth-1.sf-loudness-3`). A theme that restyles a layout's own alignment would
 also beat the alignment modifiers, so alignment is not a theme's to change — themes

@@ -821,9 +821,10 @@ Found so far; the move adds the rest.
   selector), "bundle", "slot labels", "interaction modifier", "viewport-flush", "JS-detected".
 - **Step 3, cascade layers clean** (2026-12-05): an opening; three untrue claims fixed (the
   element layer's examples, what the reset holds, `ui` "below every system class"); the bundle
-  list complete, `sf-flush` with context; the unlayered-CSS paragraph with the layers. Open with
-  the owner: "a modifier beats what it modifies" fails where a theme restyles the modified class,
-  as a scoped rule beats the root's in the same layer. For clear words: "sublayers" (one layer's
+  list complete, `sf-flush` with context; the unlayered-CSS paragraph with the layers. The tie
+  rule's "whatever the class names" means not their alphabetical order; the order number holds
+  within the root's rules and within one theme's, as a scoped rule beats the root's, so a theme
+  restyling what a modifier changes restyles the modifier too (owner). For clear words: "sublayers" (one layer's
   two blocks), "emit", "chrome box", "JS-detected", "auto-derived", `--sf-X`.
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them): `tokens`,
