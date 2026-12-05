@@ -847,8 +847,12 @@ Found so far; the move adds the rest.
   glow and cards' and modals' edges, the root theme's, to its page. `forced-color-adjust: none`
   stays: a theme author needs to know the browser leaves on and picked alone. For clear words:
   "let go", "a plate", "the swatch's gap", "the pointer's line".
+- **Step 3, themes clean** (2026-12-05): already clean, unchanged. Open with the owner: "the
+  expected case is a complete theme", against sub-themes over the root; the example's 4px
+  `border-left` on a card moves its content, which a theme never does. For clear words:
+  "activation class", "class definition overrides", "complete" and "sparse theme".
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
-  `themes`, `component-blocks`,
+  `component-blocks`,
   `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
   `todo`, and `docs/editor`.
