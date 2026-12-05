@@ -1337,3 +1337,5 @@ Found so far; the move adds the rest.
   data's three examples, `sf-on-selected`'s meaning drops "chosen" and "picked"; "`sf-flush` opts
   out of the chrome-class padding default" was the root theme's, now "drops any padding the theme
   gives a surface". For side margins' pass: `sl-inset`'s meanings say "the line", not "inset line".
+- **Clear words, high contrast done** (2026-12-05): no untrue claims; "let go" kept its meaning
+  in the last sentence ("nothing else gets a rule there"), as "isn't drawn" would claim more.
