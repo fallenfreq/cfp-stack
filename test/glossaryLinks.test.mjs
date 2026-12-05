@@ -14,7 +14,11 @@ RuleTester.itOnly = it.only
 // The cases are written as a page in the glossary's own folder, so its links are `glossary.md#…`.
 const at = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url))
 const filename = at('docs/README.md')
-const TERMS = { container: 'Container', 'container query': 'Container query' }
+const TERMS = {
+	container: 'Container',
+	'container query': 'Container query',
+	vocabulary: 'Vocabulary',
+}
 const href = (file, word) =>
 	`${relative(dirname(file), at('docs/glossary.md'))}#${anchor(TERMS[word])}`
 const tester = new RuleTester({ plugins: { markdown }, language: 'markdown/gfm' })
@@ -38,6 +42,9 @@ tester.run('glossary-links', rule, {
 		valid('The fill is bright.'),
 		valid('<!-- begin rule list: a -->\n\n- **`a`**: a container.\n\n<!-- end rule list -->'),
 		valid('A [container query](glossary.md#container-query) is one word.'),
+		// A citation holds no link: its doc's path and the sections it names, wrapped or not.
+		valid('As vocabulary.md, "Vocabulary governance" says.'),
+		valid('As (vocabulary.md,\n"Vocabulary governance") says.'),
 	],
 	invalid: [
 		invalid('A container holds it.', ['container']),
@@ -57,5 +64,7 @@ tester.run('glossary-links', rule, {
 		]),
 		// A longer word is matched first, so "container query" isn't "container".
 		invalid('A container query, then a container.', ['container query', 'container']),
+		// A use after a citation still counts.
+		invalid('As vocabulary.md says, the vocabulary stays small.', ['vocabulary']),
 	],
 })

@@ -5,21 +5,16 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { basename, dirname, posix } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { sectionNames } from './docs.mjs'
+import { CITATION, sectionNames } from './docs.mjs'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
 const TEXT = /\.(md|ts|vue|mjs|cjs|js|css|html|sql|toml|example|json|ya?ml)$/
 
-// The docs a text names, each with the sections quoted after it (docs/README.md, "Citing a
-// doc"). A comment's or a paragraph's line break is a space, so a citation can wrap. A path after
-// `/`, `*`, `{` or `<` is part of a URL, a glob or a placeholder (`docs/<topic>.md`), not one.
+// The docs a text names, each with the sections quoted after it. A comment's or a paragraph's
+// line break is a space, so a citation can wrap.
 function citations(text) {
 	const flat = text.replace(/[ \t]*\n[ \t]*(?:\/\/|--|#+|\*(?!\*)|>)?[ \t]*/g, ' ')
-	return [
-		...flat.matchAll(
-			/(?<![\w/<>*{}.-])((?:[\w.-]+\/)*[\w.-]+\.md)\b`?((?:,? "[^"]{1,100}")*)/g,
-		),
-	].map(([, path, quoted]) => ({
+	return [...flat.matchAll(CITATION)].map(([, path, quoted]) => ({
 		path,
 		names: [...quoted.matchAll(/"([^"]+)"/g)].map(([, name]) => name),
 	}))

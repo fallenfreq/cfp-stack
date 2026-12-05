@@ -226,7 +226,8 @@ written in place of a step doesn't follow.
 doesn't use the colour and [alpha](../glossary.md#alpha) classes (page-format.md, "Classes, not
 values"). They choose, in this order:
 
-1. A class that says what the element is, such as `sf-depth-1` for a card (classes.md).
+1. A class that says what the element is, such as `sf-depth-1` for a card (classes.md, "The
+   vocabulary is the contract; the CSS properties a class sets are the theme's choice").
 2. In the component's own CSS, a [token](../glossary.md#token) named for its use, such as
    `--sf-border_color` for a dividing line.
 3. Only if no such token fits, a step of a range, such as `--sf-primary-3`.

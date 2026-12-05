@@ -1,3 +1,8 @@
+// A citation in flat text (line breaks as spaces): a doc's path, then the sections it names, each
+// quoted (docs/README.md, "Citing a doc"). A path after `/`, `*`, `{` or `<` is part of a URL, a
+// glob or a placeholder (`docs/<topic>.md`), not one.
+export const CITATION = /(?<![\w/<>*{}.-])((?:[\w.-]+\/)*[\w.-]+\.md)\b`?((?:,? "[^"]{1,100}")*)/g
+
 // What a doc's sections are named by: its headings and the bold leads of its paragraphs and list
 // items, as they read (no code marks or links), each also without a closing parenthetical.
 export function sectionNames(markdown) {

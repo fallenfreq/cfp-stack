@@ -1,11 +1,12 @@
 // The docs' lint rule: in each section a reader can be sent to (a heading's, or a paragraph with a
 // bold lead, as citations land on both), the first use of a word the glossary checks links to its
 // entry (docs/README.md, "The glossary"). Headings, bold leads, code and the rule lists made from
-// data hold no links, so they're skipped; a longer word is matched before one inside it
-// ("container query" before "container").
+// data hold no links, so they're skipped, as are citations (a doc's path and the sections it
+// names); a longer word is matched before one inside it ("container query" before "container").
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { GLOSSARY } from '../shared/glossary.ts'
+import { CITATION } from '../test/docs.mjs'
 import { anchor } from '../test/glossary.mjs'
 
 const PAGE = fileURLToPath(new URL('../docs/glossary.md', import.meta.url))
@@ -87,7 +88,16 @@ export default {
 			},
 			text(node) {
 				if (skip || generated) return
+				// A line break is a space, as the citation check reads one, so offsets still match.
+				const cited = [...node.value.replace(/\n/g, ' ').matchAll(CITATION)].map(
+					(found) => [
+						found.index,
+						found.index + found[0].length,
+					],
+				)
 				for (const match of node.value.matchAll(FORMS)) {
+					if (cited.some(([from, to]) => match.index >= from && match.index < to))
+						continue
 					const term = termOf.get(match[0].toLowerCase())
 					if (seen.has(term)) continue
 					seen.add(term)
