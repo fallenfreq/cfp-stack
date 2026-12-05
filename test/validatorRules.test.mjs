@@ -1,15 +1,13 @@
 // From the root: node --test 'test/*.test.mjs'
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync } from 'node:fs'
 import { test } from 'node:test'
-import { sectionNames } from './docs.mjs'
 
-const ROOT = new URL('../', import.meta.url)
-const RULES = new URL('validator/rules/', ROOT)
-const SPEC = new URL('docs/theme-system/validator-rules.md', ROOT)
+const RULES = new URL('../validator/rules/', import.meta.url)
 
-// A rule's name is its entry in the spec's list, which names the section that gives its reason.
-test('each rule file holds one rule, named as its own entry in the spec', async () => {
+// A rule's name is its entry's on the spec's page, whose list is made from the rules
+// (test/docLists.test.mjs holds each on exactly one list).
+test('each rule file holds one rule, each with its own name', async () => {
 	const files = readdirSync(RULES).filter((file) => file.endsWith('.ts'))
 	const rules = []
 	for (const file of files) {
@@ -22,11 +20,5 @@ test('each rule file holds one rule, named as its own entry in the spec', async 
 		names.filter((name, index) => names.indexOf(name) !== index),
 		[],
 		'two rules share a name',
-	)
-	const sections = sectionNames(readFileSync(SPEC, 'utf8'))
-	assert.deepEqual(
-		names.filter((name) => !sections.has(name)),
-		[],
-		'a rule with no entry in the spec',
 	)
 })

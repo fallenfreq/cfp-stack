@@ -76,6 +76,8 @@ sf-heading-3   A heading two steps less prominent
 
 <!-- end class list -->
 
+A heading wears one: it has one prominence.
+
 **Loudness** — attention hierarchy among sibling content blocks. Higher number = more
 attention, consistent with the rest of the numbered scales in the system:
 

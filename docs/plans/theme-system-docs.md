@@ -600,3 +600,6 @@ Found so far; the move adds the rest.
 - **Step 2c, descriptions agreed** (2026-12-05): all 19, under "The agreed descriptions", with
   what moves where. A one-line why on each rule's line (as an editor warning's) was weighed and
   left: links that land on the cited section are parked in `todo.md` instead. Next: build.
+- **Step 2c, built** (2026-12-05): the 19 descriptions in their rules, the page's two lists made
+  from them, the reasons moved, the 11 planned rules and three new items in `todo.md`; the editor's
+  rules chunk is 71 KB gzipped. Next: commit and push with the owner's go-ahead, then step 3.

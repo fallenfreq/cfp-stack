@@ -91,6 +91,8 @@ as the inset's children:
 - `sl-inset` arranges its children, so it takes no other arrangement (layout.md, "Layout primitives", "One arrangement per box").
 - **Direct children only.** Bleed reaches the nearest inset. A document's own blocks count
   as its children.
+- **A centred column doesn't bleed.** A reading column that spans edge to edge has no clear
+  meaning. For a band holding a centred column, set a box to bleed and put the column in it.
 - **The page margin and page width are lengths**, not percentages — tracks and padding
   resolve percentages against different widths. `clamp()` and `vw` are fine.
 - `sf-is-edge-*` only says a box touches the screen edge; the theme decides the look

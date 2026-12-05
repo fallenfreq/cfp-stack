@@ -6,6 +6,7 @@ import type { ElementRule } from '../core.ts'
 export const preferOverlayOnOver: ElementRule = {
 	name: 'prefer-overlay-on-over',
 	type: 'suggestion',
+	description: `\`sl-over\` without \`sf-is-overlay\` (placing-over.md).`,
 	check(tree, report) {
 		visit(tree, 'element', (element) => {
 			const classes = element.properties.className ?? []

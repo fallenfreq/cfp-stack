@@ -11,8 +11,8 @@ messages.
 
 ## Current state (resume here)
 
-Next: the theme system's docs (`docs/plans/theme-system-docs.md`): step 1, the move, step 2a,
-the class lists from data, and step 2b, the tokens, are done; next, step 2c, the validator rules.
+Next: the theme system's docs (`docs/plans/theme-system-docs.md`): step 1, the move, and step 2,
+the class, token and rule lists from data, are done; next, step 3, cleaning each page.
 Waiting: pasting warns of what the page can't keep ("Ideas").
 
 The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
@@ -25,9 +25,48 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
 
 - **A review of the whole theme** when the theme editor is built (owner, 2026-12-04), in place
   of one for contrast on white alone (v2.95.0 to v2.126.0, never reviewed as a whole).
-- **The validator and linter.** Its rules are in `docs/theme-system/validator-rules.md`, and new
-  candidates go there; the editor runs them (`docs/editor.md`, "The editor"). Left for later:
-  the two places below. The IDE linter's `valid-heading-class`
+- **The validator and linter.** Its built rules are listed in
+  `docs/theme-system/validator-rules.md`, from their code, and planned ones go here; the editor
+  runs them (`docs/editor.md`, "The editor"). Planned, each citing the section with its reason:
+    - `no-hide-show-without-layout`: `sl-hide-below-*` or `sl-show-below-*` on an app screen with
+      no layout around it: it never hides, and the rules for shown blocks can't tell, so a divide
+      line after it is lost. In a page they measure the page wherever the block sits, so this is
+      for screens only (collapse.md).
+    - `no-layout-on-sl-classes` (a theme's rules): a rule that sets layout on an `sl-` class.
+      Themes set looks only (layout.md).
+    - `valid-selector-shape` (a theme's rules): a selector outside a closed set of shapes, as
+      selectors are free text today. The shapes that can't reach through component blocks are
+      outside it (component-blocks.md).
+    - `no-after-particular-block` (a theme's rules): a rule that picks a block right after a
+      particular one (`h2 + p`): a block hidden between them still counts, and a theme author
+      can't know where pages hide blocks. "After any block" (`* + *`) counts only shown blocks
+      (component-blocks.md).
+    - `require-container-name` (a component's styles): an `@container` query without a name
+      (component-blocks.md, "Writing a component block").
+    - `no-root-height` (a component's styles): a height on the component's root (`height`,
+      `block-size`): it fills a row however the page builder aligns the row's blocks
+      (component-blocks.md, "Writing a component block").
+    - `require-cascade-layer` (a component's styles): CSS outside a cascade layer
+      (component-blocks.md, "Writing a component block").
+    - A component's code, each citing component-blocks.md, "Writing a component block":
+      `one-root-element`, more than one root element, or `inheritAttrs: false`, so the root
+      doesn't wear the node's classes; `require-slot-in-root`, `<slot />` that isn't a direct
+      child of the root; `no-editor-events-in-emits`, `click`, `pointerdown`, `mousedown`, `copy`,
+      `cut` or `paste` in `emits`; `no-collapse-measuring-outside`, a collapsing layout in a
+      component with no layout of the component's own around it, so it measures the page around
+      the block (a component is checked inside once, when it's made or added; a page reads only
+      its root).
+    - **A rule's "whose" as a field**: whose CSS a rule reads (a theme's rules, any CSS, a box
+      that can hold blocks, a block's own style and its text's, a component's styles) is in its
+      description's words. A field would let the editor's lists of which rules run where
+      (`pageRules.ts`, typed by hand) be made from the rules.
+    - **A citation's link lands on the page's top**, not its section: bold leads get no anchor
+      where the docs are read (GitHub, the IDE), so a reader of a rule hunts for its reason and
+      comes back. A link to the exact section needs an anchor for each cited section.
+    - **`no-width-container` flags a named width container**, which component-blocks.md, "Avoid
+      width containers of your own", allows when one is needed.
+
+  Left for later: the two places below. The IDE linter's `valid-heading-class`
   would flag the prompt's label, which wears `sf-heading-2` on purpose (`PromptModal.vue`): the
   rule becomes pages only, or the label changes. Its reader takes a component's classes from the
   component's file, as the editor takes them from its drawn root: those written on its root, and

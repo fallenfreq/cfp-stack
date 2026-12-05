@@ -19,6 +19,8 @@ No tool writes a value of its own into a block's style (`node.attrs.style`): one
 paste or the code view, and is kept. It beats every layer, so state classes can't change it, nor
 a theme. A tool's pick replaces the value it would override (the colour tools and Corners, below).
 
+**An id is one block's.** A link to an id (`#intro`) goes to the first element that has it.
+
 **The colour tools offer the theme's colours only** (owner, 2026-11-14). A free colour is
 fixed: a theme change doesn't reach it, and as inline style it outranks the state classes. A
 colour not from the theme that a page already has (pasted, or written in the code view) is kept,
@@ -105,7 +107,8 @@ their items with a gap (`GAP_LAYOUTS` in `shared/layouts.ts`, which the validato
   renders but never stores: a video fills its width at 16:9, up to 36rem unless it bleeds
   (`embeds.ts`), until an `sl-aspect-*` choice or its own style says otherwise. A video is one box, as an image is: its
   iframe wears its classes, so it bleeds, pins, hides and shows like any block
-  (`youtubeExtension.ts`).
+  (`youtubeExtension.ts`). A video is centred by an `sl-center` around it, with `max-width: none`
+  in its own style; `sl-center` on the video lays out the same, but isn't the usual way.
 
 ## Corners
 

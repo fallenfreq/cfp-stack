@@ -45,6 +45,9 @@ colour would vanish into it. It's the fill's border part, so a loud button float
 keeps it, as a tint keeps its coloured border (parts.md, "Fill parts"). A swatch's edge is the border colour at 20%, so a white swatch shows on
 white.
 
+**The page margin** is the `lg` space step, 24px, so a layout straight in an inset stacks 48px
+late (collapse.md, "What is measured").
+
 **Bands**: a box flush with the page's edge on both sides (`sf-is-edge-left sf-is-edge-right`)
 is a band, part of the page's ground rather than lifted off it, so the root theme gives it no
 shadow; its colour against the page marks it out. One flush on one side only (a side panel) keeps

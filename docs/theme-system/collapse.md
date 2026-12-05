@@ -48,12 +48,16 @@ around it. A width container takes no width from its content, so only these boxe
   Columns or a grid measures the whole layout around it: Columns in a split's narrow side stack
   only when the whole split is narrow. To stack by the column's width, put it in an `sl-stack` in
   that column. Straight in an inset, a layout measures the inset's margins too, so it stacks late
-  by their width.
+  by their width. That's late by only two margins, and Columns in a band are common, so it's
+  allowed.
 - **The document** (the editor and published pages) is always a width container, so a layout
   at the top of a page measures the page.
 - **A layout that bleeds out of a document** (a top-level block set to bleed in an inset) is
   wider than the document, so it measures the box it bleeds into instead. A block that bleeds
   becomes a width container when it holds a collapsing element, so what's inside measures it.
+
+**Container units** (`cqw`, `cqi`) measure the nearest width container, which the system places,
+so what they measure changes with where the block sits.
 
 **Nothing in a spot sized by its content measures** (in a document). A width container there
 would be 0 wide. These spots are table cells, a cluster's items, a cover's items, anything in

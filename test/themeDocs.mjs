@@ -1,6 +1,6 @@
 // The theme system's pages: each says its kind and its readers, what doesn't belong on a page of
 // its kind is counted, so it can only go down (docs/README.md, "The theme system's docs"), and its
-// class and token lists are as the spec's data makes them. The tests check every page; the Claude hook checks
+// class, token and rule lists are as the spec's data makes them. The tests check every page; the Claude hook checks
 // the page just edited (.claude/hooks/).
 import { readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -80,7 +80,6 @@ export const COUNTS = {
 	'docs/theme-system/scroll-areas.md': { dates: 1, owner: 1 },
 	'docs/theme-system/todo.md': { dates: 52, owner: 34 },
 	'docs/theme-system/tokens.md': { dates: 3, owner: 3 },
-	'docs/theme-system/validator-rules.md': { files: 2 },
 }
 
 export function count(text, kind) {
@@ -91,24 +90,37 @@ export function count(text, kind) {
 }
 
 // The spec's data from the checkout a page is in, so a page in a worktree is checked against its
-// own: the classes and their meanings (shared/vocabulary.ts), and the tokens (shared/tokens.ts).
+// own: the classes and their meanings (shared/vocabulary.ts), the tokens (shared/tokens.ts), and
+// the validator's rules, each file's one rule. The rules need the checkout's packages.
 export async function loadSpec(root) {
 	const load = (file) => import(pathToFileURL(join(root, file)).href)
-	const [{ VOCABULARY }, { TOKEN_LIST }] = await Promise.all([
+	const ruleFiles = readdirSync(join(root, RULES)).filter((file) => file.endsWith('.ts'))
+	const [{ VOCABULARY }, { TOKEN_LIST }, rules] = await Promise.all([
 		load('shared/vocabulary.ts'),
 		load('shared/tokens.ts'),
+		Promise.all(
+			ruleFiles.map(async (file) =>
+				Object.values(await load(RULES + file)).find(
+					(value) => typeof value?.check === 'function',
+				),
+			),
+		).catch((cause) => {
+			throw new Error(`${RULES} can't load: run pnpm install in this checkout`, { cause })
+		}),
 	])
-	return { classes: VOCABULARY, tokens: TOKEN_LIST }
+	return { classes: VOCABULARY, tokens: TOKEN_LIST, rules }
 }
 
 // A page's lists are made from the data by `pnpm docs:lists`. A list sits between
-// `<!-- begin class list: <names> -->` and `<!-- end class list -->`, or the same for a token
-// list; the names say which and in what order. A range is named as `--sf-text-*`.
+// `<!-- begin class list: <names> -->` and `<!-- end class list -->`, or the same for a token or
+// rule list; the names say which and in what order. A range is named as `--sf-text-*`.
+const RULES = 'validator/rules/'
 const LISTS = {
-	class: { of: (spec) => spec.classes, file: 'shared/vocabulary.ts' },
-	token: { of: (spec) => spec.tokens, file: 'shared/tokens.ts' },
+	class: { of: (spec) => spec.classes, file: 'shared/vocabulary.ts', make: list },
+	token: { of: (spec) => spec.tokens, file: 'shared/tokens.ts', make: list },
+	rule: { of: (spec) => spec.rules, file: RULES, make: bullets },
 }
-const LIST = /<!-- begin (class|token) list: ([^>]*?) -->\n([\s\S]*?)<!-- end \1 list -->/g
+const LIST = /<!-- begin (class|token|rule) list: ([^>]*?) -->\n([\s\S]*?)<!-- end \1 list -->/g
 const WIDTH = 100
 
 // Words filling lines of at most WIDTH characters, each starting with `lead` (the first with
@@ -147,6 +159,19 @@ function list(names, entries) {
 	return ['```text', ...lines, '```'].join('\n')
 }
 
+// A rule a bullet: its name as a bold lead, "(a suggestion)" for a suggestion, then its
+// description, as eslint-doc-generator lists rules; a bold lead, so a citation can name the rule.
+// One line, never wrapped: a wrapped line starting `+ ` or `- ` is a new list to prettier.
+function bullets(names, entries) {
+	return names
+		.map((name) => {
+			const { type, description } = entries.find((entry) => entry.name === name)
+			const suggestion = type === 'suggestion' ? ' (a suggestion)' : ''
+			return `- **\`${name}\`**${suggestion}: ${description}`
+		})
+		.join('\n')
+}
+
 // The page with each of its lists made again from the data, or the names that aren't in it, each
 // with its list's kind.
 export function makeLists(text, spec) {
@@ -158,12 +183,12 @@ export function makeLists(text, spec) {
 			.filter((name) => !entries.some((entry) => entry.name === name))
 		unknown.push(...missing.map((name) => ({ kind, name })))
 		if (missing.length) return whole
-		return `<!-- begin ${kind} list: ${names} -->\n\n${list(names.split(' '), entries)}\n\n<!-- end ${kind} list -->`
+		return `<!-- begin ${kind} list: ${names} -->\n\n${LISTS[kind].make(names.split(' '), entries)}\n\n<!-- end ${kind} list -->`
 	})
 	return { made, unknown }
 }
 
-// The names in each of a page's lists of a kind (`class`, `token`).
+// The names in each of a page's lists of a kind (`class`, `token`, `rule`).
 export const listed = (text, kind) =>
 	[...text.matchAll(LIST)]
 		.filter((found) => found[1] === kind)

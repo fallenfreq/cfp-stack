@@ -8,6 +8,7 @@ const list = new Intl.ListFormat('en-GB')
 export const oneArrangementPerBox: ElementRule = {
 	name: 'one-arrangement-per-box',
 	type: 'problem',
+	description: `A box with two or more classes that arrange what's inside it, a component block's own classes included (layout.md, "Layout primitives", "One arrangement per box").`,
 	check(tree, report) {
 		visit(tree, 'element', (element) => {
 			// A class worn twice is one arrangement: a component's own, typed on its block too.

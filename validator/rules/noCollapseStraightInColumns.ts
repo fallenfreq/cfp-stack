@@ -16,6 +16,7 @@ const classesOf = (element: Element) => element.properties.className ?? []
 export const noCollapseStraightInColumns: ElementRule = {
 	name: 'no-collapse-straight-in-columns',
 	type: 'problem',
+	description: `A layout that collapses, straight in a column of a split, Columns or a grid; one straight in an inset isn't flagged (collapse.md, "What is measured").`,
 	check(tree, report) {
 		visitParents(tree, 'element', (element, ancestors) => {
 			const classes = classesOf(element)

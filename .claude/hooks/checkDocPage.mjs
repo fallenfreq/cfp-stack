@@ -16,7 +16,12 @@ const filePath = input.tool_input?.file_path
 const root = filePath && checkoutOf(filePath)
 const path = root && relative(root, filePath)
 if (path && isPage(path)) {
-	const problems = checkPage(path, readFileSync(filePath, 'utf8'), await loadSpec(root))
+	// A hook that throws is silent, so a spec that can't load (a worktree with no packages yet) is
+	// a problem it reports.
+	const problems = await loadSpec(root).then(
+		(spec) => checkPage(path, readFileSync(filePath, 'utf8'), spec),
+		(error) => [error.message],
+	)
 	if (problems.length) {
 		process.stderr.write(
 			`${problems.join('\n')}\nWrite each kind in its home (docs/README.md, "The theme system's docs").\n`,

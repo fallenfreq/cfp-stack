@@ -68,6 +68,8 @@ stack keeps its own gap, and a button inside a spaced row keeps its own.
 Every reader gives its own default — `gap: var(--sf-gap, var(--sf-spacing-md))` on the
 layouts, `var(--sf-padding, var(--sf-spacing-2xs))` on the compact units — or none where an
 unset value already means no spacing (`sl-center`'s side padding, `sl-stack`'s padding).
+Only as the whole value can a reader go without one: as part of a larger value
+(`calc(var(--sf-padding) + 1rem)`), an unset channel drops the whole value, not just its part.
 Chrome classes set `--sf-padding` on themselves and read it, so `sf-size-*` on the same element
 changes it. `sl-stack` reads it as a default in the lowest layer, so padding the theme gives the
 same box wins; a centred stack (`sl-center`) keeps to its side padding.

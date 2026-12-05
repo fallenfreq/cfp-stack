@@ -26,8 +26,13 @@ sl-over   Sits over the box it's in, out of the flow; alone it covers the box
   and under a pinned edge (`sl-pin-*`), which is drawn over all that scrolls under it.
 - A mark goes in a plain box with what it marks, as `SfBadge` does:
   `<div><layout-card>…</layout-card><div class="sf-badge sl-over sl-align-x-end sl-align-y-start sf-is-overlay"></div></div>`.
-  Straight in a component block, it gets a warning instead of code that handles it.
-- It wears `sf-is-overlay`. Only a floating mark or count lets clicks through.
+  Straight in a component block it sits on the wrong box, as the block keeps its blocks in a box
+  of its own or lets them step aside to one further out; it gets a warning instead of code that
+  handles it.
+- `sl-pin-*`, `sl-bleed`, `sl-center` and `sl-row` place a box too, so with `sl-over` one loses:
+  put that class on a box around or inside it.
+- It wears `sf-is-overlay`, so the theme can draw it as floating. Only a floating mark or count
+  lets clicks through.
 - The theme draws it, and sets how far a floating mark pokes out (a margin on the mark), as that
   goes with the mark's size; where it sits is whoever places it (owner, 2026-11-27).
 - To move a placed mark from where its words put it, use `translate`: it adds to the theme's

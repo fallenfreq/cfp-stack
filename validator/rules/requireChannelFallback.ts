@@ -8,6 +8,7 @@ const isVar = (node: FunctionNode) => node.name.toLowerCase() === 'var'
 export const requireChannelFallback: CssRule = {
 	name: 'require-channel-fallback',
 	type: 'problem',
+	description: `In any CSS: \`var(--sf-gap)\` or \`var(--sf-padding)\` with no fallback as part of a larger value, such as \`calc(var(--sf-padding) + 1rem)\`; on its own, \`var(--sf-padding)\` is fine (custom-properties.md, "Layout channels").`,
 	check(tree, report) {
 		walk(tree, (declaration) => {
 			if (declaration.type !== 'Declaration' || declaration.value.type !== 'Value') return

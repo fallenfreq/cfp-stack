@@ -7,12 +7,15 @@ import type { CssRule, ElementRule } from '../core.ts'
 const base: ElementRule = {
 	name: 'a rule',
 	type: 'problem',
+	description: 'What it flags',
 	check: () => undefined,
 }
 const css: CssNode = { type: 'Raw', value: '' }
 const element: Element = { type: 'element', tagName: 'p', properties: {}, children: [] }
 
 export const refused: ElementRule[] = [
+	// @ts-expect-error -- a rule carries its description, which the docs' list is made from
+	{ name: 'a rule', type: 'problem', check: () => undefined },
 	{
 		...base,
 		// @ts-expect-error -- a rule's type is ESLint's: a problem or a suggestion

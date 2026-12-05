@@ -5,6 +5,7 @@ import type { ElementRule } from '../core.ts'
 export const noDuplicateId: ElementRule = {
 	name: 'no-duplicate-id',
 	type: 'problem',
+	description: `Two or more elements with the same id, matched exactly (\`Intro\` and \`intro\` differ) (page-format.md, "An id is one block's").`,
 	check(tree, report) {
 		// Ids are compared as a link finds them, exactly: #Intro doesn't go to intro. The walk is
 		// in page order, so each id's first element is the one a link goes to.

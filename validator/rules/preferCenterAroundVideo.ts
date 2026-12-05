@@ -4,6 +4,7 @@ import type { ElementRule } from '../core.ts'
 export const preferCenterAroundVideo: ElementRule = {
 	name: 'prefer-center-around-video',
 	type: 'suggestion',
+	description: `\`sl-center\` on a video (page-format.md, "Defaults the author can override").`,
 	check(tree, report) {
 		visit(tree, 'element', (element) => {
 			// A video is an iframe marked as one (data-youtube-video), the mark its default size reads.

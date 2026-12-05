@@ -53,6 +53,9 @@ anew, so a block selected whole stays selected and keeps its other settings; onl
 block's kind replaces it. A block inside a line (an icon, a span block) too. A lint rule keeps it
 so (`client/eslint.config.js`).
 
+**Enter keeps a block's classes.** The line it makes wears the classes of the block it splits, not
+its id, so the line after a heading with an `sf-heading-*` class gets it too.
+
 - **A copy's edges** (`copyAndPaste.ts`): a span block at an edge that the copy holds words of
   goes in whole, as part of bold text pastes bold; one it holds nothing of is left out. A click
   just after an icon puts the cursor inside it, at its end, and a copy from there held the icon

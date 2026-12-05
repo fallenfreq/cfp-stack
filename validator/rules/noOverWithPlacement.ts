@@ -10,6 +10,7 @@ const places = (name: string) =>
 export const noOverWithPlacement: ElementRule = {
 	name: 'no-over-with-placement',
 	type: 'problem',
+	description: `\`sl-over\` with \`sl-pin-*\`, \`sl-bleed\`, \`sl-center\` or \`sl-row\` on one box (placing-over.md).`,
 	check(tree, report) {
 		visit(tree, 'element', (element) => {
 			const classes = element.properties.className ?? []

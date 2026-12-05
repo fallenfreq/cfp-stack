@@ -1,5 +1,6 @@
-// `pnpm docs:lists`: makes each class and token list on the theme system's pages again from the
-// spec's data (shared/vocabulary.ts, shared/tokens.ts), which test/themeDocs.mjs says how.
+// `pnpm docs:lists`: makes each class, token and rule list on the theme system's pages again from
+// the spec's data (shared/vocabulary.ts, shared/tokens.ts, validator/rules/), which
+// test/themeDocs.mjs says how.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { loadSpec, makeLists, notInData, pages } from '../test/themeDocs.mjs'

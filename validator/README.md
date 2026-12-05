@@ -21,10 +21,14 @@ IDE linter's own.
   selectors, each with its place in the text. A block's own style, a theme's rules and a
   component's styles reach them alike; the core reads a block's style itself (`readStyle`), so
   every place reads it one way.
-- **A result** is one rule broken: the rule's name, its type (ESLint's: a problem, or a
-  suggestion that only points out the usual way), its message and what's involved. The name is
-  the rule's entry in `docs/theme-system/validator-rules.md`, which names the section that gives
-  the reason, as ESLint plugins make a rule's docs link from its name. What's involved is the
+- **A rule** carries its name, its type (ESLint's: a problem, or a suggestion that only points
+  out the usual way) and its description, as an ESLint rule its `meta.docs.description`: what it
+  flags and where, and the section that gives the reason, cited. The list in
+  `docs/theme-system/validator-rules.md` is made from them (`pnpm docs:lists`), so a rule can't
+  be built undescribed or listed unbuilt.
+- **A result** is one rule broken: the rule's name and type, its message and what's involved.
+  The name is the rule's entry in `docs/theme-system/validator-rules.md`, as ESLint plugins make
+  a rule's docs link from its name. What's involved is the
   nodes themselves, the same objects the rule was given (elements, or CSS's declarations and
   values), so each place that checks finds them its own way: a block's position in the editor,
   a line in a file.
@@ -56,4 +60,5 @@ gzipped, as its main entry, the only one typed, loads CSS's syntax data too.
     - ESLint: no casts, `any` or `!` (`eslint.config.js`).
     - `test/`, in Node's runner (`pnpm test`): each page written as HTML (`test/checkHtml.mjs`),
       each block's style as CSS (`test/checkCss.mjs`). The root's `test/validatorRules.test.mjs`
-      checks each rule's name is its entry in the spec.
+      checks each file holds one rule, each with its own name; `test/docLists.test.mjs`, that each
+      is on the spec page's list.

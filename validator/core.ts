@@ -5,13 +5,16 @@ import type { Element, Root } from 'hast'
 
 /** A rule: the tree it reads, and the parts of that tree a result names. */
 export interface Rule<Tree, Node> {
-	/**
-	 * Its entry in the spec's list of rules, `no-duplicate-id`, which names the section that gives
-	 * its reason, so the reason is written once (docs/theme-system/validator-rules.md).
-	 */
+	/** `no-duplicate-id`, its entry's name in docs/theme-system/validator-rules.md. */
 	name: string
 	/** ESLint's: a problem, or a suggestion that only points out the usual way. */
 	type: 'problem' | 'suggestion'
+	/**
+	 * What it flags and where, then the section that gives the reason, cited, so the reason is
+	 * written once: ESLint's `meta.docs.description`. The page's list of rules is made from it
+	 * (`pnpm docs:lists`). A template literal, so the citation check reads it whole.
+	 */
+	description: string
 	/**
 	 * Reports each time it's broken in the tree: what to say, and the nodes involved, the same
 	 * objects it was given, so each place that checks finds them its own way (a block's position

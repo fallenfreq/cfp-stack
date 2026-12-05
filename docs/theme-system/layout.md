@@ -27,7 +27,7 @@ are in the DB vocabulary. A theme's own rules on `sl-` classes set looks only â€
 hidden scrollbar on `sl-scroll-x`, a scroll frame's arrows. Nothing enforces that yet: a
 non-root theme's rules are scoped (`@scope`), and a scoped rule beats an unscoped one of
 equal specificity, so a theme rule setting an `sl-` class's layout would win. Holding
-themes to looks is a job for the validator (not built; see validator-rules.md).
+themes to looks is a job for the validator (not built; todo.md, "The validator and linter").
 
 ## Layout primitives
 

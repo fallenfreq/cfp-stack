@@ -19,6 +19,7 @@ const fontMessage =
 export const preferThemeText: CssRule = {
 	name: 'prefer-theme-text',
 	type: 'suggestion',
+	description: `In a block's own style or its text's: a font, text size, line height or letter spacing of its own, or the \`font\` shorthand; a size in \`em\` is flagged too (page-format.md, "A look of its own").`,
 	check(tree, report) {
 		walk(tree, (declaration) => {
 			if (declaration.type !== 'Declaration') return
