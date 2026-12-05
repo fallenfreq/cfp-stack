@@ -642,7 +642,7 @@ export const GLOSSARY: readonly Term[] = [
 		name: 'Fit',
 		kind: 'css',
 		definition:
-			"How a picture sits in its shape: cropped to cover it, whole inside it, stretched to it, or at its own size (`sl-object-*`; CSS's `object-fit`).",
+			"How a picture sits in its box: cropped to cover it, whole inside it, stretched to it, or at its own size (`sl-object-*`; CSS's `object-fit`).",
 		forms: ['fit'],
 		checked: false,
 		more: [doc('docs/theme-system/layout.md', "A picture's space before it loads")],

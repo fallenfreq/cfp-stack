@@ -527,7 +527,7 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 		name: 'sl-inset',
 		kind: 'layout',
 		description:
-			"Places its blocks one above another inside side margins; its content starts on the margins' inner edge (the line)",
+			"Places its blocks one above another inside side margins; its content starts on the margins' inner edge (the inset line)",
 		examples: ['a page'],
 	},
 	{
@@ -592,18 +592,19 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 	{
 		name: 'sl-aspect',
 		kind: 'layout',
-		description: 'Gives it a shape: a set ratio of width to height, which the author gives',
+		description:
+			'Gives it an aspect ratio: a set ratio of width to height, which the author gives',
 	},
 	{
 		name: 'sl-aspect-16-9',
 		kind: 'layout',
-		description: 'A wide shape, 16 wide to 9 high',
+		description: 'A wide aspect ratio, 16 wide to 9 high',
 		examples: ['a video'],
 	},
 	{
 		name: 'sl-aspect-4-3',
 		kind: 'layout',
-		description: 'A shape 4 wide to 3 high',
+		description: 'An aspect ratio 4 wide to 3 high',
 		examples: ['a photo'],
 	},
 	{
@@ -615,7 +616,7 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 	{
 		name: 'sl-aspect-9-16',
 		kind: 'layout',
-		description: 'A tall shape, 9 wide to 16 high',
+		description: 'A tall aspect ratio, 9 wide to 16 high',
 		examples: ['a phone video'],
 	},
 	{
@@ -671,24 +672,24 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 	{
 		name: 'sl-object-cover',
 		kind: 'layout',
-		description: 'Its picture fills its shape, cropped to fit',
+		description: 'Its picture fills its box, cropped to fit',
 		examples: ["a card's photo"],
 	},
 	{
 		name: 'sl-object-contain',
 		kind: 'layout',
 		description:
-			'Its picture shows whole inside its shape, leaving space beside it, or above and below it',
+			'Its picture shows whole inside its box, leaving space beside it, or above and below it',
 	},
 	{
 		name: 'sl-object-fill',
 		kind: 'layout',
-		description: 'Its picture is stretched to fill its shape exactly',
+		description: 'Its picture is stretched to fill its box exactly',
 	},
 	{
 		name: 'sl-object-none',
 		kind: 'layout',
-		description: 'Its picture shows at its own size, cut off by its shape',
+		description: 'Its picture shows at its own size, cut off by its box',
 	},
 	{
 		name: 'sl-scroll-x',

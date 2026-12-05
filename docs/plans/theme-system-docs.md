@@ -1339,3 +1339,7 @@ Found so far; the move adds the rest.
   gives a surface". For side margins' pass: `sl-inset`'s meanings say "the line", not "inset line".
 - **Clear words, high contrast done** (2026-12-05): no untrue claims; "let go" kept its meaning
   in the last sentence ("nothing else gets a rule there"), as "isn't drawn" would claim more.
+- **Clear words, layout done** (2026-12-05): "shape" is "aspect ratio" and a picture's "fill" is
+  "fit", in the class data and `require-picture-size`'s description too (as "words", owner);
+  `sl-inset`'s meaning says "inset line". The hidden scrollbar on `sl-scroll-x` and a frame's
+  arrows were the root theme's, now examples, the scrollbar added to the root theme's page.

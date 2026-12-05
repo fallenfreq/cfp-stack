@@ -23,7 +23,7 @@ const keepsItsOwnBox = (element: Element) =>
 export const requirePictureSize: ElementRule = {
 	name: 'require-picture-size',
 	type: 'problem',
-	description: `A picture with no size of its own: no width and height in its HTML, no shape with a fill, and not the only block of a frame with both (layout.md, "Layout primitives", "A picture's space before it loads").`,
+	description: `A picture with no size of its own: no width and height in its HTML, no aspect ratio with a fit, and not the only block of a frame with both (layout.md, "Layout primitives", "A picture's space before it loads").`,
 	check(tree, report) {
 		visitParents(tree, 'element', (element, ancestors) => {
 			if (element.tagName !== 'img') return

@@ -154,7 +154,7 @@ More: [theme-system/page-format.md, "Text's looks"](theme-system/page-format.md)
 ### Inset
 
 `sl-inset`: Places its blocks one above another inside side margins; its content starts on the
-margins' inner edge (the line).
+margins' inner edge (the inset line).
 
 More: [theme-system/side-margins.md, "Side margins and full-bleed"](theme-system/side-margins.md).
 
@@ -443,8 +443,8 @@ More: [MDN, "Type selectors"](https://developer.mozilla.org/en-US/docs/Web/CSS/T
 
 ### Fit
 
-How a picture sits in its shape: cropped to cover it, whole inside it, stretched to it, or at its
-own size (`sl-object-*`; CSS's `object-fit`).
+How a picture sits in its box: cropped to cover it, whole inside it, stretched to it, or at its own
+size (`sl-object-*`; CSS's `object-fit`).
 
 More: [theme-system/layout.md, "A picture's space before it loads"](theme-system/layout.md).
 

@@ -119,11 +119,12 @@ parent already delineates, never a fill or a tint's border (parts.md, "Fill part
 **Picked and targeted**: picked draws a tint, as being on does (parts.md, "Fill parts"), and
 targeted the line (parts.md, "Line parts"), so an element can show both.
 
-**Scroll areas**: a side with hidden content fades out over 60px (a mask on the scroll area). A
-pinned element turns solid, its depth's surface, and casts a shadow onto the content passing
-under it. A framed scroll area that scrolls sideways shows an arrow on the frame's edge. An edge
-that holds a pinned element drops its fade and its arrow: the fade would cover the pinned
-element, which already shows content passing under it.
+**Scroll areas**: `sl-scroll-x` hides its scrollbar; `sl-scroll-y` keeps the browser's. A side
+with hidden content fades out over 60px (a mask on the scroll area). A pinned element turns
+solid, its depth's surface, and casts a shadow onto the content passing under it. A framed scroll
+area that scrolls sideways shows an arrow on the frame's edge. An edge that holds a pinned element
+drops its fade and its arrow: the fade would cover the pinned element, which already shows content
+passing under it.
 
 **High contrast** (docs/theme-system/high-contrast.md): the glow round a box with a fill that is on
 or picked goes, and so do cards' and modals' edges, which are their shadows and shades.

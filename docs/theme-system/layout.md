@@ -5,24 +5,24 @@ for: [theme, component, content, maintainers]
 
 # sl- layout subsystem
 
-Arrangement has its own prefix because it's a separate concern from appearance. Both
-prefixes coexist on the same node:
+Layout has its own prefix, `sl-`, because how boxes are arranged is a separate matter from how
+they look. Both prefixes go on the same element:
 
 ```html
 <div class="sl-columns sf-depth-1 sf-variant-featured sf-gap-lg"></div>
 ```
 
-`sf-*` utilities set runtime variables that `sl-*` primitives read; the reverse is not
-a pattern.
+`sf-` classes set [layout channels](../glossary.md#layout-channel) that `sl-` classes read; not
+the other way round.
 
-The maintainer defines what `sl-` classes do; a theme changes layout only through the
-tokens they read (gap, padding, the page's margin and width). What two `sl-` classes mean
-together (a cluster that scrolls, a bleed inside an inset) is part of that definition,
-not a theme rule.
+The maintainers decide what `sl-` classes do; a [theme](../glossary.md#theme) changes layout only
+through the [tokens](../glossary.md#token) they read (gap, padding, the page's margin and width).
+What two `sl-` classes mean together (a cluster that scrolls, a [bleed](../glossary.md#bleed)
+inside an [inset](../glossary.md#inset)) is part of that decision, not a theme's.
 
 ## Layout primitives
 
-The structural patterns:
+The basic layouts:
 
 <!-- begin class list: sl-stack sl-cluster sl-columns sl-split sl-center sl-inset sl-cover sl-grid sl-aspect -->
 
@@ -37,37 +37,39 @@ sl-split     Two sides, side by side: one keeps its width, the other takes the r
 sl-center    Makes it a centred reading column, no wider than a comfortable line length
              e.g. an article's text
 sl-inset     Places its blocks one above another inside side margins; its content starts on the
-             margins' inner edge (the line)
+             margins' inner edge (the inset line)
              e.g. a page
 sl-cover     Fills at least the screen's height, its content centred
              e.g. an empty state, a hero section, a sign-in form
 sl-grid      Places its items in as many equal columns as fit, each at least a set width
              e.g. a gallery of cards
-sl-aspect    Gives it a shape: a set ratio of width to height, which the author gives
+sl-aspect    Gives it an aspect ratio: a set ratio of width to height, which the author gives
 ```
 
 <!-- end class list -->
 
-`sl-grid` takes its least column width from `--sl-min` (250px when unset), `sl-center` its
-widest from `--sl-measure` (65ch when unset), `sl-aspect` its ratio from `--sl-aspect`, and
-`sl-cover` its least height from `--sl-cover-min`.
+`sl-grid` takes its columns' minimum width from `--sl-min` (250px when unset), `sl-center` its
+maximum width, the [measure](../glossary.md#measure), from `--sl-measure` (65ch when unset),
+`sl-aspect` its [aspect ratio](../glossary.md#aspect-ratio) from `--sl-aspect`, and `sl-cover` its
+minimum height from `--sl-cover-min`.
 
 **One arrangement per box.** A box takes one of the classes that arrange what's inside it:
-`sl-stack`, `sl-cluster`, `sl-columns`, `sl-split`, `sl-grid`, `sl-inset`, `sl-cover` or
-`sl-row` (below), which space their items with a gap, or `sl-scroll-frame`, which wraps one
-scroll area (scroll-areas.md) and spaces nothing with a gap. Two on one box
-clash where they set the same thing, so the box gets parts of each: Columns that are also a
-frame are one column. For two, put one box in the other. `sl-center` and `sl-aspect-*` don't
-arrange what's inside: one makes the box a centred column, the other gives it a shape, so either
-goes with an arrangement. The Centre block
-is `sl-center sl-stack`, a centred column whose blocks are spaced as a stack's (a centred stack
-is padded only at its sides). A component block counts its component's own: a Stack and a Centre
-stack their blocks, and Columns, Split and Cover arrange theirs, so none takes another, `sl-row`
-and `sl-inset` included. A Card has none of its own, so for a row or a band use a Card or a
-plain block.
+`sl-stack`, `sl-cluster`, `sl-columns`, `sl-split`, `sl-grid`, `sl-inset`, `sl-cover` or `sl-row`
+(below), which space their items with a gap, or `sl-scroll-frame`, which wraps one
+[scroll area](../glossary.md#scroll-area) (scroll-areas.md) and spaces nothing with a gap. Two on
+one box clash where they set the same CSS property, so the box gets parts of each: a box with both
+`sl-columns` and `sl-scroll-frame` has one column. To have both, put one box inside the other.
+`sl-center` and `sl-aspect-*` don't arrange what's inside: one makes the box a centred column, the
+other gives it an [aspect ratio](../glossary.md#aspect-ratio), so either can go with an
+arrangement. The Centre block is `sl-center sl-stack`, a centred column whose
+[blocks](../glossary.md#block) are spaced as a stack's (a centred stack is padded only at its
+sides). A [component block](../glossary.md#component-block) counts its component's own
+arrangement: a Stack and a Centre stack their blocks, and Columns, Split and Cover arrange theirs,
+so none takes another, `sl-row` and `sl-inset` included. A Card has none of its own, so for a row
+or a [full-bleed box](../glossary.md#full-bleed-box), use a Card or a plain block.
 
-Alignment modifiers compose with any layout. On every layout x is sideways and y is up and
-down. `sl-cover` centres by default.
+The alignment classes work with any layout. On every layout, x is sideways and y is up and down.
+`sl-cover` centres its content unless it's given an alignment.
 
 <!-- begin class list: sl-align-y-start sl-align-y-center sl-align-y-end sl-align-x-start sl-align-x-center sl-align-x-end -->
 
@@ -82,52 +84,56 @@ sl-align-x-end      Puts its content at the end of the line: the right in left-t
 
 <!-- end class list -->
 
-Aligned sideways, a layout's items take their content's width instead of the full width.
-On a stack, y alignment shows only when the stack is taller than its content. On `sl-over`
-they say where the box sits (placing-over.md).
+Aligned sideways, a layout's items take their content's width instead of the full width. On a
+stack, y alignment shows only when the stack is taller than its content. On a
+[placed box](../glossary.md#placed-box) (`sl-over`), the alignment classes say where it sits
+(placing-over.md).
 
-A row of items side by side (`sl-columns`, `sl-split`, `sl-grid`, `sl-row`) stretches them to
-its height unless it's aligned. A shape (`sl-aspect-*`) counts as a height of the block's own:
-a block with one keeps its shape at the top of the row instead of stretching (and widening to
-keep its shape). A centred column (`sl-center`) is as wide as its measure allows in a row, a
-stack or an inset, not as wide as its text; in a layout aligned sideways it takes its
-content's width, as the other items do.
+A row of items side by side (`sl-columns`, `sl-split`, `sl-grid`, `sl-row`) stretches them to its
+height unless it's aligned. An aspect ratio (`sl-aspect-*`) counts as a height of the block's own:
+a block with one keeps its aspect ratio at the top of the row instead of stretching (and widening
+to keep its aspect ratio). A centred column (`sl-center`) is as wide as its
+[measure](../glossary.md#measure) allows in a row, a stack or an [inset](../glossary.md#inset),
+not as wide as its text; in a layout aligned sideways it takes its content's width, as the other
+items do.
 
-**A picture's space before it loads.** Until its file arrives a picture has no height, and
-the page grows when it does, unless it has a size of its own: its width and height in the
-HTML (the file's), a shape with a fill (`sl-aspect-*` with `sl-object-cover`, `-contain` or
-`-fill`), or a frame with a shape and a fill that it's the only block of. A shape alone isn't
-enough: the width still comes from the file. A size in the picture's own style doesn't count,
-so there's one way to give a picture its size. A frame is a plain box or a block with a
-layout: a Card with none keeps its blocks in a box of its own (only a layout's content box
-steps aside, component-blocks.md), which the fill doesn't reach, so a Card that frames a
-picture takes a layout too, such as Stack.
+**A picture's space before it loads.** Until its file arrives a picture has no height, and the
+page grows when it does, unless it has a size of its own: its width and height in the HTML (the
+file's), an [aspect ratio](../glossary.md#aspect-ratio) with a [fit](../glossary.md#fit)
+(`sl-aspect-*` with `sl-object-cover`, `-contain` or `-fill`), or being the only
+[block](../glossary.md#block) in a frame with an aspect ratio and a fit. An aspect ratio alone
+isn't enough: the width still comes from the file. A size in the picture's
+[inline style](../glossary.md#inline-style) doesn't count, so there's one way to give a picture
+its size. A frame is a plain box or a block with a layout: a Card with none keeps its blocks in an
+inner box of its own, which the fit doesn't reach through (only a layout's inner box has
+[`display: contents`](../glossary.md#display-contents), component-blocks.md), so a Card that
+frames a picture takes a layout too, such as Stack.
 
 <!-- begin class list: sl-aspect-16-9 sl-aspect-4-3 sl-aspect-1-1 sl-aspect-9-16 sl-object-cover sl-object-contain sl-object-fill sl-object-none -->
 
 ```text
-sl-aspect-16-9      A wide shape, 16 wide to 9 high
+sl-aspect-16-9      A wide aspect ratio, 16 wide to 9 high
                     e.g. a video
-sl-aspect-4-3       A shape 4 wide to 3 high
+sl-aspect-4-3       An aspect ratio 4 wide to 3 high
                     e.g. a photo
 sl-aspect-1-1       As wide as it is tall
                     e.g. a thumbnail
-sl-aspect-9-16      A tall shape, 9 wide to 16 high
+sl-aspect-9-16      A tall aspect ratio, 9 wide to 16 high
                     e.g. a phone video
-sl-object-cover     Its picture fills its shape, cropped to fit
+sl-object-cover     Its picture fills its box, cropped to fit
                     e.g. a card's photo
-sl-object-contain   Its picture shows whole inside its shape, leaving space beside it, or above and
+sl-object-contain   Its picture shows whole inside its box, leaving space beside it, or above and
                     below it
-sl-object-fill      Its picture is stretched to fill its shape exactly
-sl-object-none      Its picture shows at its own size, cut off by its shape
+sl-object-fill      Its picture is stretched to fill its box exactly
+sl-object-none      Its picture shows at its own size, cut off by its box
 ```
 
 <!-- end class list -->
 
-**Rows that share columns** — `sl-row` on a child of a grid layout (`sl-split`,
-`sl-columns`, `sl-grid`) makes it span every column and put its own children on the
-parent's columns. Separate row elements then line up as if their cells were in one grid:
-name/field forms, key/value lists, menus with a shortcut column.
+**Rows that share columns** — `sl-row` on a child of a grid layout (`sl-split`, `sl-columns`,
+`sl-grid`) makes it span every column and put its own children on the parent's columns (CSS's
+subgrid). Separate rows then line up as if their cells were in one grid: forms with a label beside
+each field, lists of keys and values, menus with a column of shortcuts.
 
 <!-- begin class list: sl-row -->
 
@@ -152,28 +158,31 @@ sl-row   A row of a grid layout that spans every column and places its own items
 </div>
 ```
 
-- A row's children fill the columns in order; extras wrap onto a new line within the row.
-  Wrap a group (input plus buttons) in one element to keep it in one cell.
-- The parent's gaps and collapse apply: `sl-split sl-collapse-sm` stacks each name above
-  its field on narrow widths.
-- It only changes where cells are drawn. Reading and tab order stay the source order —
-  don't reorder cells visually. Screen readers don't hear rows and columns; data you
+- A row's children fill its columns in order; any extra ones wrap onto a new line within the
+  row. To keep a group (a field and its buttons) in one cell, wrap it in one element.
+- The parent's gaps and [collapse](../glossary.md#collapse) apply: `sl-split sl-collapse-sm`
+  stacks each label above its field when its space is narrow.
+- `sl-row` changes only where cells are drawn. Reading and tab order stay the order in the HTML,
+  so don't reorder cells visually. Screen readers don't announce rows and columns; data people
   navigate as a table stays a `<table>`.
 
-`sl-columns` and `sl-split` are not variants of each other. Columns is proportional
-(equal or custom ratios via `--sl-cols: 1fr 2fr`). Split is fixed-plus-flexible — one
-side holds its width, the other takes the rest.
+`sl-columns` and `sl-split` aren't versions of one layout. `sl-columns` shares out its width in
+proportion: equally, or in ratios the author sets (`--sl-cols: 1fr 2fr`). `sl-split` is fixed plus
+flexible: one side keeps its width, the other takes the rest.
 
 ## Theme contract
 
-Themes can influence layout **metrics** via the tokens layout primitives read — gap and
-padding, and the page's margin and width (`--sf-spacing_page`, `--sf-width_page`).
-Authors set gap and padding through `sf-` utility classes (`sf-gap-md`, `sf-padding-lg`);
-themes decide what each scale step resolves to. Chrome padding must go through `--sf-padding`
-(classes.md, "Size"), since insets read it.
+[Themes](../glossary.md#theme) can change layout's **sizes** through the
+[tokens](../glossary.md#token) the layout classes read: gap and padding, and the page's margin and
+width (`--sf-spacing_page`, `--sf-width_page`). Authors set gap and padding with `sf-` classes
+(`sf-gap-md`, `sf-padding-lg`); a theme decides what size each
+[scale step](../glossary.md#scale-step) is. A [surface](../glossary.md#surface)'s padding must go
+through `--sf-padding` (classes.md, "Size"), since an [inset](../glossary.md#inset) on it uses
+that padding as its side margins.
 
-Themes cannot change layout **behaviour**. `sl-columns` is always a grid. `sl-split` is
-always fixed-plus-flexible. No theme can make `sl-stack` horizontal. What each `sl-` class
-does is fixed CSS, the same under every theme, in a layer after the theme's
-(cascade-layers.md). A theme's own rules on `sl-` classes set looks only — the hidden
-scrollbar on `sl-scroll-x`, a scroll frame's arrows.
+Themes can't change layout's **behaviour**. `sl-columns` is always a grid. `sl-split` always has
+one fixed side and one flexible. No theme can make `sl-stack` horizontal. What each `sl-` class
+does is [fixed CSS](../glossary.md#fixed-css), the same under every theme, in a
+[cascade layer](../glossary.md#cascade-layer) after the theme's (cascade-layers.md). A theme's own
+rules on `sl-` classes set looks only, such as hiding `sl-scroll-x`'s scrollbar or drawing arrows
+on a scroll frame.
