@@ -819,8 +819,14 @@ Found so far; the move adds the rest.
   and element markers in it. The patterns themselves, the slot-label rule's too, are a to-do
   (owner). For clear words: "AND-chain" (a compound
   selector), "bundle", "slot labels", "interaction modifier", "viewport-flush", "JS-detected".
+- **Step 3, cascade layers clean** (2026-12-05): an opening; three untrue claims fixed (the
+  element layer's examples, what the reset holds, `ui` "below every system class"); the bundle
+  list complete, `sf-flush` with context; the unlayered-CSS paragraph with the layers. Open with
+  the owner: "a modifier beats what it modifies" fails where a theme restyles the modified class,
+  as a scoped rule beats the root's in the same layer. For clear words: "sublayers" (one layer's
+  two blocks), "emit", "chrome box", "JS-detected", "auto-derived", `--sf-X`.
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
-  then the rest as the pages table lists them): `cascade-layers`, `tokens`,
+  then the rest as the pages table lists them): `tokens`,
   `element-markers`, `context-and-states`, `high-contrast`, `themes`, `component-blocks`,
   `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
   `todo`, and `docs/editor`.

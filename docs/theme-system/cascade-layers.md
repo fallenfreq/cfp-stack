@@ -5,6 +5,8 @@ for: [theme, component]
 
 # Cascade layers
 
+The layers the system's CSS goes in, in order, and how ties within one are settled.
+
 CSS cascade layers fix the override order regardless of source order:
 
 ```css
@@ -13,19 +15,19 @@ CSS cascade layers fix the override order regardless of source order:
 
 Layers are declared lowest to highest priority; inline styles override all of them.
 
-| Layer           | Holds                                                                                        |
-| --------------- | -------------------------------------------------------------------------------------------- |
-| `reset`         | Fixed starting point: browser differences evened out, element defaults cleared — lowest      |
-| `ui`            | Component `<style>` blocks — below every system class                                        |
-| `sf-element`    | Bare element rules (`code.sf`, `table.sf`) and element markers (`sf-chip`)                   |
-| `sf-bundle`     | Multi-property bundles (depth, heading, loudness, size, boundary, divide, etc.)              |
-| `sf-variant`    | `sf-variant-*` — override selected bundle properties to express intent                       |
-| `sf-context`    | `sf-is-*` — JS-detected or author-declared runtime conditions (overflow, sticky, edge, etc.) |
-| `sf-semantic`   | Single-property semantic token bindings, auto-derived from tokens (e.g. `sf-fg_primary`)     |
-| `sf-utility`    | Single-property bindings to a scale step (e.g. `sf-text-xl`), plus editor palette pairings   |
-| `sf-state`      | `sf-on-*` — interaction modifiers (highest so hover/focus win over utilities)                |
-| `sl-layout`     | `sl-*` — layout behaviour (above the theme's layers, so it wins where it sets a property)    |
-| `high-contrast` | The app's fixed rules for high contrast, for every theme (high-contrast.md) — highest        |
+| Layer           | Holds                                                                                                                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `reset`         | Fixed starting point: browser differences evened out, element defaults cleared, and the fixed CSS's defaults any set value beats (the space between a page's blocks, a stack's padding) — lowest |
+| `ui`            | Component `<style>` blocks — above the reset, below every other layer                                                                                                                            |
+| `sf-element`    | Bare element rules (`table`) and element markers (`sf-chip`, `code.sf`)                                                                                                                          |
+| `sf-bundle`     | Multi-property bundles (depth, heading, loudness, size, boundary, divide)                                                                                                                        |
+| `sf-variant`    | `sf-variant-*` — override selected bundle properties to express intent                                                                                                                           |
+| `sf-context`    | `sf-is-*`, `sf-flush` — JS-detected or author-declared runtime conditions (overflow, sticky, edge, etc.)                                                                                         |
+| `sf-semantic`   | Single-property semantic token bindings, auto-derived from tokens (e.g. `sf-fg_primary`)                                                                                                         |
+| `sf-utility`    | Single-property bindings to a scale step (e.g. `sf-text-xl`), plus editor palette pairings                                                                                                       |
+| `sf-state`      | `sf-on-*` — interaction modifiers (highest so hover/focus win over utilities)                                                                                                                    |
+| `sl-layout`     | `sl-*` — layout behaviour (above the theme's layers, so it wins where it sets a property)                                                                                                        |
+| `high-contrast` | The app's fixed rules for high contrast, for every theme (high-contrast.md) — highest                                                                                                            |
 
 Bundles are the authoring baseline. Single-property classes (semantic, utility) are
 per-property overrides — they outrank variant because explicit property intent beats
@@ -37,9 +39,15 @@ alpha pairings (`sf-bg-primary-5` + `sf-bg-alpha-3`). Both emit as `@layer sf-ut
 blocks and share cascade order.
 
 `sl-` layout classes govern arrangement. Mostly they set properties no `sf-` class
-touches; where they do overlap, layout wins by design — `sl-inset` and `sl-inset-line`
-replace a chrome box's side padding with the inset margin, keeping its top and bottom
-padding.
+touches; where they do overlap, layout wins by design (but for its defaults in `reset`) —
+`sl-inset` and `sl-inset-line` replace a chrome box's side padding with the inset margin,
+keeping its top and bottom padding.
+
+All class definitions — defaults and theme overrides alike — must live inside their
+matching `@layer` block. **Unlayered CSS beats all layered CSS** regardless of
+specificity, so an override written outside a layer would silently destroy the order.
+Token declarations (`.theme-x { --sf-X: ... }`) are exempt — custom properties cascade
+per-property by specificity and don't need to live in a layer.
 
 ## Ties within a layer
 
@@ -59,9 +67,3 @@ A theme rule doesn't beat a more specific root combination
 (`.sf-depth-1.sf-loudness-3`). A theme that restyles a layout's own alignment would
 also beat the alignment modifiers, so alignment is not a theme's to change — themes
 change looks, not arrangement.
-
-All class definitions — defaults and theme overrides alike — must live inside their
-matching `@layer` block. **Unlayered CSS beats all layered CSS** regardless of
-specificity, so an override written outside a layer would silently destroy the order.
-Token declarations (`.theme-x { --sf-X: ... }`) are exempt — custom properties cascade
-per-property by specificity and don't need to live in a layer.
