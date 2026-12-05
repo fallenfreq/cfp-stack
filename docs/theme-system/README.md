@@ -25,7 +25,8 @@ Three actors share the vocabulary; each can work without knowing the others.
 resolve. Sets scale tokens, and overrides class definitions when the look needs different
 CSS properties — not just different values. Themes set looks, never arrangement: a theme
 may use `sl-` classes to find things (a pinned edge, a scroll area) and places its own
-`::before`/`::after` decorations, but never moves, sizes the flow of, or aligns elements.
+`::before`/`::after` decorations, but never lays out, places or aligns elements; a box's own
+padding and border are its looks.
 
 **Component author** bakes classes into a component's structure. A `Card` might already
 wear `sf-depth-1`; a `Dialog`, `sf-depth-3`. These decisions live in code.
