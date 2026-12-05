@@ -8,7 +8,7 @@
 		     mark in the warnings' colour; the number is its first item, as a count from two figures
 		     would cover the dots. The menu's items measure this row too: a menu straight in a
 		     popover's scroll area doesn't measure (docs/theme-system/collapse.md, "A popover is
-		     laid out on its own"). -->
+		     in the top layer"). -->
 		<div
 			class="top-bar__page sl-cluster sf-gap-2xs sl-inset-line sf-depth-0 sf-size-xs sf-is-sticky sf-is-edge-left sf-is-edge-right"
 		>

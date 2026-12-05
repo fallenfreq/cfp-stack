@@ -64,7 +64,7 @@ keeps it, as a tint keeps its coloured border (parts.md, "Fill parts"). A swatch
 white.
 
 **The page margin** is the `lg` space step, 24px, so a layout straight in an inset stacks 48px
-late (collapse.md, "What is measured").
+late (collapse.md, "Which box is the container").
 
 **Bands**: a box flush with the page's edge on both sides (`sf-is-edge-left sf-is-edge-right`)
 is a band, part of the page's ground rather than lifted off it, so the root theme gives it no

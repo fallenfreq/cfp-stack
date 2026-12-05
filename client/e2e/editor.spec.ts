@@ -4395,8 +4395,8 @@ test('the editor menu switches dark mode', async ({ page }) => {
 
 // The items in "⋯" stand apart, as in every menu, so one lit up never touches the next. The menu
 // is as wide as its items: it doesn't measure width itself, so it isn't 0 wide, and Code view and
-// the warnings in it go by the bar's width (docs/theme-system/collapse.md, "A popover is laid out
-// on its own"). Every row is the same height and its contents start on one line: Dark mode's words
+// the warnings in it go by the bar's width (docs/theme-system/collapse.md, "A popover is in the top
+// layer"). Every row is the same height and its contents start on one line: Dark mode's words
 // (a label holding the switch, under a divider) sit level with Code view's and Settings'.
 test('the items in "⋯" stand apart and line up', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 })

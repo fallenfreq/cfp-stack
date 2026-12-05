@@ -5,8 +5,10 @@ for: [theme, component, content, maintainers]
 
 # Container-responsive collapse
 
-A layout stacks its items, and an element hides or shows, by the width of the space around it,
-not the screen's. This page gives the classes that do it and what space each one measures.
+A layout stacks its items, and an element hides or shows, by the width of a box around it, not
+the screen's. In CSS this is a container query (`@container`): it queries the width of the
+nearest container around the element, a box marked to be queried, where a media query queries
+the screen. This page gives the classes that do it and which box each one queries.
 
 The widths (xs, sm, md) are the site's: one set, the same under every theme. They share one unit,
 any unit, so they can be put in order (640px and 40rem can't be, before the page knows its font
@@ -44,56 +46,58 @@ sl-show-below-md   Shown only when the space around it is at or below the md wid
 
 <!-- end class list -->
 
-**What is measured.** A box can't measure itself, so it measures the nearest width container
-around it. A width container takes no width from its content, so only these boxes become one:
+**Which box is the container.** A container query never queries the box it styles, so an
+element queries the nearest container around it. A container's width can't come from its content (CSS calls
+this size containment), so the system makes only these boxes containers:
 
-- **A layout around it**: a layout holding a collapsing element becomes a width container.
-  So a block that collapses measures the nearest layout around it, whether it's a layout
-  block (Columns) or classes typed on an element. A layout straight in a column of a split,
-  Columns or a grid measures the whole layout around it: Columns in a split's narrow side stack
+- **A layout around it**: a layout holding a collapsing element becomes a container. So a block
+  that collapses queries the nearest layout around it, whether it's a layout block (Columns) or
+  classes typed on an element. A layout in a column of a split, Columns or a grid, with no
+  other layout between, queries the whole layout around it: Columns in a split's narrow side stack
   only when the whole split is narrow. To stack by the column's width, put it in an `sl-stack` in
-  that column. Straight in an inset, a layout measures the inset's margins too, so it stacks late
-  by their width. That's late by only two margins, and Columns in a band are common, so it's
-  allowed.
-- **The document** (the editor and published pages) is always a width container, so a layout
-  at the top of a page measures the page.
+  that column. In an inset with no layout between, a layout queries a width that takes in the
+  inset's margins, so it stacks late by their width. That's late by only two margins, and
+  Columns in a band are common, so it's allowed.
+- **The document** (the editor and published pages) is always a container, so a layout at the
+  top of a page queries the page.
 - **A layout that bleeds out of a document** (a top-level block set to bleed in an inset) is
-  wider than the document, so it measures the box it bleeds into instead. A block that bleeds
-  becomes a width container when it holds a collapsing element, so what's inside measures it.
+  wider than the document, so it queries the box it bleeds into instead. A block that bleeds
+  becomes a container when it holds a collapsing element, so what's inside queries it.
 
-**Nothing else is a width container.** Chrome boxes (a card, a toolbar) aren't: one sized by
-its content would be 0 wide. A component with width rules of its own follows the component
-rules (component-blocks.md).
+**Nothing else is a container.** Chrome boxes (`sf-depth-*`, such as a card or a toolbar)
+aren't: one sized by its content would be 0 wide. A component with width rules of its own
+follows the component rules (component-blocks.md).
 
-**Container units** (`cqw`, `cqi`) measure the nearest width container, which the system places,
-so what they measure changes with where the block sits.
+**Container query units** (`cqw`, `cqi`) are sized by the nearest container, which the system
+places, so what they're sized by changes with where the block sits.
 
-**Nothing in a spot sized by its content measures** (in a document). A width container there
-would be 0 wide. These spots are table cells, a cluster's items, a cover's items, anything in
-a layout aligned sideways (`sl-align-x-*`), and the first column of a split with no column
-widths set. Nothing in them becomes a width container; what they hold measures the next box
-out. Only these spots are known: one made by a block's own style or a component's CSS (a flex
-row, `fit-content`) isn't, so a layout in it that holds a collapsing block is 0 wide. App
-screens leave this out because their popovers and menus sit inside rows, so a
-component there keeps collapsing content out of such spots; the one they know is a menu straight
-in a popover (below).
+**Nothing sized by its content is a container** (in a document). A container there would be 0
+wide. These boxes are table cells, a cluster's items, a cover's items, anything in a layout
+aligned sideways (`sl-align-x-*`), and the first column of a split with no column widths set.
+None of them becomes a container; what they hold queries the next container out. Only these boxes
+are known: one made by a block's own style or a component's CSS (a flex row, `fit-content`)
+isn't, so a layout in it that holds a collapsing block is 0 wide. App screens don't have this
+rule, as their popovers and menus sit inside rows; a component there keeps collapsing content
+out of such boxes itself. The one case they do have is a menu that is a popover's scroll
+area's own child (the next rule).
 
-**A popover is laid out on its own.** What's inside one doesn't make the layouts around it
-measure, so a toolbar holding a closed panel keeps its width. A popover holds its content in a
-scroll area (`sl-scroll-y`), so a box taller than the screen scrolls as any scroll area does
-(scroll-areas.md). Inside it, layouts measure as usual, except a menu straight in that scroll
-area: a menu is as wide as its items, so it never measures, and what it holds measures the next
-box out. Anything else there measures as usual: a panel with a width of its own lays itself out
-by that width. A menu that should measure a width of its own goes in a box in the popover, with
-the width on either: no longer straight in the scroll area, the menu measures like any layout.
+**A popover is in the top layer**, outside the page's layout. What's inside one doesn't turn
+the layouts around it into containers, so a toolbar holding a closed panel keeps its width. A
+popover holds its content in a scroll area (`sl-scroll-y`), so a box taller than the screen
+scrolls as any scroll area does (scroll-areas.md). Inside it, layouts become containers as
+usual, so a panel with a width of its own lays out its content by that width. The exception is
+a menu that is the scroll area's own child: a menu is as wide as its items, so it is never a
+container, and what it holds queries the next container out. A menu that should
+be a container of its own width goes in a box in the popover, with the width on either: no
+longer the scroll area's own child, the menu is a container like any layout.
 
-**A placed box aligned sideways never measures** (`sl-over` with `sl-align-x-*`): it's as wide
-as its content, so it would be 0 wide. One held to both sides measures as usual.
+**A placed box aligned sideways is never a container** (`sl-over` with `sl-align-x-*`): it's as
+wide as its content, so it would be 0 wide. One held to both sides follows the usual rules.
 
-**In a document, hide and show measure the page.** "Hide below md" means the page is
-narrower than md, wherever the element sits, so the layouts around it don't become width
-containers for it. On app screens they measure the nearest layout around them; with none, the
-element always shows.
+**In a document, hide and show query the page.** "Hide below md" means the page is narrower than
+md, wherever the element sits: the query names the document's container, so the layouts around
+it don't become containers for it. On app screens they query the nearest layout around them; with
+none, the element always shows.
 
 **A hidden block leaves nothing behind.** It keeps its place in the page, but block spacing,
 divide lines and a theme's "after another block" count only the blocks shown at this width, so

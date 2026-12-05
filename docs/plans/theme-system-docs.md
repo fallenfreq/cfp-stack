@@ -442,7 +442,7 @@ Elements:
 - `no-duplicate-id`: Two or more elements with the same id, matched exactly (`Intro` and `intro` differ) (page-format.md, new: "An id is one block's").
 - `one-arrangement-per-box`: A box with two or more classes that arrange what's inside it, a component block's own classes included (layout.md, "Layout primitives", "One arrangement per box").
 - `no-bleeding-center`: `sl-center` and `sl-bleed` on one box, a Centre block included (side-margins.md, new: "A centred column doesn't bleed").
-- `no-collapse-straight-in-columns`: A layout that collapses, straight in a column of a split, Columns or a grid; one straight in an inset isn't flagged (collapse.md, "What is measured").
+- `no-collapse-straight-in-columns`: A layout that collapses, straight in a column of a split, Columns or a grid; one straight in an inset isn't flagged (collapse.md, "Which box is the container").
 - `no-over-with-placement`: `sl-over` with `sl-pin-*`, `sl-bleed`, `sl-center` or `sl-row` on one box (placing-over.md).
 - `no-over-in-component`: `sl-over` straight in a component block (placing-over.md).
 - `require-picture-size`: A picture with no size of its own: no width and height in its HTML, no shape with a fill, and not the only block of a frame with both (layout.md, "Layout primitives", "A picture's space before it loads").
@@ -457,7 +457,7 @@ CSS:
 - `require-channel-fallback`: In any CSS: `var(--sf-gap)` or `var(--sf-padding)` with no fallback as part of a larger value, such as `calc(var(--sf-padding) + 1rem)`; on its own, `var(--sf-padding)` is fine (custom-properties.md, "Layout channels").
 - `no-width-container`: In any CSS: making a box a width container, which its children can measure (`container-type` or `container` set to `size` or `inline-size`), or `contain: size`, `inline-size` or `strict`, which also stop a box growing to fit its content (component-blocks.md, "Avoid width containers of your own").
 - `no-overflow-hidden`: On a box that can hold blocks: `overflow: hidden` (component-blocks.md, "Prefer overflow: clip to overflow: hidden").
-- `no-content-sized-box`: On a box that can hold blocks: CSS that sizes the blocks inside by their content: a flex row; a box as wide as its content (an inline or table display, a float, or `position: absolute` or `fixed`) with no width set; a width of `fit-content`, `max-content` or `min-content`; items aligned instead of stretched; or grid columns sized by their content (collapse.md, "Nothing in a spot sized by its content measures").
+- `no-content-sized-box`: On a box that can hold blocks: CSS that sizes the blocks inside by their content: a flex row; a box as wide as its content (an inline or table display, a float, or `position: absolute` or `fixed`) with no width set; a width of `fit-content`, `max-content` or `min-content`; items aligned instead of stretched; or grid columns sized by their content (collapse.md, "Nothing sized by its content is a container").
 - `prefer-theme-color`: In a block's own style or its text's: a fixed colour, such as a hex, `red`, or `rgb()` with no variable in it; `transparent` and `currentColor` aren't flagged (page-format.md, "Theme values, or a value of its own").
 - `prefer-theme-radius`: In a block's own style or its text's: a corner size other than 0 (page-format.md, "Theme values, or a value of its own").
 - `prefer-theme-text`: In a block's own style or its text's: a font, text size, line height or letter spacing of its own, or the `font` shorthand; a size in `em` is flagged too (page-format.md, "Theme values, or a value of its own").
@@ -545,8 +545,8 @@ One page a sitting: its changes as a today/after table, agreed, made, checked, c
 table is followed by the page's new paragraphs as they'll read, for the owner to judge the words.
 
 "Clear words" (below) came after five pages were done (custom properties, classes, page format,
-layout, collapse). Collapse is reworded next, as it's been read for it; the other four get a pass
-for it after the rest.
+layout, collapse). Collapse has been reworded for it; the other four get a pass for it after the
+rest.
 
 ### A clean page
 
@@ -754,5 +754,8 @@ Found so far; the move adds the rest.
 - **Step 3, collapse done** (2026-12-05): agreed and made; the widths said to be the site's, in
   one unit, at the top; the workings to `how-its-built.md`; the page's guard counts at 0;
   `pnpm test` passes; committed. "Clear words" added to a clean page: the page invents "width
-  container" and "measures" where CSS says container and container query. Next: push with the
-  owner's go-ahead; then the collapse page reworded, its new paragraphs shown first.
+  container" and "measures" where CSS says container and container query.
+- **Step 3, collapse reworded** (2026-12-05): agreed and made; CSS's container, container query,
+  size containment, container query units and top layer in place of our words; a box "is a
+  container" and an element "queries" one, where "measures" said both; the renamed sections'
+  citations follow. Next: push with the owner's go-ahead; then the next page.

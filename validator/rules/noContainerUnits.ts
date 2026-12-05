@@ -6,7 +6,7 @@ const containerUnits = new Set(['cqw', 'cqh', 'cqi', 'cqb', 'cqmin', 'cqmax'])
 export const noContainerUnits: CssRule = {
 	name: 'no-container-units',
 	type: 'problem',
-	description: `In any CSS: a container unit (\`cqw\`, \`cqh\`, \`cqi\`, \`cqb\`, \`cqmin\`, \`cqmax\`) (collapse.md, "Container units").`,
+	description: `In any CSS: a container unit (\`cqw\`, \`cqh\`, \`cqi\`, \`cqb\`, \`cqmin\`, \`cqmax\`) (collapse.md, "Container query units").`,
 	check(tree, report) {
 		walk(tree, (node) => {
 			if (node.type === 'Dimension' && containerUnits.has(node.unit.toLowerCase()))
