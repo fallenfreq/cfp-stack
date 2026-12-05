@@ -379,13 +379,100 @@ changes, and the tokens' order comes from the database's by name); the seed run 
 theme tokens' rows, kinds included, the same before and after but for font 3's. The Font tool
 offers font 3. No migration. The seed's data changes (font 3), so `SEED_VERSION` goes up and `pnpm seed:local` runs. Live: after the push deploys, `pnpm seed:live` replaces the live design with the new seed, with the owner's go-ahead.
 
+## Step 2c: the validator's rules from their code
+
+`validator-rules.md` lists 30 rules by hand; 19 are built. Each built rule's description is
+written there and nowhere in its code, and the other 11 are planned: their requirement is
+already a rule on its topic page, and only the check is missing, which is open work
+(`docs/README.md`'s kinds), not spec. A reader of the spec page would expect a warning that
+never comes. Agreed with the owner on 2026-12-05, after a review of a first idea (all 30 as one
+data list, built or not) found no linter documents unbuilt rules, and every one keeps a rule's
+description with the rule: ESLint's `meta.docs.description`, markdownlint's `description`.
+
+- **The 11 planned rules leave the spec page** for `todo.md`, "The validator and linter", each
+  with its name, what it would flag and the section it cites. The page lists the 19 built ones.
+- **A built rule carries its description** in its code, required by `Rule`'s type, as it
+  carries its name and type. The page's lists are made from the rules, so a rule can't be
+  built undescribed, or listed unbuilt.
+- **A rule list keeps today's look**: a bullet with the name as a bold lead, "(a suggestion)"
+  from the rule's type, then the description. Citations and `sectionNames` read bold leads, which
+  2a's `text` block would hide.
+- **Not in this step**: a typed field for what a rule reads (its type, `ElementRule` or
+  `CssRule`, says it) or whose CSS (five answers, not four: a theme's rules, any CSS, any CSS on
+  a box that can hold blocks, a block's own style and its text's, a component's styles). The
+  description says where in words. Making the editor's hand-typed run lists (`pageRules.ts`)
+  from a "whose" field is its own change, parked in `todo.md`.
+
+### What a description says
+
+Proposed, and settled with the owner group by group (elements, then CSS) as 2a's meanings were:
+
+- **What it flags, and where the rule holds**, in plain terms; the usual way instead where
+  there is one. Where: whose CSS (any CSS; a box that can hold blocks; a block's own style and
+  its text's), or for a rule reading elements only where narrower than a page's blocks
+  ("straight in a component block"). Never who checks it today: the editor's page says what it
+  checks, `todo.md` what's to come. What it flags may be one long sentence with its list
+  (`no-content-sized-box`'s kinds of box); anything beyond that is extra and goes.
+- **No message quoted**: the editor's message is the app's wording (`no-duplicate-id`'s "two
+  blocks share the id …").
+- **The section that gives the reason**, cited; the reason itself is written there, once. Where
+  that section doesn't give it yet, it moves there first, so nothing true is lost; anything not
+  spec goes to its kind's home (the editor's behaviour to `docs/editor.md`, the root theme's
+  numbers to `root-theme/`). The owner sees each description with what left it; where a moved
+  part lands is the best fit now, and step 3 may improve it. Found by the plan review: `no-bleeding-center`,
+  `prefer-center-around-video` (no section cited), `no-duplicate-id` (none cited),
+  `no-over-with-placement`, `no-over-in-component`, `no-container-units`,
+  `require-channel-fallback`, `no-collapse-straight-in-columns` (the inset's 48px and "bands
+  holding Columns are common"), `valid-heading-class` (the line Enter makes; "one prominence");
+  the pass checks all 19.
+- **What's checked stays**, even when it reads like a reason: `no-collapse-straight-in-columns`
+  leaving an inset out. The exception stays, its explanation goes to the reason's home.
+- **Nothing a description can't own**: the sentence the three `prefer-theme-*` rules share goes
+  once under the CSS list; the two file names (`ownValue.ts`, `textLooks.ts`) go to code
+  comments, and the page's `files` count falls to 0.
+
+### What changes
+
+| File                                                 | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `validator/core.ts`                                  | `Rule` gains `description: string`, required, beside `name` and `type`; `name`'s comment says the page's list is made from the rules                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `validator/test/types.ts`                            | `base` gains a description, and a refused case: a rule without one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `validator/rules/*.ts`                               | Each of the 19 gains its agreed description; `preferTheme*` and `ownValue.ts` get the file-naming lines as comments                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `test/themeDocs.mjs`, `scripts/docLists.mjs`         | `loadSpec(root)` adds `rules`, each file in `validator/rules/` imported from the page's own checkout, its one exported rule taken. A `rule` list (`<!-- begin rule list: <names> -->`) is made as bullets: the name in code marks as a bold lead, "(a suggestion)" for a suggestion, a colon, the description, each bullet one line, never wrapped: a wrapped line starting `+ ` or `- ` is a new list to prettier (`+ 1rem` became a nested `- 1rem`), as eslint-doc-generator writes a rule on one line; a name not built fails as `a rule list names x, which validator/rules/ hasn't`. Comments and messages name the rules too |
+| `test/docLists.test.mjs`                             | Each built rule is on exactly one rule list, as each class and token is; a test of the bullet's shape, which also runs a made list through prettier's `format` with the repo's config and fails on any change                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `.claude/hooks/checkDocPage.mjs`                     | The rules need the checkout's packages, which a worktree may lack, and a hook that throws is silent (exit 1). A rule that can't load is a problem it reports (exit 2): "validator/rules/ can't load: run pnpm install in this checkout"                                                                                                                                                                                                                                                                                                                                                                                             |
+| `test/validatorRules.test.mjs`                       | Keeps one rule per file and unique names; its "an entry in the spec" check goes, as the list check holds it both ways, and its title and comment with it                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `test/themeDocs.mjs` (`COUNTS`)                      | `validator-rules.md`'s `files: 2` goes, as both file names leave the page                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `client/src/editor/pageRules.ts`                     | The opening comment's 68 KB re-measured with the descriptions in the chunk                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `validator-rules.md`                                 | Two generated lists (elements, CSS) between their markers; the component-code group and the opening's "(later)" go; the opening says what the page lists. The CSS group's lead loses its three "whose" answers (each description says where), and the elements group's its "components in files" (the IDE linter's, later). The shared `prefer-theme-*` sentence under the CSS list. Reasons moved to their sections where they lack them                                                                                                                                                                                           |
+| `layout.md`                                          | "(not built; see validator-rules.md)" points to `todo.md`, "The validator and linter"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `todo.md`                                            | The 11 planned rules under "The validator and linter", which says candidates go there; the "whose" field and making the editor's run lists from it. "Current state (resume here)": next, step 3                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `docs/README.md`, `README.md`, `validator/README.md` | The "Where things go" row and the `docs:lists` row name the rules' descriptions in their code; the validator's README says a rule carries its description, and its "the rule's entry … names the section" and the root test's "its entry in the spec" lines are made true                                                                                                                                                                                                                                                                                                                                                           |
+
+The descriptions ride in the editor's rules chunk, a few KB, as ESLint's ride in its rules.
+Loading the rules for the docs takes 63 ms (measured), and needs the checkout's packages
+installed (the hook's row says what happens without them).
+
+For the build:
+
+- Each description is one string, a template literal, so the citation check reads it whole and
+  prettier never swaps its quotes (escaping a `"` hides a cited section from the check).
+- A description citing a page in a subfolder (`docs/theme-system/root-theme/parts.md`) cites it from the repo's
+  root, as the citation check reads it from `validator/rules/` too.
+- Accepted limits: which list (elements or CSS) a rule is on is hand-typed in its markers, and
+  the check holds only that it's on exactly one, as 2a's class lists; `ElementRule` and
+  `CssRule` can't be told apart as it runs. Editing a description doesn't fire the page hook,
+  only `pnpm test`, as with `shared/vocabulary.ts` and `shared/tokens.ts`.
+
+**Checks:** `pnpm typecheck --all` and `pnpm test`; the page's citations of a rule's name still
+resolve; the editor's warnings unchanged (their messages aren't touched). No seed, migration or
+live step beyond the push.
+
 ## Later, one at a time
 
 Each its own session and sign-off:
 
-2. **Reference from data, the rest.** 2b: above. 2c: each validator rule keeps its
-   description in its code; its entry stays a bold lead under its name, which
-   `test/validatorRules.test.mjs` and citations read. Each made with 2a's lists and check.
+2. **Reference from data, the rest.** 2b and 2c: above.
 3. **Clean each page.** Split the mixed paragraphs on the list; reasons as notes under their
    rules; names, dates and "used to" out (the commits keep them); how-it's-built lines into code
    comments. Then each page reads well on its own: it opens by saying what it covers, goes in a
@@ -451,3 +538,15 @@ Found so far; the move adds the rest.
   Next: commit, push and `pnpm seed:live` with the owner's go-ahead.
 - **Step 2b, live** (2026-12-05): pushed and live reseeded with 2.127.0; live serves the seed's
   stylesheet byte for byte. Next: step 2c.
+- **Step 2c, direction agreed** (2026-12-05): a first idea (all 30 rules as one data list)
+  reviewed; its six findings agreed: the planned rules to `todo.md`, descriptions in each rule's
+  code, the list's own bullet look, no "whose" field yet, the wording pass's other pages. Data
+  stays TypeScript, not YAML or JSON: its names are typed. Next: a plan review, then the 19
+  descriptions with the owner.
+- **Step 2c, planned** (2026-12-05): a plan review's seven findings checked (prettier's nesting
+  shown, the hook's packages and the type test's missing description confirmed, three homeless
+  reasons spot-checked) and fixed in the plan: each bullet one line, with a prettier check; every
+  homeless reason listed, nothing true dropped, its home improvable in step 3; the hook reports
+  rules it can't load; the type test, the `files` count, the READMEs and the chunk size; the
+  description rules made exact (where a rule holds, never who checks it; no message quoted);
+  notes for the build. Next: the 19 descriptions with the owner, the elements' first.
