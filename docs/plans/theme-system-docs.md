@@ -583,6 +583,38 @@ The first six pages (custom properties, classes, page format, layout, collapse, 
 were done before the passes were split: collapse and side margins have had clear words, and side
 margins has its first example. Each takes the passes it hasn't had.
 
+### The clear-words agent's brief
+
+The manager starts one agent a page, in the order of `docs/theme-system/README.md`, "The pages",
+then `docs/editor.md`, with this brief (the page's path filled in), and checks and commits each:
+
+> Do the clear-words pass on one page, `<page>`; don't commit. Read (Read tool): this plan's
+> "Step 3: clean each page", "A clean page", "A glossary", "The terms (approved by the owner)";
+> `docs/README.md`, "The theme system's docs" and "The glossary"; `.claude/rules/theme-system.md`;
+> `shared/glossary.ts`; the page. Then:
+>
+> 1. Apply the approved terms where the old word has that meaning.
+> 2. Read each sentence as a newcomer would (a page builder reading class names in the Attributes
+>    panel or code view, up to a theme author) and rewrite only where it trips them: CSS's or UI's
+>    name where one exists, British English, every true fact kept, no rule's meaning changed, the
+>    page's kind rules kept.
+> 3. In each section a reader can be sent to (a heading's, or a paragraph or list item with a bold
+>    lead), link the first use in running text of each glossary term used in its meaning, to its
+>    entry (`../glossary.md#…` from `docs/theme-system/`, `../../glossary.md#…` from
+>    `root-theme/`, `glossary.md#…` from `docs/`); not in headings, bold leads, code or the lists
+>    made from data. The sentence reads clearly without the link.
+> 4. Add the page to `GLOSSARY_LINKED` in `eslint.config.js` and make
+>    `pnpm exec eslint --flag v10_config_lookup_from_file <page>` pass: rephrase a use not in the
+>    glossary's meaning, or fix a term's forms or `checked` in `shared/glossary.ts`; never skip.
+> 5. A rename reaching the class, token or glossary data is made there, then `pnpm docs:lists`
+>    (`eval "$(fnm env)"` first).
+> 6. Prettier on what changed (wrap prose at 100 yourself), `pnpm test` and the eslint command
+>    pass. A renamed heading's citations follow.
+>
+> Return a few plain lines on what changed, and apart: an untrue claim or one not checked, content
+> with no clear home, a change to a rule's meaning, a judgement the rules don't settle, a glossary
+> term changed and why.
+
 ### A clean page
 
 - **Opens with what it covers**, and goes in an order a reader can follow.
@@ -1273,3 +1305,5 @@ Found so far; the move adds the rest.
   the class and token data, linked once a section, checked by remark-validate-links and a lint
   rule for words of one meaning; its reader everyone who uses the docs. Built and tested (the
   rule proved on collapse.md: 18 first uses to link). Next: the clear-words pass, page by page.
+- **Clear words, the overview done** (2026-12-05): 40 glossary links; its `sf-` line lists the
+  real groups; lint on for it. Next: `vocabulary.md`, with "The clear-words agent's brief".

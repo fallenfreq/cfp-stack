@@ -9,7 +9,7 @@ import glossaryLinks from './lint/glossaryLinks.mjs'
 
 // The docs whose glossary words are linked (docs/README.md, "The glossary"): the clear-words pass
 // adds each page as it's done, till every doc is here.
-const GLOSSARY_LINKED = []
+const GLOSSARY_LINKED = ['docs/theme-system/README.md']
 
 // No casts, `any` or `!`, so the types hold everywhere in the files given them. A rule's `check` is
 // written as a function, not a method, as TypeScript lets a method narrow what it's given.
