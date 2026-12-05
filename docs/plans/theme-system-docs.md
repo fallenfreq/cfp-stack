@@ -1333,3 +1333,7 @@ Found so far; the move adds the rest.
   "the theme's neutral look".
 - **Clear words, element markers done** (2026-12-05): no untrue claims; the to-do's quote of its
   opening follows. Kept: "on" for a switch (the switch's own word, and `sf-on-current`'s meaning).
+- **Clear words, context and states done** (2026-12-05): "band" is "full-bleed box" in the class
+  data's three examples, `sf-on-selected`'s meaning drops "chosen" and "picked"; "`sf-flush` opts
+  out of the chrome-class padding default" was the root theme's, now "drops any padding the theme
+  gives a surface". For side margins' pass: `sl-inset`'s meanings say "the line", not "inset line".

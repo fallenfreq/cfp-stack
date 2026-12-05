@@ -314,7 +314,7 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 		name: 'sf-on-selected',
 		kind: 'state',
 		description:
-			"Chosen as a setting's value: the picked option of a set; not things gathered to act on (that's targeted)",
+			"The option a setting is set to, out of several; not things gathered to act on (that's targeted)",
 		examples: ['a colour swatch', 'a font size', 'the open tab'],
 	},
 	{
@@ -358,7 +358,7 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 		name: 'sf-is-edge-right',
 		kind: 'context',
 		description: 'It touches the right edge of the screen',
-		examples: ["a band running to the screen's sides"],
+		examples: ['a full-bleed box'],
 	},
 	{
 		name: 'sf-is-edge-bottom',
@@ -395,7 +395,7 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 		name: 'sf-is-overlay',
 		kind: 'context',
 		description: 'It floats over other content',
-		examples: ['a floating toolbar', 'a toast', 'a mark placed on a box with sl-over'],
+		examples: ['a floating toolbar', 'a toast', 'a badge placed on a box with sl-over'],
 	},
 	{
 		name: 'sf-is-sticky',
@@ -534,13 +534,13 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 		name: 'sl-bleed',
 		kind: 'layout',
 		description: "Reaches across its inset's side margins to its edges",
-		examples: ['a full-width picture', 'a band'],
+		examples: ['a full-width picture', 'a full-bleed box'],
 	},
 	{
 		name: 'sl-inset-line',
 		kind: 'layout',
 		description: "Puts its content back on the inset's line while its box spans the margins",
-		examples: ["a band's words lined up with the page's text"],
+		examples: ["a full-bleed box's text lined up with the page's text"],
 	},
 	{
 		name: 'sl-cover',

@@ -5,33 +5,36 @@ for: [theme, component, content, maintainers]
 
 # Context and states
 
-The context classes, an element's situation, and the state classes, how a person can use it or
-is using it: how to tell them apart, what each means, and how a theme writes their rules.
+The [context classes](../glossary.md#context-class), which say what situation an element is in,
+and the [state classes](../glossary.md#state-class), which say how a person can use it or is using
+it: how to tell them apart, what each means, and how a [theme](../glossary.md#theme) writes their
+rules.
 
 **`sf-on-*` or `sf-is-*`** is chosen by what the class is about, not by who sets it:
 
-|          | `sf-on-*` (States)                                                                                                                                                                          | `sf-is-*` (Context)                                         |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| About    | how a person can use the element, or is using it                                                                                                                                            | the element's own situation                                 |
-| Examples | hovered, focused, pressed, disabled, picked, current, being dragged                                                                                                                         | at an edge, floating, loading, in error, out of action here |
-| Set by   | the browser, where it has the state (`:hover`, `:focus-visible`, `:active`, `:disabled`): the class is worn always and the browser says when; otherwise code or the author, while it's true | code while it's true, or the author where it's a plain fact |
-| Layer    | `sf-state`, above `sf-context`: what a person does shows over a fact                                                                                                                        | `sf-context`                                                |
+|                                               | `sf-on-*` (States)                                                                                                                                                                                                  | `sf-is-*` (Context)                                         |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| About                                         | how a person can use the element, or is using it                                                                                                                                                                    | the element's own situation                                 |
+| Examples                                      | hovered, focused, pressed, disabled, [selected](../glossary.md#selected), [current](../glossary.md#current), being dragged                                                                                          | at an edge, floating, loading, in error, out of action here |
+| Set by                                        | the browser, where it has the state (`:hover`, `:focus-visible`, `:active`, `:disabled`): the class is worn all the time and the browser says when the state applies; otherwise code or the author, while it's true | code while it's true, or the author where it's a plain fact |
+| [Cascade layer](../glossary.md#cascade-layer) | `sf-state`, above `sf-context`: what a person does shows over a fact                                                                                                                                                | `sf-context`                                                |
 
-Who sets a class can change (an author writes `sf-is-nested`, code adds `sf-on-selected`);
-what it's about doesn't, and the layers follow it. So a fact that must stay visible while a
-person acts can't rely on its rule winning.
+Who sets a class can change (an author writes `sf-is-nested`, code adds `sf-on-selected`); what
+it's about doesn't, and its cascade layer follows what it's about. So a fact that must stay
+visible while a person acts can't rely on its rule winning.
 
 `sf-on-disabled` and `sf-is-disabled` show the difference. `sf-on-disabled` is for a control the
 browser has disabled (`:disabled`). `sf-is-disabled` is for something out of action here, whatever
-can still be done with it. A disabled element keeps its loudness and variant; the theme shows over
-them that it's out of action.
+can still be done with it. A disabled element keeps its [loudness](../glossary.md#loudness) and
+[variant](../glossary.md#variant); the theme shows over them that it's out of action.
 
 ## Context — `sf-context`
 
-The element's own situation, as classes: where it sits, or what state it's in. Code adds
-them while they're true (measuring the page, or from the app's own state: loading, an
-error), or the author writes them where they're a plain fact. Not how a person can use it or
-is using it, which is a state (`sf-on-*`, below).
+The [context classes](../glossary.md#context-class) say what situation an element is in: where it
+sits, or what condition it's in. Code adds them while they're true (from measuring the page, or
+from the app's own state: loading, an error), or the author writes them where they're a plain
+fact. They don't say how a person can use the element or is using it: that's a
+[state class](../glossary.md#state-class) (`sf-on-*`, below).
 
 <!-- begin class list: sf-is-edge-top sf-is-edge-right sf-is-edge-bottom sf-is-edge-left sf-is-overflow-top sf-is-overflow-right sf-is-overflow-bottom sf-is-overflow-left sf-is-overlay sf-is-loading sf-is-sticky sf-is-error sf-is-warning sf-is-disabled sf-is-contained sf-is-nested sf-flush -->
 
@@ -39,7 +42,7 @@ is using it, which is a state (`sf-on-*`, below).
 sf-is-edge-top          It touches the top edge of the screen
                         e.g. a sheet sliding down from the top
 sf-is-edge-right        It touches the right edge of the screen
-                        e.g. a band running to the screen's sides
+                        e.g. a full-bleed box
 sf-is-edge-bottom       It touches the bottom edge of the screen
                         e.g. a sheet rising from the bottom on a phone
 sf-is-edge-left         It touches the left edge of the screen
@@ -48,7 +51,7 @@ sf-is-overflow-right    More of its content is hidden past its right edge, to sc
 sf-is-overflow-bottom   More of its content is hidden past its bottom edge, to scroll to
 sf-is-overflow-left     More of its content is hidden past its left edge, to scroll to
 sf-is-overlay           It floats over other content
-                        e.g. a floating toolbar, a toast, a mark placed on a box with sl-over
+                        e.g. a floating toolbar, a toast, a badge placed on a box with sl-over
 sf-is-loading           It's waiting for something to finish
                         e.g. a button whose action is running
 sf-is-sticky            It's pinned to its scroll area's edge right now, with content passing under
@@ -71,44 +74,50 @@ sf-flush                Its content reaches its box's edges, with no room kept i
 
 <!-- end class list -->
 
-A busy button (`sf-is-loading`) stays enabled, with `aria-disabled`, so it keeps focus. `sl-pin-*`
-makes an element sticky; `sf-is-sticky` says it's stuck right now. A field in error wears
-`aria-invalid` with `sf-is-error`.
+A loading button (`sf-is-loading`) stays enabled, marked `aria-disabled`, so it keeps focus.
+`sl-pin-*` makes an element [pinned](../glossary.md#pinned) to its
+[scroll area](../glossary.md#scroll-area)'s edge; `sf-is-sticky` says it's
+[stuck](../glossary.md#stuck) there right now. A field in error wears `aria-invalid` with
+`sf-is-error`.
 
-`sf-is-contained` is author-declared (like `sf-is-edge-*`) — the DOM structure is
-static, no JS detection needed. The class only _declares_ the condition; the theme
-decides how to express it — dropping the element's own chrome, reduced padding, muted colour,
-no change at all.
-Element-agnostic: applies equally to a `<button>` inside a card, a nested
-card-shaped `<div>`, or anything else that would otherwise draw its own container.
+`sf-is-contained` is written by the author (as `sf-is-edge-*` is): an element's place in the page
+doesn't change, so no code needs to find it. The class only says the element is contained; the
+[theme](../glossary.md#theme) decides how to show it: dropping the element's own
+[surface](../glossary.md#surface), less padding, a softer colour, or no change at all. It goes on
+any element: a `<button>` inside a card, a card-like `<div>` inside another, or anything else that
+would otherwise draw its own box.
 
-`sf-flush` opts out of the chrome-class padding default — wear alongside `sf-depth-*`
-when the child touches the container's inner edge (image cards, toolbar slots).
+`sf-flush` drops any padding the theme gives a surface: worn with `sf-depth-*` when what's inside
+reaches the box's inner edge (a card whose picture runs to its edges, a toolbar's slots).
 
-`sf-is-nested` is also author-declared, and it repeats: each nested level wears it, with
-no level numbers. So its look must add up by itself — an indent inside an indent, a
-see-through tint over a tint, a guide line per level — never a depth step, which is a
-short, fixed ladder of surfaces. How deep a component nests is the component's call.
+`sf-is-nested` is also written by the author, and it repeats: each nested level wears it, with no
+level numbers. So its look must add up by itself (an indent inside an indent, a see-through tint
+over a tint, a guide line for each level), never a step of [depth](../glossary.md#depth), as depth
+has only a few fixed steps, one surface each. How deep a component nests is up to the component.
 
-Every `sf-is-*` class declares _intent_, never appearance. `sf-is-overlay` means
-"this element is floating over content" — not "this element is pill-shaped." The
-theme reads the intent and picks the expression: a compound like `button.sf-is-overlay`
-setting a pill radius is the theme's opinion that floating action buttons read as
-chip-shaped tokens. Component authors declare intent (`sf-is-overlay`); shape,
-colour, elevation are the theme's calls.
+Every `sf-is-*` class states _intent_ (what is true of the element), never how it looks.
+`sf-is-overlay` means "this element floats over content", not "this element is pill-shaped". The
+theme reads the intent and decides how to show it: a
+[compound selector](../glossary.md#compound-selector) such as `button.sf-is-overlay` that rounds
+the button into a pill is the theme's view that a floating button should look like a chip.
+Component authors state the intent (`sf-is-overlay`); its shape, colour and how raised it looks
+are the theme's to decide.
 
-Multiple `sf-is-*` classes may be present simultaneously and can be compounded in rules
-— a rule requiring both `sf-is-overflow-left` and `sf-is-overflow-right` handles the
-both-edges case at higher specificity than either alone.
+An element can wear several `sf-is-*` classes at once, and a rule can need them together: a
+compound selector needing both `sf-is-overflow-left` and `sf-is-overflow-right` styles content
+hidden past both edges, at a higher [specificity](../glossary.md#specificity) than a rule for
+either alone.
 
 ## States — `sf-state`
 
-How a person can use the element, or is using it (the table above has how these differ from
-`sf-is-*`).
-A bare rule applies everywhere the class appears; a compound
-selector overrides it at higher specificity. Write one bare fallback, then only the
-combinations that need a different treatment — the full depth × variant matrix does
-not need to be specified explicitly.
+The [state classes](../glossary.md#state-class) say how a person can use the element, or is using
+it (the table at the top of the page says how they differ from `sf-is-*`).
+
+A rule for the class alone applies wherever the class appears; a
+[compound selector](../glossary.md#compound-selector) beats it with its higher
+[specificity](../glossary.md#specificity). Write one rule for the class alone, then only the
+combinations that need a different look: there's no need to write a rule for every
+[depth](../glossary.md#depth) with every [variant](../glossary.md#variant).
 
 <!-- begin class list: sf-on-hover sf-on-focus sf-on-active sf-on-disabled sf-on-selected sf-on-targeted sf-on-current sf-on-ancestor sf-on-dragging -->
 
@@ -118,8 +127,8 @@ sf-on-focus      It has focus and the person needs to see where, usually from th
 sf-on-active     It's being pressed
 sf-on-disabled   The browser has disabled it
                  e.g. a button with the disabled attribute
-sf-on-selected   Chosen as a setting's value: the picked option of a set; not things gathered to act
-                 on (that's targeted)
+sf-on-selected   The option a setting is set to, out of several; not things gathered to act on
+                 (that's targeted)
                  e.g. a colour swatch, a font size, the open tab
 sf-on-targeted   Picked out as a whole for the next action to apply to; not a cursor or highlighted
                  text inside it
@@ -134,17 +143,17 @@ sf-on-dragging   It's being dragged
 
 <!-- end class list -->
 
-`sf-on-selected` or `sf-on-targeted`: is this choosing a setting, or gathering things to act
-on? Both can be one or several, and an element can be both.
+`sf-on-selected` or `sf-on-targeted`: is this a setting's value, or things gathered to act on?
+Either can be one element or several, and an element can be both.
 
 ```css
 @layer sf-state {
-	/* bare rule — fallback for all contexts */
+	/* the class alone: for every element wearing it */
 	.sf-on-hover:hover {
 		background: rgb(var(--sf-fg_primary) / 0.05);
 	}
 
-	/* compound — overrides only where featured needs different treatment */
+	/* compound selector: only where featured needs a different look */
 	.sf-variant-featured.sf-on-hover:hover {
 		background: rgb(var(--sf-primary) / 0.05);
 	}

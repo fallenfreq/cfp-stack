@@ -266,8 +266,8 @@ elements"](theme-system/scroll-areas.md).
 
 ### Selected
 
-`sf-on-selected`: Chosen as a setting's value: the picked option of a set; not things gathered to
-act on (that's targeted).
+`sf-on-selected`: The option a setting is set to, out of several; not things gathered to act on
+(that's targeted).
 
 See also: [Targeted](#targeted), [Current](#current).
 

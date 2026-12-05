@@ -17,9 +17,9 @@ reach the inset's edges; `sl-inset-line` on any element puts its content back on
 
 ```text
 sl-bleed        Reaches across its inset's side margins to its edges
-                e.g. a full-width picture, a band
+                e.g. a full-width picture, a full-bleed box
 sl-inset-line   Puts its content back on the inset's line while its box spans the margins
-                e.g. a band's words lined up with the page's text
+                e.g. a full-bleed box's text lined up with the page's text
 ```
 
 <!-- end class list -->
