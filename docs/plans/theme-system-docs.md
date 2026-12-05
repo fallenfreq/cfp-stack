@@ -541,11 +541,20 @@ Each its own session and sign-off:
 
 ## Step 3: clean each page
 
-One page a sitting: its changes as a today/after table, agreed, made, checked, committed.
+One page a sitting: its changes as a today/after table, agreed, made, checked, committed. The
+table is followed by the page's new paragraphs as they'll read, for the owner to judge the words.
+
+"Clear words" (below) came after five pages were done (custom properties, classes, page format,
+layout, collapse). Collapse is reworded next, as it's been read for it; the other four get a pass
+for it after the rest.
 
 ### A clean page
 
 - **Opens with what it covers**, and goes in an order a reader can follow.
+- **Clear words**: each sentence read as a newcomer would, and rewritten where it trips them.
+  Where CSS or UI already has a name for a thing (a container, a container query), the page
+  uses it, explained where it first appears; a word of our own only where none exists. Plain
+  words don't mean made-up ones (owner, 2026-12-05).
 - **One kind per paragraph**, in its home (the kinds table); a mixed paragraph is split and each
   part goes home.
 - **`--sfx-` parts by group**: the three the app reads on the spec pages; the root theme's in
@@ -744,5 +753,6 @@ Found so far; the move adds the rest.
   committed.
 - **Step 3, collapse done** (2026-12-05): agreed and made; the widths said to be the site's, in
   one unit, at the top; the workings to `how-its-built.md`; the page's guard counts at 0;
-  `pnpm test` passes. Next: commit, and push with the owner's go-ahead; then the next page with
-  counts left in `test/themeDocs.mjs`, its today/after table first.
+  `pnpm test` passes; committed. "Clear words" added to a clean page: the page invents "width
+  container" and "measures" where CSS says container and container query. Next: push with the
+  owner's go-ahead; then the collapse page reworded, its new paragraphs shown first.

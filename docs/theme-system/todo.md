@@ -68,6 +68,10 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
       comes back. A link to the exact section needs an anchor for each cited section.
     - **`no-width-container` flags a named width container**, which component-blocks.md, "Avoid
       width containers of your own", allows when one is needed.
+    - **"Width container" is our word for CSS's container**: the docs move to CSS's terms page by
+      page (the theme docs plan, "Clear words"); the rule's name and the code comments that say
+      it (`slLayout.ts`, `generateCss.ts`, `shared/layouts.ts`, `SiteNav.vue`) follow, the name
+      with the owner's approval.
 
   Left for later: the two places below. The IDE linter's `valid-heading-class`
   would flag the prompt's label, which wears `sf-heading-2` on purpose (`PromptModal.vue`): the
