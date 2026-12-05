@@ -168,7 +168,7 @@ function sizedByContent(box: ReadonlyMap<string, Setting>): Declaration[] {
 export const noContentSizedBox: CssRule = {
 	name: 'no-content-sized-box',
 	type: 'problem',
-	description: `On a box that can hold blocks: CSS that sizes the blocks inside by their content: a flex row; a box as wide as its content (an inline or table display, a float, or \`position: absolute\` or \`fixed\`) with no width set; a width of \`fit-content\`, \`max-content\` or \`min-content\`; items aligned instead of stretched; or grid columns sized by their content (collapse.md, "Nothing sized by its content is a container").`,
+	description: `On a box that can hold blocks: CSS that sizes the blocks inside by their content: a flex row; a box as wide as its content (an inline or table display, a float, or \`position: absolute\` or \`fixed\`) with no width set; a width or maximum width of \`fit-content\`, \`max-content\` or \`min-content\`; items aligned instead of stretched; or grid columns sized by their content (collapse.md, "Nothing sized by its content is a container").`,
 	check(tree, report) {
 		// A box's style: a block's own, or one rule's. Read in order, so a later declaration wins,
 		// unless an earlier one is !important.

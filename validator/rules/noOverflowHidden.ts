@@ -12,7 +12,7 @@ const overflows = new Set([
 export const noOverflowHidden: CssRule = {
 	name: 'no-overflow-hidden',
 	type: 'problem',
-	description: `On a box that can hold blocks: \`overflow: hidden\` (component-blocks.md, "Prefer overflow: clip to overflow: hidden").`,
+	description: `On a box that can hold blocks: \`overflow: hidden\`, or \`hidden\` on one axis (\`overflow-x\`, \`overflow-y\`, \`overflow-inline\`, \`overflow-block\`) (component-blocks.md, "Prefer overflow: clip to overflow: hidden").`,
 	check(tree, report) {
 		walk(tree, (declaration) => {
 			if (

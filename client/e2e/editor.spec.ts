@@ -3322,8 +3322,8 @@ test('a block whose type changes keeps its own id, class and style', async ({ pa
 		.toBe(`taskList ${copyAt}, "Two" at 1`)
 })
 
-// Ids the author gives are theirs, even two the same: the validator, once built, warns of those
-// (docs/theme-system/validator-rules.md, "Validator and linter"). The Attributes panel saves an id
+// Ids the author gives are theirs, even two the same: the validator warns of those
+// (docs/theme-system/validator-rules.md, "no-duplicate-id"). The Attributes panel saves an id
 // as a setting of the block that's there, so the block isn't put in anew.
 test('ids the author gives are kept, even two the same', async ({ page }) => {
 	await insertAtEnd(

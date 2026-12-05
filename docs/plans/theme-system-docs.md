@@ -857,7 +857,12 @@ Found so far; the move adds the rest.
   for such a theme rule reaches only the server's log, till `valid-selector-shape`. For clear
   words: "width container" and "measures" (collapse.md's "container" and "queries"), "child
   step", "sibling step", "weight", "steps aside", "content tree", "emitted", "width band".
+- **Step 3, validator rules clean** (2026-12-05): already clean. Two descriptions said less
+  than their rules check (`no-overflow-hidden`'s one-axis overflows, `no-content-sized-box`'s
+  maximum width), now said; an editor check's comment no longer says "once built". For clear
+  words: "width container" and "measure", "a box that can hold blocks", "straight in", "steps
+  aside"; the two lists say where their rules hold in different ways.
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
-  `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
+  `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
   `todo`, and `docs/editor`.
