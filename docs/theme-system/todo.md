@@ -402,7 +402,8 @@ scroll areas"), to be settled in a session of their own:
 - **The vocabulary's name patterns**: a class's name doesn't tell its kind
   (`sf-bg-fg_primary` is a utility with an underscore; a marker like `sf-menu-item` reads as a
   family and a step), and the numbered-steps rule (vocabulary.md, "Vocabulary governance") numbers
-  primary, alpha and weight, whose direction is their own. Look at the patterns as a whole.
+  primary, alpha and weight, whose direction is their own, and loudness, whose order the rule
+  counts as from outside (attention) though it may be its own. Look at the patterns as a whole.
 - **A theme's export in the W3C design tokens format** (2025.10), for passing a whole theme to
   other tools. It can't hold 7 of our values as they are: a dimension is px or rem only (the 3
   tracking steps are em), a shadow requires a colour (the 4 shadow shapes have none), and the 36

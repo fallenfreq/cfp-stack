@@ -73,8 +73,6 @@ The rule for a new numbered scale: if its direction comes from outside the syste
 heading levels, boxes stacking above the page), number the steps and let that outside order carry
 the meaning. If the direction belongs to the idea itself, name the steps: a name says the
 direction, and doesn't invite the question "why does 5 mean more than 3?".
-[Loudness](../glossary.md#loudness) stays numbered: renaming it in stored content would cost more
-than the tidier name is worth.
 
 ## Naming convention
 

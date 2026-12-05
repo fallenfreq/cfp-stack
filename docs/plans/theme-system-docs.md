@@ -1309,6 +1309,7 @@ Found so far; the move adds the rest.
 - **Clear words, the overview done** (2026-12-05): 40 glossary links; its `sf-` line lists the
   real groups; lint on for it. Next: `vocabulary.md`, with "The clear-words agent's brief".
 - **Clear words, vocabulary done** (2026-12-05): 28 glossary links; the test table's and kinds
-  table's cells in plain words, from the class data's meanings. Open for the owner: loudness's
-  "renaming stored content" reason (no pages are stored yet). "Step" became "scale step" (owner),
+  table's cells in plain words, from the class data's meanings. Loudness's "renaming stored
+  content" reason dropped (no pages are stored; the rule numbers it anyway), its question added to
+  the to-do's name patterns (owner). "Step" became "scale step" (owner),
   checked, covering class families (`depth-0..3`) too. Next: the next page in "The pages".
