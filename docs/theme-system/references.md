@@ -5,8 +5,10 @@ for: [maintainers]
 
 # sf/sl References
 
-Outside work the system draws on, or could learn from. The spec is `docs/theme-system/README.md`;
-open work is `todo.md`.
+Outside work the system draws on, or could learn from: layouts that switch by their own width,
+breakout grids, a block editor with the same full-bleed problem and named containers; then how
+the system differs from other approaches. The spec is `docs/theme-system/README.md`; open work is
+`todo.md`.
 
 ## Layouts that switch by their own width
 
@@ -17,7 +19,7 @@ open work is `todo.md`.
 
 A size worked out from `(threshold - 100%) * a big number` stacks a layout below a width with
 no container around it: the `100%` is the layout's own width. It's an alternative to
-container-query collapse. The todo has it as "Idea: collapse by a layout's own width".
+container-query collapse (todo.md, "Collapse by a layout's own width").
 
 ## Breakout grids
 
@@ -45,7 +47,8 @@ not its own, so a narrow column on a wide screen never stacks.
 ## Named containers
 
 [Tailwind v4](https://tailwindcss.com/docs/responsive-design): `@container/name` names a box,
-and `@md/name:` asks that box rather than the nearest one, as `sf-document` does.
+and `@md/name:` asks that box rather than the nearest one, as `sf-document` does (collapse.md,
+"In a document, hide and show query the page").
 
 ## How this differs from other approaches
 

@@ -883,7 +883,10 @@ Found so far; the move adds the rest.
   the inset width; the per-bundle note cites the Bridges warning it answers. For clear words:
   "publishes its padding", "the padding contract", "inset compounds", "chrome inset", "steps
   aside", "measured" for `100cqi`, "read by descendants rather than the same element".
+- **Step 3, references clean** (2026-12-05): the opening lists the topics; the to-do and
+  `sf-document` cited in the checked form; every outside claim checked against its source but
+  Kevin Powell's (no link). For clear words: `breakout` as a name only one grid uses, "the line",
+  "asks that box" (queries), BEM's "the old pattern".
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
-  `references`,
-  `todo`, and `docs/editor`.
+  `todo` and `docs/editor`.
