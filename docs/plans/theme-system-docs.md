@@ -221,23 +221,169 @@ agreed meanings are now in `shared/vocabulary.ts`.
 | `todo.md`                                 | `sf-on-current` marks what's on and the highlighted option alike, so a list with both can't tell them apart; whether `sf-icon`, `sf-single-line` and `sf-text-block` (the content's shape, not a kind of thing) are markers. "Current state (resume here)": next, step 2b                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 Not in this part: the utility and semantic classes made from tokens (`sf-radius-3`,
-`sf-fg_primary`), which `classes.md` shows as examples (2b).
+`sf-fg_primary`), which `classes.md` shows as examples. They stay examples: each shows a class's
+shape, not every class, and 2b lists the tokens they're made from.
 
 **Checks:** `pnpm typecheck --all` and `pnpm test`; the stylesheet the generator makes is the same
 byte for byte before and after (meanings don't reach the CSS, and the move mustn't change a
 class's kind or order); the migration applied locally and the vocabulary's rows and the junction's counted before and after.
 Live: `pnpm migrate:push:api`, as `docs/database.md`, "Applying a migration on live", says, with the owner's go-ahead.
 
+## Step 2b: the token lists from data
+
+The 110 `--sf-*` tokens are written by hand four times, and the copies differ. `tokens.md`'s
+two lists miss `--sf-spacing-2xs`, `--sf-radius-full`, `--sf-width_page` and
+`--sf-shadow-opacity`, give opacity nine steps where there are seven, name a font slot 3 that the
+root theme never sets (so no class is made for it and the Font tool hides it), and carry root-theme looks in four meanings. `shared/textLooks.ts` types
+out the font, size, leading, tracking and alpha steps again; `seed.ts`'s `ROOT_TOKENS` and the
+layout checks' test theme (`client/e2e/testTheme.ts`) hold names and kinds with their values, and
+only the test theme's names are checked, against the seed. Now the spec's tokens are written once, as data, as the
+classes were in 2a. Agreed with the owner on 2026-12-04.
+
+### Not the W3C format
+
+The plan said the list would be written in the W3C design tokens format (2025.10). It can't hold
+it: the format requires a `$value` on every token ("An object with a `$value` property is a
+token"; one without is a group), and the spec's list is names, kinds and meanings, as the values
+are a root theme's. Of our values, 7 can't be written in it: a dimension is px or rem only (the 3
+tracking steps are em), and its shadow requires a colour (the 4 shadow shapes have none); the 36
+written colours become fractions of 1 (`242` is `0.949…`). The format is for passing a whole theme,
+values and all, between tools, so it's a theme's export for a theme editor, parked in `todo.md`.
+The data borrows its shape: a range is a group with one meaning, its steps the tokens in it.
+
+### What a meaning says
+
+As 2a's: intent, never a look or the CSS's mechanism; one sentence, then examples; how to use a
+token is a rule in the page's text, not its meaning. A range has one meaning for all its steps,
+as the page gives it today; a semantic token has its own. That's 39 meanings (14 ranges, 25
+semantic tokens), agreed with the owner kind by kind before any code, judged against the system,
+neither copy taken as the source. A root-theme look taken out of a meaning already has its home:
+the border's colour and strength in `root-theme/README.md`, "Edges"; the page's surface step in its
+"Surfaces"; the scrim's blur in `seed.ts`'s comments.
+
+The ranges' meanings, agreed with the owner (2026-12-04/05):
+
+| Range                             | Meaning                                                                                                                        |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `--sf-text-*` (xs … 9xl)          | How big text is, from smallest to largest                                                                                      |
+| `--sf-leading-*` (none … loose)   | How far apart the lines of a paragraph sit, from tightest to loosest                                                           |
+| `--sf-tracking-*` (tight … wide)  | How far apart letters sit, closer or wider than the font's own spacing                                                         |
+| `--sf-weight-*` (1 … 4)           | How heavy text is, from lightest to heaviest                                                                                   |
+| `--sf-font-*` (1, 2, 3, mono)     | The theme's typefaces: 1 for the page's text, 2 and 3 for the theme to use where it wants, mono for code                       |
+| `--sf-spacing-*` (none, 2xs … xl) | How much room sits between and around things, from none to the most                                                            |
+| `--sf-radius-*` (0 … 3, full)     | How rounded a box's corners are, from not at all (0) to fully rounded ends (full)                                              |
+| `--sf-stroke-*` (1 … 3)           | How thick a line is, from thinnest to thickest                                                                                 |
+| `--sf-shadow-*` (sm … xl)         | The shape of a box's shadow, for how far above what's beneath it the box seems, from just above (sm) to well above (xl)        |
+| `--sf-blur-*` (sm, md)            | How much a box blurs what's behind it, from a little to more                                                                   |
+| `--sf-primary-*` (1 … 9)          | The brand colour's shades, from lightest (1) to darkest (9)                                                                    |
+| `--sf-surface-*` (0 … 9)          | The neutral shades surfaces and lines are drawn from, from the end furthest from the text colour (0) to the end nearest it (9) |
+| `--sf-alpha-*` (1 … 9)            | How strongly one colour shows, from faint (1) to nearly solid (9), so a tint or a faint line can be drawn in it                |
+| `--sf-opacity-*` (1 … 7)          | How see-through a whole element is, its words and pictures included, from barely there (1) to nearly solid (7)                 |
+
+The stroke steps' and the scrim's uses in the root theme stay as `seed.ts`'s comments.
+
+The semantic tokens' meanings, agreed with the owner (2026-12-05):
+
+| Token                 | Meaning                                                                                            |
+| --------------------- | -------------------------------------------------------------------------------------------------- |
+| `--sf-fg_primary`     | The colour words are drawn in, unless something says otherwise                                     |
+| `--sf-fg_inverted`    | The colour of words on a fill in the text colour, such as a loud plain button                      |
+| `--sf-surface_page`   | The page's own surface, which everything not raised above it sits on                               |
+| `--sf-border_color`   | The colour of lines that only separate things, such as dividers, a card's edge and a table's lines |
+| `--sf-border_alpha`   | How strongly those separating lines show                                                           |
+| `--sf-shadow`         | The colour shadows are drawn in                                                                    |
+| `--sf-shadow-opacity` | How strongly shadows show                                                                          |
+
+`fg_inverted` is for a fill in the text colour, which flips with the mode; a colour's fill has
+its own `fg_on_*`, the same in both. A colour's words on the page or a tint are the root theme's
+mix of the colour and the text colour, no setting.
+
+The colour roles, a pattern for each of `primary`, `danger`, `warning`, `success` and `info`
+(the role's own meaning is its `sf-variant-*` class's, not repeated):
+
+| Token               | Meaning                                                                                                              |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `--sf-<role>`       | The <role> colour as a fill: what a box in it is painted with, such as a loud button, a tint or an avatar            |
+| `--sf-<role>_ink`   | The <role> colour's lines and marks on the page, such as the line round a block or field, a tick and a coloured icon |
+| `--sf-fg_on_<role>` | The colour of words on a solid <role> fill                                                                           |
+
+"A step of the brand scale" leaves the brand's fill (the root theme's choice). Why an ink differs
+from its fill (3:1 on the page) stays in `tokens.md`'s text under the list.
+
+The page's:
+
+| Token               | Meaning                                                                 |
+| ------------------- | ----------------------------------------------------------------------- |
+| `--sf-spacing_page` | The room between the screen's edges and the page's content              |
+| `--sf-width_page`   | The widest the page's content gets                                      |
+| `--sf-icon_scale`   | How big an icon is, as a multiple of the size of the words it sits with |
+
+The app also putting the page margin round its header and footer is the editor's (`docs/editor.md`).
+Their rules (lengths, not percentages; past the width the content centres; an icon takes its
+words' room) stay on `side-margins.md` and `element-markers.md`.
+
+### Which classes a setting makes
+
+The generator makes classes from the root theme's settings (`--sf-radius-3` gives `sf-radius-3`;
+`--sf-primary-5` gives `sf-bg-primary-5`, `sf-color-primary-5`, `sf-border-primary-5` and
+`sf-shadow-color-primary-5`), but which ones it guesses from each name's start, and nothing
+written says so or that line thickness and blur make none. Agreed with the owner on 2026-12-05:
+which classes a setting makes is spec (every root theme's settings make the same ones, and
+component and content authors use them), so each range and semantic token names its class
+families in `shared/tokens.ts`, from a closed set:
+
+| Family           | Classes, for a setting named `--sf-X`                                                                                                        | Made from today                                        |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| A CSS property   | `sf-X`, setting the property the setting names (`font-size` for text, `border-radius` for radius, …)                                         | text, leading, tracking, weight, font, radius, opacity |
+| Room             | `sf-gap-<step>`, `sf-padding-<step>`, setting the layouts' channels                                                                          | spacing                                                |
+| Shadow           | `sf-X`, the shape with the shadow colour                                                                                                     | shadow                                                 |
+| Colour           | `sf-bg-X`, `sf-color-X`, `sf-border-X`, `sf-shadow-color-X`                                                                                  | every colour                                           |
+| See-through step | `sf-bg-alpha-<step>`, `sf-color-alpha-<step>`, `sf-border-alpha-<step>`, `sf-shadow-alpha-<step>`                                            | alpha                                                  |
+| Theme colour     | `sf-X`, setting the property the setting names: the words' colour (`color`, the `fg_` ones) or the border's (`border-color`, `border_color`) | `fg_primary`, `fg_inverted`, `fg_on_*`, `border_color` |
+
+None: stroke, blur and the single values (`spacing_page`, `width_page`, `icon_scale`,
+`border_alpha`, `shadow-opacity`). A colour with its own strength names it (`border_color`'s is
+`border_alpha`), in place of the generator and the colour tools' swatches finding it by the `_color` to `_alpha` name. Which
+property a class sets is spec, as `classes.md` shows (`sf-text-xl` sets `font-size`), so the
+data names it; the generator no longer tests a name's start for it. How each family's CSS is
+written, and the stylesheet's order and sections, are the generator's (how it's built), and stay:
+each section in its fixed order (Typography: fonts, weights, sizes, leading, tracking; then
+corners, room, shadows, opacity; the colours grouped as today), its settings now found by their
+families in the spec, in the database's name order within a section. A token list shows a setting's classes under it
+(`classes: sf-radius-*`), made from the same data.
+
+### What changes
+
+| File                                                        | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shared/tokens.ts` (new)                                    | The spec's tokens. `TOKEN_KINDS` moves here from `api/src/domain/types.ts` (`as const`, `TokenKind` made from it; `types.ts` re-exports both). The ranges: each its kind, its steps and its meaning (`description`, required by its type). The semantic tokens: each its name, kind and meaning. Each list is `as const satisfies` its type, never annotated, which would widen the names to `string`. `TokenName` is made from both, a range's names from its own steps (a distributive conditional type: `--sf-text-1` isn't a name), with a type test saying so                                   |
+| `shared/package.json`, `shared/README.md`                   | Exports `./tokens`; the README's file list names it. `textLooks.ts` is the first file to import another (`./tokens.ts`), so `api/tsconfig.base.json` gets `rewriteRelativeImportExtensions`, as the README says, and its "None of its files imports another yet" line goes                                                                                                                                                                                                                                                                                                                           |
+| `docs/README.md`, "Where things go"                         | The 2a row covers tokens too: a token's meaning is written in `shared/tokens.ts`, and the pages' token lists are made from it                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `api/src/domain/seed.ts`                                    | The root theme's values are typed one per `TokenName` (`Record`), so a token missing or not in the spec fails `pnpm typecheck`; the dark and pink themes' are `Partial` of it. No value carries a kind. The values don't change, but for one new one: font 3 points at font 1 (`var(--sf-font-1)`), as `--sf-primary` points at a step, so the Font tool offers it and a theme can give it a typeface of its own. Font 1 is the page's text, 2 and 3 a theme's to use where it wants (owner, 2026-12-04). Comments keep only what's true now and on no page                                          |
+| `api/src/domain/generateCss.ts`                             | `classifyTokens`'s name tests go: each setting's class families, the property each sets and its colour's strength come from `shared/tokens.ts`, as "Which classes a setting makes" says; the sections, their order and the families' CSS are as before, and so is the stylesheet, byte for byte but for font 3                                                                                                                                                                                                                                                                                       |
+| `client/src/utils/editor/colorPalette.ts`                   | `swatchColor` takes a colour's strength from the spec (`border_color`'s is `border_alpha`), as the generator does, so a swatch and its class can't disagree                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `api/src/domain/seedVersion.ts`                             | `SEED_VERSION` goes up: the seed's data changes (font 3)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `api/src/domain/themeTokens.ts`                             | `setToken` takes a token's kind from `shared/tokens.ts` by its name and refuses a name the spec hasn't, in place of the name pattern and the kind passed in, so the `kind` column is only ever the spec's. Its name stays a `string`, checked as it runs, so callers need no cast. Its callers are the seed and the layout checks' setup                                                                                                                                                                                                                                                             |
+| `client/e2e/testTheme.ts`, `globalSetup.ts`                 | The test theme's values are typed as some `TokenName`s (`Partial`), with no kinds. `globalSetup.ts`'s check that the seed has each name goes: its purpose, a renamed token failing loudly, is `setToken`'s refusal now, and the type catches it sooner                                                                                                                                                                                                                                                                                                                                               |
+| `shared/textLooks.ts`                                       | `FONTS`, `SIZES`, `LEADINGS`, `TRACKINGS` and `ALPHAS` are the ranges' steps, not typed again; `Size` and `Leading` stay as they're made                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `test/themeDocs.mjs`, `scripts/docLists.mjs`                | A token list sits between `<!-- begin token list: <names> -->` and `<!-- end token list -->` (a range named `--sf-text-*`), made and checked as the class lists are: a name column, the meaning wrapped beside it, then the range's steps (`steps:`) and the classes it makes (`classes:`) on lines of their own, as examples are (`e.g.`). `loadClasses` becomes `loadSpec(root)`, giving the spec's data as one object (`{ classes, tokens }`, 2c's rules joining it), which `checkPage` and `classLists`' callers take whole, from the page's own checkout. The script's messages name both files |
+| `.claude/hooks/checkDocPage.mjs`, `test/themeDocs.test.mjs` | Call `loadSpec` and pass its object, so the hook checks token lists as it writes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `README.md`                                                 | The `docs:lists` row: the class and token lists, from `shared/vocabulary.ts` and `shared/tokens.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `test/docLists.test.mjs`                                    | Each range and semantic token is in exactly one list, as each class is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `tokens.md`                                                 | Its two lists become generated, the four missing tokens join them (`--sf-shadow-opacity` with the semantic tokens), and the root-theme looks go                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `todo.md`                                                   | A theme's W3C format export, with the measured misfits above. `--sf-shadow-opacity` is one value named like a range step; the naming rule makes it `--sf-shadow_alpha`, a rename of its own, which ends the shadow tool's skipping it as no shadow shape (`client/src/config/editor/layoutTokens.ts`); the generator's skip goes in 2b, as the spec gives it no classes. The editor's tools (colours, fonts, corners, shadows, room) find a range's steps by its name's start in the theme's values; they could read the spec's ranges. "Current state (resume here)": next, step 2c                 |
+
+**Checks:** `pnpm typecheck --all` and `pnpm test`; the stylesheet the generator makes is the same
+byte for byte before and after but for font 3's token and its class `sf-font-3` (no other value
+changes, and the tokens' order comes from the database's by name); the seed run locally and the
+theme tokens' rows, kinds included, the same before and after but for font 3's. The Font tool
+offers font 3. No migration. The seed's data changes (font 3), so `SEED_VERSION` goes up and `pnpm seed:local` runs. Live: after the push deploys, `pnpm seed:live` replaces the live design with the new seed, with the owner's go-ahead.
+
 ## Later, one at a time
 
 Each its own session and sign-off:
 
-2. **Reference from data, the rest.** 2b: the `--sf-*` tokens get one list in the W3C design
-   tokens format, which a theme editor can read later; `seed.ts`'s `ROOT_TOKENS` reads its names
-   from it or is checked against it both ways, never a third hand-kept list. The format writes
-   colours and references its own way, not as `242 234 255` and `var(--sf-primary-4)`, so
-   storing or translating them is a decision for that session. The token lists' root-theme looks
-   ("root theme: light 0.16") come out, as the classes' did. 2c: each validator rule keeps its
+2. **Reference from data, the rest.** 2b: above. 2c: each validator rule keeps its
    description in its code; its entry stays a bold lead under its name, which
    `test/validatorRules.test.mjs` and citations read. Each made with 2a's lists and check.
 3. **Clean each page.** Split the mixed paragraphs on the list; reasons as notes under their
@@ -280,3 +426,14 @@ Found so far; the move adds the rest.
 - **Step 2a, live** (2026-12-04): the class data in `shared/vocabulary.ts`, the 15 lists and two
   new ones made from it, the description column dropped, locally and on live after the push. The
   vocabulary rows, the junction and the stylesheet are the same as before. Next: step 2b.
+- **Step 2b, direction agreed** (2026-12-04): the spec's tokens as typed data, not the W3C
+  format; font slot 3 stays, a theme's to use where it wants as with 2, and the root theme points it at font 1. A plan review's seven findings checked and fixed in the
+  plan: the test theme as a fourth copy and `setToken`'s other caller; `--sf-shadow-opacity`
+  missing; four root-theme looks, not three; `classes.md`'s token-made examples stay examples;
+  one spec loader for the docs check; the `TokenName` type made per range; `shared/`'s first
+  import. The 14 ranges' meanings agreed (2026-12-05); then, with the owner, which classes a
+  setting makes joins the spec, so the generator stops guessing it from names. A review of the
+  whole of 2b: five findings checked and fixed in the plan (the stylesheet's order and sections
+  stay the generator's; the property a class sets is in the data; the seed's version and live
+  reseed; the swatches' strength from the spec; the todo row). The 25 semantic tokens' meanings
+  agreed (2026-12-05). Next: build it.
