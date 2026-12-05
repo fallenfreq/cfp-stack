@@ -56,7 +56,9 @@ type StepFamilyName = {
 	[F in keyof Families]: Families[F]['from'] extends 'step' ? F : never
 }[keyof Families]
 
-export interface StepFamily { family: StepFamilyName }
+export interface StepFamily {
+	family: StepFamilyName
+}
 // The families named after the setting, which a range or a semantic token makes.
 export type NameFamily =
 	| { family: 'property'; property: TokenProperty }
