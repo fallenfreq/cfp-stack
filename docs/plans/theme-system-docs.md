@@ -870,7 +870,15 @@ Found so far; the move adds the rest.
   square corners at the screen's edge keep the fourth side's on a box flush on three; the blur
   parked in `todo.md`. For clear words: "chrome", "delineates", "the neutral range", "band", "the
   page's ground", "the code box", "a box flush on three sides" (a panel).
+- **Step 3, root theme parts clean** (2026-12-05): dates, owner tags and history dropped, the
+  reasons kept in the present tense; the tables complete (picked reads the colour parts, every
+  fill's words the strength, the surface bridge's other readers); "a filled box that is on looks
+  nearly as it does off" dropped, untrue since the glow. To check in Chrome: the glow shows on
+  every loud-2 or loud-3 box that is on, a plain tint too, where the page and the seed's comment
+  say a fill. For judgement later: the fixed reset registers the root theme's own parts; the
+  default focus outline is fixed CSS, described here as the root theme's. For clear words: the
+  Bridges section's words, "passed by" against "set by", "loud hover", "see-through step".
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
-  `root-theme/parts`, `how-its-built`, `references`,
+  `how-its-built`, `references`,
   `todo`, and `docs/editor`.

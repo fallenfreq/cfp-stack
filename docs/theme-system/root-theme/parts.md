@@ -8,14 +8,14 @@ for: [theme, maintainers]
 The root theme's own `--sfx-` parts, which a theme built on it follows. The app's fixed CSS
 reads three of them from any root theme (custom-properties.md, "Parts the app reads").
 
-| Kind        | Example                                       | Set by                                               | Read by                        |
-| ----------- | --------------------------------------------- | ---------------------------------------------------- | ------------------------------ |
-| Bridge      | `--sfx-surface-color`, `--sfx-depth-shadow`   | Bundle rule                                          | Higher-layer rule              |
-| Line part   | `--sfx-line-width`, `--sfx-line-color`        | The class whose meaning it carries; never inherited  | Each class that draws the line |
-| Fill part   | `--sfx-fill-color`, `--sfx-fill-border-color` | The class that gives a box its fill; never inherited | Each surface and context       |
-| Text part   | `--sfx-text-color`, `--sfx-text-alpha`        | A colour or a fill; quiet and hover; never inherited | Picked, current, loud hover    |
-| Text step   | `--sfx-text-step`                             | Hover and pressed; inherited                         | Each colour's words            |
-| Colour part | `--sfx-tint-color`, `--sfx-ink-color`         | A colour (`sf-variant-*`); never inherited           | Current                        |
+| Kind        | Example                                       | Set by                                               | Read by                                     |
+| ----------- | --------------------------------------------- | ---------------------------------------------------- | ------------------------------------------- |
+| Bridge      | `--sfx-surface-color`, `--sfx-depth-shadow`   | Bundle rule                                          | Higher-layer rule                           |
+| Line part   | `--sfx-line-width`, `--sfx-line-color`        | The class whose meaning it carries; never inherited  | Each class that draws the line              |
+| Fill part   | `--sfx-fill-color`, `--sfx-fill-border-color` | The class that gives a box its fill; never inherited | Each surface and context                    |
+| Text part   | `--sfx-text-color`, `--sfx-text-alpha`        | A colour or a fill; quiet and hover; never inherited | A fill's words; picked, current, loud hover |
+| Text step   | `--sfx-text-step`                             | Hover and pressed; inherited                         | Each colour's words                         |
+| Colour part | `--sfx-tint-color`, `--sfx-ink-color`         | A colour (`sf-variant-*`); never inherited           | Current and picked                          |
 
 ## Bridges
 
@@ -23,11 +23,11 @@ Rule-to-rule contract when a context/state/utility rule needs a value a bundle o
 The bundle publishes it as `--sfx-*` alongside its main declaration; the higher-priority
 layer reads it. Neither theme authors nor content authors touch these.
 
-| Variable              | Set by       | Read by                              |
-| --------------------- | ------------ | ------------------------------------ |
-| `--sfx-surface-color` | `sf-depth-*` | `sf-is-overlay`                      |
-| `--sfx-depth-radius`  | `sf-depth-*` | `sf-is-edge-*` compounds             |
-| `--sfx-depth-shadow`  | `sf-depth-*` | `sf-is-overlay` × loudness × variant |
+| Variable              | Set by       | Read by                                                                                                            |
+| --------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `--sfx-surface-color` | `sf-depth-*` | `sf-is-overlay`; a pinned element with content passing under it; the focus ring past a line; a picked swatch's dot |
+| `--sfx-depth-radius`  | `sf-depth-*` | `sf-is-edge-*` compounds                                                                                           |
+| `--sfx-depth-shadow`  | `sf-depth-*` | `sf-is-overlay` × loudness × variant                                                                               |
 
 Two authoring rules keep the surface honest:
 
@@ -46,7 +46,7 @@ breaks under any theme that expresses the bundle differently.
 ## Line parts
 
 The line round an element (an outline, so it moves nothing) says several things at once, each
-with one part of it, so no combination hides another (owner, 2026-11-21):
+with one part of it, so no combination hides another:
 
 | Part      | Says                                                                                                               | Passed by                                   |
 | --------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
@@ -63,11 +63,11 @@ hovered, a hint). Every one draws the same line, so it
 doesn't matter which rule wins, and no other combination needs its own rule. A swatch that can be
 pressed keeps a margin as wide as its gap, all round, so set the smallest spacing apart its
 line and focus stay off the next one; a colour shown inside a button has none, so it
-doesn't grow the button (owner, 2026-11-25). The dashes repeat the colour on purpose, so a warning doesn't
+doesn't grow the button. The dashes repeat the colour on purpose, so a warning doesn't
 rest on colour alone.
 
-Why (owner, 2026-11-25, chosen from a side-by-side mock-up of the served stylesheet): an error or
-warning is full strength, so it reaches 3:1 wherever it is (half see-through it was 2.0–2.5:1).
+Why: an error or warning is full strength, so it reaches 3:1 wherever it is (half see-through,
+2.0–2.5:1).
 Wide and faint is what says "targeted", in whatever colour the line has: a targeted block with an
 error keeps its dashes and colour.
 The line lies over the element's 1px edge (just inside its box where it has none), so its
@@ -80,15 +80,15 @@ box's size: thickening it would move the page, and most blocks have none to colo
 The parts are registered as not inherited (`@property`, in the fixed reset), like the layout
 channels: a targeted box doesn't thicken the lines inside it.
 
-**A state changes no edge but a field's.** An error or warning shows with the line only; it used
-to colour the element's edge as well, which showed two lines (owner, 2026-11-25). A field's own
+**A state changes no edge but a field's.** An error or warning shows with the line only, as
+colouring the element's edge as well would show two lines. A field's own
 edge goes clear under it, keeping its width, so nothing moves. Fields show focus as everything
 else does, but while typed into (below).
 
-**Keyboard focus** is a 2px ring in the text colour (owner, 2026-11-21; then, the brand colour fell
-short of 3:1 on white, and the text colour reads on any theme's page). With no line it is the
+**Keyboard focus** is a 2px ring in the text colour, as the brand colour falls short of 3:1 on
+white, and the text colour reads on any theme's page. With no line it is the
 element default outline. A line would replace that, so each class that draws the line also draws
-the ring with focus, as a shadow reaching just past the line (owner, 2026-11-25): the line stays
+the ring with focus, as a shadow reaching just past the line: the line stays
 where it is, and focus and every part of the line show together. A shadow can't leave a hole, so
 under the line it takes the colour of the surface the element sits on (`--sfx-surface-color`):
 a dashed or faint line's gaps look as they do unfocused. On a fill that isn't a surface (a loud
@@ -108,24 +108,22 @@ element default outline and the shadow past a line. A look that shows focus anot
 see-through outline in its own colour, so focus still shows there, but no outline 0 wide. It is
 registered as not inherited, like the line's parts.
 
-**A field typed into shows focus with its cursor** (`input` and `textarea` with `sf-field`, owner,
-2026-11-27): no ring, its strength set to 0. Browsers show focus (`:focus-visible`) on such a field
+**A field typed into shows focus with its cursor** (`input` and `textarea` with `sf-field`): no ring, its strength set to 0. Browsers show focus (`:focus-visible`) on such a field
 clicked as well as tabbed to, unlike a button, so the ring made a click look like Tab, which most
 sites don't. The browser's own cursor is the mark: the W3C's guidance names it a text field's focus
 mark (Understanding 2.4.7, its examples; 1.4.11, its text input figure), so its colour is never
 restyled. A dropdown has no cursor, so it keeps the ring, which a click doesn't show. Forced colours
 still draws the outline. A quiet field's words are at full strength while it's typed in, contained
-or not, as they're what's being written (owner, 2026-11-27); the rule names quiet, so it's in
+or not, as they're what's being written; the rule names quiet, so it's in
 quiet's layer and wins.
 
-**A contained field shows focus as a field** (`sf-field sf-is-contained sf-on-focus`, owner,
-2026-11-26, chosen from a mock-up of five ways): while it's typed in, it takes a tint of its words'
-colour at the theme's second see-through step (20%), with no ring, and full-strength words as any
-quiet field does. Under the pointer it has the first step (10%), so both go towards its words and
-typing is the stronger (owner, 2026-11-28). A tint of its words shows on any surface, the page's
-own included, so the theme needn't know what the box is and the editor's top bar can be the page's
-colour; the page's colour at half strength, before, went the other way from hover and vanished on
-the page. It has no edge, as nothing contained has one (owner, 2026-11-27). At rest it reads as a
+**A contained field shows focus as a field** (`sf-field sf-is-contained sf-on-focus`): while it's
+typed in, it takes a tint of its words' colour at the theme's second see-through step (20%), with
+no ring, and full-strength words as any quiet field does. Under the pointer it has the first step
+(10%), so both go towards its words and typing is the stronger. A tint of its words shows on any
+surface, the page's own included, so the theme needn't know what the box is and the editor's top
+bar can be the page's colour, where the page's colour at half strength goes the other way from
+hover and vanishes on the page. It has no edge, as nothing contained has one. At rest it reads as a
 title (the editor's page name). It stays contained while typed in, as it still is, so the look is
 the theme's rule, not classes taken off. Its ring's strength is set to 0, so an error's line stays.
 The rule is a state one (`sf-on-focus`), so the hover tint doesn't take its place while typing.
@@ -135,8 +133,8 @@ The rule is a state one (`sf-on-focus`), so the hover tint doesn't take its plac
 A box's fill is what it has for its loudness or kind (a loud button, a tinted danger box) or a
 mark's own colour (an avatar, a badge). Its surface is what it's made of (a depth's surface, a
 field, an ordinary button's faint tint). A context (`sf-is-overlay`, `sf-is-contained`, a pinned
-cell) changes the surface, never the fill (owner, 2026-11-23). A context is a later layer than
-a fill, so it used to wipe out a loud label's fill when it floated, and every fill when contained.
+cell) changes the surface, never the fill. A context is a later layer than a fill, so otherwise
+it would wipe out a loud label's fill when it floated, and every fill when contained.
 
 The fill is a part, as the line's are. The class that gives a box its fill passes
 `--sfx-fill-color` and draws `background: var(--sfx-fill-color)`; a tint also passes
@@ -155,7 +153,7 @@ A theme changes a fill by setting its part, never `background`:
 - Hover and press paint over the fill with the root's colours (`sf-state`, a later layer), so
   a theme restyles them too.
 - Being on (`sf-on-current`) draws its tint as `var(--sfx-fill-color, <the tint>)`, so a box
-  with a fill keeps it while on, as with a context (owner, 2026-11-26). The tint is its
+  with a fill keeps it while on, as with a context. The tint is its
   colour's, made as a tinted box's, and its edge is the colour's ink: each colour passes both as
   parts (`--sfx-tint-color`, `--sfx-ink-color`), the brand's when there are none. A box with a
   fill keeps its fill's edge too, and shows it's on by a glow round it in its colour's ink, drawn
@@ -164,7 +162,7 @@ A theme changes a fill by setting its part, never `background`:
 
 ## Text parts
 
-A box's words say three things, each a part, as the line's and the fill's do (owner, 2026-11-25):
+A box's words say three things, each a part, as the line's and the fill's do:
 
 | Part                          | Says                                                                           | Passed by                                                                         |
 | ----------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
@@ -176,26 +174,23 @@ A fill is a loud button, chip, tag, status or counter, a loud colour, an avatar 
 knob; it passes its `fg_on_*` (or `fg_inverted`). A fill draws its words at the strength passed; a
 colour draws its words, and its icon, at full strength, so quiet doesn't fade a colour. A field's hint (its placeholder) isn't its words: the text colour at quiet
 words' 70%, read by neither part, so hover doesn't brighten it, and italic, so it reads as
-nothing entered yet beside quiet words of the same strength, the editor's "Untitled" too (owner,
-2026-11-28).
+nothing entered yet beside quiet words of the same strength, the editor's "Untitled" too.
 
 Quiet is dimmed, never past what can be read: quiet words reach 4.5:1 and a quiet icon or the drag
-handle 3:1 on the page, a bar, a menu and a modal (owner, 2026-11-28). Picked and current read the colour, `var(--sfx-text-color, <the brand's words>)`: a coloured
-thing keeps its colour and a loud one its fill's words, one rule each; current says it again
+handle 3:1 on the page, a bar, a menu and a modal. Picked and current read the colour, `var(--sfx-text-color, <the brand's words>)`: a coloured
+thing keeps its colour and a loud one its fill's words, one rule each; each says it again
 with hover, or the loud hover rule below would win on a loud link that is on. Under the pointer a loud
 thing turns dark, so its words are its fill's, or light where it has no fill of its own (an
 author's loud link).
 
-Why: hover used to reset the words to the text around it (`color: inherit`, to undo quiet), which
-took every colour's away, so picked, current and hover each needed a rule per colour to put it
-back, 33 in all. Hover now passes full strength and a step, and leaves the colour: a warning stays
-amber under the pointer, a step towards the text colour, on a tint in its colour. Picked's words
-used to beat a loud fill's (violet on lilac, 2.72:1).
+Why: hover passes full strength and a step, and leaves the colour: a warning stays amber under the
+pointer, a step towards the text colour, on a tint in its colour. Resetting the words to the text
+around it (`color: inherit`, to undo quiet) would take every colour's away, so picked, current and
+hover would each need a rule per colour to put it back. Picked reads the colour, so its words
+don't beat a loud fill's (violet on lilac, 2.72:1).
 
-Limits, none in the app: a plain loud button that is on doesn't darken under the pointer; a filled
-box that is on looks nearly as it does off (only its edge changes), and a tinted one as it does
-off (its edge is already its ink); a quiet coloured avatar's
-words are at quiet's strength on its fill.
+Limits, none in the app: a plain loud button that is on doesn't darken under the pointer; a quiet
+coloured avatar's words are at quiet's strength on its fill.
 
 A theme changes words by setting the part, never `color`, as with fills. The colour and strength
 are registered as not inherited: a box inside a red or a quiet one doesn't take its words. The
