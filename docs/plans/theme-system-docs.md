@@ -525,7 +525,10 @@ Each its own session and sign-off:
    and reads it, and its group (spec, root theme, the fixed CSS's own); each page's table made
    from it by group, and the guard's allowed parts and the reset's registered lists too. A part
    the theme editor comes to use changes its group, not its page (as Node's stability index and
-   API Extractor's release tags: one entry, a status on it).
+   API Extractor's release tags: one entry, a status on it). With it, the layer order: typed out
+   in three places today (the generator's header, the app's `main.css`, `cascade-layers.md`),
+   nothing checking they agree. One list; the header and the page's line made from it; a check
+   that `main.css`'s copy matches, as plain CSS can't import it.
 5. **Guides per role** where a page's role parts outgrow it (component authors' first: Writing a
    component block).
 
@@ -677,5 +680,5 @@ Found so far; the move adds the rest.
   theme's until the theme editor uses one (`docs/README.md` says so).
 - **Step 3, custom properties done** (2026-12-05): the page's guard counts at 0; `pnpm test`
   passes; committed and pushed. The parts as data planned as a later step.
-- **Step 3, classes done** (2026-12-05): no `--sfx-` part left; `pnpm test` passes. Next: commit
-  and push with the owner's go-ahead.
+- **Step 3, classes done** (2026-12-05): no `--sfx-` part left; `pnpm test` passes; committed
+  and pushed. The layer order's three copies added to the later parts-as-data step.
