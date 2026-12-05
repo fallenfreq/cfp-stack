@@ -222,9 +222,17 @@ which a theme should be able to change as one, gets a
 Why: a theme built on another changes alpha by setting the alpha steps' values, which a number
 written in place of a step doesn't follow.
 
-A component's author doesn't reach for the colour and alpha classes (page-format.md, "Classes,
-not values"): they pick the colour token whose value already gives the alpha they want, or set
-the alpha where they use the colour.
+**Component authors: a class first, then a token named for its use.** A component's author
+doesn't use the colour and [alpha](../glossary.md#alpha) classes (page-format.md, "Classes, not
+values"). They choose, in this order:
+
+1. A class that says what the element is, such as `sf-depth-1` for a card (classes.md).
+2. In the component's own CSS, a [token](../glossary.md#token) named for its use, such as
+   `--sf-border_color` for a dividing line.
+3. Only if no such token fits, a step of a range, such as `--sf-primary-3`.
+
+Why: so the component still looks right when the theme changes. Each theme decides how a card or a
+dividing line looks; a range step is only a value, and it may not suit another theme.
 
 ## When a token belongs
 

@@ -1322,5 +1322,7 @@ Found so far; the move adds the rest.
   reads it", the default left to the root theme's page; a link to tokens.md made a citation.
 - **Clear words, tokens done** (2026-12-05): strength and opacity are alpha; an ink's uses made
   examples (the root theme's); `--sf-shadow-opacity` named as the exception to the naming rule
-  (its rename is on the to-do). Open for the owner: "the colour token whose value already gives
-  the alpha" (no colour token holds an alpha); "words" in the class and token data's meanings.
+  (its rename is on the to-do). "The colour token whose value already gives the alpha" was untrue
+  from the start (no colour token holds one): replaced by a rule for component authors, a class
+  first, then a token named for its use, a range's step last (owner), on tokens.md for now. Open
+  for the owner: "words" in the class and token data's meanings.
