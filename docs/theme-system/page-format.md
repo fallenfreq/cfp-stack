@@ -5,9 +5,9 @@ for: [content, component, maintainers]
 
 # A page's form
 
-A page is saved as HTML in one form: the editor writes it and reads it back, and an author writes
-it in the code view. The editor reads only this form and converts nothing; HTML in another form
-isn't read as it.
+A page is written as HTML in one form: the editor writes it in the code view and when a page is
+copied, and reads it back; an author writes it in the code view. The editor reads only this form
+and converts nothing; HTML in another form isn't read as it.
 
 Why: converting means copying the browser's reading of CSS.
 

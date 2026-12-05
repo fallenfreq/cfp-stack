@@ -9,6 +9,9 @@ The editor exposes the content-author surface — picker controls translate to `
 `sl-` classes on `node.attrs.class`. Component-author and theme-author surfaces live
 outside the editor.
 
+**A page is saved as TipTap's JSON** (`getJSON()`), made from its written form, the HTML
+(docs/theme-system/page-format.md, "A page's form").
+
 **The site's frame** puts the page margin (`--sf-spacing_page`) above the site's header and
 between the header, the page and the footer, as at the page's sides, so a page adds no top or
 bottom room of its own. The editor shows its own bars in place of the header and footer, and
