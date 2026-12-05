@@ -639,6 +639,22 @@ corner checks' and tools' comments to the editor page's.
 | A picture's space: two dates, "as it always has"                      | Dropped; "so there's one way to give a picture its size" stays as the why                                                    |
 | The author's sizes: three of five                                     | `--sl-measure` added. The sizes as data joins step 4; whether a theme picks the editor's sizes parked in `todo.md`           |
 
+### The collapse page
+
+| Today                                                                                                           | After                                                                                                                                                                  |
+| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Opens "Collapse responds to the space around a layout"; never says whose the widths are                         | Opens with what it covers: stacking, hiding and showing by the space around a box. The widths (xs, sm, md) are the site's, one set under every theme                   |
+| The widths' one unit, inside "A hidden block leaves nothing behind"                                             | Up to the opening, with its why: so the widths can be put in order (640px and 40rem can't be, before the page knows its font size)                                     |
+| "Nothing else is a width container", last                                                                       | Up, after the list of what becomes one: it ends that list's "only these boxes"                                                                                         |
+| A popover "scrolls with the theme's fade"                                                                       | "scrolls as any scroll area" (scroll-areas.md): what its edges show is a theme's                                                                                       |
+| A popover: the editor's "⋮" and block settings panel as the examples                                            | Said of any menu and any panel with a width of its own; the editor page already says why "⋮" holds Code view on a narrow row                                           |
+| Two `(owner, …)` with dates                                                                                     | Dropped                                                                                                                                                                |
+| A hidden block: `widthBands` in `slLayout.ts`; each width band writes hiding, spacing and "after another block" | To `how-its-built.md`. The page keeps the rule: block spacing, divide lines and a theme's "after another block" count only the blocks shown at this width              |
+| "Each block looks back past hide/show blocks", so a long run is slow                                            | The workings to `how-its-built.md`; the page keeps the limit and its fix: a long run of blocks that each hide or show is slow; blocks that hide together go in one box |
+
+**Checks:** `pnpm test` (the guard's counts: `collapse.md` to 0). No code, seed or live step
+beyond the push.
+
 ## Mixed paragraphs (for step 3)
 
 Found so far; the move adds the rest.
@@ -725,5 +741,8 @@ Found so far; the move adds the rest.
   cited its old sections follows; committed and pushed.
 - **Step 3, layout done** (2026-12-05): agreed and made; two untrue claims fixed (a theme's
   "breakpoints", its "max-width, minimum column width"); the page's guard counts at 0;
-  committed. Next: push with the owner's go-ahead; then the next page with counts left in
-  `test/themeDocs.mjs`, its today/after table first.
+  committed.
+- **Step 3, collapse done** (2026-12-05): agreed and made; the widths said to be the site's, in
+  one unit, at the top; the workings to `how-its-built.md`; the page's guard counts at 0;
+  `pnpm test` passes. Next: commit, and push with the owner's go-ahead; then the next page with
+  counts left in `test/themeDocs.mjs`, its today/after table first.

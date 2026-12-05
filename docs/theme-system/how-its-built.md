@@ -14,7 +14,11 @@ in the DB vocabulary. The shapes and the fills that size a picture are listed on
 The CSS (collapse.md) is generated from the site's collapse widths (the collapse layer in
 `generateCss.ts`); the lists it reads are in `shared/layouts.ts` (`COLLAPSE_HOSTS`, `COLLAPSE_PREFIX`,
 `COLLAPSING_LAYOUTS`, `COLUMN_LAYOUTS`, `HIDE_PREFIX`, `SHOW_PREFIX`) and `slLayout.ts` (`SIZED_BY_CONTENT_SELECTOR`,
-`widthBands`).
+`widthBands`). The widths split a box's width into bands, each listing the classes hidden in it
+(`widthBands`); hiding, block spacing and a theme's "after another block" are all written once
+per band from that one list, so they agree. The bands sort the widths by number, which is why
+they share one unit (`collapseThresholds.ts` refuses another). Each block looks back past
+hide/show blocks for a shown one, which is why a long run of them is slow to restyle.
 
 TipTap puts two boxes between the inset and the blocks (side-margins.md, "A document in an
 inset"), so it works differently underneath

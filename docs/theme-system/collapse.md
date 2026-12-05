@@ -5,7 +5,12 @@ for: [theme, component, content, maintainers]
 
 # Container-responsive collapse
 
-Collapse responds to the space around a layout, not the screen width.
+A layout stacks its items, and an element hides or shows, by the width of the space around it,
+not the screen's. This page gives the classes that do it and what space each one measures.
+
+The widths (xs, sm, md) are the site's: one set, the same under every theme. They share one unit,
+any unit, so they can be put in order (640px and 40rem can't be, before the page knows its font
+size); a width in another unit is refused where it's saved.
 
 <!-- begin class list: sl-collapse-xs sl-collapse-sm sl-collapse-md -->
 
@@ -56,6 +61,10 @@ around it. A width container takes no width from its content, so only these boxe
   wider than the document, so it measures the box it bleeds into instead. A block that bleeds
   becomes a width container when it holds a collapsing element, so what's inside measures it.
 
+**Nothing else is a width container.** Chrome boxes (a card, a toolbar) aren't: one sized by
+its content would be 0 wide. A component with width rules of its own follows the component
+rules (component-blocks.md).
+
 **Container units** (`cqw`, `cqi`) measure the nearest width container, which the system places,
 so what they measure changes with where the block sits.
 
@@ -71,14 +80,12 @@ in a popover (below).
 
 **A popover is laid out on its own.** What's inside one doesn't make the layouts around it
 measure, so a toolbar holding a closed panel keeps its width. A popover holds its content in a
-scroll area (`sl-scroll-y`), so a box taller than the screen scrolls with the theme's fade
-(owner, 2026-11-29). Inside it, layouts measure as usual, except a menu straight in that scroll
+scroll area (`sl-scroll-y`), so a box taller than the screen scrolls as any scroll area does
+(scroll-areas.md). Inside it, layouts measure as usual, except a menu straight in that scroll
 area: a menu is as wide as its items, so it never measures, and what it holds measures the next
-box out (the editor's "⋮" shows Code view by its bar's width). Anything else there measures as
-usual: the block settings panel, with a width of its own, puts its names above their fields by
-that width. A menu that should measure a width of its own goes in a box in the popover, with the
-width on either: no longer straight in the scroll area, the menu measures like any layout
-(owner, 2026-11-22).
+box out. Anything else there measures as usual: a panel with a width of its own lays itself out
+by that width. A menu that should measure a width of its own goes in a box in the popover, with
+the width on either: no longer straight in the scroll area, the menu measures like any layout.
 
 **A placed box aligned sideways never measures** (`sl-over` with `sl-align-x-*`): it's as wide
 as its content, so it would be 0 wide. One held to both sides measures as usual.
@@ -88,16 +95,9 @@ narrower than md, wherever the element sits, so the layouts around it don't beco
 containers for it. On app screens they measure the nearest layout around them; with none, the
 element always shows.
 
-**A hidden block leaves nothing behind.** It keeps its place in the page, but block spacing and
-divide lines count only the blocks shown at this width, so hiding a box's first or last block
-leaves no space or line at that edge. The widths split a box's width into bands, each listing
-the classes hidden in it (`widthBands` in `slLayout.ts`); hiding, block spacing and a theme's
-"after another block" are all written once per band from that one list, so they agree. The
-bands need the widths in order, so all the widths are in one unit (any unit); a width in
-another is refused where it's saved. Each block looks back past hide/show blocks for a shown
-one, so a long unbroken run of side-by-side blocks that each hide or show (hundreds, such as a
-desktop and a mobile version of every paragraph) is slow to restyle. Blocks that hide together
-go in one box, and the box hides: that costs nothing.
-
-**Nothing else is a width container.** Chrome boxes (a card, a toolbar) aren't: one sized by
-its content would be 0 wide. A component with width rules of its own follows the component rules (component-blocks.md).
+**A hidden block leaves nothing behind.** It keeps its place in the page, but block spacing,
+divide lines and a theme's "after another block" count only the blocks shown at this width, so
+hiding a box's first or last block leaves no space or line at that edge. A long unbroken run of
+side-by-side blocks that each hide or show (hundreds, such as a desktop and a mobile version of
+every paragraph) is slow to restyle. Blocks that hide together go in one box, and the box hides:
+that costs nothing.
