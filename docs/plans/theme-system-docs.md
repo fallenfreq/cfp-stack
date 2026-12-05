@@ -545,8 +545,8 @@ One page a sitting: its changes as a today/after table, agreed, made, checked, c
 table is followed by the page's new paragraphs as they'll read, for the owner to judge the words.
 
 "Clear words" (below) came after five pages were done (custom properties, classes, page format,
-layout, collapse). Collapse has been reworded for it; the other four get a pass for it after the
-rest.
+layout, collapse), and examples after six (side margins too). Collapse has been reworded for
+clear words; the other pages done get a pass for both after the rest.
 
 ### A clean page
 
@@ -555,6 +555,10 @@ rest.
   Where CSS or UI already has a name for a thing (a container, a container query), the page
   uses it, explained where it first appears; a word of our own only where none exists. Plain
   words don't mean made-up ones (owner, 2026-12-05).
+- **An example under a rule the words alone don't make clear**: a fenced `html` block an author
+  could copy, checked by the validator (`docs/README.md`, "The theme system's docs"). As MDN,
+  Tailwind and Every Layout show a rule. A rendered view needs a docs site; the layout test cases
+  (`/editor?seed=tests`) are the nearest, a later step if wanted.
 - **One kind per paragraph**, in its home (the kinds table); a mixed paragraph is split and each
   part goes home.
 - **`--sfx-` parts by group**: the three the app reads on the spec pages; the root theme's in
@@ -762,4 +766,10 @@ Found so far; the move adds the rest.
 - **Step 3, side margins done** (2026-12-05): agreed and made, with clear words; the page width's
   80rem and the squared corners at the screen's edge to the root theme's page; the app's places
   that show a document left to `docs/editor.md`, which already says them; a pinned item's edge
-  said as the CSS does it. Next: push with the owner's go-ahead; then scroll areas.
+  said as the CSS does it.
+- **Examples checked** (2026-12-05): an example under a rule joins a clean page; `pnpm test` runs
+  each fenced `html` block in the theme docs through the validator (element rules on the HTML,
+  CSS rules on each element's own style), and `html incorrect` must break one. It found the side
+  margins example's picture with no size. Fenced `css` blocks aren't checked: the CSS rules say
+  whose CSS they're for, which a block doesn't. Next: push with the owner's go-ahead; then
+  scroll areas, with examples.

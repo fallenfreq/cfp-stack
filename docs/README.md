@@ -56,6 +56,7 @@ without them, and counts what doesn't belong on it (`test/themeDocs.mjs`).
 | -------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
 | Spec (`spec`)  | Would any theme, component or page have to follow it, whichever root theme is underneath?              | `docs/theme-system/`                                   |
 | Why            | Explains a rule                                                                                        | A note under the rule, with no names or dates          |
+| Example        | Shows a rule as a page's HTML                                                                          | A fenced `html` block under the rule                   |
 | Guide          | Steps or a recipe for theme, component or content authors                                              | The page for its topic, starting with who it's for     |
 | Root theme     | True because our root theme is underneath: its values and looks, and the rules for a theme built on it | `docs/theme-system/root-theme/` (`kind: root-theme`)   |
 | App (`app`)    | How the app's screens and tools behave                                                                 | `docs/editor.md`                                       |
@@ -69,6 +70,10 @@ relies on them: those the app's own code reads from the root theme are spec (`--
 `--sfx-line-gap`, `--sfx-ring-alpha`); those the fixed CSS keeps to itself are how it's built;
 the rest are our root theme's own. A part the theme editor comes to use joins the spec then, as
 every theme must work with the editor.
+
+An example is HTML an author could copy, kept to the validator: `pnpm test` runs each through its
+rules and fails one that breaks any (`test/docExamples.test.mjs`). One that shows what not to do
+is fenced `html incorrect`, as ESLint marks its rule docs' examples, and must break one.
 
 ## Citing a doc
 

@@ -28,7 +28,7 @@ sl-inset-line   Puts its content back on the inset's line while its box spans th
 <div class="sl-inset">
 	<h1>Title</h1>
 	<!-- on the line -->
-	<img class="sl-bleed" … />
+	<img class="sl-bleed" src="hills.jpg" alt="Hills at dawn" width="1600" height="900" />
 	<!-- edge to edge -->
 	<div class="sl-bleed sf-depth-1 sl-inset-line">
 		<!-- background edge to edge, -->
