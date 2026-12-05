@@ -5,14 +5,17 @@ for: [theme, component]
 
 # Tokens
 
-The tokens a theme gives values to: their two kinds, each colour's fill and ink, how colours and
-their strength are written, and when a token belongs.
+The [tokens](../glossary.md#token) a [theme](../glossary.md#theme) gives values to: their two
+kinds, each colour's [fill](../glossary.md#fill) and [ink](../glossary.md#ink), how colours and
+their [alpha](../glossary.md#alpha) are written, and when a token belongs.
 
-Tokens are CSS custom properties — the raw values everything else draws from. All system
-tokens are prefixed `--sf-`. Two kinds, distinguished by separator:
+Tokens are CSS [custom properties](../glossary.md#custom-property): the values everything else is
+drawn from. Each starts `--sf-`, and is one of two kinds, told apart by what separates the parts
+of its name:
 
-**Range tokens** (hyphen): a fixed scale of steps, each range with one meaning for all its steps,
-and the classes its steps make.
+**Range tokens** (a hyphen before the step): each range is a fixed set of
+[scale steps](../glossary.md#scale-step) with one meaning for all of them. The list gives each
+range's meaning, its steps, and the classes its steps make.
 
 <!-- begin token list: --sf-text-* --sf-leading-* --sf-tracking-* --sf-weight-* --sf-font-* --sf-spacing-* --sf-radius-* --sf-stroke-* --sf-shadow-* --sf-blur-* --sf-primary-* --sf-surface-* --sf-alpha-* --sf-opacity-* -->
 
@@ -68,10 +71,11 @@ and the classes its steps make.
 
 <!-- end token list -->
 
-A theme sets the values; the steps are fixed.
+A [theme](../glossary.md#theme) sets each step's value; which steps a range has is fixed.
 
-**Semantic tokens**: single shared values with a named meaning. Composite names use
-underscores (`--sf-fg_primary`); single-word names don't (`--sf-primary`).
+**Semantic tokens**: single values, each with a meaning of its own that its name says. A name of
+several words joins them with underscores (`--sf-fg_primary`), but for `--sf-shadow-opacity`; a
+name of one word stands alone (`--sf-primary`).
 
 <!-- begin token list: --sf-fg_primary --sf-fg_inverted --sf-surface_page --sf-border_color --sf-border_alpha --sf-shadow --sf-shadow-opacity --sf-primary --sf-danger --sf-warning --sf-success --sf-info --sf-primary_ink --sf-danger_ink --sf-warning_ink --sf-success_ink --sf-info_ink --sf-fg_on_primary --sf-fg_on_danger --sf-fg_on_warning --sf-fg_on_success --sf-fg_on_info --sf-spacing_page --sf-width_page --sf-icon_scale -->
 
@@ -155,83 +159,93 @@ underscores (`--sf-fg_primary`); single-word names don't (`--sf-primary`).
 
 <!-- end token list -->
 
-Each colour role's own meaning is its `sf-variant-*` class's.
+Each [colour role](../glossary.md#colour-role)'s own meaning is its `sf-variant-*` class's.
 
-A theme changes the value; every reference picks it up.
+A [theme](../glossary.md#theme) changes a [token](../glossary.md#token)'s value, and everything
+that reads the token follows.
 
-`fg_on_*` follow the fill, not light or dark mode: a theme picks the text for its red,
-amber and so on once, whichever mode is on. `fg_inverted` is for neutral fills (a fill
-in the text colour), where flipping with the mode is right. A theme that changes a colour
-role sets its `fg_on_*` to match, and its ink where the ink isn't the fill (below).
+The `fg_on_*` tokens follow their [fill](../glossary.md#fill), not light or dark mode: a theme
+picks the text colour for its red, amber and so on once, whichever mode is on. `fg_inverted` is
+for a neutral fill (one in the text colour), where flipping with the mode is right. A theme that
+changes a colour role sets its `fg_on_*` to match, and its [ink](../glossary.md#ink) where the ink
+isn't the fill (below).
 
 ## Fill and ink
 
-Each colour has a **fill**, which paints a surface (a loud button, a tint, an avatar) and stays
-bright, and an **ink**, which draws on the page: the line round a block or a field, the code box's
-focus edge, the switch's knob, a tick box, a quote's stripe, a coloured icon. An ink reaches 3:1
-on its theme's background (WCAG 1.4.11); a bright fill can't, and a fill dark enough to would make
-every loud button and tint heavy. "Ink" names the job, not a border: a theme needn't draw borders
-at all.
+Each colour has a [**fill**](../glossary.md#fill), which a coloured box is painted with (a
+[loud](../glossary.md#loudness) button, a tint, an avatar) and which stays bright, and an
+[**ink**](../glossary.md#ink), for lines and marks on the page, such as the line round a
+[block](../glossary.md#block) or a field, the code editor's focus edge, a switch's knob, a tick
+box, a quote's stripe or a coloured icon. An ink reaches 3:1 against its
+[theme](../glossary.md#theme)'s background (WCAG 1.4.11); a bright fill can't, and a fill dark
+enough to would make every loud button and tint heavy. "Ink" names the job, not a border: a theme
+needn't draw borders at all.
 
 Where an ink isn't its fill, a theme that changes the fill sets the ink too, as it sets
-`fg_on_*`; the root theme is always active, so an unset ink can't fall back to anything.
+`fg_on_*`: an ink it leaves unset keeps the [root theme](../glossary.md#root-theme)'s value, as
+the root theme is always active underneath, and doesn't follow the new fill.
 
 Every colour has an ink: a theme or component author drawing a green or blue line needs one, and
-it's the common case for a builder. A colour with a strength of its own (`--sf-border_color`'s is
-`--sf-border_alpha`) is drawn at that strength by its classes, which a strength class still
-changes.
+it's the common case for a page builder. A colour with an [alpha](../glossary.md#alpha) of its own
+(`--sf-border_color`'s is `--sf-border_alpha`) is drawn at that alpha by its classes, and an alpha
+class still changes it.
 
 ## Colours and alpha
 
-Colours are stored as RGB triplets — three space-separated values, no `rgb()` wrapper:
+A colour [token](../glossary.md#token)'s value is its red, green and blue: three numbers separated
+by spaces, with no `rgb()` round them:
 
 ```css
 --sf-primary-5: 178 143 232;
 --sf-fg_primary: 38 40 36;
 ```
 
-Composed at the use site:
+The rule that uses it adds `rgb()`, and an [alpha](../glossary.md#alpha) where it wants one:
 
 ```css
 background: rgb(var(--sf-primary-5)); /* solid */
-background: rgb(var(--sf-primary-5) / var(--sf-alpha-3)); /* range token */
-background: rgb(var(--sf-primary-5) / calc(var(--sf-alpha-8) / 2)); /* worked out from one */
+background: rgb(var(--sf-primary-5) / var(--sf-alpha-3)); /* an alpha step */
+background: rgb(var(--sf-primary-5) / calc(var(--sf-alpha-8) / 2)); /* worked out from a step */
 ```
 
-One colour token serves all opacities — the class count stays linear instead of
-multiplicative.
+So one colour token serves every alpha, and the classes add up rather than multiply: a class for
+each colour and one for each alpha step, not one for every colour at every alpha.
 
-**Use-site composition is the rule for the design system.** Component CSS, bundles, and
-theme overrides all compose opacity at the use site against `--sf-alpha-N` tokens: a step, or a
-value worked out from one (half a step), as a colour mix works from the theme's colours, never a
-number of its own. Recurring tinted values that warrant theme tracking get their own semantic
-token.
+**An alpha is set where its colour is used.** A component's CSS, a
+[bundle](../glossary.md#bundle) and a [theme](../glossary.md#theme)'s own rules for classes all
+set a colour's [alpha](../glossary.md#alpha) where they use it, from the `--sf-alpha-*`
+[tokens](../glossary.md#token): a step, or a value worked out from one (half a step), as a colour
+mix works from the theme's colours; never a number of their own. A tint used in many places,
+which a theme should be able to change as one, gets a
+[semantic token](../glossary.md#semantic-token) of its own.
 
-Why: a theme built on another changes its strengths by its steps, which a number of its own
-doesn't follow.
+Why: a theme built on another changes alpha by setting the alpha steps' values, which a number
+written in place of a step doesn't follow.
 
-Component authors don't reach for the colour class pair
-(page-format.md, "Classes, not values") — they pick the colour token whose value already encodes
-the opacity they want, or compose at the use site.
+A component's author doesn't reach for the colour and alpha classes (page-format.md, "Classes,
+not values"): they pick the colour token whose value already gives the alpha they want, or set
+the alpha where they use the colour.
 
 ## When a token belongs
 
 Three rules:
 
-**Used in more than one place.** A token earns its place only if its value is used in more
-than one place. A token used in exactly one class is an indirection — replace it with the
-primitive it points to.
+**Used in more than one place.** A [token](../glossary.md#token) earns its place only if its value
+is used in more than one place. A token used by one class only is a step in between for nothing:
+the class uses the value the token points to instead.
 
-- `--sf-shadow` ✓ — every shadow references it
-- `--sf-card-radius` ✗ if it only appears in `.sf-card`; use `var(--sf-radius-2)` directly
+- `--sf-shadow` ✓: every shadow reads it
+- `--sf-card-radius` ✗ if only `.sf-card` uses it: use `var(--sf-radius-2)` directly
 
-**Aliases only for theme-level decisions.** A semantic alias over a scale step is
-legitimate only when it represents a theme-level choice. `--sf-primary` = `--sf-primary-N`
-is valid because the theme decides which palette step is the brand. `--sf-alpha-subtle` =
-`--sf-alpha-3` is not — "subtle" is a styling opinion, not a theme decision. Use the
-scale step directly.
+**Aliases only for theme-level decisions.** A [semantic token](../glossary.md#semantic-token)
+that only points at a [scale step](../glossary.md#scale-step) is right only when it stands for a
+choice the [theme](../glossary.md#theme) makes: `--sf-primary` pointing at a step of
+`--sf-primary-*` is, as the theme decides which step of its scale is the brand.
+`--sf-alpha-subtle` pointing at `--sf-alpha-3` isn't: "subtle" is an opinion about styling, not a
+choice the theme makes. Use the scale step itself.
 
-**Compose before naming.** If a value can be built at the use site from existing tokens
-(`var(--sf-stroke-1) solid rgb(var(--sf-border_color) / var(--sf-border_alpha))`), do that — a new composed token
-earns its place only when themes would plausibly override the whole treatment as a unit,
-not just its parts.
+**Compose before naming.** If a value can be built where it's used from
+[tokens](../glossary.md#token) that exist
+(`var(--sf-stroke-1) solid rgb(var(--sf-border_color) / var(--sf-border_alpha))`), build it
+there: a new token for the whole value earns its place only when a
+[theme](../glossary.md#theme) would plausibly change the whole value as one, not just its parts.

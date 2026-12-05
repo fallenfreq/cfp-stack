@@ -1320,3 +1320,7 @@ Found so far; the move adds the rest.
   (its citations follow); the pair row's "with reset" was untrue of the shadow colour; "a surface
   sets `--sf-padding` on itself" was the root theme's (depth 0 doesn't), now "a surface's padding
   reads it", the default left to the root theme's page; a link to tokens.md made a citation.
+- **Clear words, tokens done** (2026-12-05): strength and opacity are alpha; an ink's uses made
+  examples (the root theme's); `--sf-shadow-opacity` named as the exception to the naming rule
+  (its rename is on the to-do). Open for the owner: "the colour token whose value already gives
+  the alpha" (no colour token holds an alpha); "words" in the class and token data's meanings.
