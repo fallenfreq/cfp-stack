@@ -99,7 +99,11 @@ would override, and keeps the rest.
   step's (`primary-5`, `3`), from the class they read to the class they write, so nothing is
   turned into a colour value and read back: a class the theme makes no colour for
   (`sf-color-brand`) is written back as it came, and a see-through step needs no theme tokens to
-  be kept.
+  be kept. Every colour is offered in the colour tools by its own name, one that points at
+  another included (the brand, the inks, the page's surface, the border colour), with classes
+  that read it, so an author's choice follows a theme that points it elsewhere later. A colour
+  with a strength of its own (`--sf-border_color`'s is `--sf-border_alpha`) is offered at that
+  strength, which a strength class still changes.
 - **Text**: a pick sets only its own looks and keeps the others: a theme colour picked over a
   pasted red shows, and a size picked keeps a pasted font. `font` isn't a property the looks set,
   so no pick takes it out: it's taken off in the code view.

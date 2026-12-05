@@ -5,6 +5,9 @@ for: [theme, component]
 
 # Tokens
 
+The tokens a theme gives values to: their two kinds, each colour's fill and ink, how colours and
+their strength are written, and when a token belongs.
+
 Tokens are CSS custom properties — the raw values everything else draws from. All system
 tokens are prefixed `--sf-`. Two kinds, distinguished by separator:
 
@@ -165,22 +168,18 @@ role sets its `fg_on_*` to match, and its ink where the ink isn't the fill (belo
 
 Each colour has a **fill**, which paints a surface (a loud button, a tint, an avatar) and stays
 bright, and an **ink**, which draws on the page: the line round a block or a field, the code box's
-focus edge, the switch's knob, a tick box, a quote's stripe, a coloured icon (owner, 2026-11-24). An ink reaches 3:1 on its theme's
-background (WCAG 1.4.11); a bright fill can't, and a fill dark enough to would make every loud
-button and tint heavy. "Ink" names the job, not a border: a theme needn't draw borders at all.
+focus edge, the switch's knob, a tick box, a quote's stripe, a coloured icon. An ink reaches 3:1
+on its theme's background (WCAG 1.4.11); a bright fill can't, and a fill dark enough to would make
+every loud button and tint heavy. "Ink" names the job, not a border: a theme needn't draw borders
+at all.
 
-Where an ink equals its fill, the root theme points it at the fill, so a theme that changes the
-fill moves the ink with it. Where they differ, a theme that changes the fill sets the ink too, as
-it sets `fg_on_*`; the root theme is always active, so an unset ink can't fall back to anything.
-Pointing works because the theme class sits on `<html>` with `:root`, so `var()` resolves with
-the active theme's values.
+Where an ink isn't its fill, a theme that changes the fill sets the ink too, as it sets
+`fg_on_*`; the root theme is always active, so an unset ink can't fall back to anything.
 
 Every colour has an ink: a theme or component author drawing a green or blue line needs one, and
-it's the common case for a builder (owner, 2026-11-24). Every colour is offered in the colour tools by its own name, one that
-points at another included (the brand, the inks, the page's surface, the border colour), with
-classes that read it, so an author's choice follows a theme that points it elsewhere later
-(owner, 2026-11-28). A colour with a strength of its own (`--sf-border_color`'s is
-`--sf-border_alpha`) is offered at that strength, which a strength class still changes.
+it's the common case for a builder. A colour with a strength of its own (`--sf-border_color`'s is
+`--sf-border_alpha`) is drawn at that strength by its classes, which a strength class still
+changes.
 
 ## Colours and alpha
 
@@ -206,17 +205,9 @@ multiplicative.
 theme overrides all compose opacity at the use site against `--sf-alpha-N` tokens.
 Recurring tinted values that warrant theme tracking get their own semantic token.
 
-**Picker-driven colour picks land in the class layer, not inline.** A picker UI emits a
-class pair (`sf-bg-primary-5` + `sf-bg-alpha-3`) so cascade specificity stays well-behaved
-— inline style outranks every layer, which would block state classes (`sf-on-hover`,
-etc.) from overriding the picked colour. The class pair works because the colour utility
-sets a runtime modifier var (`--sf-bg-alpha`) reset to `1`, and the alpha class overrides
-it. The reset is required to fence the cascade against itself.
-
-This pattern applies uniformly to every picker-driven colour surface: `sf-{bg|color|border|shadow-color}-*`
-palette utilities and their `sf-{bg|color|border|shadow}-alpha-*` siblings. Component
-authors don't reach for it — they pick the colour token whose value already encodes the
-opacity they want, or compose at the use site. Bundles paint solid and don't participate.
+Component authors don't reach for the colour class pair
+(page-format.md, "Classes, not values") — they pick the colour token whose value already encodes
+the opacity they want, or compose at the use site. Bundles paint solid and don't participate.
 
 ## When a token belongs
 
@@ -230,7 +221,7 @@ primitive it points to.
 - `--sf-card-radius` ✗ if it only appears in `.sf-card`; use `var(--sf-radius-2)` directly
 
 **Aliases only for theme-level decisions.** A semantic alias over a scale step is
-legitimate only when it represents a theme-level choice. `--sf-primary` = `--sf-primary-4`
+legitimate only when it represents a theme-level choice. `--sf-primary` = `--sf-primary-N`
 is valid because the theme decides which palette step is the brand. `--sf-alpha-subtle` =
 `--sf-alpha-3` is not — "subtle" is a styling opinion, not a theme decision. Use the
 scale step directly.

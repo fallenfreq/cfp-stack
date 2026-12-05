@@ -72,7 +72,6 @@ export const COUNTS = {
 	'docs/theme-system/root-theme/README.md': { dates: 9, owner: 9 },
 	'docs/theme-system/root-theme/parts.md': { dates: 16, owner: 14 },
 	'docs/theme-system/todo.md': { dates: 52, owner: 34 },
-	'docs/theme-system/tokens.md': { dates: 3, owner: 3 },
 }
 
 export function count(text, kind) {

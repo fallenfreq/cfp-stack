@@ -31,6 +31,10 @@ plain lilac on white is 2.04:1. A menu's parent item (`sf-on-ancestor`) was the 
 1.53:1 on the light header; it now shares the current item's words without its tinted box, so
 plain, parent and current still differ (owner, 2026-11-24).
 
+**Inks**: where an ink equals its fill, the root theme points it at the fill, so a theme that
+changes the fill moves the ink with it. Pointing works because the theme class sits on `<html>`
+with `:root`, so `var()` resolves with the active theme's values.
+
 **A variant on a box** steps up with loudness: a variant alone colours the text,
 `sf-loudness-2` gives it a tint and a border in that colour with the text around it,
 `sf-loudness-3` fills it solid with the matching `fg_on_*` text. The loudness-2 shades are solid:

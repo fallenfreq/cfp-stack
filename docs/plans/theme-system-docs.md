@@ -826,8 +826,16 @@ Found so far; the move adds the rest.
   within the root's rules and within one theme's, as a scoped rule beats the root's, so a theme
   restyling what a modifier changes restyles the modifier too (owner). For clear words: "sublayers" (one layer's
   two blocks), "emit", "chrome box", "JS-detected", "auto-derived", `--sf-X`.
+- **Step 3, tokens clean** (2026-12-05): an opening; dates and owner tags dropped; the root
+  theme's pointing of inks at fills to its page; how the colour tools offer colours to
+  `docs/editor.md`; the class pair's workings, said already on the custom properties and page
+  format pages, dropped here; the brand alias as `--sf-primary-N`. Open with the owner: the pink
+  theme sets no brand ink; literal strengths in the root theme against "compose against
+  `--sf-alpha-N`"; "bundles don't participate", though a depth's shadow reads the shadow colour.
+  For clear words: "strength class", "see-through step" and "alpha class" for one thing;
+  "colour role", "runtime modifier var", "class layer", "palette utilities", "carrier", "mode".
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
-  then the rest as the pages table lists them): `tokens`,
+  then the rest as the pages table lists them):
   `element-markers`, `context-and-states`, `high-contrast`, `themes`, `component-blocks`,
   `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
   `todo`, and `docs/editor`.
