@@ -61,7 +61,7 @@ passing the same test.
 job for a class that sets one property (`sf-text-lg` for a lead paragraph), not a
 [bundle](../glossary.md#bundle). Add a bundle family only when the two really differ.
 
-Step names come in three kinds. **Named** steps (`xs`, `sm`, `md`, `lg`; `tight`, `normal`,
+[Scale steps](../glossary.md#scale-step) are named in three ways. **Named** steps (`xs`, `sm`, `md`, `lg`; `tight`, `normal`,
 `wide`) say an amount: a [theme](../glossary.md#theme) sets their values, and their order is fixed
 by what the names mean. Steps **numbered by an outside order** (`depth-0..3`, `heading-1..3`,
 `loudness-1..3`) follow an order from outside the system (how far above the page a box seems, the
@@ -69,7 +69,7 @@ document's outline, how much attention something asks for), and the numbers mean
 Steps **numbered in no order** (`font-1..3`) are only places: the theme decides their values, and
 neighbouring numbers imply no order between them.
 
-The rule for a new numbered set of steps: if its direction comes from outside the system (HTML's
+The rule for a new numbered scale: if its direction comes from outside the system (HTML's
 heading levels, boxes stacking above the page), number the steps and let that outside order carry
 the meaning. If the direction belongs to the idea itself, name the steps: a name says the
 direction, and doesn't invite the question "why does 5 mean more than 3?".
@@ -81,14 +81,14 @@ than the tidier name is worth.
 A class's kind is told by where the spec's pages list it, not by the shape of its name:
 `sf-bg-fg_primary` is a utility, though it has an underscore.
 
-| Kind                                    | Examples                                        | Meaning                                                                                                                                               |
-| --------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Element                                 | `sf`, `sf-chip`                                 | Gives an element the theme's look for it, or names a thing HTML has no element for (an [element marker](../glossary.md#element-marker))               |
-| [Bundle](../glossary.md#bundle)         | `sf-depth-1`, `sf-heading-2`                    | Several looks set together for one meaning                                                                                                            |
-| Bundle                                  | `sf-boundary`, `sf-boundary-top`, `sf-divide-y` | Sets it apart on its own sides, or its children from each other                                                                                       |
-| [Variant](../glossary.md#variant)       | `sf-variant-featured`                           | Changes a bundle to show what role its element plays                                                                                                  |
-| [State](../glossary.md#state-class)     | `sf-on-hover`                                   | How a person can use it or is using it                                                                                                                |
-| [Context](../glossary.md#context-class) | `sf-is-overflow-right`, `sf-flush`              | A situation it's in, set by code or written by the author                                                                                             |
-| Semantic                                | `sf-fg_primary`                                 | One property, set to the [semantic token](../glossary.md#semantic-token) it's named after                                                             |
-| Utility                                 | `sf-text-xl`, `sf-bg-danger`                    | One property: a [range token](../glossary.md#range-token)'s step, a [theme](../glossary.md#theme) colour, or one of a pair of classes making a colour |
-| Layout                                  | `sl-columns`                                    | How boxes are arranged                                                                                                                                |
+| Kind                                    | Examples                                        | Meaning                                                                                                                                                                                     |
+| --------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Element                                 | `sf`, `sf-chip`                                 | Gives an element the theme's look for it, or names a thing HTML has no element for (an [element marker](../glossary.md#element-marker))                                                     |
+| [Bundle](../glossary.md#bundle)         | `sf-depth-1`, `sf-heading-2`                    | Several looks set together for one meaning                                                                                                                                                  |
+| Bundle                                  | `sf-boundary`, `sf-boundary-top`, `sf-divide-y` | Sets it apart on its own sides, or its children from each other                                                                                                                             |
+| [Variant](../glossary.md#variant)       | `sf-variant-featured`                           | Changes a bundle to show what role its element plays                                                                                                                                        |
+| [State](../glossary.md#state-class)     | `sf-on-hover`                                   | How a person can use it or is using it                                                                                                                                                      |
+| [Context](../glossary.md#context-class) | `sf-is-overflow-right`, `sf-flush`              | A situation it's in, set by code or written by the author                                                                                                                                   |
+| Semantic                                | `sf-fg_primary`                                 | One property, set to the [semantic token](../glossary.md#semantic-token) it's named after                                                                                                   |
+| Utility                                 | `sf-text-xl`, `sf-bg-danger`                    | One property: a [scale step](../glossary.md#scale-step) of a [range token](../glossary.md#range-token), a [theme](../glossary.md#theme) colour, or one of a pair of classes making a colour |
+| Layout                                  | `sl-columns`                                    | How boxes are arranged                                                                                                                                                                      |

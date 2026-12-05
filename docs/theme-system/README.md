@@ -28,7 +28,7 @@ Three actors, the theme, component and content authors, share the
 [vocabulary](../glossary.md#vocabulary); each can work without knowing about the others.
 
 **Theme author** decides how the `sf-` classes look. Sets the [tokens](../glossary.md#token)'
-values, such as each [step](../glossary.md#step) of a [range token](../glossary.md#range-token)
+values, such as each [scale step](../glossary.md#scale-step) of a [range token](../glossary.md#range-token)
 (how much room `--sf-spacing-xl` is), and writes its own rules for classes where a look needs
 different CSS properties, not just different values. A [theme](../glossary.md#theme)'s rules set
 looks, never layout: its selectors may name `sl-` classes, to style a
@@ -47,7 +47,7 @@ saved as classes, which stay with the content.
 A component written before a [theme](../glossary.md#theme) existed looks **consistent** under it,
 not necessarily good: a theme that sets `--sf-spacing-xl` to a huge value breaks any component
 using `sf-padding-xl` in a tight space. The system keeps each class's meaning the same under
-every theme; choosing sensible values for each [step](../glossary.md#step) is left to good
+every theme; choosing sensible values for each [scale step](../glossary.md#scale-step) is left to good
 practice.
 
 ## The pages

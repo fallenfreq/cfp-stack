@@ -237,8 +237,8 @@ See also: [Suggestion](#suggestion).
 
 ### Range token
 
-A token that comes as a fixed set of steps, such as text sizes from xs to 9xl. The steps are the
-same in every theme; a theme sets each one's value. Its name ends in its step after a hyphen
+A token that comes as a fixed set of scale steps, such as text sizes from xs to 9xl. The steps are
+the same in every theme; a theme sets each one's value. Its name ends in its step after a hyphen
 (`--sf-text-xl`).
 
 More: [theme-system/tokens.md, "Tokens"](theme-system/tokens.md).
@@ -248,6 +248,14 @@ More: [theme-system/tokens.md, "Tokens"](theme-system/tokens.md).
 The theme always active under every other, so whatever a theme doesn't set keeps its value.
 
 More: [theme-system/root-theme/README.md, "The root theme"](theme-system/root-theme/README.md).
+
+### Scale step
+
+One value in an ordered set of names or numbers: a range token's (xs, sm, md; 1 to 9) or a class
+family's (`sf-depth-0` to `sf-depth-3`).
+
+More: [theme-system/tokens.md, "Tokens"](theme-system/tokens.md); [theme-system/vocabulary.md,
+"Vocabulary governance"](theme-system/vocabulary.md).
 
 ### Scroll area
 
@@ -277,12 +285,6 @@ it selected (`sf-on-*`). It shows over a context class.
 
 More: [theme-system/context-and-states.md, "States — sf-state"](theme-system/context-and-states.md).
 See also: [Context class](#context-class).
-
-### Step
-
-One value of a range token, named (xs, sm, md) or numbered (1 to 9).
-
-More: [theme-system/tokens.md, "Tokens"](theme-system/tokens.md).
 
 ### Stuck
 

@@ -57,18 +57,22 @@ export const GLOSSARY: readonly Term[] = [
 		name: 'Range token',
 		kind: 'spec',
 		definition:
-			"A token that comes as a fixed set of steps, such as text sizes from xs to 9xl. The steps are the same in every theme; a theme sets each one's value. Its name ends in its step after a hyphen (`--sf-text-xl`).",
+			"A token that comes as a fixed set of scale steps, such as text sizes from xs to 9xl. The steps are the same in every theme; a theme sets each one's value. Its name ends in its step after a hyphen (`--sf-text-xl`).",
 		forms: ['range token', 'range tokens'],
 		checked: true,
 		more: [doc('docs/theme-system/tokens.md', 'Tokens')],
 	},
 	{
-		name: 'Step',
+		name: 'Scale step',
 		kind: 'spec',
-		definition: 'One value of a range token, named (xs, sm, md) or numbered (1 to 9).',
-		forms: ['step', 'steps'],
-		checked: false,
-		more: [doc('docs/theme-system/tokens.md', 'Tokens')],
+		definition:
+			"One value in an ordered set of names or numbers: a range token's (xs, sm, md; 1 to 9) or a class family's (`sf-depth-0` to `sf-depth-3`).",
+		forms: ['scale step', 'scale steps'],
+		checked: true,
+		more: [
+			doc('docs/theme-system/tokens.md', 'Tokens'),
+			doc('docs/theme-system/vocabulary.md', 'Vocabulary governance'),
+		],
 	},
 	{
 		name: 'Semantic token',

@@ -755,7 +755,7 @@ seed stores no descriptions or examples).
   element's outline (`--sfx-line-*`), and "the start of the line" a line of text. Reaches the
   data: `sl-inset`'s description.
 - "fill" (a picture's, `sl-object-*`) → **fit** (CSS's `object-fit`); "fill" stays a colour's.
-- "scale token", "scale step", "palette step" → **range token**, **step** (the code's words).
+- "scale token", "palette step" → **range token**, **scale step** (owner: "step" alone means too much).
 - "slot labels", "slot positions", a look's "slot" → **step names**, **steps**, **theme value**;
   "composition slot" → **pair property**: the custom property through which a class pair makes
   one CSS property; "carrier class" → "the colour class". "Slot" is then only Vue's `<slot />`.
@@ -797,7 +797,8 @@ follow.
 - **Range token** (range token, range tokens ✓): a token that comes as a fixed set of steps, such
   as text sizes from xs to 9xl. The steps are the same in every theme; a theme sets each one's
   value. Its name ends in its step after a hyphen (`--sf-text-xl`). More: tokens.md, "Tokens".
-- **Step** (step, steps ✗): one value of a range token, named (xs, sm, md) or numbered (1 to 9).
+- **Scale step** (scale step, scale steps): one value in an ordered set of names or numbers: a
+  range token's (xs, sm, md; 1 to 9) or a class family's (`sf-depth-0` to `sf-depth-3`).
 - **Semantic token** (semantic token, semantic tokens ✓): a single token with a meaning in its
   name, such as the colour text is drawn in or the page's width. Its name joins words with
   underscores (`--sf-fg_primary`). More: tokens.md, "Tokens".
@@ -1309,5 +1310,5 @@ Found so far; the move adds the rest.
   real groups; lint on for it. Next: `vocabulary.md`, with "The clear-words agent's brief".
 - **Clear words, vocabulary done** (2026-12-05): 28 glossary links; the test table's and kinds
   table's cells in plain words, from the class data's meanings. Open for the owner: loudness's
-  "renaming stored content" reason (no pages are stored yet); "step" used for class families
-  (`depth-0..3`) while the glossary's step is a range token's. Next: the next page in "The pages".
+  "renaming stored content" reason (no pages are stored yet). "Step" became "scale step" (owner),
+  checked, covering class families (`depth-0..3`) too. Next: the next page in "The pages".
