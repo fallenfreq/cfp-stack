@@ -5,7 +5,7 @@ import { openTests, selectBlock, settle } from './helpers'
 
 // The colour tools (text, a block's background, a shadow's colour) offer the theme's colours only,
 // and write them as classes; a colour not from the theme is kept until one replaces it
-// (docs/theme-system/page-format.md, "The colour tools offer the theme's colours only").
+// (docs/editor.md, "Colours").
 
 test.beforeEach(async ({ page, themeClass }) => {
 	await openTests(page, themeClass)

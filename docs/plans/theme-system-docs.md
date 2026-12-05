@@ -458,9 +458,9 @@ CSS:
 - `no-width-container`: In any CSS: making a box a width container, which its children can measure (`container-type` or `container` set to `size` or `inline-size`), or `contain: size`, `inline-size` or `strict`, which also stop a box growing to fit its content (component-blocks.md, "Avoid width containers of your own").
 - `no-overflow-hidden`: On a box that can hold blocks: `overflow: hidden` (component-blocks.md, "Prefer overflow: clip to overflow: hidden").
 - `no-content-sized-box`: On a box that can hold blocks: CSS that sizes the blocks inside by their content: a flex row; a box as wide as its content (an inline or table display, a float, or `position: absolute` or `fixed`) with no width set; a width of `fit-content`, `max-content` or `min-content`; items aligned instead of stretched; or grid columns sized by their content (collapse.md, "Nothing in a spot sized by its content measures").
-- `prefer-theme-color`: In a block's own style or its text's: a fixed colour, such as a hex, `red`, or `rgb()` with no variable in it; `transparent` and `currentColor` aren't flagged (page-format.md, "The colour tools offer the theme's colours only").
-- `prefer-theme-radius`: In a block's own style or its text's: a corner size other than 0 (page-format.md, "The Corners tool offers the theme's sizes only").
-- `prefer-theme-text`: In a block's own style or its text's: a font, text size, line height or letter spacing of its own, or the `font` shorthand; a size in `em` is flagged too (page-format.md, "A look of its own").
+- `prefer-theme-color`: In a block's own style or its text's: a fixed colour, such as a hex, `red`, or `rgb()` with no variable in it; `transparent` and `currentColor` aren't flagged (page-format.md, "Theme values, or a value of its own").
+- `prefer-theme-radius`: In a block's own style or its text's: a corner size other than 0 (page-format.md, "Theme values, or a value of its own").
+- `prefer-theme-text`: In a block's own style or its text's: a font, text size, line height or letter spacing of its own, or the `font` shorthand; a size in `em` is flagged too (page-format.md, "Theme values, or a value of its own").
 
 Under the CSS list: "None of the `prefer-theme-*` rules flags a value that uses a variable, as it
 may be the theme's, or a word every property takes, such as `inherit`."
@@ -529,7 +529,11 @@ Each its own session and sign-off:
    in three places today (the generator's header, the app's `main.css`, `cascade-layers.md`),
    nothing checking they agree. One list; the header and the page's line made from it; a check
    that `main.css`'s copy matches, as plain CSS can't import it.
-5. **Guides per role** where a page's role parts outgrow it (component authors' first: Writing a
+5. **How the pages group things, with fresh eyes.** The owner's sense (2026-12-05) that pages may
+   mix concepts or group them in a way that doesn't make the most sense to a reader. Once the
+   pages are clean: read them as each reader would, and regroup where a reader would look
+   elsewhere.
+6. **Guides per role** where a page's role parts outgrow it (component authors' first: Writing a
    component block).
 
 ## Step 3: clean each page
@@ -599,6 +603,26 @@ sections land). No code, seed or live step beyond the push.
 | Its "Coloured text" sentence                                                               | Dropped: "Coloured words" there says it exactly                                                    |
 | "Quiet is a shade of the text around it"                                                   | To the same page, whole: how our root theme draws quiet                                            |
 | Its last sentence: a marker worn with a depth needs a compound with it                     | Stays, under Depth: the layers make it so for any theme                                            |
+
+### The page format page
+
+Nearly every paragraph mixes a page rule with how a tool behaves or how it's built: 8 dates, 7
+code names, and its opening is the tools' view (`node.attrs.class`).
+
+| Today                                                                                                | After                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Opens "Picker choices land in storage by a uniform pattern"                                          | Opens with what it covers: the one form a page is written in, which the editor saves and reads back and an author writes in the code view; other forms aren't read as it (why: converting means copying the browser's reading of CSS). Then: a colour a class pair, a step one class                                                                                                 |
+| "No tool writes a value of its own into a block's style"                                             | Spec: a block's own style beats every layer, so no state or theme changes it. The editor page: no tool writes one; one pasted or written is kept; a pick replaces what it overrides                                                                                                                                                                                                  |
+| The colour tools, Corners and "A look of its own": a page rule and a tool's behaviour in each        | Spec, one section, "Theme values, or a value of its own": colours, corner sizes and text looks come from the theme; one of a block's own is kept and shows, and `prefer-theme-*` point it out; why. The editor page, "The tools offer the theme's values only": the rows, "Not a theme size", a pick replacing one, names kept from class to class, free colours a tool of their own |
+| Text's looks, formatting or a span block, looks inside looks, a look on other formatting             | Stay. TipTap's and ProseMirror's workings and the function and file names to `how-its-built.md`; the code view's messages to the editor page; "with a mark per look…" as the why                                                                                                                                                                                                     |
+| The converter's link (`todo.md`)                                                                     | Dropped: the to-do has it                                                                                                                                                                                                                                                                                                                                                            |
+| Content renders through TipTap: the page shell, a collection's sheet, the fixed CSS and the gap list | Spec keeps: a page looks the same edited and published. Where it's shown to the editor page; the fixed CSS reading the gap list to `how-its-built.md`                                                                                                                                                                                                                                |
+| Elements, Space between blocks, Defaults                                                             | Stay, without file and function names                                                                                                                                                                                                                                                                                                                                                |
+| Pasted text as span blocks, accepted                                                                 | Stays, a limit, without the date                                                                                                                                                                                                                                                                                                                                                     |
+| Corners: "one list" of the properties that set a corner                                              | `how-its-built.md`                                                                                                                                                                                                                                                                                                                                                                   |
+
+What cites it follows: the three `prefer-theme-*` descriptions to the new section; the colour and
+corner checks' and tools' comments to the editor page's.
 
 ## Mixed paragraphs (for step 3)
 
@@ -682,3 +706,5 @@ Found so far; the move adds the rest.
   passes; committed and pushed. The parts as data planned as a later step.
 - **Step 3, classes done** (2026-12-05): no `--sfx-` part left; `pnpm test` passes; committed
   and pushed. The layer order's three copies added to the later parts-as-data step.
+- **Step 3, page format done** (2026-12-05): agreed and made; the page's guard counts at 0; what
+  cited its old sections follows. Next: commit and push with the owner's go-ahead.

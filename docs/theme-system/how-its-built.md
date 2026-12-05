@@ -35,3 +35,20 @@ so nested insets and `sl-inset-line` elements share its line. Unlike the layout 
 deliberately inherited — lining up with the nearest inset is the point. With no inset above,
 readers fall back to the page margin. The inset compounds are per-bundle only in naming which
 classes own padding; the value comes from the padding contract, not a hard-coded token.
+
+**A page's form, underneath** (page-format.md):
+
+- Text's looks are one TipTap mark, its text style (`textStyleMark.ts`): a setting for each look,
+  holding its slot's name (`danger`, `2`), and `style`, a look written as a value. With a mark per
+  look, the first to read a span kept only its own looks: a colour and a font lost the font.
+- Formatting or a span block is decided by one function, `isTextLooks` (`shared/textLooks.ts`).
+- Looks inside looks: ProseMirror's reading stands, and puts a span block's outer looks on the
+  block. A pick takes the property it sets out of the style (`setTextLooks`).
+- A block's own look is never one of its settings (`ownLook`).
+- Content renders through TipTap in the editor and on published pages (a read-only editor).
+- How a document's blocks sit is fixed CSS in `api/src/domain/css/` (the space between blocks in
+  `blockSpacing.ts`, a video's default in `embeds.ts`; the video's one box is
+  `youtubeExtension.ts`), so it can read the one list of layouts that space their items with a gap
+  (`GAP_LAYOUTS` in `shared/layouts.ts`, which the validator reads too).
+- Which properties set a corner is one list, `shared/corners.ts`, read by the Corners tool and
+  `prefer-theme-radius`.

@@ -4,7 +4,7 @@ import { expect, test } from './fixtures'
 import { openTests, selectBlock } from './helpers'
 
 // Corners offers the theme's sizes only, and none; a size of the block's own is kept until a pick
-// replaces it (docs/theme-system/page-format.md, "Corners").
+// replaces it (docs/editor.md, "Corners").
 
 test.beforeEach(async ({ page, themeClass }) => {
 	await openTests(page, themeClass)

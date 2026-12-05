@@ -71,7 +71,6 @@ export const COUNTS = {
 	'docs/theme-system/element-markers.md': { dates: 1, owner: 1 },
 	'docs/theme-system/high-contrast.md': { files: 1 },
 	'docs/theme-system/layout.md': { dates: 2, owner: 2, files: 5 },
-	'docs/theme-system/page-format.md': { dates: 8, owner: 7, files: 7 },
 	'docs/theme-system/placing-over.md': { dates: 3, owner: 3 },
 	'docs/theme-system/root-theme/README.md': { dates: 9, owner: 9 },
 	'docs/theme-system/root-theme/parts.md': { dates: 16, owner: 14 },

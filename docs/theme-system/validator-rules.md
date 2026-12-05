@@ -38,9 +38,9 @@ editor"; the places to come: `todo.md`, "The validator and linter").
 - **`no-width-container`**: In any CSS: making a box a width container, which its children can measure (`container-type` or `container` set to `size` or `inline-size`), or `contain: size`, `inline-size` or `strict`, which also stop a box growing to fit its content (component-blocks.md, "Avoid width containers of your own").
 - **`no-overflow-hidden`**: On a box that can hold blocks: `overflow: hidden` (component-blocks.md, "Prefer overflow: clip to overflow: hidden").
 - **`no-content-sized-box`**: On a box that can hold blocks: CSS that sizes the blocks inside by their content: a flex row; a box as wide as its content (an inline or table display, a float, or `position: absolute` or `fixed`) with no width set; a width of `fit-content`, `max-content` or `min-content`; items aligned instead of stretched; or grid columns sized by their content (collapse.md, "Nothing in a spot sized by its content measures").
-- **`prefer-theme-color`** (a suggestion): In a block's own style or its text's: a fixed colour, such as a hex, `red`, or `rgb()` with no variable in it; `transparent` and `currentColor` aren't flagged (page-format.md, "The colour tools offer the theme's colours only").
-- **`prefer-theme-radius`** (a suggestion): In a block's own style or its text's: a corner size other than 0 (page-format.md, "The Corners tool offers the theme's sizes only").
-- **`prefer-theme-text`** (a suggestion): In a block's own style or its text's: a font, text size, line height or letter spacing of its own, or the `font` shorthand; a size in `em` is flagged too (page-format.md, "A look of its own").
+- **`prefer-theme-color`** (a suggestion): In a block's own style or its text's: a fixed colour, such as a hex, `red`, or `rgb()` with no variable in it; `transparent` and `currentColor` aren't flagged (page-format.md, "Theme values, or a value of its own").
+- **`prefer-theme-radius`** (a suggestion): In a block's own style or its text's: a corner size other than 0 (page-format.md, "Theme values, or a value of its own").
+- **`prefer-theme-text`** (a suggestion): In a block's own style or its text's: a font, text size, line height or letter spacing of its own, or the `font` shorthand; a size in `em` is flagged too (page-format.md, "Theme values, or a value of its own").
 
 <!-- end rule list -->
 

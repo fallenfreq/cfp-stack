@@ -12,7 +12,8 @@ messages.
 ## Current state (resume here)
 
 Next: the theme system's docs (`docs/plans/theme-system-docs.md`): step 1, the move, and step 2,
-the class, token and rule lists from data, are done; next, step 3, cleaning each page.
+the class, token and rule lists from data, are done; step 3, cleaning each page, is under way
+(the plan's Progress says which).
 Waiting: pasting warns of what the page can't keep ("Ideas").
 
 The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
@@ -532,7 +533,7 @@ scroll areas"):
 
 ## Ideas, not decided
 
-- **A class for one corner** (page-format.md, "Corners") waits until someone needs one: adding
+- **A class for one corner** (docs/editor.md, "Corners") waits until someone needs one: adding
   it later changes nothing stored.
 - **The system on its own.** The owner may make the repository private and split the system (the
   editor, the theme system) from the site, versioned, to build other sites with it; whether it

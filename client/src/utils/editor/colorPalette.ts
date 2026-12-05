@@ -5,8 +5,8 @@ import { computed } from 'vue'
 /**
  * A theme colour as its names, kept from the class it's read from to the class it's written as:
  * `primary-5` and see-through step `3` are `sf-color-primary-5 sf-color-alpha-3` on text. Never a
- * colour value, so nothing has to be read back (docs/theme-system/page-format.md, "The colour
- * tools offer the theme's colours only").
+ * colour value, so nothing has to be read back (docs/editor.md,
+ * "Colours").
  */
 export interface ThemeColor {
 	/** The colour's name in the theme: its variable without `--sf-` (`primary-5`, `danger`). */

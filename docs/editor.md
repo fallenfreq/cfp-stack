@@ -80,3 +80,38 @@ whole (a frame click, a crumb, a drop).
   suggestions alone. Warnings are for
   the person editing: a save never waits for them or stops on them, and nothing checks a page
   on the server when it's saved.
+
+**Where a page is shown.** The editor, the home page and the preview show a page in the page shell
+(`SfPageShell`), so a page is edited as it sits there. A collection's sheet (`StackableSheet`) is
+an inset whose margin is its padding, so a page there sits on the sheet's line and bleeds to its
+edges.
+
+**The tools offer the theme's values only**: the colour tools its colours, Corners its sizes, the
+text tools its looks (docs/theme-system/page-format.md, "Theme values, or a value of its own"). If
+free colours are ever wanted, they're a tool of their own, not part of the theme's colour tools.
+No tool writes a value into a block's style: a pick replaces a value of the block's own that it
+would override, and keeps the rest.
+
+- **Colours**: the tools keep a theme colour as its names, the colour's and its see-through
+  step's (`primary-5`, `3`), from the class they read to the class they write, so nothing is
+  turned into a colour value and read back: a class the theme makes no colour for
+  (`sf-color-brand`) is written back as it came, and a see-through step needs no theme tokens to
+  be kept.
+- **Text**: a pick sets only its own looks and keeps the others: a theme colour picked over a
+  pasted red shows, and a size picked keeps a pasted font. `font` isn't a property the looks set,
+  so no pick takes it out: it's taken off in the code view.
+- **Corners**: the row is "none", then the theme's sizes (`sf-radius-0` … `sf-radius-full`).
+  None takes the setting off, so the block's corners are the theme's for it: a Card's are rounded
+  (8px in the default theme), a paragraph's square, and a theme change reaches them. 0 is square
+  whatever the theme does for the block: a Card set to 0 stays square. A corner size of the
+  block's own makes the tool say "Not a theme size", as it does for a size class the theme doesn't
+  have; picking a size or none replaces it. The tool doesn't read the size's value, so any way of
+  writing one (a single corner, logical corners, oval corners) is kept whole, and `0` or a theme
+  size written in the style says "Not a theme size" too, as the colour tools say of a colour in a
+  block's style.
+
+**The code view refuses what isn't the page's form**, saying what to write: other attributes on a
+span (`title`, `data-*`); a mark whose words didn't all come out inside what was written for it
+("… Put the looks on one span.", "…: inline code takes no looks." or "…: inline code takes no
+other formatting."); and a look on other formatting, saying where it goes: on a span around bold,
+none on inline code (docs/theme-system/page-format.md, "Looks inside looks").
