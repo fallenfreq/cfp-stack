@@ -851,8 +851,14 @@ Found so far; the move adds the rest.
   expected case is a complete theme", against sub-themes over the root; the example's 4px
   `border-left` on a card moves its content, which a theme never does. For clear words:
   "activation class", "class definition overrides", "complete" and "sparse theme".
+- **Step 3, component blocks clean** (2026-12-05): an opening; the rewriter's code names to
+  `how-its-built.md`; dates dropped; "what can't be rewritten" completed from the code (a `:has()`
+  inside `:not()`, `:is()` or `:where()`, and a selector naming the boxes' markers). The warning
+  for such a theme rule reaches only the server's log, till `valid-selector-shape`. For clear
+  words: "width container" and "measures" (collapse.md's "container" and "queries"), "child
+  step", "sibling step", "weight", "steps aside", "content tree", "emitted", "width band".
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
-  `component-blocks`,
-  `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
-  `todo`, and `docs/editor`.
+
+    `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
+    `todo`, and `docs/editor`.

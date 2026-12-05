@@ -46,6 +46,10 @@ deliberately inherited — lining up with the nearest inset is the point. With n
 readers fall back to the page margin. The inset compounds are per-bundle only in naming which
 classes own padding; the value comes from the padding contract, not a hard-coded token.
 
+**Component blocks** (component-blocks.md, "Rules are written for the content tree"): each rule
+is rewritten by `throughNodeViews` (`api/src/domain/css/nodeViewSelectors.ts`), used through
+`forBlocks` in `slLayout.ts`. A layout's content box steps aside in `nodeViews.ts`.
+
 **High contrast** (high-contrast.md): the fixed rules are `api/src/domain/css/highContrast.ts`,
 which the generator writes last.
 

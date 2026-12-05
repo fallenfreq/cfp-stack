@@ -5,8 +5,9 @@ for: [component, maintainers]
 
 # Component blocks
 
-- **Component blocks** (blocks rendered by a Vue component, such as the layout blocks) are
-  two boxes; the next section covers how rules reach through them.
+Blocks rendered by a Vue component, such as the layout blocks: the two boxes each one is, how
+theme rules and the fixed `sl-` CSS reach the blocks inside, and, for component authors, how to
+write one.
 
 A block rendered by a Vue component (a TipTap node view) is two boxes, in the editor and on
 published pages:
@@ -25,12 +26,11 @@ you work (`sf-on-targeted` when it's selected or chosen with others, `sf-is-erro
 **Rules are written for the content tree.** Theme rules and fixed `sl-` CSS are written as if
 a block's child blocks were its children (`.sf-divide-y > * + *`, `.sl-inset > .sl-bleed`).
 The generator rewrites each rule as it emits the stylesheet, so a child step also reaches the
-blocks in a component's content box (`throughNodeViews` in
-`api/src/domain/css/nodeViewSelectors.ts`, used through `forBlocks` in `slLayout.ts`):
+blocks in a component's content box:
 
-- **A layout's content box steps aside** (`display: contents`, `nodeViews.ts`), so the blocks
-  inside are the layout's own items. They follow the component's own parts as siblings: in a
-  divided layout with a heading of its own, the first block gets a line.
+- **A layout's content box steps aside** (`display: contents`), so the blocks inside are the
+  layout's own items. They follow the component's own parts as siblings: in a divided layout
+  with a heading of its own, the first block gets a line.
 - **"After any block" means after a shown block.** A step from any block to a later one
   (`* + X`, `* ~ X`) is also written once per width band, after a block shown there, so a
   block hidden at this width isn't counted (collapse.md). A placed box
@@ -39,11 +39,13 @@ blocks in a component's content box (`throughNodeViews` in
   nearest shown block before it is a heading".
 - Rewritten rules keep their weight.
 - **What can't be rewritten:** a `:has()` inside another `:has()` (the browser would drop the
-  whole rule), a child or sibling step inside `:not()`, `:is()` or `:where()`, and a sibling
-  step straight inside `:has()`. A theme rule like that is emitted as written, with a
-  warning, and misses component blocks; fixed CSS like that throws as soon as the code loads.
+  whole rule), a `:has()` or a child or sibling step inside `:not()`, `:is()` or `:where()`, a
+  sibling step straight inside `:has()`, and a selector that already names the two boxes'
+  markers (`data-node-view-wrapper`, `data-node-view-content`). A theme rule like that is
+  emitted as written, with a warning, and misses component blocks; fixed CSS like that throws as
+  soon as the code loads.
 
-Which boxes measure width for collapse is under Container-responsive collapse (collapse.md).
+Which boxes measure width for collapse is in collapse.md, "Which box is the container".
 
 **Writing a component block** (component author). Content authors put blocks in your
 component, so these keep the system's layout working around and inside it:
@@ -62,7 +64,7 @@ component, so these keep the system's layout working around and inside it:
   Anything in between makes them that box's items instead.
 - **Don't give the root a height of its own to fill a row** (`height: 100%`). In a row it
   stretches already; a height of your own fills the row even when the page builder aligns the
-  row's blocks to the top or middle (measured in Chrome and WebKit, 2026-11-11).
+  row's blocks to the top or middle (measured in Chrome and WebKit).
 - **Avoid width containers of your own.** A width container takes no width from its content,
   so your block is 0 wide wherever its width comes from its content (a cluster, a table
   cell). If you need one, name it and query it by name
@@ -76,6 +78,6 @@ component, so these keep the system's layout working around and inside it:
 - **Put a layout of your own around a collapsing layout in your component** (a Stack will do),
   or give your root one. A collapsing layout measures the nearest layout around it (Stack,
   Cluster, Columns, Split, Centre, inset or grid); with none of yours, it measures the page
-  around your block, so where the block is placed changes when it stacks. Measured, 2026-11-10:
+  around your block, so where the block is placed changes when it stacks. Measured:
   Columns in a box with no layout, in one side of a Split, stacked when the whole Split was
   640px (their side 312px); with a Stack around them, when their side was.
