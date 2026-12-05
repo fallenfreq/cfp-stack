@@ -194,16 +194,21 @@ Composed at the use site:
 
 ```css
 background: rgb(var(--sf-primary-5)); /* solid */
-background: rgb(var(--sf-primary-5) / 0.5); /* literal */
 background: rgb(var(--sf-primary-5) / var(--sf-alpha-3)); /* range token */
+background: rgb(var(--sf-primary-5) / calc(var(--sf-alpha-8) / 2)); /* worked out from one */
 ```
 
 One colour token serves all opacities — the class count stays linear instead of
 multiplicative.
 
 **Use-site composition is the rule for the design system.** Component CSS, bundles, and
-theme overrides all compose opacity at the use site against `--sf-alpha-N` tokens.
-Recurring tinted values that warrant theme tracking get their own semantic token.
+theme overrides all compose opacity at the use site against `--sf-alpha-N` tokens: a step, or a
+value worked out from one (half a step), as a colour mix works from the theme's colours, never a
+number of its own. Recurring tinted values that warrant theme tracking get their own semantic
+token.
+
+Why: a theme built on another changes its strengths by its steps, which a number of its own
+doesn't follow.
 
 Component authors don't reach for the colour class pair
 (page-format.md, "Classes, not values") — they pick the colour token whose value already encodes

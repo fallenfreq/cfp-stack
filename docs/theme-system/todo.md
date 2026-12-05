@@ -384,6 +384,11 @@ scroll areas"), to be settled in a session of their own:
 
 ## Theme and classes
 
+- **Strengths written as numbers** (tokens.md, "Colours and alpha"): the root theme writes 15 as
+  numbers of their own (a loud thing's hover at `0.85` and `0.7`, the glow at `0.65` and `0.35`),
+  which a theme built on it can't change by its steps. Each becomes an alpha step, one worked out
+  from a step, or, where it's one recurring look, a token of its own (names for the owner). Then
+  the same check of the components' own CSS.
 - **`sf-on-current` marks two things alike**: what's on (a pressed toggle, the page you're on) and
   the highlighted option Enter would pick. A list holding both can't tell them apart. Open:
   whether the highlighted option needs a class of its own.
