@@ -859,6 +859,5 @@ Found so far; the move adds the rest.
   step", "sibling step", "weight", "steps aside", "content tree", "emitted", "width band".
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
-
-    `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
-    `todo`, and `docs/editor`.
+  `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
+  `todo`, and `docs/editor`.
