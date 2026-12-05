@@ -1360,3 +1360,7 @@ Found so far; the move adds the rest.
   clear-words, unfinished": check or drop them, then run the brief), then the rest of "The pages"
   in order (placing over, collapse, themes, page format, component blocks, validator rules, the
   root theme's two, how it's built, references, to-do), then `docs/editor.md`.
+- **Clear words, scroll areas done** (2026-12-05): "a surface's class" is "styles a box as a
+  surface"; the caveat's "a stray shadow or a missing fade" was the root theme's look, now
+  theme-neutral; the stop-at-the-end swipe is `sl-scroll-x`'s only (its code comment said every
+  `sl-scroll-*`, fixed). Next: `placing-over.md`.

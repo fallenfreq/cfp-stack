@@ -21,6 +21,7 @@ const GLOSSARY_LINKED = [
 	'docs/theme-system/high-contrast.md',
 	'docs/theme-system/layout.md',
 	'docs/theme-system/side-margins.md',
+	'docs/theme-system/scroll-areas.md',
 ]
 
 // No casts, `any` or `!`, so the types hold everywhere in the files given them. A rule's `check` is

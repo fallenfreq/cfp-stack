@@ -56,8 +56,8 @@ import { throughNodeViews } from './nodeViewSelectors.js'
 //     side margins alone would shrink it to its text in a row or stack, so it fills sideways
 //     (not a picture, which keeps its own size), a default in the lowest layer. In a layout
 //     aligned sideways it takes its content's width, as the layout's other items do.
-//   sl-scroll-* — scroll areas. A swipe that reaches the end stops there instead of carrying
-//     on to the page (which can fire the browser's back gesture).
+//   sl-scroll-* — scroll areas. On sl-scroll-x a swipe that reaches the end stops there instead
+//     of carrying on to the page (which can fire the browser's back gesture).
 //   sl-scroll-frame — positions overlays on a scroll area's edges; the scroll area fills it
 //     and can still shrink (minmax(0, …)).
 //   sl-pin-* — sticky to one edge of the nearest scroll area, drawn over what scrolls under it,
