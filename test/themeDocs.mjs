@@ -63,9 +63,7 @@ const PATTERNS = {
 // How many of each are on a page today. Above fails; below fails until the number here is
 // lowered, so a fall can't be taken back. Step 3 of docs/plans/theme-system-docs.md brings each
 // to 0.
-export const COUNTS = {
-	'docs/theme-system/todo.md': { dates: 52, owner: 34 },
-}
+export const COUNTS = {}
 
 export function count(text, kind) {
 	const counts = {}

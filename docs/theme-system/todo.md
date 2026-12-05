@@ -16,16 +16,10 @@ the class, token and rule lists from data, are done; step 3, cleaning each page,
 (the plan's Progress says which).
 Waiting: pasting warns of what the page can't keep ("Ideas").
 
-The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
-(owner, 2026-11-28): no code review yet; the owner may ask for one. Parked from them:
-
-- **To check**: leaving the editor after typing only a new page name didn't ask "Leave without
-  saving?" (seen 2026-11-28; may be by design).
-
 ## Bigger work
 
-- **A review of the whole theme** when the theme editor is built (owner, 2026-12-04), in place
-  of one for contrast on white alone (v2.95.0 to v2.126.0, never reviewed as a whole).
+- **A review of the whole theme** when the theme editor is built, in place of one for contrast
+  on white and the page's surfaces alone, never reviewed as a whole.
 - **The validator and linter.** Its built rules are listed in
   `docs/theme-system/validator-rules.md`, from their code, and planned ones go here; the editor
   runs them (`docs/editor.md`, "The editor"). Planned, each citing the section with its reason:
@@ -94,11 +88,11 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   For an image or another leaf block that lookup lands one level short, and a Proxy fakes the
   answer. Carrying the place once would remove the Proxy. It touches every block tool, so it
   needs its own sign-off and checks.
-    - It would also let the toolbar follow a block's own control: while the code block's
-      language picker has focus, the toolbar could show the code block without the cursor moving.
-      Today the toolbar follows only the cursor. Selecting the block while its control has focus
-      was tried and taken out: typing after Shift+Tab back to the page replaced the block. Worth
-      designing with the component store, when blocks with controls of their own are common.
+    - It would also let the toolbar follow a block's own control: while a control inside a block
+      has focus, the toolbar could show that block without the cursor moving. The toolbar follows
+      only the cursor. Selecting the block while its control has focus doesn't do: typing after
+      Shift+Tab back to the page replaces the block. Worth designing with the component store,
+      when blocks with controls of their own are common.
 - **Names when the component store comes** (decided, not designed). Saved pages keep only a
   block's ID; its name is looked up only where it's shown, in one place (`nodeRegistry.ts`), and
   every place that names a block shows that name. To decide with the store: a `name` on each
@@ -115,12 +109,12 @@ The page's surface (v2.103.0) and light's grey page with white raised surfaces (
   its own item is the box that layout measures, but the inset's margins are grid tracks, so the
   layout measures wider than the line by both margins. It happens in every inset (the page
   shell, a card, a band), to the Columns block too. There's no one-line fix: no box is as wide
-  as the line. Fine for now (decided with the user); until then, put the columns in a stack
+  as the line. Agreed as fine for now; until then, put the columns in a stack
   (example under "For the docs"). The validator's `no-collapse-straight-in-columns` leaves it
   out. `line.spec.ts` has no case for it yet. Collapse by a layout's own width (under
   "Ideas") would fix it too.
 - **What stacking layouts measure differs between page content and the app interface**
-  (parked 2026-11-22). In a page, nothing inside a box sized by its contents (a Cluster's item, a
+  (parked). In a page, nothing inside a box sized by its contents (a Cluster's item, a
   box aligned sideways, a floating box aligned sideways) is measured; in the app, only known
   spots are left out and the author gives a box a width (`docs/theme-system/collapse.md`, "Container-responsive
   collapse"). So one component acts differently in each: a dropdown component in a Cluster on a
@@ -176,12 +170,12 @@ scroll areas"), to be settled in a session of their own:
   waits for JS, so a small layout shift on load.
 - _CSS scroll-state container queries_ (`container-type: scroll-state`,
   `@container scroll-state(scrollable: right)`) resolve against the nearest scroll area
-  natively, removing the caveat and the JS composable. Chrome/Edge only as of 2026-09;
+  natively, removing the caveat and the JS composable. Chrome/Edge only;
   switch once Safari and Firefox ship it. Needs `@container` support in the generator.
 
 ## Component blocks
 
-- **A drag across a component block.** The rule, decided with the user: a drag in from outside
+- **A drag across a component block.** The rule, agreed: a drag in from outside
   takes the block whole. Not yet in Chrome: a drag from the text above the interactive block to
   the text below ends as a cursor where it stops (across a Card it takes the Card); WebKit takes
   the block. A check marked expected to fail in Chrome guards it (`componentBlock.spec.ts`).
@@ -200,25 +194,26 @@ scroll areas"), to be settled in a session of their own:
       image. No person types that fast.
     - Arrowing up from the start of a slot inside a stack inside the block lands in the next
       block's slot.
-    - The code block's own view says `contenteditable="true"` (`TiptapCodeBlock.vue`), so it stays
-      editable in a read-only editor, and slots keep the editability they were drawn with when an
-      open editor is switched to read-only. Published pages are read-only from the start, and the
-      app never switches an open editor.
+    - Slots keep the editability they were drawn with when an open editor is switched to
+      read-only. Published pages are read-only from the start, and the app never switches an open
+      editor.
     - Atom components can't be selected by clicking.
 
 ## Editor
 
-- **Icons for the table's toolbar buttons** (owner, 2026-12-02): "+ Row ↑", "Del Col" and the
-  rest are words; the owner would like icons there instead, if Material has fitting ones.
+- **Icons for the table's toolbar buttons**: "+ Row ↑", "Del Col" and the rest are words; icons
+  are wanted there instead, if Material has fitting ones.
 - **Exit's limits.** It opens the entry before the editor's in the tab's history, so after an
   in-page jump (`#…`) it goes back to the editor itself, and arriving through sign-in (a new
   history) it goes home. Exit to a page's Preview shows its last copy until it's read again. A
   direct load of `/demo/editor` shows the site's header until the editor's code arrives: the
-  router reads no meta through a redirect (owner, 2026-11-20: accepted).
+  router reads no meta through a redirect (accepted).
+- **To check**: leaving the editor after typing only a new page name didn't ask "Leave without
+  saving?" (may be by design).
 - **The crumb worked on can stop under the path's fade.** The row scrolls it just into view, at
   its edge, where `sf-is-overflow-*` fades the first 60px. Room as wide as the fade
-  (`scroll-padding`) needs the fade's width as a theme value; toolbar rows share it (owner,
-  2026-11-21: left for now).
+  (`scroll-padding`) needs the fade's width as a theme value; toolbar rows share it (left for
+  now).
 - **The style tools' selection checks never apply.** Colour, Font, Aspect, Corners and Shadow
   check how many blocks are selected (`defaultItemsStyle.ts`), but the toolbar hides them whenever
   any is.
@@ -235,7 +230,6 @@ scroll areas"), to be settled in a session of their own:
   cursor inside it, at its end (measured). From there, in Chrome, Shift and an arrow move the
   browser's selection but not the editor's, so a copy is the browser's own (its computed styles,
   measured).
-- **Enter inside a span block does nothing** (measured).
 - **The code view's check goes by names, not values.** An attribute the page writes with a value
   of its own (a video's `autoplay`, `loop`), or reads but can't take (`<ol start="x">`, written as
   `start="NaN"`; `<td align="justify">`; `<col width="50%">`, read as 50 pixels), isn't refused;
@@ -250,7 +244,7 @@ scroll areas"), to be settled in a session of their own:
   writers.
 - **`!important` in a style is lost without a word.** The browser drops it when the page reads
   a style (`color: red !important` is saved as `color: red`), and the code view's check goes by
-  property names, so it doesn't say (measured by an agent, 2026-11-14).
+  property names, so it doesn't say (measured).
 - **A colour picked over a `background` shorthand doesn't show.** The Colour tool takes out a
   block's own `background-color`, not a `background` holding a colour, which outranks the class
   it adds.
@@ -260,7 +254,7 @@ scroll areas"), to be settled in a session of their own:
   from the `<col>` at the cell's place in its row, not its column, and from any `colgroup > col` in
   its table, an inner table's too (`parseColwidth`, extension-table): after a merged cell, in a
   short first row, in a table in a table. The code view's check goes by names, so it can't tell
-  (measured by an agent).
+  (measured).
 - **A table whose first row has fewer cells than the next** gets the missing cell first, not
   last: its text moves a column right (prosemirror-tables' `fixTables`; a shorter later row gets it
   last; measured).
@@ -303,14 +297,13 @@ scroll areas"), to be settled in a session of their own:
   fitting).
 - **A block dragged by its handle onto a list item** becomes a second line of the item, under its
   line, where pasted it goes in as copied lines do (a line an item, a list nested):
-  the handle has its own placement (`dropBlocks`, `multiSelect.ts`; owner, 2026-10-31: a fix of
-  its own). A picture dragged by itself goes where ProseMirror drops a block, between blocks
+  the handle has its own placement (`dropBlocks`, `multiSelect.ts`; a fix of its own). A
+  picture dragged by itself goes where ProseMirror drops a block, between blocks
   (`dropPoint`): at an item's start, above the list, where pasted it goes in the item Enter makes.
 - **An item holding more than one line.** Its second line, copied by its text from inside the
   first, becomes an item of its own when pasted in a list, not a line of the item the first line
   joins (`copyAndPaste.ts`, `putInList`). Pasting at its second line splits the item as Enter
-  does, a block copied whole too, which used to stay in the item (owner, 2026-10-31: kept for
-  now).
+  does, a block copied whole too (kept for now).
 - **Sub-items copied from their item's line end.** Ending inside them, only the sub-items are
   copied, and in a list they join it; going on into the next item, the item comes too, and they
   nest under the item pasted at (`copyAndPaste.ts`, `withSubItems`).
@@ -335,16 +328,16 @@ scroll areas"), to be settled in a session of their own:
 - **A span's words in a line made code.** Making the line a code block, or joining it to one with
   Backspace or Delete, deletes a span in it with its words, where bold keeps them: ProseMirror
   deletes an inline node a block can't hold (`clearIncompatible`), and only a patch reaches it.
-  Rare, and Undo brings them back (owner, 2026-11-01: not worth a patch). If it's ever wanted:
+  Rare, and Undo brings them back (not worth a patch). If it's ever wanted:
   keep all the text, and warn that the span's look and settings go. A span's words aren't always
   words (an icon's are its name).
 - **Text selected from code into a line holding bold or a span.** Delete leaves the rest of the
   line a line of its own, where plain text joins the code; typing over it puts the first letter in
   the code and the next in the line. ProseMirror's fitting won't put formatting or a span in code.
-- **Backspace after a quote** (TipTap's own, since 3.32) puts the cursor at the end of the line
+- **Backspace after a quote** (TipTap's own) puts the cursor at the end of the line
   joined to the quote's last line, not where they meet. With code last in the quote, a span in the
   line splits it there: the words before it join the code, the rest stay a line in the quote.
-- **The slash menu** (`SlashCommands.vue`, owner, 2026-12-02):
+- **The slash menu** (`SlashCommands.vue`):
     - **Listen with VoiceOver**, in Chrome and Safari: type `/`, arrow down. Chrome passes the
       highlighted option on (its accessibility tree); what VoiceOver says isn't heard yet. If
       silent, the menu also speaks the highlighted row through `announce()`.
@@ -364,11 +357,11 @@ scroll areas"), to be settled in a session of their own:
 - **Safari's scroll anchoring in the editor.** Safari 27's anchoring keeps the line being written
   still as late pictures above it load only with a size container somewhere not around the
   editor (any box: the page's end, the top bar, an empty box; one around it, such as `main` or
-  `html`, doesn't do). The editor hides the site's nav, which was one, so the page's end is one
+  `html`, doesn't do). The editor hides the site's nav, which is one, so the page's end is one
   instead (`App.vue`, a workaround; `app.spec.ts`, "the editor opens a stored page where its
-  cursor was left", fails without it). Measured in Playwright's WebKit, 2026-11-21, not real
-  Safari 27. To report to WebKit: the app with no container beside the app with an empty one
-  beside the page (a bare page didn't show it), and the workaround removed once fixed. Safari
+  cursor was left", fails without it). Measured in Playwright's WebKit, not real Safari 27. To
+  report to WebKit: the app with no container beside the app with an empty one beside the page
+  (a bare page didn't show it), and the workaround removed once fixed. Safari
   before 27 has no anchoring: there such a picture pushes the line down. Pictures with a known
   size wouldn't push it in any browser.
 - **Report the Safari 26 bug to WebKit:** a box anchored to an unpositioned element in a fixed
@@ -384,6 +377,10 @@ scroll areas"), to be settled in a session of their own:
 
 ## Theme and classes
 
+- **The avatar's box in the reset**: the root theme sets `sf-avatar`'s `display: inline-flex`,
+  which makes it a box, as the reset does for the other compact markers (element-markers.md,
+  "What a marker never carries: arrangement"). Move that default to the reset; centring the
+  initials stays the theme's look.
 - **Strengths written as numbers** (tokens.md, "Colours and alpha"): the root theme writes 15 as
   numbers of their own (a loud thing's hover at `0.85` and `0.7`, the glow at `0.65` and `0.35`),
   which a theme built on it can't change by its steps. Each becomes an alpha step, one worked out
@@ -419,75 +416,24 @@ scroll areas"), to be settled in a session of their own:
   the property it sets from the spec, which writes them out again today.
 - **Parked: floating boxes see-through with a blur behind.** The root theme draws them solid, as
   a blur is one more look to balance (root-theme/README.md, "Floating boxes").
-- **Parked: inks in wide colour** (owner, 2026-11-29, liked best in the ink mock): light inks as
+- **Parked: inks in wide colour** (liked best in the ink mock): light inks as
   colourful as a wide-colour (Display P3) screen allows, as dark's coloured words already are.
   Stored RGB triplets can't hold them; an ink worked out in the browser (`oklch(from …)`) could.
-- **Classes that are true but missing** (owner, 2026-11-28): the slash menu, the map demo's
-  suggestions and the multi-drag picture floated without `sf-is-overlay`, and so lost the floating
-  edge when it moved off depth 2. Others are likely missing elsewhere: go through the components
+- **Classes that are true but missing** are likely in places: go through the components
   for what each box is (floats, contained, sticky, an edge) against the classes it wears.
   A span or div holding only text says `sf-text-block` (or `sf-single-line`, one line). In a
   page only an inline span with a depth can miss it (boxes hold blocks): a warning there is
-  possible, low value so far (owner, 2026-12-02).
-- **Contrast on white: agreed, to build** (owner, 2026-11-24; mock-up measured live in light and
-  dark: https://claude.ai/artifact/CorPbLwW7JpucyPQ36Na6Q). The reasons go into the spec as it
-  lands (`docs/theme-system/root-theme/parts.md`, "Line parts", and a new section on fill and ink).
-    - **Fill and ink.** Each colour has a fill, which paints a surface and stays bright, and an
-      ink, which draws on the page: lines, focus edges, the switch's knob, a tick box. An ink
-      reaches 3:1 on the theme's background. New tokens (names approved):
-      `--sf-primary_ink` (an alias for a step of the brand scale), `--sf-danger_ink`,
-      `--sf-warning_ink`, `--sf-success_ink`, `--sf-info_ink`. Where an ink equals its fill the
-      root theme points it at the fill, so it follows a theme's fill; where they differ, a theme
-      that changes the fill sets the ink too, as it sets `fg_on_*` (the root theme is always
-      active, so nothing can "fall back"). "Ink" names the job: a theme needn't draw borders at
-      all.
-    - **Colours** (dark fills as light; words on the dark brand fill are already dark):
-
-        | Colour  | Fill, light (was)              | Ink, light  | Words on the fill | Ink, dark  |
-        | ------- | ------------------------------ | ----------- | ----------------- | ---------- |
-        | brand   | soft lilac 200 165 255 (green) | 156 122 208 | dark (white)      | the fill   |
-        | danger  | 200 16 58 (239 68 68)          | the fill    | white             | 239 68 68  |
-        | warning | 245 158 11, unchanged          | 214 110 0   | dark (white)      | the fill   |
-        | success | 34 197 94, unchanged           | 8 160 72    | dark (white)      | the fill   |
-        | info    | 37 99 235 (59 130 246)         | the fill    | white             | 59 130 246 |
-
-        The brand's 9-step scale becomes lilac; its fill and ink are steps of it. Danger moved to
-        crimson so it doesn't look like the brand; dark words go where white fails 4.5:1, as most
-        systems do (the dark theme's brand button already has them).
-
-    - **Rules that read the ink, not the fill:** the line's colour,
-      `sf-content-frame:focus-within`, the drag handle's hover and dragging, the
-      switch's knob when on, `input.sf`'s `accent-color`.
-    - **Brand-coloured words** (links in running text, `sf-variant-primary` and `-featured`, so
-      the logo too, `sf-on-current`) take the rule the other colours' words already use: the colour mixed half
-      with the text colour, chroma doubled (lilac: 5.55:1 light, 12.65:1 dark). Plain lilac on
-      white is 2.04:1.
-    - **Edges.** A field and the code frame at rest: the text colour at 60% (light 1.27 → 4.08,
-      dark 2.24 → 6.61). Buttons and chips (`button.sf`, `a.sf`, `summary.sf`, `sf-chip`): the
-      text colour at 30% (light 1.07 → 1.86, dark 1.18 → 2.42); their words mark them out, so
-      this is looks, not 3:1. Dividers, cards and tables keep `--sf-border_color`.
-    - **The line and edges** (owner, 2026-11-25, v2.98.1, `docs/theme-system/root-theme/parts.md` "Line parts"): the line
-      lies over the 1px edge (a swatch keeps a 2px gap, and room for it) and edges never change
-      for a state; full
-      strength unless targeted, which is wide and faint; focus's ring just outside the line;
-      fields have no rules of their own. A targeted line is a hint, so it isn't held to 3:1: the
-      warnings count, "Next warning" and the node path show the same.
-    - **Text parts** (owner, 2026-11-26, v2.99.0, `docs/theme-system/root-theme/parts.md` "Text parts"): a colour or fill
-      passes its words, quiet and hover their strength; picked and current read the words, one
-      rule each; hovered colours keep their colour, a step towards the text colour (v2.125.0);
-      being on keeps a fill.
-    - **Swatches don't tell a screen reader which is picked** (no `aria-pressed`,
-      `ColorPicker.vue`; seen 2026-12-03).
-    - **The switch looks rough in high contrast when off:** Chrome puts a plate behind its icons,
-      so the knob reads as a ring round a square (on, the app's rules draw it, plateless). See how other design systems' switches look there
-      (owner, 2026-12-03).
-    - **Left for later:** pink mode isn't redone.
-
+  possible, low value so far.
+- **Swatches don't tell a screen reader which is picked** (no `aria-pressed`,
+  `ColorPicker.vue`).
+- **The switch looks rough in high contrast when off:** Chrome puts a plate behind its icons,
+  so the knob reads as a ring round a square (on, the app's rules draw it, plateless). See how
+  other design systems' switches look there.
 - **`sf-on-*` state rules.** Every state has its bare rule; `sf-on-hover` has no border channel
   yet.
 - **Controls in one bar aren't quite one height.** A control's height is what it holds plus its
   size's padding, so words are one line (`sf-single-line`) and icons 1em. Left in the editor's
-  page row (measured 2026-11-21): the page's name is 38px to the buttons' 34, as a browser keeps a
+  page row (measured): the page's name is 38px to the buttons' 34, as a browser keeps a
   text field's line at the font's own height (about 20px) whatever `line-height` says; the theme
   could give fields less padding at each size. Every `SfButton` could wear `sf-single-line`, as
   its words never wrap, but for the block picker's and the Attributes panel's rows, which wrap.
@@ -496,19 +442,19 @@ scroll areas"), to be settled in a session of their own:
   is wider than tall. CSS can't see text, the validator can: a warning could say so.
 - **An icon's line is drawn larger with it.** Icons are drawn `--sf-icon_scale` times their room
   (`scale`), so a warned or picked icon in a page has its line 1.5 times as thick and as far out as
-  other blocks' (from the review, 2026-11-30; not shown in the editor).
-- **Icon libraries and components** (owner, 2026-11-30: wants to know before adding icons from
-  other libraries). Material Symbols is the one set (the whole font, self-hosted); Font Awesome
+  other blocks' (not shown in the editor).
+- **Icon libraries and components** (to know before adding icons from other libraries).
+  Material Symbols is the one set (the whole font, self-hosted); Font Awesome
   is left only for the footer's GitHub logo (`BasicFooter.vue`, `FontAwesomeIcon` and its brand
   icons). Icons are drawn four ways: `SfIcon` (the app's own names, each mapped to a Material
-  name, so a name's source could change: the June idea of one component for any library),
+  name, so a name's source could change: the idea of one component for any library),
   `MaterialIcon` (any Material name: the nav, toolbar, switch, scroll hint), a span with the font's
   class (page content), and `FontAwesomeIcon` directly (the footer). An icon from another library
   would go through `SfIcon`, a name mapping to a Material name or an SVG; only the font's setup
   (`material-symbols.css`) reads `--sf-icon_scale`, so an SVG would also need drawing larger, and
   `SfIcon` and `MaterialIcon` might become one.
-- **Tags and status with no fill keep their padding.** A counter has padding only with a fill
-  (2026-11-30); whether an unfilled tag or status should lose it too is open.
+- **Tags and status with no fill keep their padding.** A counter has padding only with a fill;
+  whether an unfilled tag or status should lose it too is open.
 - **"⋮"'s badge is for sight only.** Where the row is narrow, the warnings are in "⋮" and its
   badge shows how many, but its name stays "Editor actions": a name can't follow the row's width.
   A screen reader finds the warnings by opening the menu.
@@ -524,17 +470,17 @@ scroll areas"), to be settled in a session of their own:
 ## Small clean-ups
 
 - **A flaky check:** "the editor opens a stored page where its cursor was left" (`app.spec.ts`)
-  is 1–2px out about 1 run in 100 (2026-11-27). Likely the font arriving late: the bar grows
+  is 1–2px out about 1 run in 100. Likely the font arriving late: the bar grows
   88→90px then, and `openSeeded`'s `document.fonts.ready` can resolve before a box asks for its
   font (`fontLoaded` in `helpers.ts` waits for one box's).
 - **A racing check:** "a picker taller than its limit fades where there is more"
   (`editor.spec.ts`) reads the fade the moment the picker's first row shows, but a script turns
-  the fade on after layout, about a frame later (measured 2026-12-02). It failed 4 in 5 in Chrome
+  the fade on after layout, about a frame later (measured). It failed 4 in 5 in Chrome
   on a slowed Mac (8% battery), never on mains power. Fix: wait for it (`expect.poll`), as the
   check's "the fade moved" does.
 - Checks of the root theme's own look (not behaviour every theme keeps) go in
-  `client/e2e/root-theme/`, which the test theme's runs skip (owner, 2026-11-23). Sort the
-  existing checks into it.
+  `client/e2e/root-theme/`, which the test theme's runs skip (client/README.md, "Checks"). Sort
+  the existing checks into it.
 - `AdminList.vue` draws its own loading, failed and empty messages rather than using
   `SfStatusDisplay`, so the same display is written twice.
 - `PromptModal.vue` and `StackableSheet.vue` say `sl-align-x-*` is grid-only; they could now use
@@ -543,7 +489,7 @@ scroll areas"), to be settled in a session of their own:
   not a class.
 - The editor's list of components (`editorComponents.ts`) writes each component's settings and
   their defaults again (a Stack's `align`, `'stretch'`, is in `LayoutStack.vue` too). A built
-  component keeps its settings and their defaults as data (compiled, 2026-11-10), so the list
+  component keeps its settings and their defaults as data (compiled), so the list
   could take them from the component; the choices a setting offers are only in its type.
 - The component preview is kept for now, likely to be dropped; three of its stories show errors.
 - Font's and Aspect's panels write the same "none + choices" row that `ToolbarSizeChips.vue`
@@ -570,49 +516,49 @@ scroll areas"), to be settled in a session of their own:
   editor, the theme system) from the site, versioned, to build other sites with it; whether it
   stays open source is open.
 
-- **A theme says which root theme it's built on** (owner, 2026-12-04). A site can swap its root
+- **A theme says which root theme it's built on.** A site can swap its root
   theme, and a theme built on ours relies on its `--sfx-` parts, so on another root it breaks
   quietly. Nothing records the pairing today (`isRoot` is only a flag). WordPress's child themes
   name their parent (`Template:`), and the site refuses a child without it.
 
-- **A prefix for each group of `--sfx-` parts** (owner, 2026-12-04). They fall in three groups
-  (`docs/plans/theme-system-docs.md`, "The kinds of content"): read by the app from any root
+- **A prefix for each group of `--sfx-` parts.** They fall in three groups
+  (`docs/README.md`, "The theme system's docs"): read by the app from any root
   theme, kept to itself by the fixed CSS, and our root theme's own. One prefix hides which.
 
-- **Pressing clears the hover look** (owner, 2026-12-03). With a mouse, pressing would show the
+- **Pressing clears the hover look.** With a mouse, pressing would show the
   box as at rest, so a click shows as a change, and dark's red and blue pressed on a menu or modal
   (4.07, 3.82:1) would pass. Simple with a mouse: hover's pseudo-class becomes "over and not
   pressed", and the pressed rules go. Touch has no hover, so a tap would show nothing: it needs
   the tint while pressed instead, and hover looks only where hover exists (which also ends the
   tint that stays after a tap). The stylesheet builder writes each rule for every device today.
   Rejected: a pressed tint in the page's colour (gone on the page, faint grey or darker elsewhere).
-- **A box says what it has; later rules read it** (owner, 2026-11-23: a pattern for theme authors
-  and the theme editor). The line parts and the fill part (`docs/theme-system/root-theme/parts.md`, "Fill parts") are
+- **A box says what it has; later rules read it** (a pattern for theme authors and the theme
+  editor). The line parts and the fill part (`docs/theme-system/root-theme/parts.md`, "Fill parts") are
   this already. Rules that undo a later layer and put it back could follow it:
   `sf-is-contained × sf-boundary-right` (the separator contained clears), hover and pressed ×
-  variant (a theme's fill gives way to the root's colours on hover; words are text parts now),
+  variant (a theme's fill gives way to the root's colours on hover; words are text parts),
   the three-side panels' corners (already read `--sfx-depth-radius`), and a contained field typed
-  in, which restates the field's surface and edge (owner, 2026-11-26: one place to change, both
+  in, which restates the field's surface and edge (one place to change, both
   follow). Today they share tokens only, so a theme that rewrites the `sf-field` rule leaves the
   typed-in look behind.
-- **A loud Save again.** The editor's Save went quiet because the bar it sits in is contained,
-  which wiped a loud button's fill; a contained box keeps its fill now (2026-11-23).
+- **A loud Save again.** The editor's Save is quiet; a contained box (the bar it sits in) keeps
+  its fill, so a loud Save would keep it.
 - **A Badge block for page builders**, wrapping what it marks with the mark on its corner, as
   `SfBadge` does in the app's screens. By hand today: the block and a mark in a plain block
   (`docs/theme-system/placing-over.md`, "Placing a box over another").
-- **Moving a placed mark by an amount, for page builders** (owner, 2026-11-27: parked until a
-  page needs it). Component creators use `translate` (`docs/theme-system/placing-over.md`, "Placing a box over
+- **Moving a placed mark by an amount, for page builders** (parked until a page needs it).
+  Component creators use `translate` (`docs/theme-system/placing-over.md`, "Placing a box over
   another"); page builders have the nine spots only, with no class for an amount.
 - **A picture behind words** (a hero image). `sl-over` can't: a placed box is drawn over the
-  box's content, and a placed picture keeps its own size (owner, 2026-11-23: parked).
+  box's content, and a placed picture keeps its own size (parked).
 - **Bigger controls on a touch screen.** The editor's controls are the toolbar's size, `xs`
   (34–44px in the bar): above WCAG's 24px least, below the 44–48px Apple and Google give a touch
-  (owner, 2026-11-20: a question of its own).
+  (a question of its own).
 - **Saying a page is open somewhere else**, as WordPress's post lock does ("being edited by…",
   with Take over), for when several people edit. It would sit on top of the version and key a
   save is taken by, not replace them: a lock can be taken over or go stale, and a lost answer
   still needs the key.
-- **A Card with no layout framing a picture** (a feature, owner 2026-11-09). Today a Card that
+- **A Card with no layout framing a picture** (a feature). Today a Card that
   frames a picture takes a layout, such as Stack, and the validator says so
   (`require-picture-size`): its blocks are in a box of its own, which the fill doesn't reach
   (measured in Chrome: 720px, then 1241px with a square picture).
@@ -622,45 +568,44 @@ scroll areas"), to be settled in a session of their own:
   collapse layer's measuring boxes would go (boxes sized by their content, the popover
   exceptions). It must keep `sl-row` (so the grid version, not flex), gaps, and container queries
   for hide and show. Grid maths alone gives only equal columns and can't express a split.
-- **Layout blocks without a stepped-aside box** (deferred by the user). A layout block's content
+- **Layout blocks without a stepped-aside box** (deferred). A layout block's content
   box steps aside (`display: contents`) so its blocks are the layout's items. Putting the layout
   class on the content box itself would need each layout component to render TipTap's content
   element as its root. Layout blocks stay Vue node views: as plain one-box nodes there would be
   two kinds of block, and clicking beside a block's content would no longer select it.
 - **Picking a shell per page.** Every page sits in the page shell today; a choice per page comes
-  later (decided with the user).
+  later (agreed).
 - **Seed on deploy,** right after migrations, once migrations run on deploy (today both are run
   by hand). Only when the seed version changes, and not once themes are edited live: a seed
   replaces the whole design.
-- **A code block's language outside the editor** (the user's words): later, not now.
+- **A code block's language outside the editor**: later, not now.
 - **Showing that a page is on its way.** A move to a page that waits (for sign-in to be known, or
   a page's code to load) shows nothing until it lands: up to 30 seconds when the server doesn't
   answer. Sites often show a thin bar along the top meanwhile.
 - **Asking who's signed in again on returning to the tab,** so a check that failed at startup
   isn't left showing the signed-out site until a page that needs sign-in opens (as NextAuth
-  does). Parked 2026-11-13.
-- **Settings for every selected block** (owner, 2026-11-12: after the MVP). With blocks selected,
+  does). Parked.
+- **Settings for every selected block** (after the MVP). With blocks selected,
   the toolbar's settings would change all of them, as in Notion, Google Docs or Figma; today it
   shows none. To decide: which settings show (only those every selected block has), how
   differing values show ("mixed"), and how the class row works when the classes differ. Each
   block already changes in place (`multiSelect.ts`).
-- **Pages readable offline** (owner, 2026-11-12: later). A service worker, as `vite-plugin-pwa`
+- **Pages readable offline** (later). A service worker, as `vite-plugin-pwa`
   sets one up, keeping the site's code and the server's answers for public pages (the network
   first, the last copy offline), never signed-in data. A first version, keeping only the code,
-  with a new-version toast, was built (2026-10-09) and parked: the plugin's prompt mode, as its
+  with a new-version toast, is parked: the plugin's prompt mode, as its
   auto-update mode deletes the old version's files under open tabs; as the plugin does, its
   Refresh reloads every open tab, losing unsaved edits in them. Installing as an app needs only a
   manifest and icons (192 and 512 px), no service worker.
 - **Room past the end on every page** while a panel is open, if a panel at a page's very end
   needs it. Closing it after scrolling into the room would jump the page back.
-- **Keeping HTML comments written in the code view,** which refuses them for now (owner,
-  2026-10-18: not now).
-- **Pasting warns of what the page can't keep,** as leaving the code view does (owner,
-  2026-10-27).
-- **Enter splits a span block in two** (owner, 2026-11-19: a feature for later): today Enter
+- **Keeping HTML comments written in the code view,** which refuses them for now (not
+  now).
+- **Pasting warns of what the page can't keep,** as leaving the code view does.
+- **Enter splits a span block in two** (a feature for later): today Enter
   inside one does nothing, which matters most for text pasted from another page or app, each run
   of it a span block.
-- **A converter for pasted HTML** (owner, 2026-11-15: later, with or after the paste warnings):
+- **A converter for pasted HTML** (later, with or after the paste warnings):
   other sources' forms into the page's own before the editor reads them (ProseMirror's
   `transformPastedHTML`), so the reading rules see only the page's form. A Docs or Word run's
   colour, font and size as looks, `font-weight: 700` as bold, nested styled spans flattened.
@@ -668,10 +613,10 @@ scroll areas"), to be settled in a session of their own:
   copies CSS's cascade. Never in the code view, where the author's code is refused with what to
   write instead, not rewritten.
 - **Keeping a style the page turns into a mark** (`font-weight: bold` on `<em>`), which the code
-  view refuses for now (owner, 2026-10-27).
+  view refuses for now.
 - **Tick boxes and column widths in a copy to another app.** A copy has neither, as a block's HTML
-  holds each setting once and its view draws them (owner, 2026-10-29: later).
-- **The validator's warnings underlined in the code view** as you type (owner, 2026-11-01: later;
+  holds each setting once and its view draws them (later).
+- **The validator's warnings underlined in the code view** as you type (later;
   they show on the blocks once you leave it). Tried: Lezer's HTML parser (`@lezer/html`, 5 KB)
   finds each start tag a browser would also start (`<` and a letter); a numbered attribute goes in
   each, in a copy, read with `cantKeep.ts`'s reading, which ties each block to its element.
@@ -686,7 +631,7 @@ Examples worth keeping for page builders and component makers:
 - **Columns placed straight in an inset stack late** ("Layout" above). They measure the whole
   inset, margins included: with the page at 640px (sm) they stay side by side, and stack only
   once the inset itself is 640px or less. The editor's Columns block does the same, as a
-  component block is one box (measured 2026-11-03). Put them in a stack, which is as wide as the
+  component block is one box (measured). Put them in a stack, which is as wide as the
   line:
 
     ```html
@@ -710,9 +655,9 @@ Examples worth keeping for page builders and component makers:
     ```
 
 - **A table wider than its column** makes the whole page scroll sideways: a table is as wide as
-  its column widths add up to (two of 900px make it 1800px), and the widths are kept (owner,
-  2026-11-14: not a bug, as there are other ways). Leave a table that big out, or put it in a
-  scroll area, as the spec's "Scrolling table" does (not yet tried with a table in the editor):
+  its column widths add up to (two of 900px make it 1800px), and the widths are kept (not a bug,
+  as there are other ways). Leave a table that big out, or put it in a scroll area, as
+  side-margins.md's "Scrolling table" row does (not yet tried with a table in the editor):
 
     ```html
     <div class="sl-bleed">

@@ -69,7 +69,8 @@ rest on colour alone.
 Why: an error or warning is full strength, so it reaches 3:1 wherever it is (half see-through,
 2.0–2.5:1).
 Wide and faint is what says "targeted", in whatever colour the line has: a targeted block with an
-error keeps its dashes and colour.
+error keeps its dashes and colour. A targeted line is a hint, so it isn't held to 3:1: the
+warnings count, "Next warning" and the node path show the same.
 The line lies over the element's 1px edge (just inside its box where it has none), so its
 neighbours 4px away stay clear. The edge isn't changed, but a field's under an error or warning:
 under a faint line it shows as a thinner, lighter line, which reads fine, and a Card's, a

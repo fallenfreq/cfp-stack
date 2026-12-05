@@ -892,6 +892,11 @@ Found so far; the move adds the rest.
   on a span says what can't be kept, not what to write; `node.attrs.class` holds the block tools'
   classes, the text tools' go on a span; "the Leave question", "default theme", "content-author
   surface", "picker controls", Save's three words said twice.
-  Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
-  then the rest as the pages table lists them):
-  `todo`.
+- **Step 3, to-do clean** (2026-12-05): dates, owner tags, versions and history dropped (a
+  decision keeps "agreed" or "parked"); done items deleted (contrast on white, built; the code
+  block's own view, gone; duplicates); words on a fill and a targeted line's contrast to the root
+  theme's pages; the avatar's box in the reset added (owner). The guard's counts are all 0. For
+  clear words: "chosen", "selected", "picked" and "targeted"; "stepped-aside box"; items led by
+  code names.
+- **The clean pass is done on every page.** Next: push with the owner's go-ahead; then the
+  clear-words pass, starting with one list of terms for the owner to approve.

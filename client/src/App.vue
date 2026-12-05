@@ -122,7 +122,7 @@ const navItems = computed<NavItem[]>(() => {
 		);
 		/* A WebKit workaround (Safari 27): its scroll anchoring, which keeps the line being written
 		   still as pictures above it load, works only with a size container somewhere not around
-		   the editor (one around it, such as main or html, doesn't do). The site's nav was one, and
+		   the editor (one around it, such as main or html, doesn't do). The site's nav is one, but
 		   the editor hides it. This box is beside the page and empty, so no query finds it. Remove
 		   once WebKit is fixed (docs/theme-system/todo.md, "Safari's scroll anchoring in the
 		   editor"). */

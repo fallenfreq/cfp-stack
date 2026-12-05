@@ -16,7 +16,7 @@ as themes are emitted in `@scope`: no compat code below it.
   `useMutation`, so one that fails says why, as a read through `useQuery` does
   (`src/config/queryClient.ts`); so does an error a component's code didn't catch, or a promise
   of ours that failed with nothing waiting on it (`src/main.ts`).
-- `src/assets/`: the base styles, and the theme system's spec, references and open work.
+- `src/assets/`: the base styles and the icon font.
 - `e2e/`: the layout checks. `test/`: the quick tests. `preview/`: the component preview.
 
 ## New versions

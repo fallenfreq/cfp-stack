@@ -36,6 +36,11 @@ at its sides, its size padding only its top and bottom.
 changes the fill moves the ink with it. Pointing works because the theme class sits on `<html>`
 with `:root`, so `var()` resolves with the active theme's values.
 
+**Words on a fill** (`fg_on_*`) are dark where white falls short of 4.5:1 on it (the brand,
+warning and success), as most systems do, and white on danger and info.
+
+**Danger** is crimson, so it doesn't look like the brand.
+
 **Coloured words** are neither a colour's fill nor its ink: each colour's words are the colour
 mixed half with the text colour, chroma doubled
 (`oklch(from color-mix(in oklab, <colour> 50%, <text>) l calc(c * 2) h)`), which reaches 4.5:1 on
