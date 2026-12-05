@@ -887,6 +887,12 @@ Found so far; the move adds the rest.
   `sf-document` cited in the checked form; every outside claim checked against its source but
   Kevin Powell's (no link). For clear words: `breakout` as a name only one grid uses, "the line",
   "asks that box" (queries), BEM's "the old pattern".
+- **Step 3, editor page clean** (2026-12-05): an opening; paragraphs in a reader's order;
+  dates, owner tags and history dropped, the reasons kept; the root theme's warning lines and
+  "white in light" left to its pages. For clear words: the code view's message for an attribute
+  on a span says what can't be kept, not what to write; `node.attrs.class` holds the block tools'
+  classes, the text tools' go on a span; "the Leave question", "default theme", "content-author
+  surface", "picker controls", Save's three words said twice.
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
-  `todo` and `docs/editor`.
+  `todo`.

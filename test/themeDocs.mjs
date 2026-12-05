@@ -64,7 +64,6 @@ const PATTERNS = {
 // lowered, so a fall can't be taken back. Step 3 of docs/plans/theme-system-docs.md brings each
 // to 0.
 export const COUNTS = {
-	'docs/editor.md': { dates: 9, owner: 9 },
 	'docs/theme-system/todo.md': { dates: 52, owner: 34 },
 }
 
