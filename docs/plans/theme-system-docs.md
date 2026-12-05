@@ -804,10 +804,12 @@ Found so far; the move adds the rest.
 - **Step 3, scroll areas clean** (2026-12-05): agreed and made; the root theme's looks (fade,
   pinned shadow, frame arrow) to its page, measured from its rules; the overflow composable to
   `how-its-built.md`; the cluster's rules out of the component author's part; the page's guard
-  counts at 0. "How a pass runs" agreed: agents do the pages, this session manages. Next: push
-  with the owner's go-ahead; then the clean pass on the rest, placing over first.
-  Left for the clean pass, in this order (layout's parts, then the rest as the pages table
-  lists them): `placing-over`, `README`, `vocabulary`, `cascade-layers`, `tokens`,
+  counts at 0. "How a pass runs" agreed: agents do the pages, this session manages.
+- **Step 3, placing over clean** (2026-12-05): its dates and owner tags dropped, and the badge
+  component's name (its own comment says the same); every other claim checked true against the
+  code. For clear words: "gets a warning" means a problem.
+  Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
+  then the rest as the pages table lists them): `README`, `vocabulary`, `cascade-layers`, `tokens`,
   `element-markers`, `context-and-states`, `high-contrast`, `themes`, `component-blocks`,
   `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
   `todo`, and `docs/editor`.
