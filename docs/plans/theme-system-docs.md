@@ -862,7 +862,14 @@ Found so far; the move adds the rest.
   maximum width), now said; an editor check's comment no longer says "once built". For clear
   words: "width container" and "measure", "a box that can hold blocks", "straight in", "steps
   aside"; the two lists say where their rules hold in different ways.
+- **Step 3, root theme page clean** (2026-12-05): an opening; dates, owner tags and history
+  dropped, the reasons kept; inks before coloured words; two untrue claims fixed (dark's field
+  edge is 6.05:1, not 6.61, measured on the old near-black field; dark's tints aren't made from
+  near-black, and the seed's comment saying so follows); `sf-on-selected` among the brand's words;
+  square corners at the screen's edge keep the fourth side's on a box flush on three; the blur
+  parked in `todo.md`. For clear words: "chrome", "delineates", "the neutral range", "band", "the
+  page's ground", "the code box", "a box flush on three sides" (a panel).
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
-  `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
+  `root-theme/parts`, `how-its-built`, `references`,
   `todo`, and `docs/editor`.

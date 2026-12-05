@@ -194,8 +194,7 @@ const DARK_TOKEN_OVERRIDES = {
 	'--sf-warning_ink': 'var(--sf-warning)',
 	'--sf-success_ink': 'var(--sf-success)',
 	'--sf-info_ink': '59 130 246',
-	// Surface palette: 0 is near-black, for tints to fade towards; the page is 1, as a black page is
-	// harsh, and each depth a step lighter, as dark shows height by lighter surfaces (DARK_RULES).
+	// Surface palette: 0 is near-black; the page is 1, as a black page is harsh, and each depth a step lighter, as dark shows height by lighter surfaces (DARK_RULES).
 	// 1 to 4 are dark enough for the danger ink to reach 3:1 on a menu (3): 3.01:1.
 	'--sf-surface_page': 'var(--sf-surface-1)',
 	'--sf-surface-0': '5 10 16',

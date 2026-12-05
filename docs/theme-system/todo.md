@@ -417,6 +417,8 @@ scroll areas"), to be settled in a session of their own:
   fonts, corners, shadows, room); they could read the spec's ranges (`shared/tokens.ts`). With
   them, the looks text can take (`shared/textLooks.ts`) could take each look's class start and
   the property it sets from the spec, which writes them out again today.
+- **Parked: floating boxes see-through with a blur behind.** The root theme draws them solid, as
+  a blur is one more look to balance (root-theme/README.md, "Floating boxes").
 - **Parked: inks in wide colour** (owner, 2026-11-29, liked best in the ink mock): light inks as
   colourful as a wide-colour (Display P3) screen allows, as dark's coloured words already are.
   Stored RGB triplets can't hold them; an ink worked out in the browser (`oklch(from …)`) could.
