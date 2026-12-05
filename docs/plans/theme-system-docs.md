@@ -848,9 +848,9 @@ Found so far; the move adds the rest.
   stays: a theme author needs to know the browser leaves on and picked alone. For clear words:
   "let go", "a plate", "the swatch's gap", "the pointer's line".
 - **Step 3, themes clean** (2026-12-05): already clean, unchanged. A theme sets only what it
-  changes, not "the expected case is a complete theme" (owner: themes built on others). Open
-  with the owner: the example's 4px
-  `border-left` on a card moves its content, which a theme never does. For clear words:
+  changes, not "the expected case is a complete theme" (owner: themes built on others). The
+  example's 4px `border-left` stays: a box's own border, like its padding, is the theme's
+  (owner); layout is what a theme doesn't control. For clear words:
   "activation class", "class definition overrides", "complete" and "sparse theme".
 - **Step 3, component blocks clean** (2026-12-05): an opening; the rewriter's code names to
   `how-its-built.md`; dates dropped; "what can't be rewritten" completed from the code (a `:has()`
