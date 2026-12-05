@@ -1,3 +1,4 @@
+import type { TokenName } from '@somefreq-app/shared/tokens'
 import { VOCABULARY } from '@somefreq-app/shared/vocabulary'
 import type { Db } from '../db.js'
 import { classVocabulary, themes } from '../schemas/theme.js'
@@ -11,7 +12,6 @@ import { setCollapseThreshold } from './collapseThresholds.js'
 import { SEED_VERSION } from './seedVersion.js'
 import { createTheme } from './themes.js'
 import { setToken } from './themeTokens.js'
-import { type TokenKind } from './types.js'
 
 // ─── Fixture identities ──────────────────────────────────────────────────
 // Themes use stable UUIDs so the seed is reproducible across environments.
@@ -22,253 +22,223 @@ const PINK_ID = '01000000-0000-7000-8000-000000000002'
 
 // ─── Token data ──────────────────────────────────────────────────────────
 
-interface TokenSpec {
-	name: string
-	value: string
-	kind: TokenKind
-}
+// Each token's value, by its name in the spec (shared/tokens.ts): the root theme gives every one,
+// another theme those it changes.
+type TokenValues = Partial<Record<TokenName, string>>
 
-const ROOT_TOKENS: TokenSpec[] = [
+const ROOT_TOKENS = {
 	// Text sizes
-	{ name: '--sf-text-xs', value: '0.75rem', kind: 'length' },
-	{ name: '--sf-text-sm', value: '0.875rem', kind: 'length' },
-	{ name: '--sf-text-base', value: '1rem', kind: 'length' },
-	{ name: '--sf-text-lg', value: '1.125rem', kind: 'length' },
-	{ name: '--sf-text-xl', value: '1.25rem', kind: 'length' },
-	{ name: '--sf-text-2xl', value: '1.5rem', kind: 'length' },
-	{ name: '--sf-text-3xl', value: '1.875rem', kind: 'length' },
-	{ name: '--sf-text-4xl', value: '2.25rem', kind: 'length' },
-	{ name: '--sf-text-5xl', value: '3rem', kind: 'length' },
-	{ name: '--sf-text-6xl', value: '3.75rem', kind: 'length' },
-	{ name: '--sf-text-7xl', value: '4.5rem', kind: 'length' },
-	{ name: '--sf-text-8xl', value: '6rem', kind: 'length' },
-	{ name: '--sf-text-9xl', value: '8rem', kind: 'length' },
+	'--sf-text-xs': '0.75rem',
+	'--sf-text-sm': '0.875rem',
+	'--sf-text-base': '1rem',
+	'--sf-text-lg': '1.125rem',
+	'--sf-text-xl': '1.25rem',
+	'--sf-text-2xl': '1.5rem',
+	'--sf-text-3xl': '1.875rem',
+	'--sf-text-4xl': '2.25rem',
+	'--sf-text-5xl': '3rem',
+	'--sf-text-6xl': '3.75rem',
+	'--sf-text-7xl': '4.5rem',
+	'--sf-text-8xl': '6rem',
+	'--sf-text-9xl': '8rem',
 
 	// Spacing
-	{ name: '--sf-spacing-none', value: '0px', kind: 'length' },
-	{ name: '--sf-spacing-2xs', value: '0.25rem', kind: 'length' },
-	{ name: '--sf-spacing-xs', value: '0.5rem', kind: 'length' },
-	{ name: '--sf-spacing-sm', value: '0.75rem', kind: 'length' },
-	{ name: '--sf-spacing-md', value: '1rem', kind: 'length' },
-	{ name: '--sf-spacing-lg', value: '1.5rem', kind: 'length' },
-	{ name: '--sf-spacing-xl', value: '2.5rem', kind: 'length' },
-	// Page margin — room between the screen's side edges and content. A theme decision, read
-	// by sl-inset / sl-inset-line so everything spanning the screen shares one line. The app
-	// also puts it above the header and between the header, the page and the footer. Must be a
-	// length (clamp()/vw fine), not a percentage: tracks and padding resolve % differently.
-	{ name: '--sf-spacing_page', value: 'var(--sf-spacing-lg)', kind: 'length' },
-	// Page width — the widest the page's content column gets. Past it the column centres and
-	// the margins grow; bands (sl-bleed) still reach the screen edges. A theme decision; a
-	// very large length turns the limit off.
-	{ name: '--sf-width_page', value: '80rem', kind: 'length' },
-	// Icon size: an icon is drawn this many times the size of its text, in its text's room
-	// (material-symbols.css draws it). Material's symbols sit small in their square, so they're
-	// drawn larger (owner, 2026-11-30).
-	{ name: '--sf-icon_scale', value: '1.5', kind: 'number' },
+	'--sf-spacing-none': '0px',
+	'--sf-spacing-2xs': '0.25rem',
+	'--sf-spacing-xs': '0.5rem',
+	'--sf-spacing-sm': '0.75rem',
+	'--sf-spacing-md': '1rem',
+	'--sf-spacing-lg': '1.5rem',
+	'--sf-spacing-xl': '2.5rem',
+	// Page margin and width: their rules are docs/theme-system/side-margins.md's.
+	'--sf-spacing_page': 'var(--sf-spacing-lg)',
+	'--sf-width_page': '80rem',
+	// Material's symbols sit small in their square, so they're drawn larger than their words.
+	'--sf-icon_scale': '1.5',
 
 	// Leading
-	{ name: '--sf-leading-none', value: '1', kind: 'number' },
-	{ name: '--sf-leading-tight', value: '1.25', kind: 'number' },
-	{ name: '--sf-leading-snug', value: '1.375', kind: 'number' },
-	{ name: '--sf-leading-normal', value: '1.5', kind: 'number' },
-	{ name: '--sf-leading-relaxed', value: '1.625', kind: 'number' },
-	{ name: '--sf-leading-loose', value: '2', kind: 'number' },
+	'--sf-leading-none': '1',
+	'--sf-leading-tight': '1.25',
+	'--sf-leading-snug': '1.375',
+	'--sf-leading-normal': '1.5',
+	'--sf-leading-relaxed': '1.625',
+	'--sf-leading-loose': '2',
 
 	// Tracking
-	{ name: '--sf-tracking-tight', value: '-0.025em', kind: 'length' },
-	{ name: '--sf-tracking-normal', value: '0em', kind: 'length' },
-	{ name: '--sf-tracking-wide', value: '0.025em', kind: 'length' },
+	'--sf-tracking-tight': '-0.025em',
+	'--sf-tracking-normal': '0em',
+	'--sf-tracking-wide': '0.025em',
 
-	// Shadow shapes (paired with --sf-shadow colour at use site)
-	{ name: '--sf-shadow-sm', value: '0 1px 4px', kind: 'shadow-shape' },
-	{ name: '--sf-shadow-md', value: '0 2px 8px', kind: 'shadow-shape' },
-	{ name: '--sf-shadow-lg', value: '0 4px 16px', kind: 'shadow-shape' },
-	{ name: '--sf-shadow-xl', value: '0 8px 24px', kind: 'shadow-shape' },
+	// Shadow shapes
+	'--sf-shadow-sm': '0 1px 4px',
+	'--sf-shadow-md': '0 2px 8px',
+	'--sf-shadow-lg': '0 4px 16px',
+	'--sf-shadow-xl': '0 8px 24px',
 
-	// Shadow opacity (theme-character knob)
-	{ name: '--sf-shadow-opacity', value: '0.12', kind: 'number' },
+	'--sf-shadow-opacity': '0.12',
 
-	// Blur: how much a box blurs what's behind it (a scrim's; sm is unused by the root theme).
-	{ name: '--sf-blur-sm', value: '6px', kind: 'length' },
-	{ name: '--sf-blur-md', value: '8px', kind: 'length' },
+	// Blur: md is the scrim's; sm is unused by the root theme.
+	'--sf-blur-sm': '6px',
+	'--sf-blur-md': '8px',
 
-	// Primary palette: soft lilac. The brand's fill is step 4 and its ink step 6
-	// (docs/theme-system/tokens.md, "Fill and ink").
-	{ name: '--sf-primary-1', value: '242 234 255', kind: 'color-triplet' },
-	{ name: '--sf-primary-2', value: '230 215 255', kind: 'color-triplet' },
-	{ name: '--sf-primary-3', value: '217 191 255', kind: 'color-triplet' },
-	{ name: '--sf-primary-4', value: '200 165 255', kind: 'color-triplet' },
-	{ name: '--sf-primary-5', value: '178 143 232', kind: 'color-triplet' },
-	{ name: '--sf-primary-6', value: '156 122 208', kind: 'color-triplet' },
-	{ name: '--sf-primary-7', value: '130 97 177', kind: 'color-triplet' },
-	{ name: '--sf-primary-8', value: '105 77 145', kind: 'color-triplet' },
-	{ name: '--sf-primary-9', value: '84 60 117', kind: 'color-triplet' },
+	// Primary palette: soft lilac. The brand's fill is step 4; its ink is a colour of its own (below).
+	'--sf-primary-1': '242 234 255',
+	'--sf-primary-2': '230 215 255',
+	'--sf-primary-3': '217 191 255',
+	'--sf-primary-4': '200 165 255',
+	'--sf-primary-5': '178 143 232',
+	'--sf-primary-6': '156 122 208',
+	'--sf-primary-7': '130 97 177',
+	'--sf-primary-8': '105 77 145',
+	'--sf-primary-9': '84 60 117',
 
-	// Surface palette: the neutral range, 0 the end away from the text. In light the page is 2
-	// (--sf-surface_page) and what's raised off it is 0, white, lifted by its shadow; 3 and up are
-	// for lines and fills, as words on them would fall short
-	// (docs/theme-system/root-theme/README.md, "Surfaces").
-	{ name: '--sf-surface-0', value: '255 255 255', kind: 'color-triplet' },
-	{ name: '--sf-surface-1', value: '250 250 250', kind: 'color-triplet' },
-	{ name: '--sf-surface-2', value: '244 244 245', kind: 'color-triplet' },
-	{ name: '--sf-surface-3', value: '228 228 231', kind: 'color-triplet' },
-	{ name: '--sf-surface-4', value: '212 212 216', kind: 'color-triplet' },
-	{ name: '--sf-surface-5', value: '113 113 122', kind: 'color-triplet' },
-	{ name: '--sf-surface-6', value: '82 82 91', kind: 'color-triplet' },
-	{ name: '--sf-surface-7', value: '63 63 70', kind: 'color-triplet' },
-	{ name: '--sf-surface-8', value: '39 39 42', kind: 'color-triplet' },
-	{ name: '--sf-surface-9', value: '24 24 27', kind: 'color-triplet' },
+	// Surface palette. In light the page is 2 (--sf-surface_page) and what's raised off it is 0,
+	// white, lifted by its shadow; 3 and up are for lines and fills, as words on them would fall
+	// short (docs/theme-system/root-theme/README.md, "Surfaces").
+	'--sf-surface-0': '255 255 255',
+	'--sf-surface-1': '250 250 250',
+	'--sf-surface-2': '244 244 245',
+	'--sf-surface-3': '228 228 231',
+	'--sf-surface-4': '212 212 216',
+	'--sf-surface-5': '113 113 122',
+	'--sf-surface-6': '82 82 91',
+	'--sf-surface-7': '63 63 70',
+	'--sf-surface-8': '39 39 42',
+	'--sf-surface-9': '24 24 27',
 
-	// Alpha (theme-controlled values) — used for channel tinting (colour, border, shadow).
-	// Ordinal scale: consumers reference step number (1st, 2nd, ...); theme picks values.
-	{ name: '--sf-alpha-1', value: '0.1', kind: 'number' },
-	{ name: '--sf-alpha-2', value: '0.2', kind: 'number' },
-	{ name: '--sf-alpha-3', value: '0.3', kind: 'number' },
-	{ name: '--sf-alpha-4', value: '0.4', kind: 'number' },
-	{ name: '--sf-alpha-5', value: '0.5', kind: 'number' },
-	{ name: '--sf-alpha-6', value: '0.6', kind: 'number' },
-	{ name: '--sf-alpha-7', value: '0.7', kind: 'number' },
-	{ name: '--sf-alpha-8', value: '0.8', kind: 'number' },
-	{ name: '--sf-alpha-9', value: '0.9', kind: 'number' },
+	// See-through steps
+	'--sf-alpha-1': '0.1',
+	'--sf-alpha-2': '0.2',
+	'--sf-alpha-3': '0.3',
+	'--sf-alpha-4': '0.4',
+	'--sf-alpha-5': '0.5',
+	'--sf-alpha-6': '0.6',
+	'--sf-alpha-7': '0.7',
+	'--sf-alpha-8': '0.8',
+	'--sf-alpha-9': '0.9',
 
-	// Opacity (theme-controlled values) — used for element-wide opacity. Design-tuned
-	// non-linear tiers: the first step is a ghost/watermark, then subtle, muted, half,
-	// strong, near-solid, almost-full. Spacing tightens at both ends because designers
-	// pick clusters of useful opacities rather than uniform linear steps. Independent of
-	// --sf-alpha-* so themes can tune the two concerns separately.
-	{ name: '--sf-opacity-1', value: '0.05', kind: 'number' },
-	{ name: '--sf-opacity-2', value: '0.15', kind: 'number' },
-	{ name: '--sf-opacity-3', value: '0.3', kind: 'number' },
-	{ name: '--sf-opacity-4', value: '0.5', kind: 'number' },
-	{ name: '--sf-opacity-5', value: '0.7', kind: 'number' },
-	{ name: '--sf-opacity-6', value: '0.85', kind: 'number' },
-	{ name: '--sf-opacity-7', value: '0.95', kind: 'number' },
+	// Opacity: the steps bunch up at both ends, where the useful ones are (a ghost, nearly
+	// solid), rather than going up evenly.
+	'--sf-opacity-1': '0.05',
+	'--sf-opacity-2': '0.15',
+	'--sf-opacity-3': '0.3',
+	'--sf-opacity-4': '0.5',
+	'--sf-opacity-5': '0.7',
+	'--sf-opacity-6': '0.85',
+	'--sf-opacity-7': '0.95',
 
 	// Font weight
-	{ name: '--sf-weight-1', value: '400', kind: 'number' },
-	{ name: '--sf-weight-2', value: '500', kind: 'number' },
-	{ name: '--sf-weight-3', value: '600', kind: 'number' },
-	{ name: '--sf-weight-4', value: '700', kind: 'number' },
+	'--sf-weight-1': '400',
+	'--sf-weight-2': '500',
+	'--sf-weight-3': '600',
+	'--sf-weight-4': '700',
 
 	// Radius
-	{ name: '--sf-radius-0', value: '0px', kind: 'length' },
-	{ name: '--sf-radius-full', value: '9999px', kind: 'length' },
-	{ name: '--sf-radius-1', value: '4px', kind: 'length' },
-	{ name: '--sf-radius-2', value: '8px', kind: 'length' },
-	{ name: '--sf-radius-3', value: '16px', kind: 'length' },
+	'--sf-radius-0': '0px',
+	'--sf-radius-full': '9999px',
+	'--sf-radius-1': '4px',
+	'--sf-radius-2': '8px',
+	'--sf-radius-3': '16px',
 
-	// Stroke — border/outline widths (1 = regular borders, 2 = focus/selection, 3 = emphasis)
-	{ name: '--sf-stroke-1', value: '1px', kind: 'length' },
-	{ name: '--sf-stroke-2', value: '2px', kind: 'length' },
-	{ name: '--sf-stroke-3', value: '4px', kind: 'length' },
+	// Stroke: 1 for borders, 2 for focus and selection, 3 for emphasis.
+	'--sf-stroke-1': '1px',
+	'--sf-stroke-2': '2px',
+	'--sf-stroke-3': '4px',
 
-	// Font families (slot 3 reserved)
-	{
-		name: '--sf-font-1',
-		value: '"Source Sans Pro", Inter, system-ui, sans-serif',
-		kind: 'text',
-	},
-	{ name: '--sf-font-2', value: '"Lora", Georgia, serif', kind: 'text' },
-	{
-		name: '--sf-font-mono',
-		value: '"Source Code Pro", "Fira Code", monospace',
-		kind: 'text',
-	},
+	// Font families. 3 is the page's text until a theme gives it a typeface of its own.
+	'--sf-font-1': '"Source Sans Pro", Inter, system-ui, sans-serif',
+	'--sf-font-2': '"Lora", Georgia, serif',
+	'--sf-font-3': 'var(--sf-font-1)',
+	'--sf-font-mono': '"Source Code Pro", "Fira Code", monospace',
 
 	// Semantic tokens
-	{ name: '--sf-fg_primary', value: '38 40 36', kind: 'color-triplet' },
-	{ name: '--sf-fg_inverted', value: '255 255 255', kind: 'color-triplet' },
-	{ name: '--sf-primary', value: 'var(--sf-primary-4)', kind: 'color-triplet' },
-	// The page's surface, which differs by mode: what isn't on a depth reads it.
-	{ name: '--sf-surface_page', value: 'var(--sf-surface-2)', kind: 'color-triplet' },
-	// A border is its colour at its strength: the text colour, faint, reads alike on every surface.
-	{ name: '--sf-border_color', value: 'var(--sf-fg_primary)', kind: 'color-triplet' },
-	// 16% in light: on the grey page, a fainter line read as washed out (owner, 2026-11-28).
-	{ name: '--sf-border_alpha', value: '0.16', kind: 'number' },
-	{ name: '--sf-shadow', value: '0 0 0', kind: 'color-triplet' },
-	// Colour roles. Each has a fill, which paints a surface (a loud button, a tint), and an ink,
-	// which draws a line or mark on the page and reaches 3:1 on its background
-	// (docs/theme-system/tokens.md, "Fill and ink"). An ink that equals its fill points at it, so
-	// it follows a theme's fill. Brand, danger and info: as colourful as standard colour allows at
-	// 4.5:1 on the page; amber and green darker would turn brown and dull (owner, 2026-11-29). The
-	// brand's ink isn't a step of its scale (those are washed out), so a theme that sets the scale
-	// sets the ink too.
-	{ name: '--sf-primary_ink', value: '155 47 255', kind: 'color-triplet' },
-	{ name: '--sf-danger', value: '200 16 58', kind: 'color-triplet' },
-	{ name: '--sf-danger_ink', value: '224 0 63', kind: 'color-triplet' },
-	{ name: '--sf-warning', value: '245 158 11', kind: 'color-triplet' },
-	{ name: '--sf-warning_ink', value: '214 110 0', kind: 'color-triplet' },
-	{ name: '--sf-success', value: '34 197 94', kind: 'color-triplet' },
-	{ name: '--sf-success_ink', value: '8 160 72', kind: 'color-triplet' },
-	{ name: '--sf-info', value: '37 99 235', kind: 'color-triplet' },
-	{ name: '--sf-info_ink', value: '28 98 255', kind: 'color-triplet' },
-	// Text on a solid fill of each colour role; set to whatever reads on that fill.
-	{ name: '--sf-fg_on_primary', value: '38 40 36', kind: 'color-triplet' },
-	{ name: '--sf-fg_on_danger', value: '255 255 255', kind: 'color-triplet' },
-	{ name: '--sf-fg_on_warning', value: '38 40 36', kind: 'color-triplet' },
-	{ name: '--sf-fg_on_success', value: '38 40 36', kind: 'color-triplet' },
-	{ name: '--sf-fg_on_info', value: '255 255 255', kind: 'color-triplet' },
-]
+	'--sf-fg_primary': '38 40 36',
+	'--sf-fg_inverted': '255 255 255',
+	'--sf-primary': 'var(--sf-primary-4)',
+	'--sf-surface_page': 'var(--sf-surface-2)',
+	// The text colour, faint, reads alike on every surface.
+	'--sf-border_color': 'var(--sf-fg_primary)',
+	// 16% in light: on the grey page, a fainter line read as washed out.
+	'--sf-border_alpha': '0.16',
+	'--sf-shadow': '0 0 0',
+	// Colour roles' fills and inks (docs/theme-system/tokens.md, "Fill and ink"). Brand, danger and
+	// info inks: as colourful as standard colour allows at 4.5:1 on the page; amber and green darker
+	// would turn brown and dull. The brand's ink isn't a step of its scale (those are washed out),
+	// so a theme that sets the scale sets the ink too.
+	'--sf-primary_ink': '155 47 255',
+	'--sf-danger': '200 16 58',
+	'--sf-danger_ink': '224 0 63',
+	'--sf-warning': '245 158 11',
+	'--sf-warning_ink': '214 110 0',
+	'--sf-success': '34 197 94',
+	'--sf-success_ink': '8 160 72',
+	'--sf-info': '37 99 235',
+	'--sf-info_ink': '28 98 255',
+	'--sf-fg_on_primary': '38 40 36',
+	'--sf-fg_on_danger': '255 255 255',
+	'--sf-fg_on_warning': '38 40 36',
+	'--sf-fg_on_success': '38 40 36',
+	'--sf-fg_on_info': '255 255 255',
+} satisfies Record<TokenName, string>
 
-const DARK_TOKEN_OVERRIDES: TokenSpec[] = [
-	{ name: '--sf-fg_primary', value: '241 241 241', kind: 'color-triplet' },
-	{ name: '--sf-fg_inverted', value: '11 18 26', kind: 'color-triplet' },
+const DARK_TOKEN_OVERRIDES = {
+	'--sf-fg_primary': '241 241 241',
+	'--sf-fg_inverted': '11 18 26',
 	// Shadows barely show on dark at the root's strength.
-	{ name: '--sf-shadow-opacity', value: '0.4', kind: 'number' },
-	// Dark keeps 12%, which reads well there (owner, 2026-11-28).
-	{ name: '--sf-border_alpha', value: '0.12', kind: 'number' },
+	'--sf-shadow-opacity': '0.4',
+	// Dark keeps 12%, which reads well there.
+	'--sf-border_alpha': '0.12',
 	// The fills reach 3:1 on the dark page, so most inks are their fills here.
-	{ name: '--sf-primary_ink', value: 'var(--sf-primary)', kind: 'color-triplet' },
-	{ name: '--sf-danger_ink', value: '239 68 68', kind: 'color-triplet' },
-	{ name: '--sf-warning_ink', value: 'var(--sf-warning)', kind: 'color-triplet' },
-	{ name: '--sf-success_ink', value: 'var(--sf-success)', kind: 'color-triplet' },
-	{ name: '--sf-info_ink', value: '59 130 246', kind: 'color-triplet' },
+	'--sf-primary_ink': 'var(--sf-primary)',
+	'--sf-danger_ink': '239 68 68',
+	'--sf-warning_ink': 'var(--sf-warning)',
+	'--sf-success_ink': 'var(--sf-success)',
+	'--sf-info_ink': '59 130 246',
 	// Surface palette: 0 is near-black, for tints to fade towards; the page is 1, as a black page is
 	// harsh, and each depth a step lighter, as dark shows height by lighter surfaces (DARK_RULES).
-	// 1 to 4 are 10% darker (OKLCH lightness) than first set (owner, 2026-11-29): the danger ink
-	// reached only 2.59:1 on a menu (3) and 2.11:1 on a modal; on 3 now, it's 3.01:1.
-	{ name: '--sf-surface_page', value: 'var(--sf-surface-1)', kind: 'color-triplet' },
-	{ name: '--sf-surface-0', value: '5 10 16', kind: 'color-triplet' },
-	{ name: '--sf-surface-1', value: '26 32 40', kind: 'color-triplet' },
-	{ name: '--sf-surface-2', value: '40 49 58', kind: 'color-triplet' },
-	{ name: '--sf-surface-3', value: '50 59 71', kind: 'color-triplet' },
-	{ name: '--sf-surface-4', value: '61 71 83', kind: 'color-triplet' },
-	{ name: '--sf-surface-5', value: '93 107 122', kind: 'color-triplet' },
-	{ name: '--sf-surface-6', value: '118 133 148', kind: 'color-triplet' },
-	{ name: '--sf-surface-7', value: '148 163 177', kind: 'color-triplet' },
-	{ name: '--sf-surface-8', value: '183 195 206', kind: 'color-triplet' },
-	{ name: '--sf-surface-9', value: '218 226 234', kind: 'color-triplet' },
-]
+	// 1 to 4 are dark enough for the danger ink to reach 3:1 on a menu (3): 3.01:1.
+	'--sf-surface_page': 'var(--sf-surface-1)',
+	'--sf-surface-0': '5 10 16',
+	'--sf-surface-1': '26 32 40',
+	'--sf-surface-2': '40 49 58',
+	'--sf-surface-3': '50 59 71',
+	'--sf-surface-4': '61 71 83',
+	'--sf-surface-5': '93 107 122',
+	'--sf-surface-6': '118 133 148',
+	'--sf-surface-7': '148 163 177',
+	'--sf-surface-8': '183 195 206',
+	'--sf-surface-9': '218 226 234',
+} satisfies TokenValues
 
-const PINK_TOKEN_OVERRIDES: TokenSpec[] = [
+const PINK_TOKEN_OVERRIDES = {
 	// Primary palette
-	{ name: '--sf-primary-1', value: '255 204 230', kind: 'color-triplet' },
-	{ name: '--sf-primary-2', value: '255 179 218', kind: 'color-triplet' },
-	{ name: '--sf-primary-3', value: '255 153 204', kind: 'color-triplet' },
-	{ name: '--sf-primary-4', value: '255 128 191', kind: 'color-triplet' },
-	{ name: '--sf-primary-5', value: '255 102 178', kind: 'color-triplet' },
-	{ name: '--sf-primary-6', value: '255 77 166', kind: 'color-triplet' },
-	{ name: '--sf-primary-7', value: '255 51 153', kind: 'color-triplet' },
-	{ name: '--sf-primary-8', value: '255 26 140', kind: 'color-triplet' },
-	{ name: '--sf-primary-9', value: '255 0 128', kind: 'color-triplet' },
+	'--sf-primary-1': '255 204 230',
+	'--sf-primary-2': '255 179 218',
+	'--sf-primary-3': '255 153 204',
+	'--sf-primary-4': '255 128 191',
+	'--sf-primary-5': '255 102 178',
+	'--sf-primary-6': '255 77 166',
+	'--sf-primary-7': '255 51 153',
+	'--sf-primary-8': '255 26 140',
+	'--sf-primary-9': '255 0 128',
 
 	// Surface palette
-	{ name: '--sf-surface-0', value: '255 240 245', kind: 'color-triplet' },
-	{ name: '--sf-surface-1', value: '255 220 235', kind: 'color-triplet' },
-	{ name: '--sf-surface-2', value: '255 210 230', kind: 'color-triplet' },
-	{ name: '--sf-surface-3', value: '255 200 225', kind: 'color-triplet' },
-	{ name: '--sf-surface-4', value: '255 180 215', kind: 'color-triplet' },
-	{ name: '--sf-surface-5', value: '255 160 205', kind: 'color-triplet' },
-	{ name: '--sf-surface-6', value: '255 140 195', kind: 'color-triplet' },
-	{ name: '--sf-surface-7', value: '255 120 185', kind: 'color-triplet' },
-	{ name: '--sf-surface-8', value: '255 100 175', kind: 'color-triplet' },
-	{ name: '--sf-surface-9', value: '255 80 165', kind: 'color-triplet' },
+	'--sf-surface-0': '255 240 245',
+	'--sf-surface-1': '255 220 235',
+	'--sf-surface-2': '255 210 230',
+	'--sf-surface-3': '255 200 225',
+	'--sf-surface-4': '255 180 215',
+	'--sf-surface-5': '255 160 205',
+	'--sf-surface-6': '255 140 195',
+	'--sf-surface-7': '255 120 185',
+	'--sf-surface-8': '255 100 175',
+	'--sf-surface-9': '255 80 165',
 
 	// Semantic
-	{ name: '--sf-fg_primary', value: '102 0 51', kind: 'color-triplet' },
-	{ name: '--sf-fg_inverted', value: '255 230 240', kind: 'color-triplet' },
-	{ name: '--sf-fg_on_primary', value: '255 230 240', kind: 'color-triplet' },
-]
+	'--sf-fg_primary': '102 0 51',
+	'--sf-fg_inverted': '255 230 240',
+	'--sf-fg_on_primary': '255 230 240',
+} satisfies TokenValues
 
 // ─── Rules (root theme defaults) ─────────────────────────────────────────
 // Themes shift values through tokens; rules give classes their default
@@ -2693,16 +2663,16 @@ export async function seed(db: Db) {
 	})
 
 	let tokensSet = 0
-	for (const t of ROOT_TOKENS) {
-		await setToken(db, { themeId: ROOT_ID, ...t })
+	for (const [name, value] of Object.entries(ROOT_TOKENS)) {
+		await setToken(db, { themeId: ROOT_ID, name, value })
 		tokensSet++
 	}
-	for (const t of DARK_TOKEN_OVERRIDES) {
-		await setToken(db, { themeId: DARK_ID, ...t })
+	for (const [name, value] of Object.entries(DARK_TOKEN_OVERRIDES)) {
+		await setToken(db, { themeId: DARK_ID, name, value })
 		tokensSet++
 	}
-	for (const t of PINK_TOKEN_OVERRIDES) {
-		await setToken(db, { themeId: PINK_ID, ...t })
+	for (const [name, value] of Object.entries(PINK_TOKEN_OVERRIDES)) {
+		await setToken(db, { themeId: PINK_ID, name, value })
 		tokensSet++
 	}
 

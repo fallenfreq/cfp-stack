@@ -1,23 +1,9 @@
+import { findToken } from '@somefreq-app/shared/tokens'
 import { and, eq } from 'drizzle-orm'
 import type { Db } from '../db.js'
 import { type ThemeToken, themeTokens } from '../schemas/theme.js'
 import { NotFoundError, ValidationError } from './errors.js'
 import { getThemeOrThrow, touchTheme } from './themes.js'
-import { type TokenKind, TOKEN_KINDS } from './types.js'
-
-const TOKEN_NAME_RE = /^--sf-[a-z][a-z0-9_-]*$/
-
-function assertValidTokenName(name: string): void {
-	if (!TOKEN_NAME_RE.test(name))
-		throw new ValidationError(`Token name must match ${TOKEN_NAME_RE} — got "${name}"`)
-}
-
-function assertValidTokenKind(kind: string): asserts kind is TokenKind {
-	if (!TOKEN_KINDS.includes(kind as TokenKind))
-		throw new ValidationError(
-			`Token kind must be one of ${TOKEN_KINDS.join(', ')} — got "${kind}"`,
-		)
-}
 
 // ─── Read ────────────────────────────────────────────────────────────────
 
@@ -40,18 +26,19 @@ export async function getToken(db: Db, themeId: string, name: string): Promise<T
 
 // ─── Write ───────────────────────────────────────────────────────────────
 // `setToken` is upsert by (themeId, name) — the natural shape for theme
-// editing (set or update a value). Removal is `unsetToken`.
+// editing (set or update a value). Removal is `unsetToken`. A token is one the spec has
+// (shared/tokens.ts), and its kind is the spec's.
 
 export interface SetTokenInput {
 	themeId: string
 	name: string
 	value: string
-	kind: TokenKind
 }
 
 export async function setToken(db: Db, input: SetTokenInput): Promise<void> {
-	assertValidTokenName(input.name)
-	assertValidTokenKind(input.kind)
+	const token = findToken(input.name)
+	if (!token)
+		throw new ValidationError(`${input.name} isn't a token the spec has (shared/tokens.ts)`)
 	if (!input.value.trim()) throw new ValidationError('Token value is required')
 	await getThemeOrThrow(db, input.themeId)
 
@@ -62,11 +49,11 @@ export async function setToken(db: Db, input: SetTokenInput): Promise<void> {
 				themeId: input.themeId,
 				name: input.name,
 				value: input.value.trim(),
-				kind: input.kind,
+				kind: token.kind,
 			})
 			.onConflictDoUpdate({
 				target: [themeTokens.themeId, themeTokens.name],
-				set: { value: input.value.trim(), kind: input.kind },
+				set: { value: input.value.trim(), kind: token.kind },
 			}),
 		touchTheme(db, input.themeId),
 	])

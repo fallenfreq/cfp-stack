@@ -40,23 +40,23 @@ the API with the client as last built. After a change to `shared/package.json`, 
 
 ## Commands
 
-| Command                       | What it does                                                            |
-| ----------------------------- | ----------------------------------------------------------------------- |
-| `pnpm dev`                    | Build the client and API as you edit; serve the site at 8788            |
-| `pnpm dev:vite:client`        | Vite at 5173, with hot reload, passing API calls to 8788                |
-| `pnpm build`                  | Build client + API side by side, no type check. Cloudflare's build      |
-| `pnpm typecheck`              | Type-check staged packages (`--all`: every package). Pre-commit runs it |
-| `pnpm test`                   | Tests: `test`, `validator/`, `client/`, `api/` (builds the API first)   |
-| `pnpm test:ui`                | Layout checks in Chrome and WebKit (`client/e2e`, Playwright)           |
-| `pnpm docs:lists`             | Make the theme system pages' class lists from `shared/vocabulary.ts`    |
-| `pnpm preview:components`     | Build the component preview (`--serve`: at http://localhost:4173)       |
-| `pnpm migrate:api`            | Generate Drizzle migration files                                        |
-| `pnpm migrate:push:local:api` | Apply migrations to local D1                                            |
-| `pnpm migrate:push:api`       | Apply migrations to production D1                                       |
-| `pnpm seed:local`             | Replace local D1's design with the seed's; add missing menu collections |
-| `pnpm seed:live`              | The same for production D1: says what it replaces and asks first        |
-| `pnpm lint`                   | ESLint with auto-fix                                                    |
-| `pnpm format`                 | Prettier                                                                |
+| Command                       | What it does                                                                                          |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                    | Build the client and API as you edit; serve the site at 8788                                          |
+| `pnpm dev:vite:client`        | Vite at 5173, with hot reload, passing API calls to 8788                                              |
+| `pnpm build`                  | Build client + API side by side, no type check. Cloudflare's build                                    |
+| `pnpm typecheck`              | Type-check staged packages (`--all`: every package). Pre-commit runs it                               |
+| `pnpm test`                   | Tests: `test`, `validator/`, `client/`, `api/` (builds the API first)                                 |
+| `pnpm test:ui`                | Layout checks in Chrome and WebKit (`client/e2e`, Playwright)                                         |
+| `pnpm docs:lists`             | Make the theme system pages' class and token lists from `shared/vocabulary.ts` and `shared/tokens.ts` |
+| `pnpm preview:components`     | Build the component preview (`--serve`: at http://localhost:4173)                                     |
+| `pnpm migrate:api`            | Generate Drizzle migration files                                                                      |
+| `pnpm migrate:push:local:api` | Apply migrations to local D1                                                                          |
+| `pnpm migrate:push:api`       | Apply migrations to production D1                                                                     |
+| `pnpm seed:local`             | Replace local D1's design with the seed's; add missing menu collections                               |
+| `pnpm seed:live`              | The same for production D1: says what it replaces and asks first                                      |
+| `pnpm lint`                   | ESLint with auto-fix                                                                                  |
+| `pnpm format`                 | Prettier                                                                                              |
 
 ## Checks
 

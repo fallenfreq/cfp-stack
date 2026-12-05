@@ -3,7 +3,7 @@
 // hands the message on stderr back to Claude.
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
-import { checkPage, isPage, loadClasses } from '../../test/themeDocs.mjs'
+import { checkPage, isPage, loadSpec } from '../../test/themeDocs.mjs'
 
 // The checkout the file is in, found from the file, so an edit in a worktree is checked too.
 function checkoutOf(file) {
@@ -16,7 +16,7 @@ const filePath = input.tool_input?.file_path
 const root = filePath && checkoutOf(filePath)
 const path = root && relative(root, filePath)
 if (path && isPage(path)) {
-	const problems = checkPage(path, readFileSync(filePath, 'utf8'), await loadClasses(root))
+	const problems = checkPage(path, readFileSync(filePath, 'utf8'), await loadSpec(root))
 	if (problems.length) {
 		process.stderr.write(
 			`${problems.join('\n')}\nWrite each kind in its home (docs/README.md, "The theme system's docs").\n`,

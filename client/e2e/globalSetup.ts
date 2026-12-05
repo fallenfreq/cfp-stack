@@ -28,29 +28,20 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
 		const load = (file: string) => vite.ssrLoadModule(`/@fs${join(apiDir, file)}`)
 		const { seed } = await load('src/domain/seed.ts')
 		const { emitStylesheet } = await load('src/domain/generateCss.ts')
-		const { createTheme, getRootThemeOrThrow } = await load('src/domain/themes.ts')
-		const { listTokens, setToken } = await load('src/domain/themeTokens.ts')
+		const { createTheme } = await load('src/domain/themes.ts')
+		const { setToken } = await load('src/domain/themeTokens.ts')
 		const { createClassRuleTrusted } = await load('src/domain/classRules.ts')
 
 		const db = await memoryDatabase(apiDir)
 		await seed(db)
 		const seeded: string = await emitStylesheet(db)
 
-		// The test theme only overrides tokens the seed has; a renamed token would otherwise stop
-		// applying without a sound.
-		const root = await getRootThemeOrThrow(db)
-		const known = new Set((await listTokens(db, root.id)).map((t: { name: string }) => t.name))
-		const unknown = TEST_THEME_TOKENS.filter((t) => !known.has(t.name)).map((t) => t.name)
-		if (unknown.length)
-			throw new Error(
-				`The test theme (e2e/testTheme.ts) names tokens the seed doesn't have: ${unknown.join(', ')}`,
-			)
-
 		const theme = await createTheme(db, {
 			name: 'Test',
 			activationClass: TEST_THEME_CLASS,
 		})
-		for (const token of TEST_THEME_TOKENS) await setToken(db, { themeId: theme.id, ...token })
+		for (const [name, value] of Object.entries(TEST_THEME_TOKENS))
+			await setToken(db, { themeId: theme.id, name, value })
 		for (const rule of TEST_THEME_RULES)
 			await createClassRuleTrusted(db, {
 				themeId: theme.id,

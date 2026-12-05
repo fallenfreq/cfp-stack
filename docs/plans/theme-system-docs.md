@@ -258,8 +258,8 @@ token is a rule in the page's text, not its meaning. A range has one meaning for
 as the page gives it today; a semantic token has its own. That's 39 meanings (14 ranges, 25
 semantic tokens), agreed with the owner kind by kind before any code, judged against the system,
 neither copy taken as the source. A root-theme look taken out of a meaning already has its home:
-the border's colour and strength in `root-theme/README.md`, "Edges"; the page's surface step in its
-"Surfaces"; the scrim's blur in `seed.ts`'s comments.
+the border's colour and strength and the page's surface step in
+`docs/theme-system/root-theme/README.md`; the scrim's blur in `seed.ts`'s comments.
 
 The ranges' meanings, agreed with the owner (2026-12-04/05):
 
@@ -437,3 +437,15 @@ Found so far; the move adds the rest.
   stay the generator's; the property a class sets is in the data; the seed's version and live
   reseed; the swatches' strength from the spec; the todo row). The 25 semantic tokens' meanings
   agreed (2026-12-05). Next: build it.
+- **Step 2b, built locally** (2026-12-05): the tokens in `shared/tokens.ts`, each with its class
+  families, whose class name prefixes the generator now writes from; a colour's own strength is a
+  map beside the tokens (`STRENGTHS`), typed by the token names, as it can't sit in the entry it
+  names without a circular type. `tokens.md`'s two lists made from it; `docs/editor.md` says the
+  site's frame puts the page margin round the header and footer. The stylesheet and the theme
+  tokens' rows are the same byte for byte but for font 3; seeded locally (2.127.0); the Font tool
+  offers 3. A review's six findings checked: the seed's comments cut to the root theme's reasons
+  (one said the brand's ink was step 6); the app's frame left `side-margins.md` for
+  `docs/editor.md`; each family's classes named by what they paint, not their order; a cast
+  dropped; a class named after a step typed to come only from a range, and a strength to be a
+  colour's number; the text looks' class starts parked with the editor's tools in `todo.md`.
+  Next: commit, push and `pnpm seed:live` with the owner's go-ahead.

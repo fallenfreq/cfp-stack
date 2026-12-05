@@ -3,15 +3,15 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { checkPage, COUNTS, frontMatter, loadClasses, pages } from './themeDocs.mjs'
+import { checkPage, COUNTS, frontMatter, loadSpec, pages } from './themeDocs.mjs'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
-const CLASSES = await loadClasses(ROOT)
+const SPEC = await loadSpec(ROOT)
 
 test("each theme system page says its kind and readers, and holds no more than it's kept to", () => {
 	const all = pages(ROOT)
 	assert.deepEqual(
-		all.flatMap((page) => checkPage(page, readFileSync(ROOT + page, 'utf8'), CLASSES)),
+		all.flatMap((page) => checkPage(page, readFileSync(ROOT + page, 'utf8'), SPEC)),
 		[],
 	)
 	assert.deepEqual(
@@ -50,11 +50,11 @@ test('front matter is refused without a known kind and readers', () => {
 test('history counts on every kind of page; code files and parts on the spec only', () => {
 	const page = (kind) => `---\nkind: ${kind}\nfor: [theme]\n---\n`
 	const text = '(owner, 2026-12-04) `seed.ts` `--sfx-fill-color` `--sfx-line-width` `--sfx-*`'
-	assert.deepEqual(checkPage('a new page', page('spec') + text, CLASSES), [
+	assert.deepEqual(checkPage('a new page', page('spec') + text, SPEC), [
 		'a new page: 1 of a date: history goes to commits, more than the 0 kept',
 		'a new page: 1 of "(owner": who decided goes to commits, more than the 0 kept',
 		"a new page: 1 of a code file's name: which file does it is how-its-built.md's, more than the 0 kept",
 		"a new page: 1 of an --sfx- part the app doesn't read: the root theme's (root-theme/) or the fixed CSS's, more than the 0 kept",
 	])
-	assert.equal(checkPage('a new page', page('root-theme') + text, CLASSES).length, 2)
+	assert.equal(checkPage('a new page', page('root-theme') + text, SPEC).length, 2)
 })

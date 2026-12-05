@@ -3,25 +3,14 @@
 // tool and the code view's check read them here, as the validator will, so each tells a look from
 // a span's own class the same way. By slot, not prefix: sf-text-block is a wrapper, not a size.
 
-export const FONTS = ['1', '2', '3', 'mono'] as const
-export const SIZES = [
-	'xs',
-	'sm',
-	'base',
-	'lg',
-	'xl',
-	'2xl',
-	'3xl',
-	'4xl',
-	'5xl',
-	'6xl',
-	'7xl',
-	'8xl',
-	'9xl',
-] as const
-export const LEADINGS = ['none', 'tight', 'snug', 'normal', 'relaxed', 'loose'] as const
-export const TRACKINGS = ['tight', 'normal', 'wide'] as const
-export const ALPHAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
+import { TOKEN_RANGES } from './tokens.ts'
+
+const { font, text, leading, tracking, alpha } = TOKEN_RANGES
+export const FONTS = font.steps
+export const SIZES = text.steps
+export const LEADINGS = leading.steps
+export const TRACKINGS = tracking.steps
+export const ALPHAS = alpha.steps
 
 export type Size = (typeof SIZES)[number]
 export type Leading = (typeof LEADINGS)[number]

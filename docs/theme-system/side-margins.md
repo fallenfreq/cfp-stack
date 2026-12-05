@@ -38,11 +38,7 @@ sl-inset-line   Puts its content back on the inset's line while its box spans th
 **How wide the margins are**
 
 - The outermost inset uses the page margin, `--sf-spacing_page` — a theme value for the
-  room between the screen's side edges and content. The app uses the same room above the
-  header and between the header, the page and the footer, so a page has no top or bottom
-  room of its own to add. The editor shows its own bars in place of the header and footer, and
-  while it's editable the page scrolls on until its last line sits under them; that room isn't
-  the theme's.
+  room between the screen's side edges and content.
 - The page's content column stops growing at the page width, `--sf-width_page` — a theme
   value (default 80rem). Past it the column centres and the margins grow to fill the rest;
   bleeding children still reach the screen edges, and the line moves with the column. A

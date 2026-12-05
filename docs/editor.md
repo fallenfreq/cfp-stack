@@ -9,6 +9,12 @@ The editor exposes the content-author surface — picker controls translate to `
 `sl-` classes on `node.attrs.class`. Component-author and theme-author surfaces live
 outside the editor.
 
+**The site's frame** puts the page margin (`--sf-spacing_page`) above the site's header and
+between the header, the page and the footer, as at the page's sides, so a page adds no top or
+bottom room of its own. The editor shows its own bars in place of the header and footer, and
+while the page is editable it scrolls on until its last line sits under them; that room isn't
+the theme's.
+
 **The editor's screen** (owner, 2026-11-20) is full screen, as page editors' are (WordPress's
 since 5.4, Squarespace, Webflow): the site's header and footer go (the route's `editor` meta),
 and its top bar has two rows at every width, so each control has one place a phone and a desktop

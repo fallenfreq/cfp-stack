@@ -11,8 +11,9 @@ messages.
 
 ## Current state (resume here)
 
-Next: the theme system's docs (`docs/plans/theme-system-docs.md`): step 1, the move, and step 2a,
-the class lists from data, are done; next, step 2b, the tokens. Waiting: pasting warns of what the page can't keep ("Ideas").
+Next: the theme system's docs (`docs/plans/theme-system-docs.md`): step 1, the move, step 2a,
+the class lists from data, and step 2b, the tokens, are done; next, step 2c, the validator rules.
+Waiting: pasting warns of what the page can't keep ("Ideas").
 
 The page's surface (v2.103.0) and light's grey page with white raised surfaces (v2.104.0) landed
 (owner, 2026-11-28): no code review yet; the owner may ask for one. Parked from them:
@@ -340,6 +341,17 @@ scroll areas"):
   whether the highlighted option needs a class of its own.
 - **Are `sf-icon`, `sf-single-line` and `sf-text-block` markers?** They say the content's shape,
   not a kind of thing HTML lacks, which is what an element marker names.
+- **A theme's export in the W3C design tokens format** (2025.10), for passing a whole theme to
+  other tools. It can't hold 7 of our values as they are: a dimension is px or rem only (the 3
+  tracking steps are em), a shadow requires a colour (the 4 shadow shapes have none), and the 36
+  written colours become fractions of 1.
+- **`--sf-shadow-opacity` is one value named like a range step.** The naming rule makes it
+  `--sf-shadow_alpha`, a rename of its own, which ends the shadow tool's skipping it as no shadow
+  shape (`client/src/config/editor/layoutTokens.ts`).
+- **The editor's tools find a range's steps by its name's start** in the theme's values (colours,
+  fonts, corners, shadows, room); they could read the spec's ranges (`shared/tokens.ts`). With
+  them, the looks text can take (`shared/textLooks.ts`) could take each look's class start and
+  the property it sets from the spec, which writes them out again today.
 - **Parked: inks in wide colour** (owner, 2026-11-29, liked best in the ink mock): light inks as
   colourful as a wide-colour (Display P3) screen allows, as dark's coloured words already are.
   Stored RGB triplets can't hold them; an ink worked out in the browser (`oklch(from …)`) could.

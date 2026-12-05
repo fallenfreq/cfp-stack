@@ -15,7 +15,11 @@ on another's build. Keep it free of dependencies.
   mark, the Font tool and the code view's check, and later the validator.
 - `vocabulary.ts`: the SF system's classes, each with its kind and meaning, for the API's seed
   and the theme system pages' class lists (`pnpm docs:lists`).
+- `tokens.ts`: the SF system's tokens, each range or semantic token with its kind, its meaning and
+  the classes it makes, for the seed's values, the generator, the editor's swatches and the theme
+  system pages' token lists (`pnpm docs:lists`).
+- `test/types.ts`: what the types refuse, kept by `pnpm typecheck`.
 - `tsconfig.json` (`pnpm typecheck`): the repo's shared strict settings, as `validator/`'s are.
-  None of its files imports another yet; the first that does by its `.ts` ending needs
-  `rewriteRelativeImportExtensions` in `api/tsconfig.base.json`, as the API's check refuses it
-  (TS5097) without.
+  A file imports another by its `.ts` ending (`textLooks.ts` imports `tokens.ts`), which the
+  API's check refuses (TS5097) without `rewriteRelativeImportExtensions` in
+  `api/tsconfig.base.json`.

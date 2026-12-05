@@ -9,6 +9,7 @@
 		"./layouts": "./layouts.ts",
 		"./slug": "./slug.ts",
 		"./textLooks": "./textLooks.ts",
+		"./tokens": "./tokens.ts",
 		"./vocabulary": "./vocabulary.ts"
 	}
 }

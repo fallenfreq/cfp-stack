@@ -6,6 +6,8 @@
 		"module": "NodeNext",
 		"moduleResolution": "NodeNext",
 		"resolveJsonModule": true,
+		// shared/ imports its own files by their .ts ending, which the build writes as .js.
+		"rewriteRelativeImportExtensions": true,
 		"sourceMap": true,
 		"incremental": true,
 		"tsBuildInfoFile": ".tsbuildinfo",

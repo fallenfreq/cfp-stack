@@ -1,4 +1,5 @@
 import { useThemeTokensStore } from '@/stores/themeTokensStore'
+import { findToken } from '@somefreq-app/shared/tokens'
 import { computed } from 'vue'
 
 /**
@@ -33,13 +34,12 @@ export interface AlphaStep {
 
 /**
  * The colour a theme colour paints, for a swatch. Its variables, so the theme draws it. Solid is
- * the colour's own strength where it has one (`--sf-border_alpha` beside `--sf-border_color`), as
- * its class draws it.
+ * the colour's own strength where the spec gives it one (`--sf-border_alpha` for
+ * `--sf-border_color`), as its class draws it.
  */
 export const swatchColor = ({ color, alpha }: ThemeColor): string => {
-	const own = color.endsWith('_color')
-		? `var(--sf-${color.replace(/_color$/, '_alpha')}, 1)`
-		: '1'
+	const strength = findToken(`--sf-${color}`)?.strength
+	const own = strength ? `var(${strength}, 1)` : '1'
 	return `rgb(var(--sf-${color}) / ${alpha ? `var(--sf-alpha-${alpha})` : own})`
 }
 

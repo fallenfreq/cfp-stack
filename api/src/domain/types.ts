@@ -11,17 +11,8 @@ import { type ClassKind } from '@somefreq-app/shared/vocabulary'
 // override predictably.
 export { CLASS_KINDS, type ClassKind } from '@somefreq-app/shared/vocabulary'
 
-// Token kinds — drive editor introspection (what control to show for
-// each token type) and generator emission rules.
-export type TokenKind = 'color-triplet' | 'length' | 'number' | 'text' | 'shadow-shape'
-
-export const TOKEN_KINDS: readonly TokenKind[] = [
-	'color-triplet',
-	'length',
-	'number',
-	'text',
-	'shadow-shape',
-] as const
+// What a token's value is (shared/tokens.ts).
+export { TOKEN_KINDS, type TokenKind } from '@somefreq-app/shared/tokens'
 
 // Kind order, element first. Classes in a selector follow it, which keeps the output
 // deterministic (class order doesn't change specificity), and a rule goes in its last

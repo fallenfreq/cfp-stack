@@ -1,4 +1,10 @@
 import { COLLAPSING_LAYOUTS, COLUMN_LAYOUTS } from '@somefreq-app/shared/layouts'
+import {
+	CLASS_FAMILIES,
+	type ColourProperty,
+	type TokenProperty,
+	findToken,
+} from '@somefreq-app/shared/tokens'
 import { count, max } from 'drizzle-orm'
 import type { Db } from '../db.js'
 import { collapseThresholds } from '../schemas/layout.js'
@@ -184,36 +190,36 @@ function emitTokenBlocks(themesList: Theme[], tokensByTheme: Map<string, ThemeTo
 }
 
 // ─── Token classification (drives auto-derived classes) ──────────────────
+// Which classes a setting makes is the spec's (shared/tokens.ts): each setting's class families,
+// the property each sets and its colour's strength. How each family's CSS is written, and the
+// stylesheet's sections and their order, are the generator's.
 
 interface BucketEntry {
 	suffix: string
 	name: string
-	/** A colour's own strength, where a `_alpha` token sits beside its `_color` one. */
-	alpha?: string
+	/** The colour's strength: its own where it has one (`--sf-border_alpha`), else solid. */
+	alpha: string
+}
+interface Step {
+	name: string
+	step: string
 }
 interface Buckets {
 	palette: BucketEntry[]
-	semantic: BucketEntry[]
-	text: BucketEntry[]
-	leading: BucketEntry[]
-	tracking: BucketEntry[]
-	radius: BucketEntry[]
-	spacing: BucketEntry[]
-	fontFamily: BucketEntry[]
-	weight: BucketEntry[]
+	semantic: (BucketEntry & { property: ColourProperty })[]
+	/** By the property its class sets. */
+	byProperty: Partial<Record<string, BucketEntry[]>>
+	room: Step[]
 	shadow: BucketEntry[]
-	alpha: BucketEntry[]
-	opacity: BucketEntry[]
+	seeThrough: Step[]
 }
 
 function suffixOf(name: string): string {
 	return name.replace(/^--sf-/, '')
 }
 
-function stepOf(suffix: string): string {
-	return suffix.replace(/^[a-z]+(?:_[a-z]+)?-/, '')
-}
-
+// The colour classes' sections, by the start of the colour's name: `primary-5` and `primary`
+// together, each `fg_on_` colour together.
 function familyOf(suffix: string): string {
 	const m = suffix.match(/^([a-z]+(?:_[a-z]+)?)(?:[-_].*)?$/)
 	return m?.[1] ?? suffix
@@ -223,44 +229,29 @@ function classifyTokens(rootTokens: ThemeToken[]): Buckets {
 	const b: Buckets = {
 		palette: [],
 		semantic: [],
-		text: [],
-		leading: [],
-		tracking: [],
-		radius: [],
-		spacing: [],
-		fontFamily: [],
-		weight: [],
+		byProperty: {},
+		room: [],
 		shadow: [],
-		alpha: [],
-		opacity: [],
+		seeThrough: [],
 	}
 	for (const tk of rootTokens) {
-		const suffix = suffixOf(tk.name)
-		if (suffix === 'shadow-opacity') continue
-
-		const entry: BucketEntry = { suffix, name: tk.name }
-		if (tk.kind === 'color-triplet') {
-			// A colour that points at another (--sf-primary: var(--sf-primary-4)) is offered by its
-			// own name, so a choice of it follows a theme that points it elsewhere
-			// (docs/theme-system/tokens.md, "Fill and ink").
-			const alphaName = tk.name.replace(/_color$/, '_alpha')
-			if (alphaName !== tk.name && rootTokens.some((t) => t.name === alphaName))
-				entry.alpha = `var(${alphaName})`
-			b.palette.push(entry)
-			if (suffix.startsWith('fg_') || suffix.startsWith('border_')) b.semantic.push(entry)
-			continue
+		// A token the spec hasn't makes no classes; setToken refuses one.
+		const token = findToken(tk.name)
+		if (!token) continue
+		const entry: BucketEntry = {
+			suffix: suffixOf(tk.name),
+			name: tk.name,
+			alpha: token.strength ? `var(${token.strength})` : '1',
 		}
-
-		if (suffix.startsWith('text-')) b.text.push(entry)
-		else if (suffix.startsWith('leading-')) b.leading.push(entry)
-		else if (suffix.startsWith('tracking-')) b.tracking.push(entry)
-		else if (suffix.startsWith('radius-')) b.radius.push(entry)
-		else if (suffix.startsWith('spacing-')) b.spacing.push(entry)
-		else if (suffix.startsWith('font-')) b.fontFamily.push(entry)
-		else if (suffix.startsWith('weight-')) b.weight.push(entry)
-		else if (suffix.startsWith('alpha-')) b.alpha.push(entry)
-		else if (suffix.startsWith('opacity-')) b.opacity.push(entry)
-		else if (tk.kind === 'shadow-shape') b.shadow.push(entry)
+		for (const made of token.makes) {
+			if (made.family === 'property') (b.byProperty[made.property] ??= []).push(entry)
+			else if (made.family === 'themeColour')
+				b.semantic.push({ ...entry, property: made.property })
+			else if (made.family === 'colour') b.palette.push(entry)
+			else if (made.family === 'shadow') b.shadow.push(entry)
+			else if (token.step !== undefined)
+				b[made.family].push({ name: tk.name, step: token.step })
+		}
 	}
 	return b
 }
@@ -439,71 +430,69 @@ function forNodeViews(selector: string, shown: string): string | null {
 
 // ─── Auto-derived layers (semantic + utility + editor) ───────────────────
 
-function emitSemanticLayer(semantic: BucketEntry[]): string {
+function emitSemanticLayer(semantic: Buckets['semantic']): string {
 	if (semantic.length === 0) return ''
+	const { sets } = CLASS_FAMILIES.themeColour.classes
 	let out = '@layer sf-semantic {\n'
-	for (const { suffix, name, alpha } of semantic) {
-		const property = suffix.startsWith('fg_') ? 'color' : 'border-color'
-		out += `\t.sf-${suffix} { ${property}: rgb(var(${name}) / ${alpha ?? '1'}); }\n`
-	}
+	for (const { suffix, name, alpha, property } of semantic)
+		out += `\t.${sets}${suffix} { ${property}: rgb(var(${name}) / ${alpha}); }\n`
 	return out + '}\n'
+}
+
+// The utility section each property's classes are written in, in the order they're written.
+// Every property a setting can set has one, or its classes would go unwritten.
+type PropertySection = 'Typography' | 'Radius' | 'Opacity'
+const SECTION_OF: Record<TokenProperty, PropertySection> = {
+	'font-family': 'Typography',
+	'font-weight': 'Typography',
+	'font-size': 'Typography',
+	'line-height': 'Typography',
+	'letter-spacing': 'Typography',
+	'border-radius': 'Radius',
+	opacity: 'Opacity',
 }
 
 function emitUtilityLayer(b: Buckets): string {
 	const sections: string[] = []
-
-	if (
-		b.fontFamily.length
-		|| b.weight.length
-		|| b.text.length
-		|| b.leading.length
-		|| b.tracking.length
-	) {
-		let s = section('Typography')
-		for (const e of b.fontFamily) s += util(e, 'font-family')
-		for (const e of b.weight) s += util(e, 'font-weight')
-		for (const e of b.text) s += util(e, 'font-size')
-		for (const e of b.leading) s += util(e, 'line-height')
-		for (const e of b.tracking) s += util(e, 'letter-spacing')
+	const { sets } = CLASS_FAMILIES.property.classes
+	const properties = (of: PropertySection, title: string = of) => {
+		const list = Object.entries(SECTION_OF).flatMap(([property, itsSection]) =>
+			itsSection === of ? [property] : [],
+		)
+		if (!list.some((property) => b.byProperty[property]?.length)) return
+		let s = section(title)
+		for (const property of list)
+			for (const e of b.byProperty[property] ?? [])
+				s += `\t.${sets}${e.suffix} { ${property}: var(${e.name}); }\n`
 		sections.push(s)
 	}
 
-	if (b.radius.length) {
-		let s = section('Radius')
-		for (const e of b.radius) s += util(e, 'border-radius')
-		sections.push(s)
-	}
+	properties('Typography')
+	properties('Radius')
 
-	if (b.spacing.length) {
+	if (b.room.length) {
+		const { gap, padding } = CLASS_FAMILIES.room.classes
 		let s = section('Spacing — sets runtime --sf-gap / --sf-padding for layout primitives')
-		for (const e of b.spacing)
-			s += `\t.sf-gap-${stepOf(e.suffix)} { --sf-gap: var(${e.name}); }\n`
-		for (const e of b.spacing)
-			s += `\t.sf-padding-${stepOf(e.suffix)} { --sf-padding: var(${e.name}); }\n`
+		for (const e of b.room) s += `\t.${gap}${e.step} { --sf-gap: var(${e.name}); }\n`
+		for (const e of b.room) s += `\t.${padding}${e.step} { --sf-padding: var(${e.name}); }\n`
 		sections.push(s)
 	}
 
 	if (b.shadow.length) {
+		const { shadow } = CLASS_FAMILIES.shadow.classes
 		let s = section(
 			'Shadow — shape × theme colour at theme opacity; inline --sf-shadow-color overrides',
 		)
 		for (const e of b.shadow)
-			s += `\t.sf-${e.suffix} { box-shadow: var(${e.name}) var(--sf-shadow-color, rgb(var(--sf-shadow) / var(--sf-shadow-opacity))); }\n`
+			s += `\t.${shadow}${e.suffix} { box-shadow: var(${e.name}) var(--sf-shadow-color, rgb(var(--sf-shadow) / var(--sf-shadow-opacity))); }\n`
 		sections.push(s)
 	}
 
-	if (b.opacity.length) {
-		let s = section('Opacity — element-wide alpha; separate scale from channel-tint alphas')
-		for (const e of b.opacity) s += util(e, 'opacity')
-		sections.push(s)
-	}
+	properties('Opacity', 'Opacity — element-wide alpha; separate scale from channel-tint alphas')
 
 	if (sections.length === 0) return ''
 	return `@layer sf-utility {\n${sections.join('\n')}}\n`
 }
-
-const util = (e: BucketEntry, property: string): string =>
-	`\t.sf-${e.suffix} { ${property}: var(${e.name}); }\n`
 
 const section = (title: string): string =>
 	`\t/* ── ${title} ─────────────────────────────────────────── */\n`
@@ -614,7 +603,7 @@ function hostsFor(scope: string, inside: string): string[] {
 }
 
 function emitEditorLayer(b: Buckets): string {
-	if (b.palette.length === 0 && b.alpha.length === 0) return ''
+	if (b.palette.length === 0 && b.seeThrough.length === 0) return ''
 
 	const byFamily = new Map<string, BucketEntry[]>()
 	for (const e of b.palette) {
@@ -649,32 +638,34 @@ function emitEditorLayer(b: Buckets): string {
 		...[...byFamily.keys()].filter((f) => !knownOrder.includes(f)).sort(),
 	]
 
+	const colour = CLASS_FAMILIES.colour.classes
 	const sections: string[] = []
 	for (const fam of familyOrder) {
 		const items = byFamily.get(fam)
 		if (!items) continue
 		let s = section(familyTitles[fam] ?? fam)
 		for (const e of items)
-			s += `\t.sf-bg-${e.suffix} { --sf-bg-alpha: ${e.alpha ?? 1}; background-color: rgb(var(${e.name}) / var(--sf-bg-alpha)); }\n`
+			s += `\t.${colour.background}${e.suffix} { --sf-bg-alpha: ${e.alpha}; background-color: rgb(var(${e.name}) / var(--sf-bg-alpha)); }\n`
 		for (const e of items)
-			s += `\t.sf-color-${e.suffix} { --sf-color-alpha: ${e.alpha ?? 1}; color: rgb(var(${e.name}) / var(--sf-color-alpha)); }\n`
+			s += `\t.${colour.words}${e.suffix} { --sf-color-alpha: ${e.alpha}; color: rgb(var(${e.name}) / var(--sf-color-alpha)); }\n`
 		for (const e of items)
-			s += `\t.sf-border-${e.suffix} { --sf-border-alpha: ${e.alpha ?? 1}; border-color: rgb(var(${e.name}) / var(--sf-border-alpha)); }\n`
+			s += `\t.${colour.border}${e.suffix} { --sf-border-alpha: ${e.alpha}; border-color: rgb(var(${e.name}) / var(--sf-border-alpha)); }\n`
 		for (const e of items)
-			s += `\t.sf-shadow-color-${e.suffix} { --sf-shadow-alpha: ${e.alpha ?? 1}; --sf-shadow-color: rgb(var(${e.name}) / var(--sf-shadow-alpha)); }\n`
+			s += `\t.${colour.shadow}${e.suffix} { --sf-shadow-alpha: ${e.alpha}; --sf-shadow-color: rgb(var(${e.name}) / var(--sf-shadow-alpha)); }\n`
 		sections.push(s)
 	}
 
-	if (b.alpha.length) {
+	if (b.seeThrough.length) {
+		const seeThrough = CLASS_FAMILIES.seeThrough.classes
 		let s = section('Alpha pairings — last so they override the reset')
-		for (const e of b.alpha)
-			s += `\t.sf-bg-alpha-${stepOf(e.suffix)} { --sf-bg-alpha: var(${e.name}); }\n`
-		for (const e of b.alpha)
-			s += `\t.sf-color-alpha-${stepOf(e.suffix)} { --sf-color-alpha: var(${e.name}); }\n`
-		for (const e of b.alpha)
-			s += `\t.sf-border-alpha-${stepOf(e.suffix)} { --sf-border-alpha: var(${e.name}); }\n`
-		for (const e of b.alpha)
-			s += `\t.sf-shadow-alpha-${stepOf(e.suffix)} { --sf-shadow-alpha: var(${e.name}); }\n`
+		for (const e of b.seeThrough)
+			s += `\t.${seeThrough.background}${e.step} { --sf-bg-alpha: var(${e.name}); }\n`
+		for (const e of b.seeThrough)
+			s += `\t.${seeThrough.words}${e.step} { --sf-color-alpha: var(${e.name}); }\n`
+		for (const e of b.seeThrough)
+			s += `\t.${seeThrough.border}${e.step} { --sf-border-alpha: var(${e.name}); }\n`
+		for (const e of b.seeThrough)
+			s += `\t.${seeThrough.shadow}${e.step} { --sf-shadow-alpha: var(${e.name}); }\n`
 		sections.push(s)
 	}
 

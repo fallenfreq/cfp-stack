@@ -1,3 +1,5 @@
+import type { TokenName } from '@somefreq-app/shared/tokens'
+
 // A theme that looks deliberately unlike the root theme: twice the spacing, a wide page margin,
 // a narrower page, another font and taller lines, divide lines drawn as a shadow instead of a
 // border, and fill colours of its own. globalSetup.ts adds it to the tests' throwaway database
@@ -7,18 +9,18 @@
 
 export const TEST_THEME_CLASS = 'theme-test'
 
-export const TEST_THEME_TOKENS = [
-	{ name: '--sf-spacing-2xs', value: '0.5rem', kind: 'length' },
-	{ name: '--sf-spacing-xs', value: '1rem', kind: 'length' },
-	{ name: '--sf-spacing-sm', value: '1.5rem', kind: 'length' },
-	{ name: '--sf-spacing-md', value: '2rem', kind: 'length' },
-	{ name: '--sf-spacing-lg', value: '3rem', kind: 'length' },
-	{ name: '--sf-spacing-xl', value: '5rem', kind: 'length' },
-	{ name: '--sf-spacing_page', value: '4rem', kind: 'length' },
-	{ name: '--sf-width_page', value: '50rem', kind: 'length' },
-	{ name: '--sf-font-1', value: 'Georgia, serif', kind: 'text' },
-	{ name: '--sf-leading-relaxed', value: '2', kind: 'number' },
-] as const
+export const TEST_THEME_TOKENS = {
+	'--sf-spacing-2xs': '0.5rem',
+	'--sf-spacing-xs': '1rem',
+	'--sf-spacing-sm': '1.5rem',
+	'--sf-spacing-md': '2rem',
+	'--sf-spacing-lg': '3rem',
+	'--sf-spacing-xl': '5rem',
+	'--sf-spacing_page': '4rem',
+	'--sf-width_page': '50rem',
+	'--sf-font-1': 'Georgia, serif',
+	'--sf-leading-relaxed': '2',
+} satisfies Partial<Record<TokenName, string>>
 
 export const TEST_THEME_RULES = [
 	{ classNames: ['sf-divide-y'], pseudo: ' > * + *', cssProperty: 'border-top', value: 'none' },

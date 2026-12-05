@@ -1,6 +1,6 @@
 // The theme system's pages: each says its kind and its readers, what doesn't belong on a page of
 // its kind is counted, so it can only go down (docs/README.md, "The theme system's docs"), and its
-// class lists are as the class data makes them. The tests check every page; the Claude hook checks
+// class and token lists are as the spec's data makes them. The tests check every page; the Claude hook checks
 // the page just edited (.claude/hooks/).
 import { readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -90,17 +90,25 @@ export function count(text, kind) {
 	return counts
 }
 
-// The classes and their meanings (shared/vocabulary.ts), from the checkout a page is in, so a page
-// in a worktree is checked against its own data.
-export async function loadClasses(root) {
-	const url = pathToFileURL(join(root, 'shared/vocabulary.ts'))
-	return (await import(url.href)).VOCABULARY
+// The spec's data from the checkout a page is in, so a page in a worktree is checked against its
+// own: the classes and their meanings (shared/vocabulary.ts), and the tokens (shared/tokens.ts).
+export async function loadSpec(root) {
+	const load = (file) => import(pathToFileURL(join(root, file)).href)
+	const [{ VOCABULARY }, { TOKEN_LIST }] = await Promise.all([
+		load('shared/vocabulary.ts'),
+		load('shared/tokens.ts'),
+	])
+	return { classes: VOCABULARY, tokens: TOKEN_LIST }
 }
 
-// A page's class lists are made from the data by `pnpm docs:lists`. A list sits between
-// `<!-- begin class list: <names> -->` and `<!-- end class list -->`; the names say which classes
-// and in what order.
-const CLASS_LIST = /<!-- begin class list: ([^>]*?) -->\n([\s\S]*?)<!-- end class list -->/g
+// A page's lists are made from the data by `pnpm docs:lists`. A list sits between
+// `<!-- begin class list: <names> -->` and `<!-- end class list -->`, or the same for a token
+// list; the names say which and in what order. A range is named as `--sf-text-*`.
+const LISTS = {
+	class: { of: (spec) => spec.classes, file: 'shared/vocabulary.ts' },
+	token: { of: (spec) => spec.tokens, file: 'shared/tokens.ts' },
+}
+const LIST = /<!-- begin (class|token) list: ([^>]*?) -->\n([\s\S]*?)<!-- end \1 list -->/g
 const WIDTH = 100
 
 // Words filling lines of at most WIDTH characters, each starting with `lead` (the first with
@@ -118,48 +126,63 @@ function wrap(words, first, lead) {
 	return [...lines, line]
 }
 
-// One class a line or more: its name, then its meaning in a column, wrapped, and its examples.
-function classList(names, classes) {
+// One entry a line or more: its name, then its meaning in a column, wrapped, and below it its
+// examples, a range's steps and the classes a token makes.
+function list(names, entries) {
 	const column = Math.max(...names.map((name) => name.length)) + 3
 	const lead = ' '.repeat(column)
 	const lines = names.flatMap((name) => {
-		const { description, examples } = classes.find((entry) => entry.name === name)
+		const { description, examples, steps, classes } = entries.find(
+			(entry) => entry.name === name,
+		)
+		const more = (label, items) =>
+			items?.length ? wrap(items.join(', '), lead + label, lead) : []
 		return [
 			...wrap(description, name.padEnd(column), lead),
-			...(examples ? wrap(examples.join(', '), lead + 'e.g.', lead) : []),
+			...more('e.g.', examples),
+			...more('steps:', steps),
+			...more('classes:', classes),
 		]
 	})
 	return ['```text', ...lines, '```'].join('\n')
 }
 
-// The page with each of its class lists made again from the data, or the names that aren't in it.
-export function classLists(text, classes) {
+// The page with each of its lists made again from the data, or the names that aren't in it, each
+// with its list's kind.
+export function makeLists(text, spec) {
 	const unknown = []
-	const made = text.replace(CLASS_LIST, (whole, list) => {
-		const names = list.split(' ')
-		const missing = names.filter((name) => !classes.some((entry) => entry.name === name))
-		unknown.push(...missing)
+	const made = text.replace(LIST, (whole, kind, names) => {
+		const entries = LISTS[kind].of(spec)
+		const missing = names
+			.split(' ')
+			.filter((name) => !entries.some((entry) => entry.name === name))
+		unknown.push(...missing.map((name) => ({ kind, name })))
 		if (missing.length) return whole
-		return `<!-- begin class list: ${list} -->\n\n${classList(names, classes)}\n\n<!-- end class list -->`
+		return `<!-- begin ${kind} list: ${names} -->\n\n${list(names.split(' '), entries)}\n\n<!-- end ${kind} list -->`
 	})
 	return { made, unknown }
 }
 
-// The names in each of a page's class lists.
-export const listedClasses = (text) =>
-	[...text.matchAll(CLASS_LIST)].map((list) => list[1].split(' '))
+// The names in each of a page's lists of a kind (`class`, `token`).
+export const listed = (text, kind) =>
+	[...text.matchAll(LIST)]
+		.filter((found) => found[1] === kind)
+		.map((found) => found[2].split(' '))
 
-// What's wrong with one page, from the repo's root, against the class data.
-export function checkPage(path, text, classes) {
+// What doesn't belong in a list: a name that isn't in the data.
+export const notInData = ({ kind, name }) =>
+	`a ${kind} list names ${name}, which ${LISTS[kind].file} hasn't`
+
+// What's wrong with one page, from the repo's root, against the spec's data.
+export function checkPage(path, text, spec) {
 	const { kind, problems } = frontMatter(text)
 	if (problems.length) return problems.map((problem) => `${path}: ${problem}`)
 	const kept = COUNTS[path] ?? {}
 	const out = []
-	const { made, unknown } = classLists(text, classes)
-	for (const name of unknown)
-		out.push(`${path}: a class list names ${name}, which shared/vocabulary.ts hasn't`)
+	const { made, unknown } = makeLists(text, spec)
+	for (const entry of unknown) out.push(`${path}: ${notInData(entry)}`)
 	if (!unknown.length && made !== text)
-		out.push(`${path}: a class list isn't as the data makes it: run pnpm docs:lists`)
+		out.push(`${path}: a list isn't as the data makes it: run pnpm docs:lists`)
 	for (const [name, found] of Object.entries(count(text, kind))) {
 		const allowed = kept[name] ?? 0
 		if (found > allowed)

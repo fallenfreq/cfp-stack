@@ -1,17 +1,17 @@
-// `pnpm docs:lists`: makes each class list on the theme system's pages again from the class data
-// (shared/vocabulary.ts), which test/themeDocs.mjs says how.
+// `pnpm docs:lists`: makes each class and token list on the theme system's pages again from the
+// spec's data (shared/vocabulary.ts, shared/tokens.ts), which test/themeDocs.mjs says how.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { classLists, loadClasses, pages } from '../test/themeDocs.mjs'
+import { loadSpec, makeLists, notInData, pages } from '../test/themeDocs.mjs'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
-const classes = await loadClasses(ROOT)
+const spec = await loadSpec(ROOT)
 let failed = false
 for (const page of pages(ROOT)) {
 	const text = readFileSync(ROOT + page, 'utf8')
-	const { made, unknown } = classLists(text, classes)
+	const { made, unknown } = makeLists(text, spec)
 	if (unknown.length) {
-		console.error(`${page}: no class ${unknown.join(', ')} in shared/vocabulary.ts`)
+		for (const entry of unknown) console.error(`${page}: ${notInData(entry)}`)
 		failed = true
 	} else if (made !== text) {
 		writeFileSync(ROOT + page, made)
