@@ -64,12 +64,14 @@ keeps it, as a tint keeps its coloured border (parts.md, "Fill parts"). A swatch
 white.
 
 **The page margin** is the `lg` space step, 24px, so a layout straight in an inset stacks 48px
-late (collapse.md, "Which box is the container").
+late (collapse.md, "Which box is the container"). **The page width** is 80rem.
 
 **Bands**: a box flush with the page's edge on both sides (`sf-is-edge-left sf-is-edge-right`)
 is a band, part of the page's ground rather than lifted off it, so the root theme gives it no
 shadow; its colour against the page marks it out. One flush on one side only (a side panel) keeps
 its shadow, and a stuck bar its stuck shadow (owner, 2026-11-28).
+
+A box's corners that touch the screen's edge (`sf-is-edge-*`) are square.
 
 **Stuck bars**: a stuck bar (`sf-is-sticky`) gives up its depth's all-round shadow for a line
 under it in the border colour and a soft shadow below (`0 10px 32px -12px`, the theme's shadow

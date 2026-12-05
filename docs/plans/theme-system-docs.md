@@ -758,4 +758,8 @@ Found so far; the move adds the rest.
 - **Step 3, collapse reworded** (2026-12-05): agreed and made; CSS's container, container query,
   size containment, container query units and top layer in place of our words; a box "is a
   container" and an element "queries" one, where "measures" said both; the renamed sections'
-  citations follow. Next: push with the owner's go-ahead; then the next page.
+  citations follow.
+- **Step 3, side margins done** (2026-12-05): agreed and made, with clear words; the page width's
+  80rem and the squared corners at the screen's edge to the root theme's page; the app's places
+  that show a document left to `docs/editor.md`, which already says them; a pinned item's edge
+  said as the CSS does it. Next: push with the owner's go-ahead; then scroll areas.
