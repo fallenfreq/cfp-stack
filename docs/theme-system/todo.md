@@ -387,6 +387,14 @@ scroll areas"), to be settled in a session of their own:
 - **`sf-on-current` marks two things alike**: what's on (a pressed toggle, the page you're on) and
   the highlighted option Enter would pick. A list holding both can't tell them apart. Open:
   whether the highlighted option needs a class of its own.
+- **Only marked elements get the theme's look**, as `sf` means: outside the reset, rules need a
+  class. Exceptions, each with its reason: the page's text (`body`) and the focus ring (every
+  focusable thing needs it). Tables become `table.sf`, written by the editor. `a.sf` becomes the
+  theme's link look, which text links wear (the editor writes it); a link drawn as a button
+  wears a new marker, its name for the owner (a link can't sit in a `<button>`: interactive
+  elements don't nest). Today's link-buttons: the home page's call to action, the nav bar, menu
+  rows. Then element-markers.md's opening ("via bare element rules") and cascade-layers.md's
+  `sf-element` row follow.
 - **Are `sf-icon`, `sf-single-line` and `sf-text-block` markers?** They say the content's shape,
   not a kind of thing HTML lacks, which is what an element marker names.
 - **The vocabulary's name patterns**: a class's name doesn't tell its kind
