@@ -5,6 +5,8 @@ for: [theme, component, content, maintainers]
 
 # Vocabulary
 
+What joins the vocabulary, and how its names are made.
+
 ## Vocabulary governance
 
 The vocabulary must remain small and stable. Growth is the primary failure mode.
@@ -37,18 +39,18 @@ Where the element type already encodes both semantic role and styling surface �
 `<button>`, `<table>`, `<input>` — the theme targets the element directly. Element
 types AND-chain with sf classes exactly as classes AND-chain with each other —
 `button.sf-variant-danger` is a button carrying danger intent, the same pattern as
-`.sf-depth-1.sf-variant-featured`. All go in `sf-bundle`; element selectors (0-0-1)
-lose to class selectors (0-1-0) in the same layer, so bare element rules naturally
-sit below class bundles. With classes present, the layer follows the highest-kind
-class as normal.
+`.sf-depth-1.sf-variant-featured`. Bare element rules go in `sf-element`, the layer
+below `sf-bundle`, so classes stacked on an element win (cascade-layers.md). With
+classes present, the layer follows the highest-kind class as normal.
 
 The sf vocabulary fills the gap where element type alone is insufficient:
 `sf-heading-*` exists because h1–h6 encode document outline position, not visual
 prominence, and the two can diverge. `sf-variant-danger` exists because a `<button>`
 alone does not encode destructive intent.
 
-The classes shown here are the current vocabulary; new bundle families, variants, and
-states join through the same admission test.
+The classes the spec's pages list are the current vocabulary
+(docs/theme-system/README.md, "The pages"); new bundle families, variants, and states join
+through the same admission test.
 
 **Second-level test for bundle families:** does the semantic role and the visual
 treatment ever need to diverge? `sf-heading-*` exists because they do — a nested h1
@@ -60,26 +62,24 @@ Slot labels come in three kinds. **Named** (`xs/sm/md/lg`, `tight/normal/wide`) 
 intrinsic magnitudes — themes scale values; ordering is locked by the name's physical
 meaning. **Numbered, semantically positioned** (`depth-0..3`, `heading-1..3`, `loudness-1..3`)
 encode an external concept (z-stack position, document hierarchy, attention hierarchy);
-the ordering is meaningful by what it maps to. **Numbered, arbitrary** (`primary-1..N`,
-`alpha-1..N`, `weight-1..N`) are pure slot positions — the theme decides values; adjacent
-slots imply no ordering.
+the ordering is meaningful by what it maps to. **Numbered, arbitrary** (`font-1..3`) are
+pure slot positions — the theme decides values; adjacent slots imply no ordering.
 
 The rule for new numbered scales: if the direction comes from outside the system (HTML
 convention, z-stack intuition), number it and let the external ordering carry the
 meaning. If the direction is native to the concept, name it — a name makes the direction
-explicit and doesn't invite the "why does 5 mean more than 3" question. Existing scales
-(loudness) predate this principle and stay numbered; the cost of renaming stored
-content outweighs the nomenclature purity.
+explicit and doesn't invite the "why does 5 mean more than 3" question. Loudness stays
+numbered; the cost of renaming stored content outweighs the nomenclature purity.
 
 ## Naming convention
 
-| Class                           | Kind     | Example                          | Meaning                                            |
-| ------------------------------- | -------- | -------------------------------- | -------------------------------------------------- |
-| `sf-{family}-*`                 | Bundle   | `sf-depth-1`, `sf-heading-2`     | Multi-property bundle                              |
-| `sf-variant-*`                  | Variant  | `sf-variant-featured`            | Bundle modifier expressing intent                  |
-| `sf-on-*`                       | State    | `sf-on-hover`                    | Interaction modifier                               |
-| `sf-is-*`                       | Context  | `sf-is-overflow-right`           | JS-detected or author-declared condition           |
-| `sf-*_*` (underscore)           | Semantic | `sf-fg_primary`                  | One property, mirrors a composite token name       |
-| `sf-*-*` (hyphen, scale step)   | Utility  | `sf-text-xl`                     | One property, explicit scale step                  |
-| `sf-boundary-*` / `sf-divide-*` | Bundle   | `sf-boundary-top`, `sf-divide-y` | Separation intent on own sides or between children |
-| `sl-*`                          | Layout   | `sl-columns`                     | Structural arrangement                             |
+| Class                                          | Kind     | Example                          | Meaning                                            |
+| ---------------------------------------------- | -------- | -------------------------------- | -------------------------------------------------- |
+| `sf-{family}-*`                                | Bundle   | `sf-depth-1`, `sf-heading-2`     | Multi-property bundle                              |
+| `sf-variant-*`                                 | Variant  | `sf-variant-featured`            | Bundle modifier expressing intent                  |
+| `sf-on-*`                                      | State    | `sf-on-hover`                    | Interaction modifier                               |
+| `sf-is-*`, `sf-flush`                          | Context  | `sf-is-overflow-right`           | JS-detected or author-declared condition           |
+| `sf-*_*` (underscore)                          | Semantic | `sf-fg_primary`                  | One property, mirrors a composite token name       |
+| `sf-*-*` (hyphen, scale step)                  | Utility  | `sf-text-xl`                     | One property, explicit scale step                  |
+| `sf-boundary`, `sf-boundary-*` / `sf-divide-*` | Bundle   | `sf-boundary-top`, `sf-divide-y` | Separation intent on own sides or between children |
+| `sl-*`                                         | Layout   | `sl-columns`                     | Structural arrangement                             |
