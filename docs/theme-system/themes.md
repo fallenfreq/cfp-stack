@@ -26,7 +26,7 @@ activation class on the element it themes or an ancestor (typically `<html>`).
 }
 ```
 
-The expected case is a complete theme. A sparse theme works too, falling back to root
-values for anything it doesn't override; the root theme is always active.
+A theme sets only what it changes; anything it doesn't set keeps the root theme's value, as the
+root theme is always active.
 
 Storage and generation are application concerns.
