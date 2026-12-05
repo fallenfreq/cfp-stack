@@ -449,3 +449,5 @@ Found so far; the move adds the rest.
   dropped; a class named after a step typed to come only from a range, and a strength to be a
   colour's number; the text looks' class starts parked with the editor's tools in `todo.md`.
   Next: commit, push and `pnpm seed:live` with the owner's go-ahead.
+- **Step 2b, live** (2026-12-05): pushed and live reseeded with 2.127.0; live serves the seed's
+  stylesheet byte for byte. Next: step 2c.
