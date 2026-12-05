@@ -31,6 +31,24 @@ plain lilac on white is 2.04:1. A menu's parent item (`sf-on-ancestor`) was the 
 1.53:1 on the light header; it now shares the current item's words without its tinted box, so
 plain, parent and current still differ (owner, 2026-11-24).
 
+**A variant on a box** steps up with loudness: a variant alone colours the text,
+`sf-loudness-2` gives it a tint and a border in that colour with the text around it,
+`sf-loudness-3` fills it solid with the matching `fg_on_*` text. The loudness-2 shades are solid:
+the colour mixed into a base each theme picks, so they look the same on any surface. One colour
+value per role serves both modes. Hover and press step each fill a little further without losing
+it. A floating or contained box keeps its fill (parts.md, "Fill parts"): the tint is solid, so the
+page doesn't show through, and a floating tint keeps its depth's shadow (read through
+`--sfx-depth-shadow`).
+
+**Quiet is a shade of the text around it.** Quiet text, quiet icons and hover and press tints
+(except on a tinted box or one that is on, which step up their colour's tint) are made from the
+text colour where they sit (`currentColor`), not from the theme's `fg_primary`. So a quiet close
+button on a solid red box is a faded version of that box's white text, and on a card a faded
+version of the card's text. Each box sets only its own text colour: a solid fill its `fg_on_*`, a
+`sf-depth-*` surface the theme's `fg_primary`, so a card inside a coloured box has normal text
+again. No rule redefines a theme token. Quiet passes its strength rather than a colour (parts.md,
+"Text parts"), which a colour's words don't read, and hover passes full strength.
+
 **Edges** follow what they're for (owner, 2026-11-24). A field and the code box
 (`sf-content-frame`) at rest: the text colour at 60%, as an empty field has nothing else to show
 it's there, so its edge needs 3:1 (light 4.08, dark 6.61). Ordinary buttons and chips: the text

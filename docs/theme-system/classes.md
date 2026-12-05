@@ -5,7 +5,9 @@ for: [theme, component, content, maintainers]
 
 # sf- classes
 
-Six layers in cascade order. The same authoring pattern applies everywhere — defaults
+The `sf-` classes of four layers: bundles, variants, semantic and utility. Element markers,
+context and states have pages of their own (element-markers.md, context-and-states.md), and the
+layers' order is cascade-layers.md's. The same authoring pattern applies everywhere — defaults
 and theme overrides both live inside the matching `@layer` block:
 
 ```css
@@ -33,8 +35,8 @@ entirely within the shared token vocabulary — no class-specific intermediate t
 **The vocabulary is the contract; the CSS properties a class expresses are the theme's
 choice.** A `sf-depth-1` may set `background + shadow + radius` in one theme and
 `background + border` in another. Consumers outside the class don't reach for specific
-properties — they either wear the class or read a bridge variable (`--sfx-*`) the class
-sets by contract.
+properties — they either wear the class or read an `--sfx-` part its rules pass
+(custom-properties.md).
 
 ## Bundles — `sf-bundle`
 
@@ -58,6 +60,9 @@ sf-depth-3   Above everything else
 ```
 
 <!-- end class list -->
+
+A marker with its own colour that is worn with a depth (`sf-drag-handle`) needs a compound
+with that depth, since depth sits in the higher layer.
 
 **Headings** — typographic prominence. h1–h6 encode document outline position; these
 classes carry visual prominence, which does not always align — a deeply nested section's
@@ -212,28 +217,6 @@ in the theme's neutral form; add `sf-variant-primary` for the brand colour. Feat
 a colour role — it claims promotion, a level above a main action. `sf-variant-featured` on a
 small pill and on a full-width hero section both signal the same intent; the theme decides
 how to express it at each size.
-
-On a box, loudness steps the same box up: a variant alone colours the text,
-`sf-loudness-2` gives it a tint and a border in that colour with the text around it, `sf-loudness-3` fills it solid
-with the matching `fg_on_*` text. The loudness-2 shades are solid: the colour mixed
-into a base each theme picks, so they look the same on any surface. Coloured text is the colour moved halfway to the normal text's brightness with
-its colourfulness kept, so it reads on light and dark alike. One colour value per role
-serves both modes. Hover and press step each fill a little further without losing it.
-A floating or contained box keeps its fill (root-theme/parts.md, "Fill parts"): the tint is solid, so the page
-doesn't show through, and a floating tint keeps its depth's shadow (read through
-`--sfx-depth-shadow`).
-
-**Quiet is a shade of the text around it.** Quiet text, quiet icons and hover and press
-tints (except on a tinted box or one that is on, which step up their colour's tint) are made
-from the text colour where they sit (`currentColor`), not from the theme's
-`fg_primary`. So a quiet close button on a solid red box is a faded version of that box's
-white text, and on a card a faded version of the card's text. Each box sets only its own
-text colour: a solid fill its `fg_on_*`, a `sf-depth-*` surface the theme's `fg_primary`, so
-a card inside a coloured box has normal text again. No rule redefines a theme token.
-Quiet passes its strength rather than a colour (root-theme/parts.md, "Text parts"), which a
-colour's words don't read, and hover passes full strength.
-A marker with its own colour that is worn with a depth (`sf-drag-handle`) needs a compound
-with that depth, since depth sits in the higher layer.
 
 ## Semantic — `sf-semantic`
 

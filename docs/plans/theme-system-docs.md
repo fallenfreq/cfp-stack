@@ -586,6 +586,17 @@ names `--sfx-depth-shadow`; bridges are the root theme's.
 **Checks:** `pnpm test` (the guard's counts: `custom-properties.md` to 0; citations of moved
 sections land). No code, seed or live step beyond the push.
 
+### The classes page
+
+| Today                                                                                      | After                                                                                              |
+| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Opens "Six layers in cascade order"; it covers four                                        | Opens with the four layers it covers, and where markers, context, states and the layers' order are |
+| A class "sets by contract" a bridge (`--sfx-*`)                                            | Rules read "an `--sfx-` part its rules pass" (custom-properties.md)                                |
+| Variants: how a variant on a box looks at each loudness, a floating tint's fill and shadow | To `docs/theme-system/root-theme/README.md`, "A variant on a box": our root theme's looks          |
+| Its "Coloured text" sentence                                                               | Dropped: "Coloured words" there says it exactly                                                    |
+| "Quiet is a shade of the text around it"                                                   | To the same page, whole: how our root theme draws quiet                                            |
+| Its last sentence: a marker worn with a depth needs a compound with it                     | Stays, under Depth: the layers make it so for any theme                                            |
+
 ## Mixed paragraphs (for step 3)
 
 Found so far; the move adds the rest.
@@ -665,4 +676,6 @@ Found so far; the move adds the rest.
   planned; the three `--sfx-` groups measured in the fixed CSS; agreed. Bridges stay the root
   theme's until the theme editor uses one (`docs/README.md` says so).
 - **Step 3, custom properties done** (2026-12-05): the page's guard counts at 0; `pnpm test`
-  passes. Next: commit and push with the owner's go-ahead, then the next page.
+  passes; committed and pushed. The parts as data planned as a later step.
+- **Step 3, classes done** (2026-12-05): no `--sfx-` part left; `pnpm test` passes. Next: commit
+  and push with the owner's go-ahead.
