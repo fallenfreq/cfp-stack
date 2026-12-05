@@ -8,11 +8,11 @@ for: [theme, component]
 In high contrast (Windows' forced colours) the browser swaps every colour for the person's own
 and keeps only lines and words: fills, tints and shadows go. The colours are the person's, so a
 theme has nothing to say there: the app adds fixed rules for every theme, in the last layer
-(`high-contrast`, `api/src/domain/css/highContrast.ts`), off what the classes mean:
+(`high-contrast`), off what the classes mean:
 
 - `sf-on-current` and `sf-on-selected` take the person's selection colours, as their own lists
   and tabs show them: the fill in `Highlight`, and all the browser would draw in the text colour
-  (words, icons, edges, lines), inside too, in `HighlightText`. Shadows, tints and the glow go; the
+  (words, icons, edges, lines), inside too, in `HighlightText`. Shadows and tints go; the
   edge goes clear, so the fill reaches it. The browser leaves them alone
   (`forced-color-adjust: none`), as it would draw a plate in the background colour behind the
   words, hiding them on the fill, so these rules do its job instead. Focus is the outline in the
@@ -28,5 +28,4 @@ theme has nothing to say there: the app adds fixed rules for every theme, in the
 
 Elsewhere keyboard focus needs no rule: outlines are kept, and Chrome draws a focused element's
 outline in the person's highlight colour, so one whose outline is a line still shows focus. The
-rest is let go there, as on most sites: hover, pressing, dragging, tints, the glow, cards' and
-modals' edges, `sf-on-ancestor`.
+rest is let go there, as on most sites: hover, pressing, dragging, tints, `sf-on-ancestor`.

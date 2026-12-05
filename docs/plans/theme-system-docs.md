@@ -843,8 +843,12 @@ Found so far; the move adds the rest.
   padding, contained look and picked/targeted looks to its page (a layout check's citation
   follows); the `sl-pad-*` follow-up to `todo.md`. For clear words: "chrome", "author-declared",
   "JS detection", "delineates", "bare fallback"; "picked" and "selected" for one thing.
+- **Step 3, high contrast clean** (2026-12-05): the fixed CSS's file to `how-its-built.md`; the
+  glow and cards' and modals' edges, the root theme's, to its page. `forced-color-adjust: none`
+  stays: a theme author needs to know the browser leaves on and picked alone. For clear words:
+  "let go", "a plate", "the swatch's gap", "the pointer's line".
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
   then the rest as the pages table lists them):
-  `high-contrast`, `themes`, `component-blocks`,
+  `themes`, `component-blocks`,
   `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
   `todo`, and `docs/editor`.

@@ -112,3 +112,6 @@ pinned element turns solid, its depth's surface, and casts a shadow onto the con
 under it. A framed scroll area that scrolls sideways shows an arrow on the frame's edge. An edge
 that holds a pinned element drops its fade and its arrow: the fade would cover the pinned
 element, which already shows content passing under it.
+
+**High contrast** (docs/theme-system/high-contrast.md): the glow round a box with a fill that is on
+or picked goes, and so do cards' and modals' edges, which are their shadows and shades.
