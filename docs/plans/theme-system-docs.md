@@ -1355,3 +1355,8 @@ Found so far; the move adds the rest.
 - **Clear words, side margins done** (2026-12-05): "the line" is "the inset line", in the class
   data too; "band" is "full-bleed box". `sl-inset-line` "whatever the box's own width" was untrue
   (its padding is worked out from the full width), now said as the reason to use it on one.
+- **Resume here** (2026-12-05): the docs are on the site at /docs (the ⋮ menu's "Docs"). Next:
+  `scroll-areas.md`, its stopped agent's half-done changes in `git stash` ("scroll-areas
+  clear-words, unfinished": check or drop them, then run the brief), then the rest of "The pages"
+  in order (placing over, collapse, themes, page format, component blocks, validator rules, the
+  root theme's two, how it's built, references, to-do), then `docs/editor.md`.
