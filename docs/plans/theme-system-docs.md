@@ -808,8 +808,12 @@ Found so far; the move adds the rest.
 - **Step 3, placing over clean** (2026-12-05): its dates and owner tags dropped, and the badge
   component's name (its own comment says the same); every other claim checked true against the
   code. For clear words: "gets a warning" means a problem.
+- **Step 3, the main page clean** (2026-12-05): its example as the HTML form, where a JSON array
+  wasn't how classes are kept; the editor's node field left to `docs/editor.md`. For clear words:
+  "content nodes", "a plain node" and "serialise" are the editor's words, and the `sf-` line's
+  four groups don't match the layers.
   Next: push with the owner's go-ahead. Left for the clean pass, in this order (layout's parts,
-  then the rest as the pages table lists them): `README`, `vocabulary`, `cascade-layers`, `tokens`,
+  then the rest as the pages table lists them): `vocabulary`, `cascade-layers`, `tokens`,
   `element-markers`, `context-and-states`, `high-contrast`, `themes`, `component-blocks`,
   `validator-rules`, `root-theme/README`, `root-theme/parts`, `how-its-built`, `references`,
   `todo`, and `docs/editor`.

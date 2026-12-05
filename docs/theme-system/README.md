@@ -8,8 +8,8 @@ for: [theme, component, content, maintainers]
 A small vocabulary of CSS classes stored on content nodes. The active theme interprets
 them, so the same content renders differently under different themes without migration.
 
-```json
-{ "class": ["sl-columns", "sf-depth-1", "sf-variant-featured", "sf-gap-lg"] }
+```html
+<div class="sl-columns sf-depth-1 sf-variant-featured sf-gap-lg"></div>
 ```
 
 Two prefixes:
@@ -33,7 +33,7 @@ wear `sf-depth-1`; a `Dialog`, `sf-depth-3`. These decisions live in code.
 **Content author** writes the content. Mostly that's text and images; beyond that they
 can wrap content in a pre-built component (whose classes are baked in) or wrap it in a
 plain node and apply classes themselves through the editor UI. Their decisions serialise
-as classes on `node.attrs.class` and travel with the content.
+as classes and travel with the content.
 
 A component authored before a particular theme existed will render **consistently** under
 it, not necessarily well — a theme pushing `--sf-spacing-xl` to a huge value will break
