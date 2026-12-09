@@ -209,7 +209,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A class naming a kind of thing HTML has no element for, such as a chip or a tag, so a theme can style it as it styles a button.',
 		forms: ['element marker', 'element markers'],
 		checked: true,
-		more: [doc('docs/design-system/element-markers.md', 'Element markers — sf-element')],
+		more: [doc('docs/design-system/components/element-markers.md', 'Element markers')],
 	},
 	{
 		name: 'Base style',
@@ -218,7 +218,7 @@ export const GLOSSARY: readonly Term[] = [
 			"The look a theme gives an element on its own, before any class: a button's, a field's. Classes on the element build on it.",
 		forms: ['base style', 'base styles'],
 		checked: true,
-		more: [doc('docs/design-system/element-markers.md', 'Element markers — sf-element')],
+		more: [doc('docs/design-system/components/element-markers.md', 'Element markers')],
 	},
 	{
 		name: 'Context class',

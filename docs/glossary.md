@@ -28,8 +28,8 @@ See also: [Counter](#counter).
 The look a theme gives an element on its own, before any class: a button's, a field's. Classes on
 the element build on it.
 
-More: [design-system/element-markers.md, "Element markers —
-sf-element"](design-system/element-markers.md).
+More: [design-system/components/element-markers.md, "Element
+markers"](design-system/components/element-markers.md).
 
 ### Bleed
 
@@ -112,8 +112,8 @@ More: [design-system/essentials/boxes.md, "Depth"](design-system/essentials/boxe
 A class naming a kind of thing HTML has no element for, such as a chip or a tag, so a theme can
 style it as it styles a button.
 
-More: [design-system/element-markers.md, "Element markers —
-sf-element"](design-system/element-markers.md).
+More: [design-system/components/element-markers.md, "Element
+markers"](design-system/components/element-markers.md).
 
 ### Fill
 
