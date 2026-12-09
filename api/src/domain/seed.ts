@@ -53,7 +53,7 @@ const ROOT_TOKENS = {
 	// Page margin and width: their rules are docs/theme-system/side-margins.md's.
 	'--sf-spacing_page': 'var(--sf-spacing-lg)',
 	'--sf-width_page': '80rem',
-	// Material's symbols sit small in their square, so they're drawn larger than their words.
+	// Material's symbols sit small in their square, so they're drawn larger than their text.
 	'--sf-icon_scale': '1.5',
 
 	// Leading
@@ -93,7 +93,7 @@ const ROOT_TOKENS = {
 	'--sf-primary-9': '84 60 117',
 
 	// Surface palette. In light the page is 2 (--sf-surface_page) and what's raised off it is 0,
-	// white, lifted by its shadow; 3 and up are for lines and fills, as words on them would fall
+	// white, lifted by its shadow; 3 and up are for lines and fills, as text on them would fall
 	// short (docs/theme-system/root-theme/README.md, "Surfaces").
 	'--sf-surface-0': '255 255 255',
 	'--sf-surface-1': '250 250 250',
@@ -106,7 +106,7 @@ const ROOT_TOKENS = {
 	'--sf-surface-8': '39 39 42',
 	'--sf-surface-9': '24 24 27',
 
-	// See-through steps
+	// Alpha steps
 	'--sf-alpha-1': '0.1',
 	'--sf-alpha-2': '0.2',
 	'--sf-alpha-3': '0.3',
@@ -184,7 +184,7 @@ const ROOT_TOKENS = {
 const DARK_TOKEN_OVERRIDES = {
 	'--sf-fg_primary': '241 241 241',
 	'--sf-fg_inverted': '11 18 26',
-	// Shadows barely show on dark at the root's strength.
+	// Shadows barely show on dark at the root's shadow opacity.
 	'--sf-shadow-opacity': '0.4',
 	// Dark keeps 12%, which reads well there.
 	'--sf-border_alpha': '0.12',
@@ -248,9 +248,9 @@ const PINK_TOKEN_OVERRIDES = {
 type RuleSpec = ClassOnlyRuleInput | ElementRuleInput
 
 // The line round an element (docs/theme-system/root-theme/parts.md, "Line parts"): each class that
-// means something about it passes its part, and each draws the same line from all the parts there,
+// means something about it sets its part, and each draws the same line from all the parts there,
 // so whichever rule wins draws them all. Parts left unset give a thin, solid line in the brand ink
-// lying over the element's 1px edge, which stays as it is (a swatch passes a gap, so the line
+// lying over the element's 1px edge, which stays as it is (a swatch sets a gap, so the line
 // doesn't meet its colour). With keyboard focus the line takes the place of the focus outline, so
 // it draws the ring itself, just outside the line.
 const LINE_WIDTH = 'var(--sfx-line-width, var(--sf-stroke-2))'
@@ -273,7 +273,7 @@ const drawsLine = (classNames: [string, ...string[]]): RuleSpec[] => [
 ]
 
 // A box's own fill (docs/theme-system/root-theme/parts.md, "Fill parts"): the class that gives it
-// passes the part and draws from it. Surfaces and contexts draw from the part first, so a context
+// sets the part and draws from it. Surfaces and contexts draw from the part first, so a context
 // never changes a fill, and whichever rule wins draws the same one. A theme changes a fill by
 // setting its part.
 type RuleSelector =
@@ -288,7 +288,7 @@ const fillBorder = (selector: RuleSelector, color: string): RuleSpec[] => [
 	{ ...selector, cssProperty: '--sfx-fill-border-color', value: color },
 	{ ...selector, cssProperty: 'border', value: '1px solid var(--sfx-fill-border-color)' },
 ]
-/** A loud fill's faint edge, in its words' colour at a strength, as the fill's border part: the
+/** A loud fill's faint edge, in its text's colour at an alpha, as the fill's border part: the
  * box keeps its own border's width. */
 const loudEdge = (selector: RuleSelector, alpha: string): RuleSpec[] => [
 	{
@@ -303,22 +303,22 @@ const underFill = (background: string) => `var(--sfx-fill-color, ${background})`
 /** A floating box's surface: its depth's (docs/theme-system/root-theme/README.md, "Floating
  * boxes"). */
 const FLOATING_SURFACE = 'rgb(var(--sfx-surface-color, var(--sf-surface_page)))'
-/** How far a colour's words step towards the text colour under the pointer and pressed. */
+/** How far a colour's text steps towards the text colour under the pointer and pressed. */
 const HOVER_STEP = '25%'
-/** The hover look's tint: the words' colour, faint. */
+/** The hover look's tint: the text's colour, faint. */
 const HOVER_TINT = 'rgb(from currentColor r g b / var(--sf-alpha-1))'
 /** A stuck bar's shadow: soft, below it only (docs/theme-system/root-theme/README.md, "Stuck
  * bars"). */
 const STUCK_SHADOW =
 	'0 10px 32px -12px var(--sf-shadow-color, rgb(var(--sf-shadow) / var(--sf-shadow-opacity)))'
-/** A border: the theme's border colour at its strength (docs/theme-system/root-theme/README.md,
+/** A border: the theme's border colour at its alpha (docs/theme-system/root-theme/README.md,
  * "Edges"). */
 const BORDER = 'rgb(var(--sf-border_color) / var(--sf-border_alpha))'
 
-// A box's words (docs/theme-system/root-theme/parts.md, "Text parts"): a colour or a fill passes
-// what its words are and draws them at the strength passed (quiet's, or full under the pointer), so
-// a quiet colour needs no rule of its own, and picked and current read the words instead of one
-// rule per colour.
+// A box's text (docs/theme-system/root-theme/parts.md, "Text parts"): a colour or a fill sets
+// what its text is and draws it at the alpha set (quiet's, or full under the pointer), so a quiet
+// colour needs no rule of its own, and selected and current read the text instead of one rule per
+// colour.
 const words = (selector: RuleSelector, color: string): RuleSpec[] => [
 	{ ...selector, cssProperty: '--sfx-text-color', value: color },
 	{
@@ -327,18 +327,18 @@ const words = (selector: RuleSelector, color: string): RuleSpec[] => [
 		value: 'rgb(from var(--sfx-text-color) r g b / var(--sfx-text-alpha, 1))',
 	},
 ]
-// A colour's words and its icon, which quiet doesn't fade: quiet says less by dropping the edge
+// A colour's text and its icon, which quiet doesn't fade: quiet says less by dropping the edge
 // and fill, as other systems' muted text is neutral. Faded, they fell to 2.90:1 (light's brand
-// words) and 1.82:1 (dark's red icon on a menu); at full they pass on every surface (owner,
-// 2026-11-29). Only a colour a box wears: one it takes from the box around it is just its words,
-// which quiet fades, so a quiet thing in a colour wears the colour too (the parts don't pass
-// inward, so nothing else could tell; owner, 2026-11-30).
+// text) and 1.82:1 (dark's red icon on a menu); at full they pass on every surface (owner,
+// 2026-11-29). Only a colour a box wears: one it takes from the box around it is just its text,
+// which quiet fades, so a quiet thing in a colour wears the colour too (the parts aren't
+// inherited, so nothing else could tell; owner, 2026-11-30).
 const fullWords = (selector: RuleSelector, color: string): RuleSpec[] => [
 	{ ...selector, cssProperty: '--sfx-text-color', value: color },
 	{ ...selector, cssProperty: 'color', value: 'var(--sfx-text-color)' },
 ]
-/** A colour's words: the colour mixed with the text colour, half by default, its chroma doubled;
- * then stepped towards the text colour by the step hover and pressed pass (HOVER_STEP). */
+/** A colour's text: the colour mixed with the text colour, half by default, its chroma doubled;
+ * then stepped towards the text colour by the step hover and pressed set (HOVER_STEP). */
 const colourWords = (role: string, percent = 50) =>
 	`color-mix(in oklab, oklch(from color-mix(in oklab, rgb(var(--sf-${role})) ${percent}%, rgb(var(--sf-fg_primary))) l calc(c * 2) h) calc(100% - var(--sfx-text-step, 0%)), rgb(var(--sf-fg_primary)))`
 const BRAND_WORDS = colourWords('primary')
@@ -346,14 +346,14 @@ const BRAND_WORDS = colourWords('primary')
 const UNIT_UNSET = 'var(--sf-spacing-2xs)'
 const UNIT_PADDING = `var(--sf-padding, ${UNIT_UNSET})`
 
-// A box of words' padding (owner, 2026-12-02). A line of words has empty room above and below
+// A box of text's padding (owner, 2026-12-02). A line of text has empty room above and below
 // its letters that it hasn't beside them: the font's own, which grows with the text, so the sides
 // get SIDE_ROOM more; and the line height's (1lh less 1em, half each way), which comes off the top
 // and bottom, so on one line the box is as tall as one wearing sf-single-line and wrapped lines
 // keep their line height (padding below zero is zero). The side room is never more than the
-// padding, so a box with none hugs its words. A box holding only an icon or picture (sf-icon) and
+// padding, so a box with none hugs its text. A box holding only an icon or picture (sf-icon) and
 // the switch keep even padding.
-//   Each rule weighs what the padding rule it refines weighs (its conditions are in :where) and
+//   Each rule has the specificity of the padding rule it refines (its conditions are in :where) and
 // is written after it (a longer selector sorts later), so whatever beat that padding beats this.
 // The fallback means what that rule means with no --sf-padding set: none, or a unit's small
 // default.
@@ -371,7 +371,7 @@ const wordPadding = (selector: RuleSelector, unset: string): RuleSpec[] => {
 		},
 	]
 }
-/** The controls that hold words, and what each one's padding is with no --sf-padding set. */
+/** The controls that hold text, and what each one's padding is with no --sf-padding set. */
 const WORD_CONTROLS: readonly [RuleSelector, string][] = [
 	[{ elementSelector: 'button', classNames: ['sf'] }, NONE_UNSET],
 	[{ elementSelector: 'a', classNames: ['sf'] }, NONE_UNSET],
@@ -384,7 +384,7 @@ const WORD_CONTROLS: readonly [RuleSelector, string][] = [
 ]
 const selectorOf = (selector: RuleSelector) =>
 	`${selector.elementSelector ?? ''}${(selector.classNames ?? []).map((name) => `.${name}`).join('')}`
-/** A box with a depth holds words when it's a control or a text element, or says so. */
+/** A box with a depth holds text when it's a control or a text element, or says so. */
 const WORDS_IN_DEPTH = `:where(${[
 	...WORD_CONTROLS.map(([selector]) => selectorOf(selector)),
 	'p',
@@ -393,7 +393,7 @@ const WORDS_IN_DEPTH = `:where(${[
 	'.sf-text-block',
 ].join(', ')})${WORDS_ONLY}`
 
-/** Each colour, and the role its fill, ink and words come from: featured's are the brand's. */
+/** Each colour, and the role its fill, ink and text come from: featured's are the brand's. */
 const COLOURS = [
 	['featured', 'primary'],
 	['primary', 'primary'],
@@ -406,17 +406,17 @@ const COLOURS = [
 // A tint: a colour mixed into the theme's tint base, 10% at rest and 10% more for each of hover
 // and press; featured a step stronger, so a featured card stands out on the grey page as on white.
 // Each theme makes its tints from its own base: light's white, as what's raised is; dark's page,
-// so a tint sits just below what's raised and the colour's words on it keep 4.5:1 (owner,
+// so a tint sits just below what's raised and the colour's text on it keeps 4.5:1 (owner,
 // 2026-11-29; mixed into near-black, a tint was a dark hole in a panel).
 const tintOf = (color: string, percent: number, base: string) =>
 	`color-mix(in oklab, ${color} ${percent}%, rgb(var(${base})))`
-/** Being on is its colour's tint, the brand's when it has none
+/** Current is its colour's tint, the brand's when it has none
  * (docs/theme-system/root-theme/parts.md, "Fill parts"). */
 const CURRENT_TINT_COLOR = 'rgb(var(--sfx-tint-color, var(--sf-primary)))'
-// Picked looks as being on does: a toggle that's on and a chosen option share one look, as in
+// Selected looks as current does: a toggle that's on and a selected option share one look, as in
 // Material, Fluent and Spectrum, and two looks that only just differed read as a mistake (owner,
 // 2026-11-29). The classes still say different things. A swatch, whose colour hides a tint,
-// shows a dot when picked (sf-swatch).
+// shows a dot when selected (sf-swatch).
 const ON_STATES = ['sf-on-current', 'sf-on-selected'] as const
 const TINT_REST = 10
 /** Hover and press, each 10% more of the colour than the step before. */
@@ -457,18 +457,18 @@ const tintRules = (base: string): RuleSpec[] => [
 	),
 ]
 
-// Being on, for a box at loudness 2 or 3: the rule names only the loudness, so one with no fill of
-// its own (a loudness-2 button with no colour, a loud card) glows as well as taking the on tint. A
-// box with a fill (tinted or loud) keeps it, so it can't show on by a tint, and shading the fill
-// read as off or as hovered (owner, 2026-11-29). It lights up instead:
-// a glow round it in its colour's ink, the brand's when it has none, dimmed under the pointer as a
-// step towards off. The glow is an outer shadow on a see-through copy of the box's shape
-// (::before), so it lights only round the box, never its fill or words, and leaves the box's own
-// box-shadow to focus and depth. Each layer's spread is negative: its shape sits behind the box,
-// so its brightest part is hidden and what shows past the edge is already soft, with no line at
-// the edge. The ink part isn't inherited, so the copy takes it from the box. Placed against the
-// box, as sl-over places a box; a box placed by layout (sl-over, sl-pin-*) keeps its own place, as
-// sl-layout comes later. A parent that hides overflow (a scrolling bar) cuts the glow off.
+// Current, for a box at loudness 2 or 3: the rule names only the loudness, so one with no fill of
+// its own (a loudness-2 button with no colour, a loud card) glows as well as taking the current
+// tint. A box with a fill (tinted or loud) keeps it, so it can't show current by a tint, and
+// shading the fill read as off or as hovered (owner, 2026-11-29). It lights up instead: a glow
+// round it in its colour's ink, the brand's when it has none, dimmed under the pointer as a step
+// towards off. The glow is an outer shadow on a see-through copy of the box's shape (::before), so
+// it lights only round the box, never its fill or text, and leaves the box's own box-shadow to
+// focus and depth. Each layer's spread is negative: its shape sits behind the box, so its brightest
+// part is hidden and what shows past the edge is already soft, with no line at the edge. The ink
+// part isn't inherited, so the copy takes it from the box. Placed against the box, as sl-over
+// places a box; a box placed by layout (sl-over, sl-pin-*) keeps its own place, as sl-layout comes
+// later. A parent that hides overflow (a scrolling bar) cuts the glow off.
 const ON_GLOW = 'rgb(var(--sfx-ink-color, var(--sf-primary_ink))'
 const litWhenOn = (loudness: string): RuleSpec[] =>
 	ON_STATES.flatMap((state) => litWhen(state, loudness))
@@ -557,9 +557,9 @@ const ROOT_RULES: RuleSpec[] = [
 		value: 'var(--sf-shadow-md) var(--sf-shadow-color, rgb(var(--sf-shadow) / var(--sf-shadow-opacity)))',
 	},
 	{ classNames: ['sf-depth-1'], cssProperty: 'border-radius', value: 'var(--sf-radius-2)' },
-	// Chrome classes both set --sf-padding (card-scale default) AND consume it. sf-size-*
+	// Surface classes both set --sf-padding (card-scale default) AND consume it. sf-size-*
 	// worn on the same element overrides via cascade — same layer, same specificity, sf-size
-	// wins through its cascadeOrder (MODIFIER_ORDER), which emits it after sf-depth-*.
+	// wins through its cascadeOrder (MODIFIER_ORDER), which writes it after sf-depth-*.
 	// Tight consumers (tooltips, drag handles, floating toolbars) opt in via sf-size-2xs /
 	// sf-size-xs. Flush-content containers opt out via sf-flush. --sf-padding is not
 	// inherited (reset.ts), so a box's padding never reaches what's inside it.
@@ -642,11 +642,13 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 	{ classNames: ['sf-depth-3'], cssProperty: 'padding', value: 'var(--sf-padding)' },
 
-	// Loudness bare rules — apply at any depth; compounds below refine per-surface behaviour.
-	// loudness-1: muted foreground (low-attention text/element). It passes its strength, which a
-	// colour's words don't read (fullWords). Border cleared so text-only tier has no visible chrome. Pairs with
-	// sf-on-hover, which passes full strength, for dim-at-rest, full-on-hover pattern. Strong enough
-	// to read on every surface (docs/theme-system/root-theme/parts.md, "Text parts").
+	// Loudness bare rules — apply at any depth; compound selectors below refine per-surface
+	// behaviour.
+	// loudness-1: muted foreground (low-attention text/element). It sets its alpha, which a
+	// colour's text doesn't read (fullWords). Border cleared so text-only tier has no visible
+	// chrome. Pairs with sf-on-hover, which sets full alpha, for dim-at-rest, full-on-hover
+	// pattern. Strong enough to read on every surface (docs/theme-system/root-theme/parts.md, "Text
+	// parts").
 	{ classNames: ['sf-loudness-1'], cssProperty: '--sfx-text-alpha', value: 'var(--sf-alpha-7)' },
 	{
 		classNames: ['sf-loudness-1'],
@@ -654,14 +656,15 @@ const ROOT_RULES: RuleSpec[] = [
 		value: 'rgb(from currentColor r g b / var(--sfx-text-alpha))',
 	},
 	{ classNames: ['sf-loudness-1'], cssProperty: 'border-color', value: 'transparent' },
-	// A quiet icon is as quiet as quiet words, so a quiet icon button matches a quiet button with
-	// words beside it (owner, 2026-11-30).
+	// A quiet icon is as quiet as quiet text, so a quiet icon button matches a quiet button with
+	// text beside it (owner, 2026-11-30).
 
-	// loudness-3 solid fill is button-only — see button.sf.sf-loudness-3 compound in the
-	// element baseline section. For depth-1 surfaces, loudness-3 means stronger shadow + border
-	// (handled by sf-depth-1 × sf-loudness-3 compounds below).
+	// loudness-3 solid fill is button-only — see button.sf.sf-loudness-3 compound selector in the
+	// element base style section. For depth-1 surfaces, loudness-3 means stronger shadow + border
+	// (handled by sf-depth-1 × sf-loudness-3 compound selectors below).
 
-	// Loudness × depth-1 compounds — loudness-2 is the default (shadow-md, no border); no rule needed.
+	// Loudness × depth-1 compound selectors — loudness-2 is the default (shadow-md, no border); no
+	// rule needed.
 	{
 		classNames: ['sf-depth-1', 'sf-loudness-3'],
 		cssProperty: 'box-shadow',
@@ -712,7 +715,7 @@ const ROOT_RULES: RuleSpec[] = [
 	{ classNames: ['sf-heading-3'], cssProperty: 'font-size', value: 'var(--sf-text-xl)' },
 	{ classNames: ['sf-heading-3'], cssProperty: 'line-height', value: 'var(--sf-leading-snug)' },
 
-	// sl-scroll-x hides its scrollbar — the default theme's choice (compact rows, tables);
+	// sl-scroll-x hides its scrollbar — the root theme's choice (compact rows, tables);
 	// sl-scroll-y keeps native scrollbars. What each sl- class arranges is fixed CSS
 	// (css/slLayout.ts); a theme's rules on sl- classes set looks only.
 	{ classNames: ['sl-scroll-x'], cssProperty: 'scrollbar-width', value: 'none' },
@@ -1244,8 +1247,9 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 
 	// Overlay context — reads --sfx-surface-color (bridge variable set by each depth bundle) so one
-	// bare rule works at any depth without duplicating colour knowledge. Theme can compound
-	// (e.g. sf-depth-3.sf-is-overlay) to override for specific depths where different treatment is needed.
+	// bare rule works at any depth without duplicating colour knowledge. Theme can add a compound
+	// selector (e.g. sf-depth-3.sf-is-overlay) to override for specific depths where different
+	// treatment is needed.
 	// A context changes a box's surface, never its fill (docs/theme-system/root-theme/parts.md,
 	// "Fill parts"). Solid, so what it floats over doesn't show through
 	// (docs/theme-system/root-theme/README.md, "Floating boxes").
@@ -1256,7 +1260,7 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 	// A surface that floats (a depth, floating) has an edge, as it can sit over a surface its own
 	// colour (a white menu on a white card); what floats with no surface of its own, a caption or a
-	// mark, has none. A border, so it takes the place of a box's own (a floating button's) rather
+	// badge, has none. A border, so it takes the place of a box's own (a floating button's) rather
 	// than adding a second; a tint keeps its coloured one.
 	...(['1', '2', '3'] as const).map(
 		(depth): RuleSpec => ({
@@ -1290,8 +1294,8 @@ const ROOT_RULES: RuleSpec[] = [
 		value: `1px solid ${BORDER}`,
 	},
 
-	// Contained context — element sits inside a container that already delineates it.
-	// Default treatment: drop own chrome (surface, border), never a fill or a tint's border
+	// Contained context — element sits inside a container that already sets it apart.
+	// Default treatment: drop its own surface (background, border), never a fill or a tint's border
 	// (docs/theme-system/root-theme/parts.md, "Fill parts"). Theme is free to override
 	// with a subtler treatment (reduced padding, muted colour, etc.). Element-agnostic — fires
 	// on any tag that would otherwise draw its own container.
@@ -1314,7 +1318,7 @@ const ROOT_RULES: RuleSpec[] = [
 		cssProperty: 'border-color',
 		value: 'var(--sfx-fill-border-color, transparent)',
 	},
-	// A contained field with a focus look, typed in: a tint of its words' colour, as hover's but
+	// A contained field with a focus look, typed in: a tint of its text's colour, as hover's but
 	// stronger, so it shows on any surface, the page's own included; no edge, as contained has none,
 	// and no ring (docs/theme-system/root-theme/parts.md, "A contained field shows focus as a
 	// field"). A state rule, so hover doesn't take its place while typing.
@@ -1333,7 +1337,7 @@ const ROOT_RULES: RuleSpec[] = [
 	// A field typed into shows focus with its cursor, not the ring, as browsers show focus on one
 	// clicked as well as tabbed to (docs/theme-system/root-theme/parts.md, "A field typed into
 	// shows focus with its cursor"). Not a select: it has no cursor, and a click doesn't show its
-	// ring. A quiet one's words are at full strength while typed in, as they're what's being
+	// ring. A quiet one's text is at full alpha while typed in, as it's what's being
 	// written (owner, 2026-11-27); quiet named here, so the rule is in quiet's layer and wins.
 	...(['input', 'textarea'] as const).flatMap((elementSelector): RuleSpec[] => [
 		{
@@ -1395,16 +1399,17 @@ const ROOT_RULES: RuleSpec[] = [
 	),
 	// sf-is-contained × sf-boundary-right — contained element that still marks a directional
 	// boundary (e.g. a toolbar slot handle with a right separator). sf-is-contained zeros
-	// border-color; this compound restores the right side at higher specificity (2 vs 1 class).
+	// border-color; this compound selector restores the right side at higher specificity (2 vs 1
+	// class).
 	{
 		classNames: ['sf-is-contained', 'sf-boundary-right'],
 		cssProperty: 'border-right-color',
 		value: BORDER,
 	},
 
-	// Flush context — opts out of chrome-class padding default. sf-context layer beats
+	// Flush context — drops any padding the theme gives a surface. sf-context layer beats
 	// sf-bundle's `padding: var(--sf-padding)` on sf-depth-*. --sf-padding also zeroed, since
-	// a chrome box that's also an sl-inset takes its margins from it (css/slLayout.ts).
+	// a surface that's also an sl-inset takes its margins from it (css/slLayout.ts).
 	{ classNames: ['sf-flush'], cssProperty: '--sf-padding', value: '0' },
 	{ classNames: ['sf-flush'], cssProperty: 'padding', value: '0' },
 
@@ -1443,10 +1448,11 @@ const ROOT_RULES: RuleSpec[] = [
 		value: 'var(--sfx-depth-radius, 0)',
 	},
 
-	// Variants — semantic colour only: each passes its words, at full strength even when quiet
-	// (fullWords). Fill weight comes from loudness × variant compounds below. Bare variant
-	// with no loudness class = coloured text, no fill. Each also passes the colour its tint is made
-	// from and its ink, which being on reads (docs/theme-system/root-theme/parts.md, "Fill parts").
+	// Variants — semantic colour only: each sets its text, at full alpha even when quiet
+	// (fullWords). Fill weight comes from loudness × variant compound selectors below. Bare variant
+	// with no loudness class = coloured text, no fill. Each also sets the colour its tint is made
+	// from and its ink, which current and selected read (docs/theme-system/root-theme/parts.md,
+	// "Fill parts").
 	...COLOURS.flatMap(([variant, role]): RuleSpec[] => [
 		...fullWords({ classNames: [`sf-variant-${variant}`] }, colourWords(role)),
 		{
@@ -1460,9 +1466,9 @@ const ROOT_RULES: RuleSpec[] = [
 			value: `var(--sf-${role}_ink)`,
 		},
 		// An icon is drawn, not read, so a coloured one is its colour's ink, like the logo and the
-		// switch: the words, mixed with the text colour, looked grey beside them in light and
-		// paler in dark (owner, 2026-11-29). A box holding only an icon (it wears sf-icon) is drawn
-		// the same way; an icon in a line of text keeps the text's colour.
+		// switch: the colour's text, mixed with the text colour, looked grey beside them in light
+		// and paler in dark (owner, 2026-11-29). A box holding only an icon (it wears sf-icon) is
+		// drawn the same way; an icon in a line of text keeps the text's colour.
 		...fullWords(
 			{ classNames: ['sf-icon', `sf-variant-${variant}`] },
 			`rgb(var(--sf-${role}_ink))`,
@@ -1472,8 +1478,8 @@ const ROOT_RULES: RuleSpec[] = [
 	// Loudness-2 × variant: a tint (tintRules) + a border in the colour's ink, which reaches 3:1 on
 	// the page (a border faded towards white vanished on the grey page), no shadow. Every colour
 	// keeps the surrounding text colour: the tint and edge say the colour, so a featured card's copy
-	// or a warning box's message reads as ordinary text, well past 4.5:1 where coloured words on a
-	// tint fell short (owner, 2026-11-29). Being on gives it its colour's words.
+	// or a warning box's message reads as ordinary text, well past 4.5:1 where coloured text on a
+	// tint fell short (owner, 2026-11-29). Current and selected give it its colour's text.
 	...tintRules('--sf-surface-0'),
 	...COLOURS.flatMap(([variant, role]): RuleSpec[] => [
 		{
@@ -1497,9 +1503,9 @@ const ROOT_RULES: RuleSpec[] = [
 		},
 	]),
 
-	// Loudness-3 × variant: solid fill + that colour's fg_on_* words. A fill doesn't change the
-	// weight, as a plain loud button's doesn't: its words pass at normal weight (white on blue, the
-	// lowest, 5.17:1; owner, 2026-11-29). A loud span is still bold, as loud words.
+	// Loudness-3 × variant: solid fill + that colour's fg_on_* text. A fill doesn't change the
+	// font weight, as a plain loud button's doesn't: its text passes at normal weight (white on
+	// blue, the lowest, 5.17:1; owner, 2026-11-29). A loud span is still bold, as loud text.
 	...COLOURS.flatMap(([variant, role]): RuleSpec[] => {
 		const loud: RuleSelector = { classNames: ['sf-loudness-3', `sf-variant-${variant}`] }
 		return [
@@ -1569,17 +1575,17 @@ const ROOT_RULES: RuleSpec[] = [
 		value: `1px solid ${BORDER}`,
 	},
 
-	// Hover state — the words at full strength (undoing quiet), in their own colour, and a subtle
-	// fill in it, so a coloured thing gets a tint in its colour. It passes the strength rather
-	// than setting the words, as resetting them took every colour's away
-	// (docs/theme-system/root-theme/parts.md, "Text parts").
+	// Hover state — the text at full alpha (undoing quiet), in its own colour, and a subtle fill in
+	// it, so a coloured thing gets a tint in its colour. It sets the alpha rather than the text's
+	// colour, as resetting that took every colour's away (docs/theme-system/root-theme/parts.md,
+	// "Text parts").
 	{ classNames: ['sf-on-hover'], cssProperty: '--sfx-text-alpha', value: '1' },
-	// Under the pointer and pressed, coloured words step a quarter of the way towards the text
-	// colour, so they keep 4.5:1 on the tint (at full colour light's green fell to 3.60:1
-	// pressed, dark's blue 3.22:1), and colours keep their full strength at rest. A plain thing
-	// that's on has the brand's words, so it steps towards how it looks off. The step passes down,
-	// so a coloured count inside a button steps with it. Accepted: dark's red and blue pressed on a
-	// menu or modal, 4.07 and 3.82:1, as the tint is made from the words and lightens with them
+	// Under the pointer and pressed, coloured text steps a quarter of the way towards the text
+	// colour, so it keeps 4.5:1 on the tint (at full colour light's green fell to 3.60:1 pressed,
+	// dark's blue 3.22:1), and colours keep their full strength at rest. A plain thing that's
+	// current has the brand's text, so it steps towards how it looks off. The step is inherited, so
+	// a coloured count inside a button steps with it. Accepted: dark's red and blue pressed on a
+	// menu or modal, 4.07 and 3.82:1, as the tint is made from the text and lightens with it
 	// (owner, 2026-12-03).
 	...(['sf-on-hover', 'sf-on-active'] as const).map(
 		(state): RuleSpec => ({
@@ -1614,7 +1620,7 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 
 	// Pressed — one step past hover. sf-on-active wins ties with sf-on-hover (cascadeOrder),
-	// so each compound here beats its hover twin while the pointer is down.
+	// so each compound selector here beats its hover twin while the pointer is down.
 	{
 		classNames: ['sf-on-active'],
 		cssProperty: 'background',
@@ -1627,8 +1633,9 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 
 	// Hover × loudness-3 — darken the solid fill rather than overlaying fg_primary tint.
-	// Three-class compounds (0-3-0) beat two-class hover × variant (0-2-0) in sf-state layer.
-	// Under the pointer a loud thing is dark, so its words are its fill's, or light where it has
+	// Three-class compound selectors (0-3-0) beat two-class hover × variant (0-2-0) in sf-state
+	// layer.
+	// Under the pointer a loud thing is dark, so its text is its fill's, or light where it has
 	// no fill of its own (an author's loud link).
 	{
 		classNames: ['sf-on-hover', 'sf-loudness-3'],
@@ -1750,7 +1757,7 @@ const ROOT_RULES: RuleSpec[] = [
 	{ classNames: ['sf-on-disabled'], cssProperty: 'opacity', value: '0.4' },
 	{ classNames: ['sf-on-disabled'], cssProperty: 'cursor', value: 'not-allowed' },
 
-	// Author-declared disabled appearance — class alone fires, no pseudo. Element remains
+	// Disabled appearance written by the author — class alone fires, no pseudo. Element remains
 	// interactive (no cursor change). Use for muted-but-clickable elements at any loudness tier.
 	{ classNames: ['sf-is-disabled'], cssProperty: 'opacity', value: '0.4' },
 
@@ -1768,12 +1775,13 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 	...drawsLine(['sf-on-targeted']),
 
-	// Being on, and picked, which looks the same (ON_STATES) — a toolbar toggle, the breadcrumb's
-	// leaf, a keyboard-highlighted menu item, a chosen size. The words are the element's own, else
+	// Current, and selected, which looks the same (ON_STATES) — a toolbar toggle, the breadcrumb's
+	// leaf, a keyboard-highlighted menu item, a selected size. The text is the element's own, else
 	// the brand's. The tint (tintRules) and the edge are its colour's, else the brand's: the tint as
-	// a tinted box's, so an on button and a box in its colour match, and the edge in the ink, as
-	// every coloured edge is. Being on never takes a fill away, as a context never does: a loud or
-	// tinted box keeps its fill, its words and its fill's edge, and lights up instead (litWhenOn).
+	// a tinted box's, so a current button and a box in its colour match, and the edge in the ink,
+	// as every coloured edge is. Current never takes a fill away, as a context never does: a loud
+	// or tinted box keeps its fill, its text and its fill's edge, and lights up instead
+	// (litWhenOn).
 	...ON_STATES.flatMap((on): RuleSpec[] => [
 		{
 			classNames: [on],
@@ -1781,8 +1789,8 @@ const ROOT_RULES: RuleSpec[] = [
 			value: 'var(--sfx-fill-border-color, rgb(var(--sfx-ink-color, var(--sf-primary_ink))))',
 		},
 		{ classNames: [on], cssProperty: 'color', value: `var(--sfx-text-color, ${BRAND_WORDS})` },
-		// Hover says the words again: hover × loudness-3 is as strong and sorts before it in the
-		// stylesheet, and on its own would give a loud link with no fill light words on this tint.
+		// Hover says the text again: hover × loudness-3 is as strong and sorts before it in the
+		// stylesheet, and on its own would give a loud link with no fill light text on this tint.
 		{
 			classNames: ['sf-on-hover', on],
 			cssProperty: 'color',
@@ -1792,9 +1800,9 @@ const ROOT_RULES: RuleSpec[] = [
 	...litWhenOn('sf-loudness-2'),
 	...litWhenOn('sf-loudness-3'),
 
-	// Ancestor state: the brand's words, no fill. Reads as "on the trail to current"; the
-	// current item has the same words in a tinted box, other items the text colour. Full
-	// strength, as faded lilac can't be read (1.53:1 on the light header).
+	// Ancestor state: the brand's text, no fill. Reads as "on the trail to current"; the
+	// current item has the same text in a tinted box, other items the text colour. Full
+	// alpha, as faded lilac can't be read (1.53:1 on the light header).
 	// Nav sidebars, breadcrumb non-leaf segments.
 	{
 		classNames: ['sf-on-ancestor'],
@@ -1816,10 +1824,10 @@ const ROOT_RULES: RuleSpec[] = [
 	// sf-text-block: compact leading for non-semantic text wrappers (tooltip, label,
 	// badge). Works for 1..N lines — tight enough that padding isn't dominated by
 	// half-leading at small sizes, loose enough that wrapped text stays readable.
-	// Theme can compound with sf-text-* / sf-size-* to tune pairs.
+	// Theme can add compound selectors with sf-text-* / sf-size-* to tune pairs.
 	{ classNames: ['sf-text-block'], cssProperty: 'line-height', value: 'var(--sf-leading-tight)' },
 
-	// A box of words (wordPadding): each control's padding, and a depth's when it holds words (a
+	// A box of text (wordPadding): each control's padding, and a depth's when it holds text (a
 	// depth's padding is in sf-bundle, which beats the controls').
 	...WORD_CONTROLS.flatMap(([selector, unset]) =>
 		wordPadding({ ...selector, pseudo: WORDS_ONLY }, unset),
@@ -1828,9 +1836,9 @@ const ROOT_RULES: RuleSpec[] = [
 		wordPadding({ classNames: [depth], pseudo: WORDS_IN_DEPTH }, NONE_UNSET),
 	),
 
-	// sf-drag-handle: dim icon at rest, as quiet as a quiet icon (quiet words' strength); its edge
-	// is floating's. Hover/drag state compounds below in sf-state layer override the active
-	// treatment.
+	// sf-drag-handle: dim icon at rest, as quiet as a quiet icon (quiet text's alpha); its edge
+	// is floating's. Hover/drag state compound selectors below in sf-state layer override the
+	// active treatment.
 	{
 		classNames: ['sf-drag-handle'],
 		cssProperty: 'color',
@@ -1868,9 +1876,9 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 
 	// ─── Button element ───────────────────────────────────────────────────────
-	// Baseline scoped to button.sf (sf membership marker) — third-party buttons are
-	// unaffected. Emits to sf-element (below sf-bundle) so bundles/variants/states layered
-	// on top win predictably. Border establishes a visible ghost baseline;
+	// Base style scoped to button.sf (the `sf` class) — third-party buttons are
+	// unaffected. Written to sf-element (below sf-bundle) so bundles/variants/states layered
+	// on top win predictably. Border gives the base style a visible ghost look;
 	// sf-is-contained clears it (sf-context > sf-element); sf-loudness-1 also clears it.
 	{
 		elementSelector: 'button',
@@ -1913,7 +1921,7 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// ─── Anchor element ───────────────────────────────────────────────────────
 	// a.sf mirrors button.sf's chrome contract — <a class="sf"> and <button class="sf">
-	// render identically when composed with the same size/loudness/state axes. For
+	// render identically when composed with the same size, loudness and state classes. For
 	// anchors acting as interactive button-like elements (navigation actions in menus,
 	// link-buttons in toolbars). Anchor default display is `inline`, which doesn't
 	// respect vertical padding predictably — `inline-block` gives padded-box behaviour
@@ -2069,7 +2077,7 @@ const ROOT_RULES: RuleSpec[] = [
 	// span.sf-loudness-3 — text carriers at loudness-3 gain heavier weight.
 	// Scoped to span (not bare) so a loud card <div class="sf-loudness-3"> does not
 	// cascade bold onto every descendant. Extend to other text carriers (button, a,
-	// code, etc.) via similar compounds as they surface a need.
+	// code, etc.) via similar compound selectors as they surface a need.
 	{
 		elementSelector: 'span',
 		classNames: ['sf-loudness-3'],
@@ -2089,7 +2097,8 @@ const ROOT_RULES: RuleSpec[] = [
 	]),
 
 	// Loudness-3 solid fill — button-only. Non-button elements (cards) get loudness-3 prominence
-	// via sf-depth-1 × sf-loudness-3 shadow/border compounds; they keep their surface background.
+	// via sf-depth-1 × sf-loudness-3 shadow/border compound selectors; they keep their surface
+	// background.
 	...fill(
 		{ elementSelector: 'button', classNames: ['sf', 'sf-loudness-3'] },
 		'rgb(var(--sf-fg_primary))',
@@ -2098,7 +2107,7 @@ const ROOT_RULES: RuleSpec[] = [
 		{ elementSelector: 'button', classNames: ['sf', 'sf-loudness-3'] },
 		'rgb(var(--sf-fg_inverted))',
 	),
-	// A loud button keeps a faint edge in its words' colour: its fill is the text colour, so an
+	// A loud button keeps a faint edge in its text's colour: its fill is the text colour, so an
 	// edge in the text colour (a border, or the ordinary 30% edge) would vanish into it. The edge
 	// goes with the fill, as its part, so floating or contained keeps it
 	// (docs/theme-system/root-theme/parts.md, "Fill parts").
@@ -2108,7 +2117,7 @@ const ROOT_RULES: RuleSpec[] = [
 	),
 
 	// ─── Input element ────────────────────────────────────────────────────────
-	// input.sf carries only input-specific chrome. Shared editable-form-control baseline
+	// input.sf carries only input-specific chrome. Shared editable-form-control base style
 	// (border, radius, padding-bridge, font, focus) lives on sf-field — text/select/textarea
 	// wear `sf sf-field` together to opt in. accent-color stays on input.sf because it
 	// applies to checkbox/radio/range which want the tint without full field chrome.
@@ -2174,12 +2183,12 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// ─── Compact units: sf-chip, sf-tag, sf-status, sf-counter ────────────────
 	// Each is its own element type. A chip stands for an input, attribute or action (an entered
-	// item, a filter, a choice, a suggestion); tag, status and counter are the read-only labels
-	// for a category, a state and a count. Any element may wear them (a span, a button, a
-	// link), so the bare rules are the floor. The root theme draws all four the same but for a
-	// counter's padding (a theme may tell them apart); they carry only their shape. Colour and
-	// weight come from the shared loudness × variant rules. With no variant, loudness-3 still
-	// means the loudest unit, so they get the neutral solid fill the shared rules give only
+	// item, a filter, a choice, a suggestion); tag, status and counter are the read-only labels for
+	// a category, a state and a count. Any element may wear them (a span, a button, a link), so the
+	// rules for the class alone are the base style. The root theme draws all four the same but for
+	// a counter's padding (a theme may tell them apart); they carry only their corners and padding.
+	// Colour and weight come from the shared loudness × variant rules. With no variant, loudness-3
+	// still means the loudest unit, so they get the neutral solid fill the shared rules give only
 	// buttons. Wearers add sf-single-line; display is structural (reset); wrapping is the layout's.
 	...(['sf-chip', 'sf-tag', 'sf-status', 'sf-counter'] as const).flatMap((unit): RuleSpec[] => [
 		{ classNames: [unit], cssProperty: 'border-radius', value: 'var(--sf-radius-3)' },
@@ -2200,11 +2209,11 @@ const ROOT_RULES: RuleSpec[] = [
 			value: UNIT_PADDING,
 		}),
 	),
-	// A loud chip keeps a faint edge in its words' colour, as a loud button does.
+	// A loud chip keeps a faint edge in its text's colour, as a loud button does.
 	...loudEdge({ classNames: ['sf-chip', 'sf-loudness-3'] }, 'var(--sf-alpha-3)'),
-	// A chip you press or follow is still a chip: it keeps the chip's own shape and edge over
-	// the button / link baseline, which outranks bare markers. The compounds tie with
-	// button.sf / a.sf; sf-chip's cascade order settles it (a marker refines its element).
+	// A chip you press or follow is still a chip: it keeps the chip's own corners and edge over the
+	// button / link base style, which outranks rules for a marker alone. The compound selectors tie
+	// with button.sf / a.sf; sf-chip's cascade order settles it (a marker refines its element).
 	...(['button', 'a'] as const).flatMap((el): RuleSpec[] => [
 		{
 			elementSelector: el,
@@ -2221,11 +2230,11 @@ const ROOT_RULES: RuleSpec[] = [
 	]),
 
 	// ─── sf-menu-item ─────────────────────────────────────────────────────────
-	// A row in a menu. On a button, link or group heading the element's rules are the floor and
-	// outrank these, so rows look like contained buttons (a group heading, which has no pointer of
-	// its own, takes this one). On a label holding a control or an option in a list of
-	// suggestions, which have no baseline, these bare rules are the floor: a button's, so the row
-	// lines up with the others and follows the size classes as they do.
+	// A row in a menu. On a button, link or group heading the element's rules are the base style
+	// and outrank these, so rows look like contained buttons (a group heading, which has no pointer
+	// of its own, takes this one). On a label holding a control or an option in a list of
+	// suggestions, which have no base style, these rules for the class alone are the base style: a
+	// button's, so the row lines up with the others and follows the size classes as they do.
 	...(
 		[
 			['border-radius', 'var(--sf-radius-2)'],
@@ -2239,16 +2248,16 @@ const ROOT_RULES: RuleSpec[] = [
 	),
 
 	// ─── sf-badge, and a counter over another element ──────────────────────────
-	// A mark, with nothing in it (sf-badge), or a count over a box (sf-counter sf-is-overlay):
-	// the mark a dot, the count a small round number. Where it sits is the author's (sl-over and
-	// the align words); how far a floating one pokes out past its corner is here, as a margin:
-	// held to two sides, it moves out only on those, at any corner and in right-to-left text. How
-	// far it pokes out goes with the mark's size, so it's the theme's; where it sits isn't. A
-	// count pokes out sideways only, by 0.5rem (half a count of one figure; a wider one grows back
-	// over what it marks), and keeps the box's top, as one in a bar at the top of the screen has
-	// only the bar's room above it (owner, 2026-11-26). The mark is the text colour, a fill, so
-	// floating keeps it; one wearing a variant takes the variant's fill (loudness × variant, a
-	// later layer), as on any box.
+	// A badge, with nothing in it (sf-badge), or a count over a box (sf-counter sf-is-overlay): the
+	// badge a dot, the count a small round number. Where it sits is the author's (sl-over and the
+	// align words); a floating one's overhang past its corner is here, as a margin: held to two
+	// sides, it moves out only on those, at any corner and in right-to-left text. Its overhang goes
+	// with the badge's size, so it's the theme's; where it sits isn't. A count overhangs sideways
+	// only, by 0.5rem (half a count of one figure; a wider one grows back over what it marks), and
+	// keeps the box's top, as one in a bar at the top of the screen has only the bar's room above
+	// it (owner, 2026-11-26). The badge is the text colour, a fill, so floating keeps it; one
+	// wearing a variant takes the variant's fill (loudness × variant, a later layer), as on any
+	// box.
 	{ classNames: ['sf-badge'], cssProperty: 'border-radius', value: 'var(--sf-radius-full)' },
 	{
 		classNames: ['sf-counter', 'sf-is-overlay'],
@@ -2292,7 +2301,7 @@ const ROOT_RULES: RuleSpec[] = [
 	{ classNames: ['sf-swatch'], cssProperty: '--sfx-line-gap', value: 'var(--sf-stroke-2)' },
 	// The gap is its own, so it keeps room for it, all round as it can't tell a row from a column:
 	// set the smallest spacing apart, a line or focus stays off the next swatch. Only one that can be
-	// pressed, so can be picked or tabbed to (a colour shown inside a button doesn't grow it).
+	// pressed, so can be selected or tabbed to (a colour shown inside a button doesn't grow it).
 	{
 		classNames: ['sf-swatch'],
 		pseudo: ':enabled',
@@ -2310,7 +2319,7 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// Swatch hover — a line, as the swatch's own colour hides a tint. In the text colour, as a
 	// swatch's marks are, so it doesn't clash with the colours; faint, a hint, so it isn't read as
-	// picked or focus.
+	// selected or focus.
 	{
 		classNames: ['sf-swatch', 'sf-on-hover'],
 		cssProperty: '--sfx-line-color',
@@ -2318,10 +2327,10 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 	{ classNames: ['sf-swatch', 'sf-on-hover'], cssProperty: '--sfx-line-alpha', value: '0.25' },
 	...drawsLine(['sf-swatch', 'sf-on-hover']),
-	// A picked swatch is a dot in the middle, not a line, so it still shows while tabbed to, the
+	// A selected swatch is a dot in the middle, not a line, so it still shows while tabbed to, the
 	// outline being focus's (as React Aria's and ServiceNow's swatch pickers). The surface colour
 	// edged in the text colour shows on any colour. The edge is a border, not a shadow: high
-	// contrast drops shadows. It keeps the swatch's own faint edge, not picked's brand edge.
+	// contrast drops shadows. It keeps the swatch's own faint edge, not selected's brand edge.
 	{ classNames: ['sf-swatch', 'sf-on-selected'], cssProperty: 'position', value: 'relative' },
 	{
 		classNames: ['sf-swatch', 'sf-on-selected'],
@@ -2351,9 +2360,9 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// ─── sf-avatar ────────────────────────────────────────────────────────────
 	// User / entity identity indicator. Solid-fill compact element for initials,
-	// photo, or icon. Theme decides shape (root theme: fully round via radius-full),
+	// photo, or icon. Theme decides corners (root theme: fully round via radius-full),
 	// default colours (fg_primary bg + fg_inverted text), and layout (inline-flex
-	// centred). Variant compounds swap the background for semantic colour roles.
+	// centred). Variant compound selectors swap the background for semantic colour roles.
 	// Consumer sets the size, since avatar sizes vary widely per use case (small
 	// comment avatar vs large profile avatar).
 	{ classNames: ['sf-avatar'], cssProperty: 'display', value: 'inline-flex' },
@@ -2362,7 +2371,7 @@ const ROOT_RULES: RuleSpec[] = [
 	{ classNames: ['sf-avatar'], cssProperty: 'border-radius', value: 'var(--sf-radius-full)' },
 	...fill({ classNames: ['sf-avatar'] }, 'rgb(var(--sf-fg_primary))'),
 	...words({ classNames: ['sf-avatar'] }, 'rgb(var(--sf-fg_inverted))'),
-	// Variant compounds — semantic colour role overrides the neutral default fill.
+	// Variant compound selectors — semantic colour role overrides the neutral default fill.
 	// Bare sf-avatar still works if a theme doesn't define these (graceful degradation).
 	...(
 		[
@@ -2436,15 +2445,15 @@ const ROOT_RULES: RuleSpec[] = [
 	{ classNames: ['sf-field'], cssProperty: 'font-family', value: 'inherit' },
 	{ classNames: ['sf-field'], cssProperty: 'font-size', value: 'inherit' },
 	{ classNames: ['sf-field'], cssProperty: 'font-weight', value: 'inherit' },
-	// The text colour at 60%: a field has no words of its own to mark it out, so its edge
-	// is what shows it's there (3:1). Buttons' 30% edge is looks; their words show them.
+	// The text colour at 60%: a field has no text of its own to mark it out, so its edge
+	// is what shows it's there (3:1). Buttons' 30% edge is looks; their text shows them.
 	{
 		classNames: ['sf-field'],
 		cssProperty: 'border',
 		value: 'var(--sf-stroke-1) solid rgb(var(--sf-fg_primary) / var(--sf-alpha-6))',
 	},
-	// Placeholder — muted, at quiet words' strength so it reads on every surface, and italic, so it
-	// reads as nothing entered yet beside quiet words of the same strength.
+	// Placeholder — muted, at quiet text's alpha so it reads on every surface, and italic, so it
+	// reads as nothing entered yet beside quiet text at the same alpha.
 	{
 		classNames: ['sf-field'],
 		pseudo: '::placeholder',
@@ -2459,7 +2468,7 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 
 	// select.sf-field — chevron indicator + right-padding to clear it. Element-scoped
-	// so only selects get these; in sf-element with .sf-field, weightier than its padding rules
+	// so only selects get these; in sf-element with .sf-field, more specific than its padding rules
 	// (wordPadding's too) so padding-right wins. With no --sf-padding set, the arrow keeps its room.
 	// currentColor via two crossed linear-gradients — URL-referenced SVGs don't inherit
 	// currentColor cross-browser, and a hard-coded hex would fight themes. `appearance: none`
@@ -2586,11 +2595,11 @@ const ROOT_RULES: RuleSpec[] = [
 // that's raised white; and its fields are the page's colour
 // (docs/theme-system/root-theme/README.md, "Surfaces"). A modal takes a menu's surface, not a step
 // lighter: the scrim sets it apart, and its shadow and edge do, as in light, so the danger ink and
-// red words keep their contrast on it (owner, 2026-11-29). Its quiet words take light's 70%: 5.88:1
+// red text keep their contrast on it (owner, 2026-11-29). Its quiet text takes light's 70%: 5.88:1
 // on its lightest surface, a menu or a modal. Its tints are made from the page (tintRules).
 const DARK_RULES: RuleSpec[] = [
 	...tintRules('--sf-surface_page'),
-	// Red's words take less red: half red was 4.07:1 on a menu. The other colours' words reach
+	// Red's text takes less red: half red was 4.07:1 on a menu. The other colours' text reaches
 	// 4.5:1 there at half (info, the lowest, 4.58:1).
 	{
 		classNames: ['sf-variant-danger'],

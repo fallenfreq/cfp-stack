@@ -27,7 +27,7 @@ const year = new Date().getFullYear()
 <style scoped>
 @layer ui {
 	/* Cross-axis centre for the flex-column stack (align-items on flex-col is horizontal).
-	   Vertical padding is component-owned — footer has no chrome marker to pull it from. */
+	   Vertical padding is component-owned — footer has no surface class to pull it from. */
 	.basic-footer {
 		align-items: center;
 		padding-block: var(--sf-spacing-md);

@@ -114,8 +114,8 @@ export async function getStylesheet(db: Db): Promise<CachedCss> {
 	if (cache && cache.signature === signature) return cache.result
 	const css = await emitStylesheet(db)
 	// The ETag is a hash of the stylesheet itself, so any change gives a new one: DB data, or
-	// the fixed CSS and emitters in code. The signature only decides when to rebuild; new code
-	// runs in a new isolate, so it never keeps a stale build.
+	// the fixed CSS and the code that writes it. The signature only decides when to rebuild; new
+	// code runs in a new isolate, so it never keeps a stale build.
 	const result: CachedCss = { css, etag: `"${await contentHash(css)}"` }
 	cache = { signature, result }
 	return result
@@ -160,7 +160,7 @@ export async function themeSignature(db: Db): Promise<string> {
 
 // ─── Header ─────────────────────────────────────────────────────────────
 
-const HEADER = `/* Generated from D1 — runtime-emitted, do not cache stale. */
+const HEADER = `/* Generated from D1 — written at runtime, do not cache stale. */
 @layer reset, ui, sf-element, sf-bundle, sf-variant, sf-context, sf-semantic, sf-utility, sf-state, sl-layout, high-contrast;`
 
 // ─── Tokens ─────────────────────────────────────────────────────────────
@@ -189,15 +189,15 @@ function emitTokenBlocks(themesList: Theme[], tokensByTheme: Map<string, ThemeTo
 	return blocks.join('\n\n')
 }
 
-// ─── Token classification (drives auto-derived classes) ──────────────────
+// ─── Token classification (drives the classes made from tokens) ─────────
 // Which classes a setting makes is the spec's (shared/tokens.ts): each setting's class families,
-// the property each sets and its colour's strength. How each family's CSS is written, and the
+// the property each sets and its colour's alpha. How each family's CSS is written, and the
 // stylesheet's sections and their order, are the generator's.
 
 interface BucketEntry {
 	suffix: string
 	name: string
-	/** The colour's strength: its own where it has one (`--sf-border_alpha`), else solid. */
+	/** The colour's alpha: its own where it has one (`--sf-border_alpha`), else solid. */
 	alpha: string
 }
 interface Step {
@@ -321,15 +321,15 @@ function buildSelector(
 		base += `.${c.name}`
 		if (c.kind === 'state' && c.pseudo) pseudos += c.pseudo
 	}
-	// Vocab pseudo-classes (:hover etc.) come before rule pseudo-elements (::after etc.)
+	// Vocabulary pseudo-classes (:hover etc.) come before rule pseudo-elements (::after etc.)
 	return base + pseudos + (rulePseudo ?? '')
 }
 
 // Highest kind's layer. Classes are sorted element → layout (KIND_SORT_ORDER), so the last
 // one's kind is the highest.
-// Bare element rules (no classes) go in sf-element — baseline layer, ordered
+// Element selectors (no classes) go in sf-element — the base style layer, ordered
 // before sf-bundle so any bundle/variant/state layered on top wins predictably.
-// The element analog for class-based markers (sf-chip etc.) lives here too via
+// Markers, classes that do what an element selector does (sf-chip etc.), live here too via
 // KIND_TO_LAYER, keeping structural/identity rules in one layer.
 function ruleLayerFor(
 	sortedClasses: readonly { kind: string }[],
@@ -363,9 +363,9 @@ function emitRichLayer(
 	if (rootRules) body += emitThemeBlocks(rootRules, '\t', bands)
 
 	// Theme rules are scoped rather than prefixed: @scope adds no specificity, so a
-	// theme restyles a class without outranking root compounds, and the nearest
-	// theme wins when themes nest. :scope is included — the element carrying the
-	// theme class is themed too.
+	// theme restyles a class without outranking the root theme's compound selectors, and the
+	// nearest theme wins when themes nest. :scope is included — the element carrying the theme
+	// class is themed too.
 	for (const theme of themesList) {
 		if (theme.isRoot) continue
 		const themeRules = layerMap.get(theme.id)
@@ -393,14 +393,15 @@ function emitThemeBlocks(
 			`${at}${selector} {\n${props.map((p) => `${at}\t${p.property}: ${p.value};\n`).join('')}${at}}\n`
 		const written = forNodeViews(sel, shownAlways(bands))
 		out += rule(written ?? sel, indent)
-		// A rule that picks a block "after another" is written again for each band, after a block
-		// shown there: in a document by the document's width, elsewhere by the nearest container's,
-		// as hiding is. Elsewhere, two cases measure differently from hiding.
+		// A rule that picks a block "after another" is written again for each band between two
+		// breakpoints, after a block shown there: in a document by the document's width, elsewhere
+		// by the nearest container's, as hiding is. Elsewhere, two cases query differently from
+		// hiding.
 		//   A hide/show block with no container around it never hides, yet the rule skips the block
 		// after it: the band copies need a container to apply, and the rule for blocks shown at
 		// every width leaves hide/show blocks out.
-		//   A rule drawn with ::before or ::after on a block that is itself a width container
-		// measures that block, not the box around it.
+		//   A rule drawn with ::before or ::after on a block that is itself a container
+		// queries that block, not the box around it.
 		//   "Elsewhere" is tested on the block styled, not the block before: a test on the block
 		// before fails for every block in a document, and the browser then tries each block before
 		// it in turn, so typing in the code view, with its thousands of highlighted pieces, lags.
@@ -417,7 +418,7 @@ function emitThemeBlocks(
 
 // A theme rule is written for the content tree; a block a component renders holds its child
 // blocks in a content box (nodeViewSelectors.ts). Rewritten after sorting, so ties keep the
-// order of the selector as written. A selector the helper can't rewrite is emitted as written
+// order of the selector as written. A selector the helper can't rewrite is written as it is
 // (which still works for plain blocks) and reported, rather than failing the whole stylesheet.
 function forNodeViews(selector: string, shown: string): string | null {
 	try {
@@ -428,7 +429,7 @@ function forNodeViews(selector: string, shown: string): string | null {
 	}
 }
 
-// ─── Auto-derived layers (semantic + utility + editor) ───────────────────
+// ─── Layers made from tokens (semantic + utility + editor) ──────────────
 
 function emitSemanticLayer(semantic: Buckets['semantic']): string {
 	if (semantic.length === 0) return ''
@@ -502,27 +503,26 @@ const section = (title: string): string =>
 // conditions). CSS is generated here from the collapse thresholds so the pixel widths
 // can be embedded directly in @container conditions.
 // Each collapsible layout primitive gets a compound selector per breakpoint.
-//   Collapse measures the nearest width container around a block (a box can't measure
-//     itself): a layout in COLLAPSE_HOSTS holding a collapsing element is one. So a block in
-//     one side of a split measures the whole split; to stack by a side's width, make the side
-//     a layout (a stack). A width container takes no width from its content, so nothing sized by its
-//     content becomes one (SIZED_BY_CONTENT_SELECTOR, and a menu straight in a popover's scroll
-//     area or a placed box aligned sideways, hostsFor) — it would be 0 wide; what it holds
-//     measures the next box out.
+//   Collapse queries the nearest container around a block (a box can't query itself): a
+//     layout in COLLAPSE_HOSTS holding a collapsing element is one. So a block in one side of
+//     a split queries the whole split; to stack by a side's width, make the side a layout (a
+//     stack). A container takes no width from its content, so nothing sized by its content
+//     becomes one (SIZED_BY_CONTENT_SELECTOR, and a menu that's a direct child of a popover's
+//     scroll area or a placed box aligned sideways, hostsFor) — it would be 0 wide; what it
+//     holds queries the next box out.
 //   sl-hide-below-* / sl-show-below-* use the same widths to swap what shows: hidden at or
 //     below the width, or shown only then (a menu button in place of inline links). They're
-//     written per width band (slLayout.ts, widthBands), the bands block spacing and a theme's
-//     "after another block" read too, so all three agree on what's shown. In a
-//     document (the editor and published pages) they measure the document: "hide below md"
-//     means the page is at or below md, so a layout there doesn't become a container for
-//     them. On app screens they measure their container; with none around them they always
-//     show.
-//   The document is always a width container, named so the swap finds it past nearer ones;
+//     written per band between two breakpoints (slLayout.ts, widthBands), the bands block spacing
+//     and a theme's "after another block" read too, so all three agree on what's shown. In a
+//     document (the editor and published pages) they query the document: "hide below md" means the
+//     page is at or below md, so a layout there doesn't become a container for them. On app screens
+//     they query their container; with none around them they always show.
+//   The document is always a container, named so the swap finds it past nearer ones;
 //     a top-level block collapses against it.
 //   A top-level block that bleeds out of a document in an inset is wider than the document,
 //     so a layout there collapses by the box it bleeds into (sf-bleed-area, slCombined.ts)
-//     instead. A block that bleeds is a width container when it holds a collapsing element,
-//     so what's inside measures it, not the narrower document; it's never sized by its content.
+//     instead. A block that bleeds is a container when it holds a collapsing element,
+//     so what's inside queries it, not the narrower document; it's never sized by its content.
 
 const COLLAPSE_GRID = COLUMN_LAYOUTS.map((name) => `.${name}`)
 // The other layouts that collapse are rows that wrap (a cluster).
@@ -534,7 +534,7 @@ const DOCUMENT = '.tiptap.ProseMirror'
 const OUTSIDE_DOCUMENTS = `:where(:not(${DOCUMENT} *))`
 
 // A collapsing layout at a breakpoint stacks: a grid goes to one column, a cluster to a
-// column. `scope` narrows which ones, without adding weight.
+// column. `scope` narrows which ones, without adding specificity.
 function stackRules(name: string, scope: string): string {
 	const at = (layouts: string[]) =>
 		layouts.map((s) => `\t\t${s}.sl-collapse-${name}${scope}`).join(',\n')
@@ -566,7 +566,7 @@ function emitCollapseLayer(
 		body += stackRules(name, `:where(${BLEEDS_FROM_DOCUMENT})`)
 		body += '\t}\n'
 	}
-	// Emitted after the layout primitives, so it wins over their display on the same element.
+	// Written after the layout primitives, so it wins over their display on the same element.
 	// One selector per class, not :is(…): the browser files a rule under its class and tries it
 	// only on elements that have it, while an :is() list is tried on every element.
 	for (const band of bands) {
@@ -582,17 +582,17 @@ function emitCollapseLayer(
 	return `@layer sl-layout {\n${body}}\n`
 }
 
-// The layouts that measure for what's inside them. A popover is laid out on its own (the top
-// layer), wherever it sits in the page: what's inside one doesn't make the boxes around it
-// measure — a toolbar row holding a closed panel would otherwise be 0 wide — and inside it,
-// layouts measure as usual. Except a menu straight in its scroll area (SfPopover holds its
-// content in one): it's as wide as its items, so as a width container it would be 0 wide; its
-// items measure the next box out (the editor's "⋯" shows Code view by its bar's width).
-// Anything else there measures as usual: the block settings panel, with a width of its own,
-// stacks its rows by that width. Only straight in: a menu wrapped in a box with a width
-// measures that width. Nor a box placed over another
-// and aligned sideways (sl-over): as wide as its content, it would be 0 wide too. One held to
-// both sides is as wide as its box and measures as usual.
+// The layouts that are containers for what's inside them. A popover is laid out on its own (the
+// top layer), wherever it sits in the page: what's inside one doesn't make the boxes around it
+// containers — a toolbar row holding a closed panel would otherwise be 0 wide — and inside it,
+// layouts are containers as usual. Except a menu that's a direct child of its scroll area
+// (SfPopover holds its content in one): it's as wide as its items, so as a container it would be
+// 0 wide; its items query the next box out (the editor's "⋯" shows Code view by its bar's width).
+// Anything else there is a container as usual: the block settings panel, with a width of its own,
+// stacks its rows by that width. Only a direct child: a menu wrapped in a box with a width queries
+// that width. Nor a box placed over another and aligned sideways (sl-over): as wide as its
+// content, it would be 0 wide too. One held to both sides is as wide as its box and is a
+// container as usual.
 const PLACED_SIDEWAYS = '.sl-over:is(.sl-align-x-start, .sl-align-x-center, .sl-align-x-end)'
 function hostsFor(scope: string, inside: string): string[] {
 	const host = `:is(${COLLAPSE_HOST_SELECTOR})${scope}:where(:not(${PLACED_SIDEWAYS}))`

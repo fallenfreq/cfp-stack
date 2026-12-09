@@ -121,7 +121,7 @@ const sectionName = (setting: LookSetting) => {
 	return displayName.charAt(0).toUpperCase() + displayName.slice(1)
 }
 
-// Each a slot's name ('2', 'lg'), or none.
+// Each a step name ('2', 'lg'), or none.
 const props = defineProps<{
 	fontFamily: string | null
 	fontSize: string | null

@@ -18,7 +18,7 @@
 			/>
 		</td>
 		<td class="sl-pin-right sf-boundary-left" style="width: 1px">
-			<!-- Small words, as the table's; every row takes them. -->
+			<!-- Small text, as the table's; every row takes it. -->
 			<SfOverflowMenu tooltip="Actions" class="sf-text-sm">
 				<slot name="actions" />
 			</SfOverflowMenu>

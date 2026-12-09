@@ -26,7 +26,7 @@ export const isListNode = (_e: Editor, ctx: ToolbarItemContext) =>
 export const EXCLUDED_NODE_TYPES = new Set(['doc', 'text'])
 
 // Each block's icon in the pickers (a heading's is its level's); one not listed (a component block)
-// shows 'widgets'. Its name is the one the node path shows (getNodeAlias).
+// shows 'widgets'. Its name is the one the breadcrumbs show (getNodeAlias).
 export const NODE_ICONS: Record<string, string> = {
 	paragraph: 'notes',
 	codeBlock: 'data_object',

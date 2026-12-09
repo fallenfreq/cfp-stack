@@ -4,7 +4,7 @@
 // first layer declared).
 import { CHANNELS } from '@somefreq-app/shared/layouts'
 
-// The parts of the line round an element, each passed by the class it means
+// The parts of the line round an element, each set by the class it means
 // (docs/theme-system/root-theme/parts.md, "Line parts"). Rules only, so they live here rather than
 // with the layout channels.
 const LINE_PARTS = [
@@ -15,21 +15,20 @@ const LINE_PARTS = [
 	'--sfx-line-gap',
 ]
 
-// A box's own fill, passed by the class that gives it one (docs/theme-system/root-theme/parts.md,
+// A box's own fill, set by the class that gives it one (docs/theme-system/root-theme/parts.md,
 // "Fill parts").
 const FILL_PARTS = ['--sfx-fill-color', '--sfx-fill-border-color']
 
-// A box's words: their colour, passed by a colour or a fill, and their strength, passed by quiet
-// and hover (docs/theme-system/root-theme/parts.md, "Text parts"). Their step (--sfx-text-step)
-// isn't registered, so it passes down: a coloured word inside a box under the pointer steps with
-// it.
+// A box's text: its colour, set by a colour or a fill, and its alpha, set by quiet and hover
+// (docs/theme-system/root-theme/parts.md, "Text parts"). Its step (--sfx-text-step) isn't
+// registered, so it's inherited: a coloured word inside a box under the pointer steps with it.
 const TEXT_PARTS = ['--sfx-text-color', '--sfx-text-alpha']
 
-// A colour's tint colour and ink, passed by the colour and read by being on
+// A colour's tint colour and ink, set by the colour and read by current and selected
 // (docs/theme-system/root-theme/parts.md, "Fill parts").
 const COLOUR_PARTS = ['--sfx-tint-color', '--sfx-ink-color']
 
-// The focus ring's strength, passed by a look that shows focus another way
+// The focus ring's alpha, set by a look that shows focus another way
 // (docs/theme-system/root-theme/parts.md, "Keyboard focus").
 const RING_PARTS = ['--sfx-ring-alpha']
 
@@ -44,18 +43,18 @@ const notInherited = (names: readonly string[]) =>
 		)
 		.join('\n')
 
-export const RESET = `/* Spacing classes (sf-gap-*, sf-padding-*, sf-size-*, chrome's own padding) apply to the
-   element that wears them: nothing inside takes them on. Every reader gives its own default,
-   or none where an unset value already means "no spacing". */
+export const RESET = `/* Spacing classes (sf-gap-*, sf-padding-*, sf-size-*, a surface's own
+   padding) apply to the element that wears them: nothing inside takes them on. Every reader gives
+   its own default, or none where an unset value already means "no spacing". */
 ${notInherited(CHANNELS)}
 
-/* The line's parts likewise: a targeted or picked box doesn't change the lines inside it. */
+/* The line's parts likewise: a targeted or selected box doesn't change the lines inside it. */
 ${notInherited(LINE_PARTS)}
 
 /* A fill likewise: a box inside a loud one doesn't take its fill. */
 ${notInherited(FILL_PARTS)}
 
-/* Words likewise: a box inside a red or a quiet one doesn't take its words. */
+/* Text likewise: a box inside a red or a quiet one doesn't take its text. */
 ${notInherited(TEXT_PARTS)}
 
 /* A colour's parts likewise: a box on inside a red one is on in the brand's colour. */
@@ -277,7 +276,7 @@ ${notInherited(RING_PARTS)}
 		display: block;
 	}
 
-	/* A mark is the size the theme gives it: a row short of room cuts something else short
+	/* A badge is the size the theme gives it: a row short of room cuts something else short
 	   rather than squash a dot to an oval (it has no content to hold it open, as a count has). */
 	.sf-badge {
 		flex-shrink: 0;

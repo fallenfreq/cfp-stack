@@ -13,9 +13,9 @@ declare module '@tiptap/core' {
 	interface Commands<ReturnType> {
 		textLooks: {
 			/**
-			 * Sets these looks (a slot's name, or null for none) on each piece of the text from..to,
-			 * keeping its others; the CSS property each sets goes from its style. A piece left with no
-			 * looks loses the mark.
+			 * Sets these looks (a step name, or null for none) on each piece of the text from..to,
+			 * keeping its others; the CSS property each sets goes from its inline style. A piece
+			 * left with no looks loses the mark.
 			 */
 			setTextLooks: (
 				from: number,
@@ -26,10 +26,10 @@ declare module '@tiptap/core' {
 	}
 }
 
-// Text's looks are one mark, each look a setting holding its slot's name, written as its class,
-// and `style` the span's style, which holds only looks (`isTextLooks`). A look span inside another
-// replaces the outer one's looks for its words, as ProseMirror reads it, and the code view says to
-// put the looks on one span (docs/theme-system/page-format.md, "Nested text styles").
+// Text styles are one mark, each look a setting holding its step name, written as its class,
+// and `style` the span's inline style, which holds only looks (`isTextLooks`). A look span inside
+// another replaces the outer one's looks for its text, as ProseMirror reads it, and the code view
+// says to put the looks on one span (docs/theme-system/page-format.md, "Nested text styles").
 export const isLookSpan = (el: HTMLElement) =>
 	el.localName === 'span'
 	&& isTextLooks({

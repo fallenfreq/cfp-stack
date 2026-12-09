@@ -1,5 +1,5 @@
-// Page-wide baselines read from the theme's tokens: the page's colours and type, and the
-// focus ring. Emitted before the DB's sf-element rules, so a theme's rules for the same
+// Page-wide base styles read from the theme's tokens: the page's colours and type, and the
+// focus ring. Written before the DB's sf-element rules, so a theme's rules for the same
 // selectors win within the layer; themes also override via sf-bundle or higher.
 export const SF_ELEMENT_DEFAULTS = `@layer sf-element {
 	body {
@@ -11,7 +11,7 @@ export const SF_ELEMENT_DEFAULTS = `@layer sf-element {
 	}
 	/* Keyboard focus: a ring in the text colour, against the element. An element with a line
 	   shows it with the line's own rules (docs/theme-system/root-theme/parts.md, "Line parts").
-	   A look that shows focus another way sets the ring's strength to 0, which forced colours
+	   A look that shows focus another way sets the ring's alpha to 0, which forced colours
 	   still draws. */
 	*:focus-visible {
 		outline: var(--sf-stroke-2) solid rgb(var(--sf-fg_primary) / var(--sfx-ring-alpha, 1));

@@ -1,22 +1,23 @@
 <template>
-	<!-- The editor's bars: the page's, then the node path. One sticky box, whose height the page is
-	     given. The page's row is on the page's surface (depth 0); the path's row is a bar (depth 1)
-	     dividing it from the page, and its stuck line and shadow lift it off the Cards (depth 1) that
-	     scroll under it. Side padding puts the controls on the page line (sl-inset-line). -->
+	<!-- The editor's bars: the page's, then the breadcrumbs. One sticky box, whose height the page
+	     is given. The page's row is on the page's surface (depth 0); the path's row is a bar
+	     (depth 1) dividing it from the page, and its stuck line and shadow lift it off the Cards
+	     (depth 1) that scroll under it. Side padding puts the controls on the page line
+	     (sl-inset-line). -->
 	<div ref="bar" class="editor-top-bar">
-		<!-- Where the row is narrow (xs), the warnings and Code view go into "⋮", which then wears a
-		     mark in the warnings' colour; the number is its first item, as a count from two figures
-		     would cover the dots. The menu's items measure this row too: a menu straight in a
-		     popover's scroll area doesn't measure (docs/theme-system/collapse.md, "A popover is
-		     in the top layer"). -->
+		<!-- Where the row is narrow (xs), the warnings and Code view go into "⋮", which then wears
+		     a badge in the warnings' colour; the number is its first item, as a count from two
+		     figures would cover the dots. The menu's items query this row too: a menu that's a
+		     direct child of a popover's scroll area isn't a container
+		     (docs/theme-system/collapse.md, "A popover is in the top layer"). -->
 		<div
 			class="top-bar__page sl-cluster sf-gap-2xs sl-inset-line sf-depth-0 sf-size-xs sf-is-sticky sf-is-edge-left sf-is-edge-right"
 		>
 			<EditorExitButton />
-			<!-- The name, in the row's free room, its box as wide as the name, and after it the mark
-			     saying the page has changes not yet saved (beside it, not on its corner, where it sat
-			     on the box's edge), and quiet, as the name is. Save says it in words, as the mark is for
-			     sight only. -->
+			<!-- The name, in the row's free room, its box as wide as the name, and after it the
+			     badge saying the page has changes not yet saved (beside it, not on its corner,
+			     where it sat on the box's edge), and quiet, as the name is. Save says it in words,
+			     as the badge is for sight only. -->
 			<div class="top-bar__name-room">
 				<span class="top-bar__name-fit">
 					<!-- Hidden copies of its hint and of what the box holds, with the box's classes
@@ -51,7 +52,7 @@
 			</div>
 			<!-- The page's warnings (pageWarnings.ts): each press selects the next block with one. The
 			     number is a count, quiet as the button is; it wears the warnings' colour too, as quiet
-			     fades the words a box takes from the one around it. -->
+			     fades the text a box takes from the one around it. -->
 			<SfTooltip v-if="shownWarnings" text="Next warning" class="sl-hide-below-xs">
 				<SfButton
 					size="xs"
@@ -261,7 +262,7 @@ const cancelRename = () => {
 <style>
 @layer ui {
 	/* Layout only: the two rows, each padded by its depth × size. The page's row is a size up
-	   (xs), so the mark on the corner of "⋮" has room under the top of the screen. */
+	   (xs), so the badge on the corner of "⋮" has room under the top of the screen. */
 	.editor-top-bar {
 		position: sticky;
 		top: 0;
@@ -272,10 +273,10 @@ const cancelRename = () => {
 
 	/* The name: the room is the row's free room; in it, the name box takes its hidden copies'
 	   size, as they share one grid cell: the name's width or the hint's, or the room's, cut short
-	   with an ellipsis. A copy hides what overflows, so it can be narrower than its words and the page
-	   doesn't scroll sideways. A width of 0 keeps the input's own default width out of the fit.
-	   Chrome comes from the classes: a field of one line, contained in the bar, with a look for
-	   focus. The unsaved mark follows the name on its line, centred, and never wraps under it
+	   with an ellipsis. A copy hides what overflows, so it can be narrower than its text and the
+	   page doesn't scroll sideways. A width of 0 keeps the input's own default width out of the
+	   fit. Chrome comes from the classes: a field of one line, contained in the bar, with a look
+	   for focus. The unsaved badge follows the name on its line, centred, and never wraps under it
 	   (a cluster would). */
 	.top-bar__name-room {
 		flex: 1 1 0;

@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { noWidthContainer } from '../rules/noWidthContainer.ts'
 import { checkCss } from './checkCss.mjs'
 
-test('a width container, or size containment, is a result', () => {
+test('a container, or size containment, is a result', () => {
 	const style = [
 		'container-type: inline-size',
 		'container-type: INLINE-SIZE',

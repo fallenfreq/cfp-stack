@@ -73,7 +73,7 @@ export async function steadyRequests(page: Page): Promise<void> {
 	)
 }
 
-/** Put a theme on the page (its activation class on <html>); null leaves the root theme. */
+/** Put a theme on the page (its theme class on <html>); null leaves the root theme. */
 export async function useTheme(page: Page, themeClass: string | null): Promise<void> {
 	if (themeClass)
 		await page.evaluate((name) => document.documentElement.classList.add(name), themeClass)
@@ -81,7 +81,7 @@ export async function useTheme(page: Page, themeClass: string | null): Promise<v
 }
 
 /**
- * Wait for the font a box shows its words in, so it's measured at its size: `document.fonts.ready`
+ * Wait for the font a box shows its text in, so it's measured at its size: `document.fonts.ready`
  * can resolve before the box asks for its font, which then loads after.
  */
 export const fontLoaded = (box: Locator) =>
@@ -219,8 +219,8 @@ const margins = (target: Locator) =>
 	})
 
 /**
- * A mark placed over `on` (sl-over), held to two of its sides: its edges there, less its own
- * margin, the theme's (a floating mark pokes out by it).
+ * A badge placed over `on` (sl-over), held to two of its sides: its edges there, less its own
+ * margin, the theme's (a floating badge overhangs by it).
  */
 export async function expectOnCorner(
 	mark: Locator,
@@ -256,7 +256,7 @@ export const css = (target: Locator, property: string, pseudo?: string): Promise
 	)
 
 /**
- * The width container an element's collapse measures: the nearest one around it, named as the
+ * The container an element's collapse queries: the nearest one around it, named as the
  * test page names it ('page' or '#id'), with the width the query sees (its content box).
  */
 export const measuredBox = (target: Locator): Promise<{ name: string; width: number }> =>
@@ -339,7 +339,7 @@ export const nodePosition = (page: Page, id: string): Promise<number> =>
 	}, id)
 
 /**
- * Select the whole block at a position, in view, and click its crumb in the node path, so the
+ * Select the whole block at a position, in view, and click its breadcrumb, so the
  * toolbar works on it even inside another block.
  */
 export async function selectBlockAt(page: Page, at: number): Promise<void> {
@@ -348,8 +348,8 @@ export async function selectBlockAt(page: Page, at: number): Promise<void> {
 		editor.chain().focus().setNodeSelection(at).run()
 	}, at)
 	await page.locator('.node-path button').last().click()
-	// Before clicking, Playwright scrolls the crumb into view, which can move the page (seen under
-	// the test theme); a person's click doesn't.
+	// Before clicking, Playwright scrolls the breadcrumb into view, which can move the page (seen
+	// under the test theme); a person's click doesn't.
 	await page.evaluate((at) => {
 		const dom = document
 			.querySelector<TiptapEditorHTMLElement>('.tiptap')!

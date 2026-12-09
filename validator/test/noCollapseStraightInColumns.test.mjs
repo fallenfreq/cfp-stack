@@ -31,7 +31,7 @@ test('a collapsing layout straight in a column of a split, Columns or a grid is 
 	])
 })
 
-test('only the nearest layout that measures counts', () => {
+test('only the nearest layout that is a container counts', () => {
 	const page = `<div class="sl-split" style="--sl-template: 1fr 2fr">
 	<div class="sl-stack"><div class="sl-columns sl-collapse-sm"><p>One</p></div></div>
 	<div class="sl-center"><div class="sl-columns sl-collapse-sm"><p>Two</p></div></div>

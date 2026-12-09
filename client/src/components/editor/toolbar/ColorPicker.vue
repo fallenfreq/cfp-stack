@@ -64,7 +64,7 @@ import { computed, ref, watch } from 'vue'
 
 const { families, alphaSteps, findShade } = useColorPalette()
 
-// Passed on the element, as the other swatches pass their colour, so a theme's background for a
+// Set on the element, as the other swatches set their colour, so a theme's background for a
 // swatch (under the pointer) can't replace it. Inside the edge, so it doesn't show through it.
 const NO_COLOR_STRIPE =
 	'linear-gradient(45deg, transparent 45%, rgb(var(--sf-danger_ink) / var(--sf-alpha-7)) 45%, rgb(var(--sf-danger_ink) / var(--sf-alpha-7)) 55%, transparent 55%) padding-box'
@@ -88,10 +88,10 @@ const emit = defineEmits<{ commit: [value: ThemeColor]; remove: [] }>()
 const picked = ref(false)
 const familyKey = ref<string>('')
 const shadeIndex = ref(0)
-// The see-through step's name, or null for solid.
+// The alpha step's name, or null for solid.
 const alpha = ref<string | null>(null)
 
-// The slider's positions are the steps, most see-through first, then solid.
+// The slider's positions are the alpha steps, lowest alpha first, then solid.
 const alphaIndex = computed(() => {
 	const idx = alphaSteps.value.findIndex((s) => s.name === alpha.value)
 	return idx >= 0 ? idx : alphaSteps.value.length

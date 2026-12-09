@@ -99,7 +99,7 @@ test('a Card that scrolls sideways keeps each item on one line', async ({ page }
 	}
 })
 
-test('a Card that squeezes keeps its items on one line, their words wrapping', async ({ page }) => {
+test('a Card that squeezes keeps its items on one line, their text wrapping', async ({ page }) => {
 	await setShellWidth(page, breakpoints()['sm']! - 40)
 	const card = page.locator('#squeeze-card')
 	const items = card.locator(':scope > [data-node-view-content] > p')
@@ -128,7 +128,7 @@ test('an image set to cover fills its Card', async ({ page }) => {
 	expect(fit.height).toBeGreaterThan(card.height * 0.8)
 })
 
-test('a picture with a shape keeps it in a column narrower than the picture; a centred one keeps its size', async ({
+test('a picture with an aspect ratio keeps it in a column narrower than the picture; a centred one keeps its size', async ({
 	page,
 }) => {
 	const column = await box(page.locator('#shape-picture-column'))
@@ -307,7 +307,7 @@ test("in a row, a Stack and a Card stretch to the row's height, as a plain block
 		expect(Math.abs((await box(page.locator(`#${id}`))).height - row), id).toBeLessThanOrEqual(
 			1,
 		)
-	// A component straight in a plain row, here a row of shared columns.
+	// A component as a direct child of a plain row, here a row of shared columns.
 	const sharedRow = (await box(page.locator('#stretch-row-tall'))).height
 	const card = (await box(page.locator('#stretch-row-card'))).height
 	expect(Math.abs(card - sharedRow), 'stretch-row-card').toBeLessThanOrEqual(1)
@@ -344,7 +344,7 @@ test('in a row, a block with wide content is as wide as a plain block', async ({
 	expect(Math.abs(scroll - short), 'a block that scrolls keeps its column').toBeLessThanOrEqual(1)
 })
 
-test('in a row, a block with a shape keeps its shape and its column, as a plain block does', async ({
+test('in a row, a block with an aspect ratio keeps it and its column, as a plain block does', async ({
 	page,
 }) => {
 	const column = (await box(page.locator('#shape-short'))).width
@@ -355,11 +355,11 @@ test('in a row, a block with a shape keeps its shape and its column, as a plain 
 		expect(Math.abs(own.width - column), `${id} keeps its column`).toBeLessThanOrEqual(1)
 		expect(Math.abs(own.height - own.width), `${id} keeps its shape`).toBeLessThanOrEqual(1)
 	}
-	// More text than its shape holds: it grows taller, not wider.
+	// More text than its aspect ratio holds: it grows taller, not wider.
 	const wordy = await box(page.locator('#shape-wordy'))
 	expect(Math.abs(wordy.width - column), 'shape-wordy keeps its column').toBeLessThanOrEqual(1)
 	expect(wordy.height, 'shape-wordy holds more than its shape').toBeGreaterThan(wordy.width)
-	// A height of its own: the shape sets the width, as on the page.
+	// A height of its own: the aspect ratio sets the width, as on the page.
 	for (const id of ['shape-own', 'shape-own-plain']) {
 		const own = await box(page.locator(`#${id}`))
 		expect([Math.round(own.width), Math.round(own.height)], id).toEqual([100, 100])

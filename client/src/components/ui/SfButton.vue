@@ -48,7 +48,7 @@ export interface ButtonProps {
 	// No size means the theme's normal button size.
 	size?: ButtonSize | undefined
 	// Marks the button as the current one of a set (the block you're in, the open tab, the
-	// chosen type); screen readers hear it as current. Something that's on is `pressed`.
+	// selected type); screen readers hear it as current. Something that's on is `pressed`.
 	current?: boolean
 	// Makes it a toggle: true is on, false is off, and screen readers hear which. It shows
 	// on like `current`. Leave it out for a button that isn't a toggle.

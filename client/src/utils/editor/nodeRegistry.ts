@@ -11,8 +11,8 @@ const uuidToAlias: Record<string, string> = Object.fromEntries(
 	Object.values(editorComponents).map((c) => [c.uuid, c.alias]),
 )
 
-/** A block's one name wherever the editor shows it (the node path, the pickers, the slash menu, the
- * toolbar's buttons), so each calls it by the same name: the name the project gives it, a
+/** A block's one name wherever the editor shows it (the breadcrumbs, the pickers, the slash menu,
+ * the toolbar's buttons), so each calls it by the same name: the name the project gives it, a
  * component's alias, and a built-in block's type (`bulletList`). */
 export function getNodeAlias(typeName: string): string {
 	return uuidToAlias[typeName] ?? typeName

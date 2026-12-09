@@ -25,9 +25,9 @@ export const noCollapseStraightInColumns: ElementRule = {
 				|| !classes.some((name) => name.startsWith(COLLAPSE_PREFIX))
 			)
 				return
-			// What collapses measures the nearest layout around it that measures. Two rarer cases of
-			// the collapse layer aren't followed: a layout in a spot sized by its content doesn't
-			// measure, and none outside a popover measures for what's in it.
+			// What collapses queries the nearest layout around it that is a container. Two rarer
+			// cases of the collapse layer aren't followed: a layout in a spot sized by its content
+			// isn't a container, and none outside a popover is a container for what's in it.
 			const measured = ancestors
 				.filter((ancestor) => ancestor.type === 'element')
 				.reverse()

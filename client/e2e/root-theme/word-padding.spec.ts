@@ -1,7 +1,7 @@
 import { expect, test } from '../fixtures'
 import { near, steadyRequests } from '../helpers'
 
-// How the root theme pads a box of words (seed.ts, wordPadding): wider at its sides than at its
+// How the root theme pads a box of text (seed.ts, wordPadding): wider at its sides than at its
 // top and bottom, and on one line as tall as the same box set to a single line, while wrapped
 // lines keep their line height. A box holding only an icon, the switch and a card keep even
 // padding, and a box on the page's surface with no size has none.
@@ -15,7 +15,7 @@ const CASES = `
 	<div id="card" class="sf-depth-1 sf-size-xs">A card</div>
 	<p id="plain" class="sf-depth-0">On the page's surface</p>`
 
-test('a box of words has wider sides than top and bottom, and one line of it is as tall as a single line', async ({
+test('a box of text has wider sides than top and bottom, and one line of it is as tall as a single line', async ({
 	page,
 }) => {
 	await steadyRequests(page)

@@ -6,9 +6,9 @@ import tseslint from 'typescript-eslint'
 import vueParser from 'vue-eslint-parser'
 import base, { strictTypes } from '../eslint.config.js'
 
-// A menu row (SfMenuItem) sits straight in its <li>, or in a group's <details> (its heading), or is
-// a root of a component's template (SiteNavMenuLink), whose user puts it in an <li>; a <template>
-// wrapper (v-if, v-for) between them is looked past.
+// A menu row (SfMenuItem) is a direct child of its <li>, or of a group's <details> (its heading),
+// or is a root of a component's template (SiteNavMenuLink), whose user puts it in an <li>; a
+// <template> wrapper (v-if, v-for) between them is looked past.
 const MENU_ROW = "VElement[rawName='SfMenuItem']"
 const menuRowPlacement = [
 	`:not(VElement[name=/^(li|details|template)$/]) > ${MENU_ROW}`,

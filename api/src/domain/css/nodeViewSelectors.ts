@@ -3,24 +3,24 @@
 // published pages alike: the component's own box wears the block's classes and is the box its
 // parent places. Inside it, a content box ([data-node-view-content]) holds the child blocks.
 // throughNodeViews rewrites a selector so it reaches the same blocks through that content box:
-//   - A child step also finds the blocks in a content box.
-//   - A layout's content box steps aside (display: contents), so its first block comes right after
-//     the component's own last part. Given stepAside (those layouts), a + or ~ after a child step
-//     reaches it.
-//   - Given shown (what counts as a shown block), a step from any block to a later one
-//     (`* + X`, `* ~ X`) starts from a shown block instead (`:where(shown) ~ X`), so a block
-//     hidden at this width isn't counted. Given inFlow too, X must match it (a placed box
-//     isn't a block after another); not shown, as where nothing measures a width a hide/show X
-//     never counts as shown, and a hidden X draws nothing anyway. Only "any block" can be read
-//     so: CSS can't say "the nearest shown block before X is a heading", so `h2 + p` still
-//     counts hidden blocks. Not inside :has(), whose blocks may measure another width.
-//   - Given only (a compound), the element the selector finds must match it too: it's added to
-//     the last step, before any pseudo-element.
-// Inserted tests are zero-weight (:where) and a selector's alternatives share one weight, so a
-// rewritten selector keeps the weight it was written with.
-// Shapes it can't map faithfully throw: :has() inside :has() (the browser drops the whole rule),
-// a child or sibling step inside :not() / :is() / :where(), a sibling step straight inside
-// :has(), and a selector already written for node views.
+//   - A child combinator also finds the blocks in a content box.
+//   - A layout's content box is `display: contents`, so its first block comes right after the
+//     component's own last part. Given stepAside (those layouts), a + or ~ after a child
+//     combinator reaches it.
+//   - Given shown (what counts as a shown block), a sibling combinator from any block to a later
+//     one (`* + X`, `* ~ X`) starts from a shown block instead (`:where(shown) ~ X`), so a block
+//     hidden at this width isn't counted. Given inFlow too, X must match it (a placed box isn't a
+//     block after another); not shown, as where nothing queries a width a hide/show X never counts
+//     as shown, and a hidden X draws nothing anyway. Only "any block" can be read so: CSS can't say
+//     "the nearest shown block before X is a heading", so `h2 + p` still counts hidden blocks. Not
+//     inside :has(), whose blocks may query another width.
+//   - Given only (a compound selector), the element the selector finds must match it too: it's
+//     added to the last compound selector, before any pseudo-element.
+// Inserted tests have no specificity (:where) and a selector's alternatives share one, so a
+// rewritten selector keeps the specificity it was written with.
+// Selectors it can't map faithfully throw: :has() inside :has() (the browser drops the whole
+// rule), a child or sibling combinator inside :not() / :is() / :where(), a :has() starting with
+// a sibling combinator, and a selector already written for node views.
 // Imports nothing, so node --test runs it as it is (api/test/).
 
 const CBOX = ':where([data-node-view-content])'
@@ -53,12 +53,13 @@ interface Step {
 interface Block {
 	compound: Compound
 	found: string[] // the selectors that find it
-	parentFound: string[] | null // the parent's, when this block was reached by a child step
+	parentFound: string[] | null // the parent's, when this block was reached by a child combinator
 }
 
-// stepAside: the layouts whose content box steps aside, as a selector list. shown: what counts as
-// a shown block, as a compound. only: what the element found must also match, as a compound.
-// inFlow: what counts as a block in the flow, as a compound.
+// stepAside: the layouts whose content box is `display: contents`, as a selector list. shown:
+// what counts as a shown block, as a compound selector. only: what the element found must also
+// match, as a compound selector. inFlow: what counts as a block in the flow, as a compound
+// selector.
 export function throughNodeViews(
 	selector: string,
 	stepAside = '',
@@ -133,7 +134,7 @@ function nextBlock(prev: Block | null, step: Step, ctx: Context, relative: boole
 	}
 	const next = block(c, linksFrom(parents, comb, relative), null)
 	if (comb === ' ' || !prev.parentFound || !ctx.stepAside || relative) return next
-	// The first block of a content box that steps aside follows the component's own last part.
+	// The first block of a `display: contents` content box follows the component's own last part.
 	const asideLink = `${fold(prev.parentFound)}:where(${ctx.stepAside}) > ${compound(prev.compound.text)} ${comb} ${CBOX} >`
 	const first = comb === '+' ? ':where(:first-child)' : ''
 	return { ...next, found: [...next.found, join(asideLink, compound(c.text, first))] }
@@ -246,9 +247,9 @@ function parseCompound(text: string, ctx: Context): Compound {
 	return c
 }
 
-// A :not() / :is() / :where() argument stays as written, so a child or sibling step in it wouldn't
-// reach through a content box, and a :has() in it would go unrewritten. A descendant step (`p *`,
-// "inside a paragraph") reads the same through a node view.
+// A :not() / :is() / :where() argument stays as written, so a child or sibling combinator in it
+// wouldn't reach through a content box, and a :has() in it would go unrewritten. A descendant
+// combinator (`p *`, "inside a paragraph") reads the same through a node view.
 function checkArgument(argument: string, ctx: Context): void {
 	if (/:has\(/i.test(argument)) throw new Error(':has() inside :not(), :is() or :where()')
 	for (const item of splitList(argument))

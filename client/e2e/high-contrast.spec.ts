@@ -3,9 +3,10 @@ import { expect, test } from './fixtures'
 import { settle, steadyRequests, useTheme } from './helpers'
 
 // High contrast (Windows' forced colours) swaps every colour for the person's own and keeps only
-// lines and words. What must still show there does, under every theme
-// (docs/theme-system/high-contrast.md, "High contrast"): on and picked in the person's selection
-// colours, all inside them too, the switch's knob and its icon, a swatch's colour, and focus.
+// lines and text. What must still show there does, under every theme
+// (docs/theme-system/high-contrast.md, "High contrast"): current and selected in the person's
+// selection colours, all inside them too, the switch's knob and its icon, a swatch's colour, and
+// focus.
 
 test.use({ forcedColors: 'active' })
 
@@ -16,7 +17,7 @@ const open = async (page: Page, path: string, themeClass: string | null) => {
 	await finishFades(page)
 }
 
-// The theme fades colours; measure what they settle on. A colour that finishes fading passes down
+// The theme fades colours; measure what they settle on. A colour that finishes fading is inherited
 // and starts its children's fades, so it goes on until none are left (a spinner never ends).
 const finishFades = async (page: Page) => {
 	await page.evaluate(async () => {
@@ -63,7 +64,7 @@ const show = (page: Page, html: string) =>
 		document.body.append(host)
 	}, html)
 
-test('on and picked are filled with the selection colour, their words too', async ({
+test('current and selected are filled with the selection colour, their text too', async ({
 	page,
 	themeClass,
 }) => {
@@ -93,7 +94,7 @@ test('on and picked are filled with the selection colour, their words too', asyn
 	expect(await look(page.locator('#current-row'))).toEqual(selected)
 	expect(await look(page.locator('#row'))).not.toEqual(selected)
 
-	// And the words are drawn: the browser can put a plate behind them that hides them.
+	// And the text is drawn: the browser can put a backplate behind it that hides it.
 	for (const [what, target] of [
 		['the page you’re on', here],
 		['a picked chip', page.locator('#picked-chip')],
@@ -106,8 +107,8 @@ test('on and picked are filled with the selection colour, their words too', asyn
 
 /**
  * How many times, along its busiest row of pixels, a capture of `target` goes from the selection
- * colour to its words' colour and back: many where words are drawn on the fill, a couple where a
- * plate covers them.
+ * colour to its text's colour and back: many where text is drawn on the fill, a couple where a
+ * backplate covers it.
  */
 const letterEdges = async (
 	page: Page,
@@ -167,7 +168,7 @@ test("the switch's knob shows, on and off, and its icon when on", async ({ page,
 	}
 
 	// Off: the knob is drawn in the text colour on the background (the browser puts its icon on a
-	// plate in the background colour).
+	// backplate in the background colour).
 	const off = await middle()
 	expect(share(off, colours.text, colours.background, colours.background)).toBeGreaterThan(0.1)
 
@@ -256,7 +257,7 @@ const othersIn = async (page: Page, target: Locator, colours: string[], on: stri
 	).length
 }
 
-test('inside on and picked, all is drawn in the selection colours', async ({
+test('inside current and selected, all is drawn in the selection colours', async ({
 	page,
 	themeClass,
 }) => {
@@ -285,7 +286,7 @@ test('inside on and picked, all is drawn in the selection colours', async ({
 		).toBeLessThan(4)
 })
 
-test('a line on a picked element shows, and tabbing to it shows too', async ({
+test('a line on a selected element shows, and tabbing to it shows too', async ({
 	page,
 	themeClass,
 	browserName,

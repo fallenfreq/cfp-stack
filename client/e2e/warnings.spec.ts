@@ -4,7 +4,7 @@ import { expect, test } from './fixtures'
 import { nodePosition, openTests, selectBlock, settle } from './helpers'
 
 // Warnings on the blocks (pageWarnings.ts), on the test page's "Warnings" cases. Each block a rule
-// names is marked; its Attributes panel lists why; the node path and the top bar's count find it,
+// names is marked; its Attributes panel lists why; the breadcrumbs and the top bar's count find it,
 // each in the colour of what they point to.
 
 test.beforeEach(async ({ page, themeClass }) => {
@@ -51,7 +51,7 @@ test("a component's own classes reach the rules, also while it's selected", asyn
 	await expect(panel(page)).not.toContainText('arrangements')
 })
 
-test('the node path shows a block with a warning around the cursor', async ({ page }) => {
+test('the breadcrumbs show a block with a warning around the cursor', async ({ page }) => {
 	await page.locator('#warned-stack-text').click()
 	await settle(page)
 	const crumbs = page.locator('.node-path button')
@@ -103,8 +103,8 @@ test('the count selects the next block with a warning, then the first', async ({
 })
 
 // What points to warnings takes their blocks' colour: a problem's wherever there's one among them,
-// otherwise a suggestion's. The top bar's count, and its mark on "⋮" where the row is narrow, go by
-// the page; the Attributes button by its block.
+// otherwise a suggestion's. The top bar's count, and its badge on "⋮" where the row is narrow, go
+// by the page; the Attributes button by its block.
 test("the count and the Attributes button take a problem's colour over a suggestion's", async ({
 	page,
 }) => {
@@ -151,8 +151,8 @@ test("the count and the Attributes button take a problem's colour over a suggest
 })
 
 // Each part of a block's line says one thing (docs/theme-system/root-theme/parts.md, "Line parts"):
-// a targeted block's line is thick and half see-through, and keeps what else is true of it (a
-// problem's colour and dashes, picked's words). Untargeted, a problem's line is full strength.
+// a targeted block's line is thick and at half alpha, and keeps what else is true of it (a
+// problem's colour and dashes, selected's text). Untargeted, a problem's line is full alpha.
 // Lines draw in the colours' inks. The blocks inside keep their own lines.
 test('a targeted line keeps what else is true of the block', async ({ page }) => {
 	await page.evaluate(() => {
@@ -179,7 +179,7 @@ test('a targeted line keeps what else is true of the block', async ({ page }) =>
 
 	await selectBlock(page, 'quote')
 	expect(await lineOf('quote')).toMatchObject({ style: 'solid', thick: true, halfBrand: true })
-	// A problem inside keeps its own thin line, full strength.
+	// A problem inside keeps its own thin line, full alpha.
 	expect(await lineOf('inside')).toMatchObject({
 		style: 'dashed',
 		thick: false,
@@ -190,7 +190,7 @@ test('a targeted line keeps what else is true of the block', async ({ page }) =>
 	await expect(page.locator('#small')).toHaveClass(/\bsf-is-error\b/)
 	expect(await lineOf('small')).toMatchObject({ style: 'dashed', thick: true, halfDanger: true })
 
-	// Picked's words, as they were before it was targeted.
+	// Selected's text, as they were before it was targeted.
 	const words = () => page.locator('#picked').evaluate((el) => getComputedStyle(el).color)
 	const pickedWords = await words()
 	await selectBlock(page, 'picked')

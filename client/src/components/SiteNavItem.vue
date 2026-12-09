@@ -54,7 +54,7 @@ import { isAncestor, NavIcon, type NavItem } from './navItems'
 defineProps<{ item: NavItem }>()
 const route = useRoute()
 
-// An item is one line of words, or holds only its icon.
+// An item is one line of text, or holds only its icon.
 const barClassOf = (item: NavItem) => [
 	'sl-cluster sf-gap-2xs sf sf-is-contained sf-size-sm sf-on-hover sf-on-active',
 	item.iconOnly ? 'sf-icon' : 'sf-single-line',

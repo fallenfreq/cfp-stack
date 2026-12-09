@@ -28,7 +28,7 @@ async function setPageWidth(page: Page, px: number): Promise<void> {
 	)
 }
 
-/** A width inside each band the hide and show widths make. */
+/** A width between each two of the breakpoints the hide and show widths make. */
 function bands(): { name: string; px: number }[] {
 	const { xs, sm, md } = breakpoints() as { xs: number; sm: number; md: number }
 	return [
@@ -58,7 +58,8 @@ const spacing = (page: Page, id: string) =>
 	})
 
 // Each case, a box of its kind holding two blocks to compare it with, and how many of its blocks
-// show in each band (below xs, xs–sm, sm–md, above md), so a case that stopped hiding fails here.
+// show between each two breakpoints (below xs, xs–sm, sm–md, above md), so a case that stopped
+// hiding fails here.
 const SPACE_CASES = [
 	{ id: 'hidden-last-card', pair: 'pair-card', shown: [1, 1, 1, 2] },
 	{ id: 'hidden-last-box', pair: 'pair-box', shown: [1, 1, 1, 2] },
@@ -122,7 +123,7 @@ bands().forEach(({ name, px }, band) => {
 	})
 
 	// No app screen holds such a box today, so the check adds one outside the page. A layout
-	// holding a hide/show block measures its own width there. A plain box measures nothing, so a
+	// holding a hide/show block queries its own width there. A plain box is no container, so a
 	// hide/show block in it is always shown, and has its line.
 	test(`on an app screen, divide lines are drawn only between shown blocks, ${name}`, async ({
 		page,

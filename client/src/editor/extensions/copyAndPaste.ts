@@ -53,7 +53,7 @@ const withoutEmptyEdge = (content: Fragment, open: number, side: -1 | 1): [Fragm
 	const node = open ? content.maybeChild(index) : null
 	if (!node) return [content, 0]
 	if (node.isText) return [content, open]
-	// Inside first: a span block holding only an empty icon is left empty too.
+	// Inside first: an inline node holding only an empty icon is left empty too.
 	const [inner, innerOpen] = withoutEmptyEdge(node.content, open - 1, side)
 	if (node.isInline && !inner.size)
 		return [
@@ -63,8 +63,8 @@ const withoutEmptyEdge = (content: Fragment, open: number, side: -1 | 1): [Fragm
 	return [content.replaceChild(index, node.copy(inner)), innerOpen + 1]
 }
 
-// The copy closed where it's open into an inline block (a span block): ProseMirror puts in only
-// the text of one cut at either end, so the block's words would paste without it.
+// The copy closed where it's open into an inline node: ProseMirror puts in only
+// the text of one cut at either end, so the node's text would paste without it.
 const closedAtInlineBlocks = (slice: Slice) => {
 	const open = (side: -1 | 1) => {
 		let content = slice.content

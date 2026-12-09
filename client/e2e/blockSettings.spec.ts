@@ -185,7 +185,7 @@ test("a picture's new address keeps its class, style and id", async ({ page }) =
 	await expect(picture).toHaveAttribute('style', 'width: 50%;')
 })
 
-// The block settings panel has a width of its own, so it measures itself: at its 300px, narrower
+// The block settings panel has a width of its own, so it queries itself: at its 300px, narrower
 // than xs, the names go above the fields, whatever the page's width.
 test('the block settings panel stacks its rows by its own width', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 844 })

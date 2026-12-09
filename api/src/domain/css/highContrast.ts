@@ -1,19 +1,20 @@
 // High contrast (Windows' forced colours): the browser swaps every colour for the person's own,
-// drops fills, tints and shadows, and keeps lines and words. These rules keep what must still
-// show there: on and picked, the switch's knob, and colour that is the content (a swatch).
+// drops fills, tints and shadows, and keeps lines and text. These rules keep what must still
+// show there: current and selected, the switch's knob, and colour that is the content (a swatch).
 // Everything else is left to the browser, as on most sites (docs/theme-system/high-contrast.md,
 // "High contrast"). The colours are the person's, so a theme has nothing to say here: the rules are
 // the app's, for every theme, and hang off what the classes mean. In the last layer, so they win
-// over a theme's rules whatever their weight.
+// over a theme's rules whatever their specificity.
 export const HIGH_CONTRAST = `@layer high-contrast {
 	@media (forced-colors: active) {
-		/* On and picked: the person's selection colours, as their own lists and tabs show them.
-		   The browser would draw a plate in the background colour behind the words, hiding them on
-		   the fill, so it's told to leave the element alone (forced-color-adjust, inherited) and
-		   these rules do its job instead, with the selection pair: the fill in Highlight, and all
-		   it would draw in the text colour (words, icons, edges, lines) in HighlightText, inside
-		   too. Its edge goes clear, so the fill reaches it. Shadows and the glow go, as the browser
-		   drops them. Focus is a ring just outside, in the text colour, as it sits on the page. */
+		/* Current and selected: the person's selection colours, as their own lists and tabs show
+		   them. The browser would draw a backplate in the background colour behind the text,
+		   hiding it on the fill, so it's told to leave the element alone (forced-color-adjust,
+		   inherited) and these rules do its job instead, with the selection pair: the fill in
+		   Highlight, and all it would draw in the text colour (text, icons, edges, lines) in
+		   HighlightText, inside too. Its edge goes clear, so the fill reaches it. Shadows and the
+		   glow go, as the browser drops them. Focus is a ring just outside, in the text colour, as
+		   it sits on the page. */
 		:is(.sf-on-current, .sf-on-selected):not(.sf-thumb, .sf-swatch) {
 			forced-color-adjust: none;
 			background: Highlight;
@@ -36,7 +37,7 @@ export const HIGH_CONTRAST = `@layer high-contrast {
 			box-shadow: none;
 			text-shadow: none;
 		}
-		/* A line lies on the element's edge, over its fill, so it takes the words' colour. Focus,
+		/* A line lies on the element's edge, over its fill, so it takes its text's colour. Focus,
 		   which the line's own ring shows elsewhere, is then a ring outside the line. */
 		:is(.sf-on-current, .sf-on-selected):is(.sf-is-error, .sf-is-warning, .sf-on-targeted):not(.sf-thumb, .sf-swatch) {
 			outline-color: HighlightText;
@@ -58,9 +59,9 @@ export const HIGH_CONTRAST = `@layer high-contrast {
 		}
 
 		/* A swatch keeps its colour. Its edge and focus take the person's text colour; focus keeps
-		   the swatch's gap and no ring (the ring's shadow would be drawn in the theme's colours). The
-		   pointer's line is let go, as every hover is here: drawn in the text colour, it looked the
-		   same as focus. */
+		   the outline offset and no ring (the ring's shadow would be drawn in the theme's colours).
+		   The hover outline isn't drawn, as no hover is here: drawn in the text colour, it looked
+		   the same as focus. */
 		.sf-swatch {
 			forced-color-adjust: none;
 			border-color: CanvasText;

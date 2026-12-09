@@ -94,7 +94,7 @@ const watch = (elements: Element[], seen: (el: Element, name: string) => void) =
  * element nothing was written for (bold in a code block), and a comment. What the page adds or
  * rewrites itself (spaces, attribute order, `color: red;`) doesn't count. A mark is lost too on
  * words that don't come out inside what was written for it, a mark inside having replaced it
- * (inline code in bold, looks inside looks); and a look the page can't keep where it is says where
+ * (inline code in bold, nested text styles); and a look the page can't keep where it is says where
  * it goes.
  */
 export const cantKeep = (schema: Schema, code: string): string | null => {
@@ -190,8 +190,8 @@ export const cantKeep = (schema: Schema, code: string): string | null => {
 	// The words a part holds, compared spaces aside, as the page tidies them.
 	const words = (el: Element) => (el.textContent ?? '').replace(/\s+/g, '')
 	// The element of a mark inside this mark's element that took words from it: written outside
-	// what was written for it, its mark excluding this one (inline code in bold, looks inside
-	// looks), as ProseMirror reads it. Only when words didn't all come out inside.
+	// what was written for it, its mark excluding this one (inline code in bold, nested text
+	// styles), as ProseMirror reads it. Only when words didn't all come out inside.
 	const takenFrom = (el: Element): Element | undefined => {
 		const mark = markOf(el)
 		const as = written(el)

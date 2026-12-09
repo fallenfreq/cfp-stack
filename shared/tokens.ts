@@ -293,7 +293,7 @@ type Semantics = typeof SEMANTIC_TOKENS
 type SemanticOfKind<K extends TokenKind> = {
 	[N in keyof Semantics]: Semantics[N]['kind'] extends K ? N : never
 }[keyof Semantics]
-// A colour with a strength of its own, a number, which it shows at unless a see-through class says
+// A colour with an alpha of its own, a number, which it shows at unless an alpha class says
 // otherwise.
 export type TokenStrengths = Partial<
 	Record<SemanticOfKind<'color-triplet'>, SemanticOfKind<'number'>>

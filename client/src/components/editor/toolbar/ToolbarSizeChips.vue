@@ -34,7 +34,7 @@ defineProps<{
 	options: readonly string[]
 	/** The size the block wears, or null for none. One the theme doesn't have lights no chip. */
 	value: string | null
-	/** The block has a size of its own in its style, so "none" isn't lit either. */
+	/** The block has a size of its own in its inline style, so "none" isn't lit either. */
 	ownSize?: boolean
 }>()
 

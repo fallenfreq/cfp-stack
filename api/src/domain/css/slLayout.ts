@@ -13,11 +13,11 @@ import { throughNodeViews } from './nodeViewSelectors.js'
 // the maintainer's to decide, not a theme's, so it's written here rather than as rules; the
 // class names stay in the DB vocabulary. A theme's rules on sl- classes set looks only (the
 // hidden scrollbar, a scroll frame's arrows) and shape layout through the tokens read here
-// (spacing steps, page margin and width). Emitted after the DB rules of sl-layout, so at
+// (spacing steps, page margin and width). Written after the DB rules of sl-layout, so at
 // equal specificity the arrangement here beats the root theme's rules. A non-root theme's
 // rules are scoped (@scope), and scope beats order, so nothing here stops one setting
 // layout; holding themes to looks is the validator's job (not built). Within this block,
-// two layouts on one element are settled by name order (the order the DB emitted them in);
+// two layouts on one element are settled by name order (the order they're written in from the DB);
 // modifiers come after them.
 //   sl-stack — padded by the padding it's given (sf-padding-*), as a default in the lowest
 //     layer, so any padding the theme gives the box wins. A centred column (sl-center) pads
@@ -29,29 +29,30 @@ import { throughNodeViews } from './nodeViewSelectors.js'
 //     --sfx-inset-margin: inherited from the inset it sits in, else the page margin. A plain
 //     box only reads it, so it never picks up stray padding. The content column stops at
 //     --sfx-inset-width, which an inset sets on itself (the page width; a card's is its full
-//     width) and passes down the same way; each margin is the larger of the set margin and
+//     width) and is inherited the same way; each margin is the larger of the set margin and
 //     half the leftover width, so the column centres. sl-bleed only means something inside
 //     an sl-inset, so its rules are in slCombined.ts.
 //   A document in an inset — its blocks are the inset's items, though TipTap puts two boxes
 //     between: the box it mounts the document in, and the document. The mount box spans the
-//     inset's edges and the document pads itself to the line (the same sum, its % reading the
-//     mount box), so the blocks sit on the line. The document isn't a grid: it stays a width
-//     container (hide/show and collapse measure it, a size container can't take its parent's
+//     inset's edges and the document pads itself to the inset line (the same sum, its % reading
+//     the mount box), so the blocks sit on the inset line. The document isn't a grid: it stays a
+//     container (hide/show and collapse query it, a size container can't take its parent's
 //     columns) and its blocks keep their own flow. So a block bleeds by pulling out of the
 //     padding instead of spanning a track (slCombined.ts). The mount box, marked page-content,
 //     has to be the inset's own item. Outside an inset, a document has no margins of its own.
-//   Chrome box as inset — the box's own padding (a theme decision) becomes the margins, for
+//   A surface as inset — the box's own padding (a theme decision) becomes the margins, for
 //     it and everything inside, so a card looks unchanged and its children can bleed to its
-//     edges. Relies on the theme contract that chrome padding goes through --sf-padding, which
+//     edges. Relies on the theme contract that a surface's padding goes through --sf-padding, which
 //     these boxes set on themselves. The page width limit is the page's, not a box's: a box's
 //     column is its full width (100%). A new padding-owning class needs its own entry here.
 //   sl-cover — fills at least 100dvh with content centred both axes, spaced by its gap like
 //     the other layouts that hold blocks. --sl-cover-min sets another floor: compact (20rem),
 //     viewport (100vh), or fill-parent (100% — needs a parent chain with defined heights).
-//   sl-aspect-* — the shapes (SHAPES); bare sl-aspect has no rule (the author sets --sl-aspect
-//     inline). A shape is a height of the box's own, so a row that stretches leaves it its shape
-//     instead of stretching it (and widening it to keep the shape). A zero-weight default in the
-//     lowest layer: a set height wins, and a picture keeps the reset's sizing.
+//   sl-aspect-* — the aspect ratios (SHAPES); bare sl-aspect has no rule (the author sets
+//     --sl-aspect inline). An aspect ratio is a height of the box's own, so a row that stretches
+//     leaves it its aspect ratio instead of stretching it (and widening it to keep the aspect
+//     ratio). A zero-specificity default in the lowest layer: a set height wins, and a picture
+//     keeps the reset's sizing.
 //   sl-center — a reading column, as wide as its measure allows and centred. Its automatic
 //     side margins alone would shrink it to its text in a row or stack, so it fills sideways
 //     (not a picture, which keeps its own size), a default in the lowest layer. In a layout
@@ -74,24 +75,24 @@ import { throughNodeViews } from './nodeViewSelectors.js'
 //     with auto margins, as big as its content (a default in the lowest layer, so a size the
 //     theme gives it wins). grid-area: auto, so in a grid (an inset) it sits on the whole box,
 //     not its grid area. Drawn over the boxes around it, as the next box is positioned too when
-//     it holds a placed box, and would cover a poke-out; under a pinned edge (sl-pin-*). Two
+//     it holds a placed box, and would cover an overhang; under a pinned edge (sl-pin-*). Two
 //     placed boxes in one box are drawn in the order written. The box it's in is positioned in
 //     the lowest layer, so a sticky or
 //     floating box stays as it is; not a popover or dialog, which the browser places itself
 //     and any author rule would beat. Full screen needs no exception: the browser's own rule
 //     there can't be beaten. After sl-scroll-frame, which positions a box too.
-//   sl-inset-line — content starts on the line of the inset it sits in (same sum as sl-inset;
+//   sl-inset-line — content starts on the inset line of the inset it sits in (same sum as sl-inset;
 //     padding's % reads the parent's width, which matches when the element fills it). Outside
 //     any inset there's no width to follow (100%), so just the page margin. After sl-inset so
-//     it beats sl-inset's own padding, and in the layout layer so it beats chrome padding on
+//     it beats sl-inset's own padding, and in the layout layer so it beats a surface's padding on
 //     the same element; top/bottom padding stays. Pinned edges win: the
 //     sl-scroll-*:has(.sl-pin-*) rules in slCombined.ts (0-2-0) beat this (0-1-0).
 
 // The lists of layouts are shared/'s (layouts.ts), as the validator reads them too.
 export const GAP_LAYOUT_SELECTOR = GAP_LAYOUTS.map((name) => `.${name}`).join(', ')
 
-// Fixed CSS with a child or sibling step goes through forBlocks, so it also reaches the blocks in
-// a component's content box (nodeViewSelectors.ts). Every theme rule goes through it too
+// Fixed CSS with a child or sibling combinator goes through forBlocks, so it also reaches the
+// blocks in a component's content box (nodeViewSelectors.ts). Every theme rule goes through it too
 // (generateCss.ts).
 export const forBlocks = (selector: string, shown = '', only = ''): string =>
 	throughNodeViews(selector, GAP_LAYOUT_SELECTOR, shown, only, `:not(${OUT_OF_FLOW})`)
@@ -114,7 +115,7 @@ export const INSET_DOCUMENT = `${INSET_DOCUMENT_MOUNT} > .tiptap.ProseMirror`
 export const COLLAPSE_CLASS_SELECTOR = `[class*="${COLLAPSE_PREFIX}"]`
 export const SWAP_CLASS_SELECTOR = `[class*="${HIDE_PREFIX}"], [class*="${SHOW_PREFIX}"]`
 
-// The width container every document is (the collapse layer): hiding in a document measures it,
+// The container every document is (the collapse layer): hiding in a document queries it,
 // past any nearer container.
 export const DOCUMENT_CONTAINER = 'sf-document'
 
@@ -122,9 +123,9 @@ export const DOCUMENT_CONTAINER = 'sf-document'
 // sl-show-below-X above it, but the block keeps its place in the page, so a rule that picks
 // blocks by place ("after another block") still counts it: a hidden first or last block would
 // leave a line or space behind. CSS can't ask whether a block is shown, so the widths are split
-// into bands, each listing every class hidden in it, and the rules that count neighbours are
-// written once per band: hiding itself, block spacing and a theme's "after another block". They
-// all read these bands, so they agree.
+// at the breakpoints into bands, each listing every class hidden between its two breakpoints,
+// and the rules that count neighbours are written once per band: hiding itself, block spacing
+// and a theme's "after another block". They all read these bands, so they agree.
 export interface WidthBand {
 	/** A container condition, e.g. `(640px < width <= 768px)`. */
 	condition: string
@@ -186,9 +187,9 @@ export const shownIn = (band: WidthBand): string =>
 // Everything in a document whose width comes from its content, because a box around it sizes
 // what's inside to fit: a table cell, a cluster's items, a cover's centred items, a layout
 // aligned sideways, and the first column of a split with no column widths set (its default
-// is auto; the editor's Split block always sets them). A width container takes no width from
+// is auto; the editor's Split block always sets them). A container takes no width from
 // its content, so one in here would be 0 wide. Nothing in here becomes one; what it holds
-// measures the next box out (the collapse layer). Documents only: app screens put popovers and
+// queries the next box out (the collapse layer). Documents only: app screens put popovers and
 // menus inside rows, where what's inside an element isn't laid out by it.
 const AUTO_SPLIT_COLUMN = forBlocks('.sl-split:not([style*="--sl-template"]) > :first-child')
 export const SIZED_BY_CONTENT_SELECTOR = [

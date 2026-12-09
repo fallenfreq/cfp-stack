@@ -11,9 +11,9 @@ import {
 	shellWidths,
 } from './helpers'
 
-// Collapse and hide/show measure the space around a layout (docs/theme-system/collapse.md,
-// "Container-responsive collapse"). Each case names the box it should measure, and the check is the
-// rule itself: it measures that box, and stacks (or hides) exactly when that box is at or below its
+// Collapse and hide/show query the space around a layout (docs/theme-system/collapse.md,
+// "Container-responsive collapse"). Each case names the box it should query, and the check is the
+// rule itself: it queries that box, and stacks (or hides) exactly when that box is at or below its
 // breakpoint. That holds whatever the theme's spacing, so it runs at several widths and under both
 // themes.
 
@@ -56,7 +56,7 @@ const NOT_ZERO = [
 ]
 
 for (const widthName of ['wide', 'just below sm', 'just below xs'])
-	test(`collapse measures the right box, ${widthName}`, async ({ page, themeClass }) => {
+	test(`collapse queries the right box, ${widthName}`, async ({ page, themeClass }) => {
 		await openTests(page, themeClass)
 		await setShellWidth(page, shellWidths().find((w) => w.name === widthName)!.px)
 		const bp = breakpoints()

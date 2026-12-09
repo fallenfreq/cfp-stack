@@ -86,10 +86,12 @@ test('a selected block keeps its outline when its classes change', async ({ page
 	await expect(card).toHaveClass(/(^|\s)ProseMirror-selectednode(\s|$)/)
 })
 
-// The highlight of blocks chosen together is the editor's class on the block's box. The component
+// The highlight of blocks selected together is the editor's class on the block's box. The component
 // draws its box again when the block is selected, left or given new classes; the highlight stays
-// exactly while the block is chosen.
-test('a block chosen with others is highlighted exactly while it is chosen', async ({ page }) => {
+// exactly while the block is selected.
+test('a block selected with others is highlighted exactly while it is selected', async ({
+	page,
+}) => {
 	const card = page.locator('#c1-card')
 	const at = await nodePosition(page, 'c1-card')
 	const highlighted = async (step: string, want: boolean) => {
@@ -153,7 +155,7 @@ test('the toolbar moves and deletes blocks selected together, and the selection 
 	await expect(chosen).toHaveCount(0)
 })
 
-// A block and one inside it can both be chosen, but the one inside moves with its block: moved
+// A block and one inside it can both be selected, but the one inside moves with its block: moved
 // again by itself, it was copied, id and all (multiSelect.ts, blocksToMoveTo). Nothing moves beside
 // or over a block inside one that moves.
 test('blocks selected together move once each, a block inside another with it', async ({
@@ -273,7 +275,7 @@ test('blocks selected together move once each, a block inside another with it', 
 		'mo-mid',
 	])
 
-	// A block inside one that moves, dragged by its own handle, goes on its own, chosen or not.
+	// A block inside one that moves, dragged by its own handle, goes on its own, selected or not.
 	await chooseCardAndMid()
 	await drag('mo-one', 'mo-target', 'bottom')
 	expect(await blocks()).toEqual([
@@ -563,8 +565,9 @@ test('a block let go where it is not allowed goes beside the nearest block that 
 		`p#fit-p h#fit-h ul#fit-ul[li#fit-1[p#fit-1p] li#fit-3[p#fit-3p]] ul[li#fit-2[p#fit-2p]] ${tasks} p#fit-end`,
 	)
 
-	// A paragraph and an item chosen together fit nowhere as they are, nor in one new list: nothing
-	// moves, and they stay chosen. (The drop is seen to happen: one that never came would pass too.)
+	// A paragraph and an item selected together fit nowhere as they are, nor in one new list:
+	// nothing moves, and they stay selected. (The drop is seen to happen: one that never came would
+	// pass too.)
 	await toggleSelection(page, await nodePosition(page, 'fit-p'))
 	await toggleSelection(page, await nodePosition(page, 'fit-1'))
 	const before = await shapeFrom(page, 'fit-p')
@@ -679,7 +682,7 @@ test('the Move tools put blocks where they fit, and are greyed out where they wo
 })
 
 // The Delete key takes a list or quote left empty with the block (ProseMirror's deleteRange);
-// "Delete selected" left an empty item. A block inside a chosen one goes with its block: deleted
+// "Delete selected" left an empty item. A block inside a selected one goes with its block: deleted
 // first, it took its emptied block, then the block after it in its place.
 test('Delete selected takes blocks out as the Delete key does', async ({ page }) => {
 	await insertAtEnd(
@@ -704,10 +707,10 @@ test('Delete selected takes blocks out as the Delete key does', async ({ page })
 	)
 })
 
-// Wrap selection puts the chosen blocks in the new block, where the first was, and a block between
-// them not chosen stays, after it, with the cursor in it. It was deleted: everything from the first
-// to the last went.
-test('Wrap selection keeps the blocks between the chosen ones', async ({ page }) => {
+// Wrap selection puts the selected blocks in the new block, where the first was, and a block
+// between them not selected stays, after it, with the cursor in it. It was deleted: everything from
+// the first to the last went.
+test('Wrap selection keeps the blocks between the selected ones', async ({ page }) => {
 	// Outside the undo history: put in just before, it would undo with the wrap.
 	await page.evaluate(() => {
 		const editor = document.querySelector<TiptapEditorHTMLElement>('.tiptap')!.editor!
@@ -749,7 +752,7 @@ test('Wrap selection keeps the blocks between the chosen ones', async ({ page })
 	expect(await selectedPlace(page), 'it selected').toBe('#wr-b selected')
 	await undo()
 
-	// A selection on the first chosen block goes into the new block.
+	// A selection on the first selected block goes into the new block.
 	await wrapInCard(['wr-a', 'wr-b'], () => selectBlock(page, 'wr-a'))
 	expect(await shapeFrom(page, 'wr-top'), 'blocks side by side').toBe(
 		`p#wr-top ${card}[p#wr-a p#wr-b] p#wr-c p#wr-end`,
@@ -866,7 +869,7 @@ test("the layout blocks' Attributes panels offer their pickers", async ({ page }
 	await expect(page.locator('#divide-card')).toHaveClass(/(^|\s)sf-padding-\S+/)
 })
 
-// A block goes by the name the node path shows: a custom block by its alias (the tag the code view
+// A block goes by the name the breadcrumbs show: a custom block by its alias (the tag the code view
 // shows), never its ID; a built-in one by its type's name.
 test('the block pickers name every block they offer', async ({ page }) => {
 	const picker = async (iconName: string) => {
@@ -905,7 +908,7 @@ test('the block pickers name every block they offer', async ({ page }) => {
 	)
 	expect(await picker('frame_source')).toEqual(['span'])
 
-	// The to-do list, as its node-path crumb selects it, in view.
+	// The to-do list, as its breadcrumb selects it, in view.
 	await page.evaluate(
 		(at) => {
 			document.getElementById('task-plain')!.scrollIntoView({ block: 'center' })
@@ -1156,7 +1159,7 @@ test('selected blocks stay selected when they change in place', async ({ page })
 	await expect(page.locator('#row-parent h3')).toHaveText('Column 2')
 	await expect(selected, 'the heading shortcut').toHaveText(texts)
 
-	// The first divider, selected as its node-path crumb does, then Backspace.
+	// The first divider, selected as its breadcrumb does, then Backspace.
 	const dividers = await page.locator('.tiptap hr').count()
 	await page.evaluate(
 		(at) => {
@@ -1173,9 +1176,9 @@ test('selected blocks stay selected when they change in place', async ({ page })
 	await expect(selected, 'a divider deleted').toHaveText(texts)
 })
 
-// A picture has no content: one pasted over a chosen one is written in its place, which its
-// position alone counts as deleting it (multiSelect.ts, changedInPlace). It stays chosen.
-test('a picture pasted over a chosen one stays chosen', async ({ page }) => {
+// A picture has no content: one pasted over a selected one is written in its place, which its
+// position alone counts as deleting it (multiSelect.ts, changedInPlace). It stays selected.
+test('a picture pasted over a selected one stays selected', async ({ page }) => {
 	await toggleSelection(page, await nodePosition(page, 'center-picture'))
 	await selectBlock(page, 'shape-picture')
 	await page.keyboard.press('ControlOrMeta+c')
@@ -1719,7 +1722,8 @@ test("a copy from just inside an icon's end pastes its words alone", async ({ pa
 			+ '<p>Go <span class="mine"><span id="from-inner-icon" class="material-symbols-rounded sf-icon">home</span></span> now</p>'
 			+ '<p id="from-inner-icon-into">Target</p>',
 	)
-	// From the icon's end to the line's end; then with a span block around the icon, left empty too.
+	// From the icon's end to the line's end; then with an inline node around the icon, left empty
+	// too.
 	for (const [icon, into, around] of [
 		['from-icon', 'from-icon-into', 0],
 		['from-inner-icon', 'from-inner-icon-into', 1],
@@ -2847,10 +2851,10 @@ const selectedPlace = (page: Page) =>
 			`${$pos.parent.attrs['id'] ?? `"${$pos.parent.textContent}"`} at ${$pos.parentOffset}`
 		return empty ? at($head) : `${at($anchor)} to ${at($head)}`
 	})
-/** Points the toolbar at the block this deep around the selection, by its node-path crumb. */
+/** Points the toolbar at the block this deep around the selection, by its breadcrumb. */
 const pickInPath = async (page: Page, depth: number) => {
 	await page.locator('.node-path button').nth(depth).click()
-	// Before clicking, Playwright scrolls the crumb into view, which can move the page (as in
+	// Before clicking, Playwright scrolls the breadcrumb into view, which can move the page (as in
 	// selectBlockAt): the cursor's line goes back in view.
 	await page.evaluate(() => {
 		const { view } = document.querySelector<TiptapEditorHTMLElement>('.tiptap')!.editor!
@@ -2864,7 +2868,7 @@ const pickInPath = async (page: Page, depth: number) => {
 // its id, class and style; only what the change is for is new. TipTap's commands gave the new
 // block the type's defaults, or the settings of the block around the selection
 // (patches/@tiptap__core@3.32.0.patch). The list's buttons and Change Type change the list the
-// node path points at; the keys, the list the cursor is in.
+// breadcrumbs point at; the keys, the list the cursor is in.
 test('a block whose type changes keeps its own id, class and style', async ({ page }) => {
 	const list = (id: string, tag = 'ul') =>
 		`<${tag} ${ownSettings(id)}><li ${ownSettings(`${id}-1`)}><p ${ownSettings(`${id}-1p`)}>One</p></li>`
@@ -2901,7 +2905,7 @@ test('a block whose type changes keeps its own id, class and style', async ({ pa
 	const button = (name: string) => toolbar.getByRole('button', { name, exact: true })
 	const changeTypeTo = async (name: string) =>
 		(await openMenu(page, 'change_circle')).getByRole('button', { name, exact: true }).click()
-	// The node path's crumbs, by depth: a block straight on the page (a list, or a line) is the
+	// The breadcrumbs, by depth: a block straight on the page (a list, or a line) is the
 	// first after the page's own; the line in a list's item, or a list in the item, the third.
 	const [onThePage, inAnItem] = [1, 3]
 	const cases: {
@@ -3807,7 +3811,7 @@ test("code the page can't keep keeps the code view open, saying what", async ({ 
 			'<pre><code class="sf-color-danger">x</code></pre>',
 			"The page can't keep the class sf-color-danger on <code>.",
 		],
-		// A mark inside that excludes one around it takes its words: looks inside looks, with bold
+		// A mark inside that excludes one around it takes its text: nested text styles, with bold
 		// between too, and inline code.
 		[
 			'<p><span class="sf-color-danger">red <span class="sf-font-2">and serif</span></span></p>',
@@ -3967,17 +3971,17 @@ test('code the page rewrites itself goes into the page', async ({ page }) => {
 		'<div data-youtube-video><iframe src="https://www.youtube.com/embed/3lTUAWOgoHs"></iframe></div>',
 		// A colour's classes, written back as they came, one the theme makes no colour for too.
 		'<p><span class="sf-color-primary sf-color-alpha-3">Colour</span></p>',
-		// Text's looks together, as classes or in its style (textStyleMark.ts).
+		// Text styles together, as classes or in its inline style (textStyleMark.ts).
 		'<p><span class="sf-color-danger sf-font-2 sf-text-lg">Looks</span></p>',
 		'<p><span style="color: red; font-size: 2em">Big</span></p>',
 		'<p><span style="font-size: 20px">Sized</span></p>',
-		// A span block keeps a look beside anything else: its own class or id, another style property;
-		// a step with no name isn't a look.
+		// An inline node keeps a look beside anything else: its own class or id, another style
+		// property; a step with no name isn't a look.
 		'<p><span id="note" class="sf-color-danger mine">Note</span></p>',
 		'<p><span style="color: red; margin: 0 auto">Centred</span></p>',
 		'<p><span class="sf-color-danger sf-color-alpha-">C</span></p>',
 		'<p><span class="material-symbols-rounded sf-icon sf-text-2xl">home</span></p>',
-		// Looks around a span block holding its own: ProseMirror puts the outer ones on the block.
+		// Looks around an inline node holding its own: ProseMirror puts the outer ones on the node.
 		'<p><span class="sf-font-2">a <span id="inside">b <span class="sf-color-danger">c</span></span></span></p>',
 	]
 	for (const code of kept) {
@@ -3996,8 +4000,8 @@ test('code the page rewrites itself goes into the page', async ({ page }) => {
 })
 
 // The page's own code, as the code view writes it, reads back with nothing refused: a cell's
-// alignment, which it writes as its style, and a bold space at a line's end, which the page takes
-// out.
+// alignment, which it writes as its inline style, and a bold space at a line's end, which the page
+// takes out.
 test("the page's own code for an aligned cell and a bold space goes back into the page", async ({
 	page,
 }) => {
@@ -4064,7 +4068,7 @@ test('the code view writes each block as the page does, and reads it back the sa
 			'<p><span style="color: red;">Red</span> and <span class="sf-font-2 sf-text-lg">big</span></p>',
 			'<p><span style="color: red;">Red</span> and <span class="sf-font-2 sf-text-lg">big</span></p>',
 		],
-		// A theme colour as its names, one the theme has no class for too, a see-through step, and
+		// A theme colour as its names, one the theme has no class for too, an alpha step, and
 		// one with a colour not from the theme beside it.
 		[
 			'<p><span class="sf-color-primary">A</span> <span class="sf-color-primary-5 sf-color-alpha-3">B</span> <span class="sf-color-danger" style="color: red;">C</span></p>',
@@ -4262,7 +4266,7 @@ test('a code block is coloured in its language, and plain with none or one not i
 	expect(await coloured('other'), 'a language not in the list').toBe(0)
 })
 
-// The editor's bars: the page's row, then the node path on a row of its own. Each control is big
+// The editor's bars: the page's row, then the breadcrumbs on a row of its own. Each control is big
 // enough to hit (WCAG's 24px least), on a phone too.
 test("the bars' controls are big enough to hit, and the path has a row of its own", async ({
 	page,
@@ -4301,9 +4305,9 @@ test("the bars' controls are big enough to hit, and the path has a row of its ow
 const editorMenu = (page: Page) =>
 	page.getByRole('list').filter({ has: page.getByRole('switch', { name: 'Dark mode' }) })
 
-// Where the page's row is narrow, the warnings and Code view go into "⋯", which wears a mark, the
-// number being its first item; where it's wide they're in the row and "⋯" has no mark.
-test('a narrow row moves the warnings and Code view into "⋯", which wears a mark', async ({
+// Where the page's row is narrow, the warnings and Code view go into "⋯", which wears a badge, the
+// number being its first item; where it's wide they're in the row and "⋯" has no badge.
+test('a narrow row moves the warnings and Code view into "⋯", which wears a badge', async ({
 	page,
 }) => {
 	await page.locator('.tiptap p').first().click()
@@ -4316,7 +4320,7 @@ test('a narrow row moves the warnings and Code view into "⋯", which wears a ma
 	await page.setViewportSize({ width: 1440, height: 844 })
 	await settle(page)
 	const count = /^(\d+) warnings?:/.exec((await warnings(bars).getAttribute('aria-label'))!)![1]!
-	// The mark floating on "⋯", not the name's.
+	// The badge floating on "⋯", not the name's.
 	const mark = bars.locator('.sf-badge.sf-is-overlay')
 	await expect(codeView(bars), 'Code view in the wide row').toBeVisible()
 	await expect(mark, 'no mark where the warnings show').toBeHidden()
@@ -4342,9 +4346,9 @@ test('a narrow row moves the warnings and Code view into "⋯", which wears a ma
 	await expect(items, 'the menu closed').toBeHidden()
 })
 
-// On a narrow screen a path can be longer than its row, which scrolls: the crumb worked on stays
-// whole in view as it changes, and the page doesn't move.
-test('a path longer than its row keeps the crumb worked on in view', async ({ page }) => {
+// On a narrow screen a path can be longer than its row, which scrolls: the breadcrumb worked on
+// stays whole in view as it changes, and the page doesn't move.
+test('a path longer than its row keeps the breadcrumb worked on in view', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 700 })
 	await settle(page)
 	await page.getByText('A card', { exact: true }).click()
@@ -4394,9 +4398,9 @@ test('the editor menu switches dark mode', async ({ page }) => {
 })
 
 // The items in "⋯" stand apart, as in every menu, so one lit up never touches the next. The menu
-// is as wide as its items: it doesn't measure width itself, so it isn't 0 wide, and Code view and
+// is as wide as its items: it isn't a container itself, so it isn't 0 wide, and Code view and
 // the warnings in it go by the bar's width (docs/theme-system/collapse.md, "A popover is in the top
-// layer"). Every row is the same height and its contents start on one line: Dark mode's words
+// layer"). Every row is the same height and its contents start on one line: Dark mode's text
 // (a label holding the switch, under a divider) sit level with Code view's and Settings'.
 test('the items in "⋯" stand apart and line up', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 })

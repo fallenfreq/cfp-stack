@@ -26,8 +26,8 @@ export const semantic: Semantic = {
 
 export const strengths: TokenStrengths[] = [
 	{ '--sf-border_color': '--sf-border_alpha' },
-	// @ts-expect-error -- a strength is a number
+	// @ts-expect-error -- an alpha is a number
 	{ '--sf-border_color': '--sf-shadow' },
-	// @ts-expect-error -- only a colour has a strength
+	// @ts-expect-error -- only a colour has an alpha
 	{ '--sf-border_alpha': '--sf-border_alpha' },
 ]

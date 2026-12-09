@@ -5,7 +5,7 @@ import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 // a width threshold at which sl-collapse-{name} triggers a layout collapse.
 // Values are CSS lengths embedded directly in generated @container conditions
 // (var() is not valid in @container conditions, so values are resolved at
-// CSS emit time rather than being referenced via custom properties).
+// the time the CSS is written rather than being referenced via custom properties).
 
 export const collapseThresholds = sqliteTable('collapse_thresholds', {
 	name: text('name', { length: 16 }).primaryKey(),

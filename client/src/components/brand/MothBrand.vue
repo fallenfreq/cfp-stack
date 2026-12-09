@@ -1,5 +1,6 @@
 <template>
-	<!-- The box fills the space it is given and measures it; the link inside hugs the logo. -->
+	<!-- The box fills the space it is given and is its container; the link inside hugs the
+	     logo. -->
 	<div class="moth-brand">
 		<RouterLink to="/" class="moth-brand-link" aria-label="somefreq home">
 			<MothLogo class="moth-brand-mark" aria-hidden="true" />
@@ -32,7 +33,7 @@ import MothWordmark from './MothWordmark.vue'
 	}
 
 	/* The logo is drawn, not read, so it is the brand's ink, its truest colour that still stands
-	   out on the page; the brand's words are moved towards the text colour to read as text. */
+	   out on the page; the brand's text is moved towards the text colour to read as text. */
 	.moth-brand-mark,
 	.moth-brand-wordmark {
 		color: rgb(var(--sf-primary_ink));

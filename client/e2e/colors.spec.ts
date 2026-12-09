@@ -46,7 +46,7 @@ const openColor = async (page: Page) => {
 	await expect(panel(page)).toBeVisible()
 }
 
-test('text takes a theme colour and a see-through step, back to solid, and no free colour', async ({
+test('text takes a theme colour and an alpha step, back to solid, and no free colour', async ({
 	page,
 }) => {
 	await setPage(page, '<p id="words">Some words</p>')
@@ -118,7 +118,7 @@ test("a shadow's colour is a theme colour, which replaces one not from the theme
 	await expect(block).not.toHaveAttribute('style')
 })
 
-test('a colour not from the theme, on a block or on its words, is pointed out; a theme colour is not', async ({
+test('a colour not from the theme, on a block or on its text, is pointed out; a theme colour is not', async ({
 	page,
 }) => {
 	await setPage(
@@ -233,7 +233,7 @@ test('text with a theme colour and a fixed one shows the fixed one, which is wha
 	await expect(panel(page)).toContainText('Not a theme colour')
 })
 
-// Text's looks are one mark (textStyleMark.ts): a pick sets its own, keeping the others.
+// Text styles are one mark (textStyleMark.ts): a pick sets its own, keeping the others.
 test('text given a colour and then a font keeps both, and without its colour keeps the font', async ({
 	page,
 }) => {
@@ -252,7 +252,9 @@ test('text given a colour and then a font keeps both, and without its colour kee
 	await expect(span).toHaveText('words')
 })
 
-test('a size picked for pasted text takes only the size out of its style', async ({ page }) => {
+test('a size picked for pasted text takes only the size out of its inline style', async ({
+	page,
+}) => {
 	await setPage(
 		page,
 		'<p id="words">Some <span style="color: red; font-family: Georgia; font-size: 2em">big</span> words</p>',

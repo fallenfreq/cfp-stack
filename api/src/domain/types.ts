@@ -6,8 +6,8 @@ import { type ClassKind } from '@somefreq-app/shared/vocabulary'
 // what classes mean together), since it's the maintainer's; a rule holds at most one.
 // `element` names a UI category HTML forgot (chip, badge, tag) — the class
 // itself sets nothing; the theme decorates it the same way it decorates a
-// bare `<button>` or `<nav>`. Rules emit to sf-element (below sf-bundle)
-// alongside bare element rules, so bundles/variants/states layered on top
+// bare `<button>` or `<nav>`. Rules are written to sf-element (below sf-bundle)
+// alongside element selectors, so bundles/variants/states layered on top
 // override predictably.
 export { CLASS_KINDS, type ClassKind } from '@somefreq-app/shared/vocabulary'
 
@@ -28,9 +28,9 @@ export const KIND_SORT_ORDER: Record<ClassKind, number> = {
 
 // A rule's @layer derives from the highest-kind class involved.
 // State outranks variant outranks bundle — matches the spec's cascade.
-// sf-element sits below sf-bundle so element markers act as baselines that
-// bundles/variants/states override — the class analog of how HTML element
-// rules are a floor that classes stack on top of.
+// sf-element sits below sf-bundle so element markers act as base styles that
+// bundles/variants/states override — as an element selector's rules are a base
+// style that classes stack on top of.
 export type Layer =
 	| 'sf-element'
 	| 'sf-bundle'

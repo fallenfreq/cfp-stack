@@ -40,7 +40,7 @@ defineSlots<{ default(props: { option: T; index: number }): unknown }>()
 
 <style scoped>
 @layer ui {
-	/* Fills its line in the list; words wrap, reading from the start (as SfMenuItem's rows). */
+	/* Fills its line in the list; text wraps, reading from the start (as SfMenuItem's rows). */
 	.option-list__row {
 		inline-size: 100%;
 		text-align: start;

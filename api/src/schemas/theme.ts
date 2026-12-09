@@ -42,7 +42,7 @@ export const themeTokens = sqliteTable(
 // canonical class ordering inside compound selectors. `pseudo` is
 // intrinsic to state classes (e.g., sf-on-hover carries `:hover`).
 // `cascade_order` breaks ties between classes of equal specificity in the same
-// layer: higher is emitted later and wins (a modifier beats what it modifies).
+// layer: higher is written later and wins (a modifier beats what it modifies).
 // It never crosses layers and never beats a more specific selector. Global and
 // maintainer-owned — themes can't reorder what classes mean. Seeded from
 // shared/vocabulary.ts, which holds each class's meaning too.
@@ -58,7 +58,7 @@ export const classVocabulary = sqliteTable('class_vocabulary', {
 
 // ─── Class rules + junction ──────────────────────────────────────────────
 // Per-theme CSS rules. A rule's selector is built from its set of classes
-// (junction-joined, canonically ordered at emit time) plus any pseudo
+// (junction-joined, canonically ordered as the CSS is written) plus any pseudo
 // suffixes from the state classes involved. The junction's FK on
 // `class_name` guarantees only known vocabulary appears in selectors.
 
@@ -75,13 +75,13 @@ export const classRules = sqliteTable(
 		// '::before'). Distinct from classVocabulary.pseudo which carries state pseudo-classes
 		// intrinsic to a class's meaning. Rule-level pseudo controls WHEN/WHERE the CSS applies.
 		pseudo: text('pseudo', { length: 64 }),
-		// HTML element type that AND-chains with the vocabulary classes, placed first in the
+		// HTML element type joined with the vocabulary classes, placed first in the
 		// compound selector: element='button' + classes=[sf-variant-danger] →
 		// button.sf-variant-danger. Analogous to .sf-depth-1.sf-variant-featured but with an
-		// element type as the leading part. Bare element rules (no classes) emit to sf-element —
-		// a baseline layer below sf-bundle, so any bundle/variant/state layered on top wins
-		// predictably. Compound rules take the layer of their highest-kind class. Validated
-		// against HTML_ELEMENTS allowlist in code.
+		// element type as the leading part. Element selectors (no classes) are written to
+		// sf-element — a base style layer below sf-bundle, so any bundle/variant/state layered on
+		// top wins predictably. Compound selectors take the layer of their highest-kind class.
+		// Validated against HTML_ELEMENTS allowlist in code.
 		elementSelector: text('element_selector', { length: 64 }),
 		createdAt: integer('created_at', { mode: 'timestamp' })
 			.notNull()

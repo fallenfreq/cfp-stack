@@ -2,8 +2,8 @@ import { visit } from 'unist-util-visit'
 import type { ElementRule } from '../core.ts'
 
 // A component block (an element named with a hyphen, `layout-card`) puts its blocks in a box of
-// its own or lets them step aside to an outer one, so a placed box straight in it sits on the
-// wrong box (docs/theme-system/placing-over.md, "Placing a box over another").
+// its own or, with `display: contents`, in an outer one, so a placed box that's a direct child of
+// it sits on the wrong box (docs/theme-system/placing-over.md, "Placing a box over another").
 export const noOverInComponent: ElementRule = {
 	name: 'no-over-in-component',
 	type: 'problem',

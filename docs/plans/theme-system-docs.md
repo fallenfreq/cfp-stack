@@ -1402,10 +1402,11 @@ Found so far; the move adds the rest.
     2. Agreed, no change: the glow on a loud box with no fill stays; one rule, and the pages say it.
     3. Done: parts.md's Bridges "Reading" (a bridge is inherited; a theme built on the root theme
        sets the bridge with its property).
-    4. Agreed, to do: the API's two theme errors say "theme class", not "activation class"; one
-       agent sweeps code comments and the check title "a band has no shadow" for the approved
-       terms, the manager checks and commits. Rule ids stay (new vocabulary, on the to-do);
-       `how-its-built.md` stays out of the pass.
+    4. Done: the API's three theme errors say "theme class"; code comments and test titles use
+       the approved terms (91 files), where the old word had the term's meaning. Kept in other
+       senses: "chrome" for the browser's or a whole look, "slot" for the toolbar's place,
+       "picked" for a person choosing in a tool, "band" naming `WidthBand`. Rule ids and
+       identifiers stay; `how-its-built.md` stays out of the pass.
     5. Done: `references.md` stays out with the to-do and `how-its-built.md` (owner);
        `docs/editor.md` had the pass (below).
        Then the owner's reorganisation. Nothing pushed since `98d2126`: push with the owner's go-ahead.

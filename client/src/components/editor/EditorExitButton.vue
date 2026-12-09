@@ -16,7 +16,7 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 // Opens the page this one was opened from in this tab, which vue-router keeps with each history
 // entry; with none (the tab's first page, or one reached through sign-in) it goes home. A move like
-// a link's, so the editor's Leave question applies, after a reload too.
+// a link's, so the editor's unsaved-changes prompt applies, after a reload too.
 const exit = () => {
 	const { back } = router.options.history.state
 	void router.push(typeof back === 'string' ? back : '/')

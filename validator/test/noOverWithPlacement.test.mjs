@@ -21,7 +21,7 @@ test('a placed box that a pin, a bleed, a centred column or a row also places is
 	])
 })
 
-test('a placed box with a layout or a shape, or a pin around it, is no result', () => {
+test('a placed box with a layout or an aspect ratio, or a pin around it, is no result', () => {
 	const page = `<div class="sl-pin-top">
 	<div class="sl-over sl-stack sl-aspect-16-9"></div>
 </div>

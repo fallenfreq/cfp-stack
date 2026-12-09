@@ -217,9 +217,9 @@ export async function listVocabulary(db: Db): Promise<ClassVocabulary[]> {
 
 // ─── Class rules ─────────────────────────────────────────────────────────
 // A rule binds a CSS property to a selector on a theme. The selector is built
-// from an optional element type AND-chained with zero or more vocabulary classes.
-// At least one of elementSelector or classNames must be provided.
-// The generator left-joins the junction at emit time; pseudos come from the
+// from an optional element type and zero or more vocabulary classes, as one compound
+// selector. At least one of elementSelector or classNames must be provided.
+// The generator left-joins the junction as it writes the CSS; pseudos come from the
 // involved state classes' vocabulary entries.
 
 export type ClassRuleWithClasses = ClassRule & {
@@ -356,7 +356,7 @@ async function assertNoDuplicateRule(
 //   allowlist because the vocabulary designers add legitimately-needed element
 //   selectors as the design system grows; a whitelist mismatch there would abort
 //   the seed partway through. Every other guard (property regex, pseudo shape,
-//   vocab existence, one-class-per-kind, duplicate check) still applies.
+//   vocabulary existence, one-class-per-kind, duplicate check) still applies.
 //
 // Future theme-store work needs more than the element allowlist — value guards
 // against `url()` (except data:), `expression()`, `attr()` data leaks, length
@@ -457,7 +457,7 @@ export async function deleteClassRule(db: Db, ruleId: number): Promise<void> {
 
 // Shared shape for the rules + junction + vocabulary join. Each public
 // reader appends its own WHERE (or none) before awaiting.
-// leftJoin is required: bare element rules have no junction rows and would
+// leftJoin is required: element selector rules (no classes) have no junction rows and would
 // disappear under an innerJoin.
 function ruleJoinQuery(db: Db) {
 	return db

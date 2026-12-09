@@ -19,7 +19,7 @@ const MODES = [
 	{ name: 'dark', themeClass: 'theme-dark' },
 ]
 
-/** The see-through part of a computed colour: 1 solid, 0 none. */
+/** The alpha of a computed colour: 1 solid, 0 none. */
 const alpha = (color: string) => {
 	const parts = /\/\s*([\d.]+)\)$|rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)/.exec(color)
 	return parts ? Number(parts[1] ?? parts[2]) : 1
@@ -133,7 +133,7 @@ for (const mode of MODES)
 // surface, so it has no shadow; one flush on one side keeps its shadow, and a stuck bar its stuck
 // shadow (docs/theme-system/root-theme/README.md, "Full-bleed boxes").
 for (const mode of MODES)
-	test(`a band has no shadow; a side panel and a stuck bar keep theirs, ${mode.name}`, async ({
+	test(`a full-bleed box has no shadow; a side panel and a stuck bar keep theirs, ${mode.name}`, async ({
 		page,
 	}) => {
 		await steadyRequests(page)
@@ -154,10 +154,10 @@ for (const mode of MODES)
 		expect.soft(shadows.bar, 'a stuck bar, its stuck shadow').not.toBe('none')
 	})
 
-// What floats with no surface of its own, a caption or a mark, has no edge; a tinted one keeps its
+// What floats with no surface of its own, a caption or a badge, has no edge; a tinted one keeps its
 // coloured edge, as any tint does (docs/theme-system/root-theme/README.md, "Floating boxes").
 for (const mode of MODES)
-	test(`a caption or a mark that floats has no edge of floating's, ${mode.name}`, async ({
+	test(`a caption or a badge that floats has no edge of floating's, ${mode.name}`, async ({
 		page,
 	}) => {
 		await steadyRequests(page)
@@ -188,7 +188,7 @@ for (const mode of MODES)
 	})
 
 // Padding gives a fill room: a counter has it only with one, so a quiet count doesn't make its
-// button taller than one with words.
+// button taller than one with text.
 test('a counter has padding only with a fill', async ({ page }) => {
 	await steadyRequests(page)
 	await page.goto('/')
@@ -215,7 +215,7 @@ test('a counter has padding only with a fill', async ({ page }) => {
 	expect.soft(sizes.tinted, 'a tinted counter, padded').not.toBe('0px')
 })
 
-// A loud button's faint edge is in its words' colour, as its fill is the text colour; it goes with
+// A loud button's faint edge is in its text's colour, as its fill is the text colour; it goes with
 // the fill, so floating or contained keeps it (docs/theme-system/root-theme/parts.md, "Fill
 // parts").
 for (const mode of MODES)

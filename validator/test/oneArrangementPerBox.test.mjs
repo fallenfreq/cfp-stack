@@ -35,7 +35,7 @@ test('each arrangement in the spec counts, the scroll frame included', () => {
 	}
 })
 
-test('a centred column, a shape, one box in another, or a class worn twice is no result', () => {
+test('no result: a centred column, an aspect ratio, one box in another, a class worn twice', () => {
 	const page = `<div class="sl-center sl-stack"><p>Centre</p></div>
 <div class="sl-aspect-16-9 sl-columns"><p>Shape</p></div>
 <div class="sl-stack"><div class="sl-columns"><p>Nested</p></div></div>

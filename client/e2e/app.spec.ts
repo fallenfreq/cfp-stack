@@ -14,7 +14,7 @@ import {
 	useTheme,
 } from './helpers'
 
-// App screens: outside documents, a layout measures the layout around it.
+// App screens: outside documents, a layout queries the layout around it.
 
 test('the site nav swaps its links for a menu button when it is narrow', async ({
 	page,
@@ -903,10 +903,10 @@ test('Save says whether the page is saved, and only whoever could save sees it',
 	await expect(bars(page).getByRole('button', { name: /^Sav/ }), 'a visitor').toHaveCount(0)
 })
 
-// Changes not yet saved show as a mark on the page's name; Save looks the same either way (a
+// Changes not yet saved show as a badge on the page's name; Save looks the same either way (a
 // loud one is an idea: docs/theme-system/todo.md, "A loud Save again"). The name box is as wide
-// as the name, with the mark after it, and a name longer than the room is cut short.
-test("a mark on the name says there are changes not yet saved, and Save's look doesn't change", async ({
+// as the name, with the badge after it, and a name longer than the room is cut short.
+test("a badge on the name says there are changes not yet saved, and Save's look doesn't change", async ({
 	page,
 	themeClass,
 }) => {
@@ -941,7 +941,7 @@ test("a mark on the name says there are changes not yet saved, and Save's look d
 		'the name box as wide as the name',
 	).toBeGreaterThan(200)
 
-	// A name longer than the room: cut short before Save, with the mark still in the row.
+	// A name longer than the room: cut short before Save, with the badge still in the row.
 	await page.setViewportSize({ width: 390, height: 700 })
 	await name.click()
 	await page.keyboard.type(' and a long name that goes on past the room')
@@ -959,7 +959,7 @@ test("a mark on the name says there are changes not yet saved, and Save's look d
 	await expect(mark, 'saved').toHaveCount(0)
 })
 
-// An untitled page's name box, holding nothing, is as wide as it is holding its hint's words, and
+// An untitled page's name box, holding nothing, is as wide as it is holding its hint's text, and
 // stays so, the bar as tall, clicked, emptied, holding only a space and left.
 test("an untitled page's name box keeps its size when clicked or emptied", async ({
 	page,
@@ -1005,11 +1005,11 @@ test("a named page's name box, emptied, shows the name it keeps", async ({ page,
 	await expect(name).toHaveValue('Stored')
 })
 
-// The name box reads as a title at rest. Under the pointer it takes a tint of its words' colour
-// (the theme's first see-through step); typed in, a stronger one (its second), so both go towards
-// the words and it shows on any surface, the page's own included; full words, no edge, as it's
+// The name box reads as a title at rest. Under the pointer it takes a tint of its text's colour
+// (the theme's first alpha step); typed in, a stronger one (its second), so both go towards
+// the text and it shows on any surface, the page's own included; full text, no edge, as it's
 // contained, and no focus ring, also with the pointer over it (owner, 2026-11-28).
-test('the name box takes a tint of its words under the pointer and a stronger one typed in', async ({
+test('the name box takes a tint of its text under the pointer and a stronger one typed in', async ({
 	page,
 	themeClass,
 }) => {
@@ -1018,8 +1018,8 @@ test('the name box takes a tint of its words under the pointer and a stronger on
 	await useTheme(page, themeClass)
 	const name = bars(page).getByRole('textbox')
 	const done = () => name.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)))
-	// Its background and words as the browser paints them (red, green, blue, see-through 0-1), and
-	// the theme's see-through step it should take.
+	// Its background and text as the browser paints them (red, green, blue, alpha 0-1), and
+	// the theme's alpha step it should take.
 	const look = (step: number) =>
 		name.evaluate((el, step) => {
 			const canvas = document.createElement('canvas')
@@ -1042,8 +1042,8 @@ test('the name box takes a tint of its words under the pointer and a stronger on
 	const tintOfWords = async (why: string, step: number) => {
 		const { background, words, step: alpha } = await look(step)
 		expect(words.alpha, `${why}: full words`).toBe(1)
-		// A see-through colour is kept in 8 bits already weakened, so its colour reads back to within
-		// half a step over its strength (5 at 10%).
+		// A colour with an alpha is kept in 8 bits already weakened, so its colour reads back to
+		// within half a step over its alpha (5 at 10%).
 		const within = Math.ceil(0.5 / alpha) + 1
 		for (const [i, channel] of background.rgb.entries())
 			expect(

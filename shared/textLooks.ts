@@ -1,7 +1,8 @@
-// The looks text can take, each one of the theme's fixed slots (docs/theme-system/tokens.md,
-// "Tokens") written as a class, and which spans are text's looks. The text style mark, the Font
+// The text styles, each one of the theme's fixed ranges (docs/theme-system/tokens.md,
+// "Tokens") written as a class, and which spans are text styles. The text style mark, the Font
 // tool and the code view's check read them here, as the validator will, so each tells a look from
-// a span's own class the same way. By slot, not prefix: sf-text-block is a wrapper, not a size.
+// a span's own class the same way. By step name, not prefix: sf-text-block is a wrapper, not a
+// size.
 
 import { TOKEN_RANGES } from './tokens.ts'
 
@@ -30,9 +31,9 @@ export type LookSetting = (typeof LOOK_SETTINGS)[number]
 interface Look {
 	// What its class starts with.
 	prefix: string
-	// Its slots' names; a colour's are the theme's own.
+	// Its step names; a colour's are the theme's own.
 	slots: readonly string[] | null
-	// The CSS property it sets, which a look picked takes out of a style; a step sets none.
+	// The CSS property it sets, which a look picked takes out of an inline style; a step sets none.
 	property: string | null
 	// What it's called to the author: in the validator's messages and the Font tool's sections.
 	displayName: string
@@ -57,7 +58,7 @@ export const LOOKS = {
 	},
 } as const satisfies Record<LookSetting, Look>
 
-// The setting a class is a look for, and its slot's name, or null when it isn't a look.
+// The setting a class is a look for, and its step name, or null when it isn't a look.
 export const readLook = (className: string): { setting: LookSetting; name: string } | null => {
 	for (const setting of LOOK_SETTINGS) {
 		const { prefix, slots }: Look = LOOKS[setting]
@@ -86,9 +87,9 @@ const LOOK_PROPERTIES: string[] = LOOK_SETTINGS.flatMap((setting) => LOOKS[setti
 // Whether a style property is one a look sets (`color`, `font-size`), as a reader of CSS names it.
 export const isLookProperty = (property: string) => LOOK_PROPERTIES.includes(property)
 
-// Whether a span is text's looks, not a span block: no id, and everything on it a look, with at
-// least one (a step only beside a colour class). Its style's properties come from the reader's own
-// reading of CSS (the browser's, CSSTree's).
+// Whether a span is text styles, not an inline node: no id, and everything on it a look, with at
+// least one (a step only beside a colour class). Its inline style's properties come from the
+// reader's own reading of CSS (the browser's, CSSTree's).
 export const isTextLooks = (span: { hasId: boolean; classes: string[]; properties: string[] }) => {
 	if (span.hasId) return false
 	const settings = span.classes.map((className) => readLook(className)?.setting)

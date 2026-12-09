@@ -27,7 +27,7 @@ test('selectors with nothing to cross stay as written', () => {
 		assert.equal(map(s), s)
 })
 
-test('a child step reaches the blocks in a content box', () => {
+test('a child combinator reaches the blocks in a content box', () => {
 	assert.equal(map('.sl-inset > *'), `:is(.sl-inset, .sl-inset > ${C}) > *`)
 	assert.equal(
 		map('.sl-inset > .sl-bleed.sl-inset'),
@@ -88,23 +88,23 @@ test(':has() lists each way a child can sit', () => {
 	)
 })
 
-test('shapes that cannot be mapped faithfully throw', () => {
+test('selectors that cannot be mapped faithfully throw', () => {
 	for (const s of [
 		'.a:has(.b:has(.c))', // nested :has() — the browser drops the whole rule
-		'.a:has(+ .b)', // a sibling step straight inside :has()
-		'.a:not(.b > .c)', // a child step inside :not()
+		'.a:has(+ .b)', // a :has() starting with a sibling combinator
+		'.a:not(.b > .c)', // a child combinator inside :not()
 		'.a:is(.b:has(.c))', // :has() inside :is()
 		'[data-node-view-wrapper] > .x', // already written for node views
 		'> .a', // a leading combinator
 		'.a >', // a trailing combinator
-		'.a::after .b', // a pseudo-element before the last step
+		'.a::after .b', // a pseudo-element before the last compound selector
 		'.a, ', // an empty selector
 	])
 		assert.throws(() => map(s), /throughNodeViews/, s)
 })
 
-// Every alternative keeps the weight the selector was written with.
-test('weights are unchanged', () => {
+// Every alternative keeps the specificity the selector was written with.
+test('specificities are unchanged', () => {
 	for (const s of [
 		'.sf-divide-y > * + *',
 		'.sf-divide-x > * + *',

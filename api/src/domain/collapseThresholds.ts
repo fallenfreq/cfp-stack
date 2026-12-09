@@ -9,9 +9,9 @@ export async function listCollapseThresholds(db: Db): Promise<CollapseThreshold[
 	return db.select().from(collapseThresholds).all()
 }
 
-// A width is a number and a unit, the same unit as the others: the hide/show bands are made by
-// sorting the widths by number (slLayout.ts, widthBands), and 640px can't be put in order with
-// 40rem before the page knows its font size.
+// A width is a number and a unit, the same unit as the others: the bands between breakpoints are
+// made by sorting the widths by number (slLayout.ts, widthBands), and 640px can't be put in order
+// with 40rem before the page knows its font size.
 const WIDTH = /^(?:\d+(?:\.\d+)?|\.\d+)([a-z]+)$/i
 const unitOf = (value: string) => WIDTH.exec(value)?.[1]?.toLowerCase()
 

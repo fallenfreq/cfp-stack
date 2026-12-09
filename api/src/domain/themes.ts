@@ -8,9 +8,7 @@ const SEMVER_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/
 
 function assertValidActivationClass(value: string): void {
 	if (!ACTIVATION_CLASS_RE.test(value))
-		throw new ValidationError(
-			`Activation class must match ${ACTIVATION_CLASS_RE} — got "${value}"`,
-		)
+		throw new ValidationError(`Theme class must match ${ACTIVATION_CLASS_RE} — got "${value}"`)
 }
 
 function assertValidVersion(value: string): void {
@@ -88,7 +86,7 @@ export async function createTheme(
 	let activationClass: string | null
 	if (isRoot) {
 		if (input.activationClass)
-			throw new ValidationError('Root theme must not have an activation class')
+			throw new ValidationError('Root theme must not have a theme class')
 		activationClass = null
 	} else {
 		activationClass = input.activationClass ?? deriveActivationClass(id)
@@ -116,7 +114,7 @@ export async function createTheme(
 		if (isUniqueViolation(err))
 			throw new ConflictError(
 				activationClass
-					? `Theme "${id}" or its activation class "${activationClass}" is already in use`
+					? `Theme "${id}" or its theme class "${activationClass}" is already in use`
 					: `Theme "${id}" already exists`,
 			)
 		throw err

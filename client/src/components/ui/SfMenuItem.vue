@@ -1,6 +1,6 @@
 <template>
-	<!-- One line of pieces (an icon, the words, then `end` at the far end), squeezed to fit, so
-	     only the words wrap, beside the icon. -->
+	<!-- One line of pieces (an icon, the text, then `end` at the far end), squeezed to fit, so
+	     only the text wraps, beside the icon. -->
 	<component
 		:is="root.is"
 		v-bind="root.attrs"
@@ -51,7 +51,7 @@ const {
 } = defineProps<CommandRow | LinkRow | SettingRow | GroupHeadingRow>()
 
 // Pressed down shows on every row but a disabled one. SfButton gives a command row its own
-// sf and hover; a label has no baseline, so it wears no sf.
+// sf and hover; a label has no base style, so it wears no sf.
 const root = computed((): { is: Component | string; attrs: Record<string, unknown> } => {
 	if (to !== undefined)
 		return {
@@ -69,7 +69,7 @@ const root = computed((): { is: Component | string; attrs: Record<string, unknow
 
 <style scoped>
 @layer ui {
-	/* Fills its line in the menu; words wrap, reading from the start. */
+	/* Fills its line in the menu; text wraps, reading from the start. */
 	.menu-item {
 		inline-size: 100%;
 		text-align: start;

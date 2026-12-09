@@ -8,8 +8,8 @@ const fills = new Set<string>(Object.keys(FILLS))
 const layouts = new Set<string>(GAP_LAYOUTS)
 const classesOf = (element: Element) => element.properties.className ?? []
 
-// A shape with a fill: on a picture, it fills its box's width at the shape's height; on a frame,
-// the picture that's its only block covers it.
+// An aspect ratio with a fit: on a picture, it fills its box's width at the aspect ratio's height;
+// on a frame, the picture that's its only block covers it.
 const shapedAndFilled = (element: Element) =>
 	classesOf(element).some((name) => shapes.has(name))
 	&& classesOf(element).some((name) => fills.has(name))
@@ -27,7 +27,8 @@ export const requirePictureSize: ElementRule = {
 	check(tree, report) {
 		visitParents(tree, 'element', (element, ancestors) => {
 			if (element.tagName !== 'img') return
-			// Numbers, as only whole numbers give the browser the file's shape (not "100%" or "auto").
+			// Numbers, as only whole numbers give the browser the file's aspect ratio (not "100%"
+			// or "auto").
 			const { width, height } = element.properties
 			if (typeof width === 'number' && typeof height === 'number') return
 			if (shapedAndFilled(element)) return

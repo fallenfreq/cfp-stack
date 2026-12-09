@@ -7,7 +7,7 @@ import { checkHtml } from './checkHtml.mjs'
 const message =
 	'A placed box that is a direct child of a component block sits on the wrong box: put the block and it side by side in a plain block'
 
-test('a placed box straight in a component block is a result, with a layout or without', () => {
+test('a placed box as a direct child of a component block is a result, layout or not', () => {
 	const page = `<layout-card>
 	<div class="sl-over sf-is-overlay"></div>
 </layout-card>

@@ -97,8 +97,8 @@ const effectiveActiveDepth = computed(() => {
 	return Math.min(dragHandleStore.activeDepth, maxDepth)
 })
 
-// The crumb worked on, by the path's names and the depth picked: it changes only when either does,
-// not on every keystroke.
+// The breadcrumb worked on, by the path's names and the depth picked: it changes only when either
+// does, not on every keystroke.
 const currentCrumb = computed(
 	() => `${path.value.map((segment) => segment.name).join('›')}:${effectiveActiveDepth.value}`,
 )

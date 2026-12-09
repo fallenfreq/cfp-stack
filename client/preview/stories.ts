@@ -229,7 +229,7 @@ const fakeEditor = (names: string[]) => ({
 	off: () => undefined,
 })
 
-// ─── Edge alignment: page line, bands, scrolling table ─────────────────────────
+// ─── Edge alignment: page line, full-bleed boxes, scrolling table ──────────────
 // Rendered at two page margins (--sf-spacing_page overridden inline, as a theme would)
 // so anything that copied a number instead of reading the line would show.
 

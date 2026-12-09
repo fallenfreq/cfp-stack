@@ -47,9 +47,9 @@ const selNextUnselected = (editor: Editor, ctx: ToolbarItemContext): NodePos | n
 	return null
 }
 
-// The chosen blocks that move before the target, after it, or in its place, and where they go; null
-// when they can't (the target is one of them or inside one, or they don't fit or are there already:
-// whereBlocksGo), and the tool is greyed out.
+// The selected blocks that move before the target, after it, or in its place, and where they go;
+// null when they can't (the target is one of them or inside one, or they don't fit or are there
+// already: whereBlocksGo), and the tool is greyed out.
 const selMovePlace = (
 	editor: Editor,
 	ctx: ToolbarItemContext,
@@ -67,8 +67,9 @@ const selMovePlace = (
 	return place && { blocks, place }
 }
 
-// Moves the chosen blocks before the target, after it, or in its place. Asked first: a chain sends
-// its change whatever its commands return, and would clear the chosen blocks with nothing moved.
+// Moves the selected blocks before the target, after it, or in its place. Asked first: a chain
+// sends its change whatever its commands return, and would clear the selected blocks with nothing
+// moved.
 const selMove = (editor: Editor, ctx: ToolbarItemContext, where: Exclude<MoveSide, 'nearer'>) => {
 	const move = selMovePlace(editor, ctx, where)
 	if (!move) return
@@ -82,9 +83,9 @@ const selMove = (editor: Editor, ctx: ToolbarItemContext, where: Exclude<MoveSid
 		.run()
 }
 
-// What Wrap selection makes: a new block of this kind holding the chosen blocks, where the first
+// What Wrap selection makes: a new block of this kind holding the selected blocks, where the first
 // was, and the blocks between them after it; null when the page or the new block can't hold that,
-// and the kind isn't offered. The chosen blocks are in one block (the tool shows only then).
+// and the kind isn't offered. The selected blocks are in one block (the tool shows only then).
 const selWrapPlace = (editor: Editor, type: NodeType) => {
 	const doc = editor.state.doc
 	const [first, ...others] = [...useMultiSelectStore().positions].sort((a, b) => a - b)
@@ -105,7 +106,7 @@ const selWrapPlace = (editor: Editor, type: NodeType) => {
 	return fits ? { first, others, box } : null
 }
 
-// Puts the chosen blocks in a new block of this kind, where the first was: the others are taken
+// Puts the selected blocks in a new block of this kind, where the first was: the others are taken
 // out, last first, then the first is replaced. The blocks between aren't touched, so a cursor in
 // one stays, and a selection on the first goes into the new block.
 const selWrap = (editor: Editor, type: NodeType) => {
@@ -279,8 +280,9 @@ export const multiSelectItems = [
 				.chain()
 				.command(({ tr }) => {
 					// As the Delete key takes each (tr.deleteRange): a list or quote left empty goes
-					// too. Last first, and a block inside a chosen one goes with it: deleted first, it
-					// would take its emptied block, then what came next in that block's place.
+					// too. Last first, and a block inside a selected one goes with it: deleted
+					// first, it would take its emptied block, then what came next in that block's
+					// place.
 					for (const pos of [...blocks].reverse())
 						tr.deleteRange(pos, pos + nodeAt(tr.doc, pos).nodeSize)
 					return true

@@ -1,7 +1,7 @@
 <template>
 	<!-- A small toolbar button. mousedown.prevent keeps focus, and so the selection, in the
 	     editor; current, disabled and click pass through to SfButton. Its tooltip shows on hover
-	     and, for a button without words (an icon, a swatch), is its name. -->
+	     and, for a button without text (an icon, a swatch), is its name. -->
 	<SfTooltip :text="tooltip">
 		<SfButton
 			class="sf-is-contained"
@@ -21,7 +21,7 @@
 <script setup lang="ts">
 // Attributes (the popover's trigger, current, disabled, click) go to the button, not the tooltip.
 defineOptions({ inheritAttrs: false })
-// It shows words, an icon (a Material Symbol's name), or what's put in it (a swatch); one of them.
+// It shows text, an icon (a Material Symbol's name), or what's put in it (a swatch); one of them.
 type Shows =
 	| { label: string; icon?: never }
 	| { icon: string; label?: never }

@@ -13,8 +13,8 @@ import {
 } from './helpers'
 
 // A placed box (sl-over) sits over the box it's in, where its align words say; a side with no
-// word is filled (docs/theme-system/placing-over.md, "Placing a box over another"). A floating mark
-// pokes out past its corner by its own margin, the theme's, so each is measured against that
+// word is filled (docs/theme-system/placing-over.md, "Placing a box over another"). A floating
+// badge overhangs its corner by its own margin, the theme's, so each is measured against that
 // margin.
 
 test.beforeEach(async ({ page, themeClass }) => {
@@ -43,7 +43,7 @@ async function expectCorners(page: Page, rtl: boolean) {
 		{ x: end, y: 'bottom' },
 		'bottom end',
 	)
-	// Centred, a mark keeps the theme's size, as on a corner, and its middle is the edge's.
+	// Centred, a badge keeps the theme's size, as on a corner, and its middle is the edge's.
 	const corner = await box(page.locator('#over-top-start'))
 	const middle = (b: typeof corner) => ({ x: b.left + b.width / 2, y: b.top + b.height / 2 })
 	for (const [id, edge] of [
@@ -64,13 +64,13 @@ async function expectCorners(page: Page, rtl: boolean) {
 	}
 }
 
-test('a mark sits on the corner its align words say, or the middle of an edge', async ({
+test('a badge sits on the corner its align words say, or the middle of an edge', async ({
 	page,
 }) => {
 	await expectCorners(page, false)
 })
 
-test('right to left, a mark on the end corner is on the left', async ({ page }) => {
+test('right to left, a badge on the end corner is on the left', async ({ page }) => {
 	await page.evaluate(() => {
 		document.querySelector('.tiptap.ProseMirror')!.closest<HTMLElement>('.page-shell')!.dir =
 			'rtl'
@@ -95,7 +95,7 @@ test('with no word for a side it fills that side: a bar along the foot, a layer 
 		near(layer[side], layerBox[side], `layer, ${side}`)
 })
 
-test('centred, a caption is as big as its words, not the edge', async ({ page }) => {
+test('centred, a caption is as big as its text, not the edge', async ({ page }) => {
 	const on = await box(page.locator('#over-centred-box'))
 	const across = await box(page.locator('#over-centred-x'))
 	expect(across.width, 'centred across: as wide as its word').toBeLessThan(on.width / 2)
@@ -108,7 +108,9 @@ test('centred, a caption is as big as its words, not the edge', async ({ page })
 	near(down.right, on.right, 'centred down, end')
 })
 
-test("a mark not placed sits where it's written, filled as a floating one is", async ({ page }) => {
+test("a badge not placed sits where it's written, filled as a floating one is", async ({
+	page,
+}) => {
 	const mark = page.locator('#over-unplaced')
 	const at = await box(mark)
 	expect(at.width, 'the theme draws the mark').toBeGreaterThan(0)
@@ -125,14 +127,14 @@ test("a mark not placed sits where it's written, filled as a floating one is", a
 })
 
 // A dot has no content to hold it open, so a row or stack short of room would squash it.
-test('a mark in a stack short of room keeps its size', async ({ page }) => {
+test('a badge in a stack short of room keeps its size', async ({ page }) => {
 	const roomy = await box(page.locator('#over-unplaced'))
 	const squeezed = await box(page.locator('#over-squeezed'))
 	near(squeezed.width, roomy.width, 'as wide')
 	near(squeezed.height, roomy.height, 'as tall')
 })
 
-test("a mark first in a box of text doesn't push the text down", async ({ page }) => {
+test("a badge first in a box of text doesn't push the text down", async ({ page }) => {
 	const after = async (boxId: string, textId: string) =>
 		(await box(page.locator(`#${textId}`))).top - (await box(page.locator(`#${boxId}`))).top
 	near(
@@ -142,7 +144,7 @@ test("a mark first in a box of text doesn't push the text down", async ({ page }
 	)
 })
 
-test("a mark beside a Card in a plain box sits on the Card's corner", async ({ page }) => {
+test("a badge beside a Card in a plain box sits on the Card's corner", async ({ page }) => {
 	await expectOnCorner(
 		page.locator('#over-card-mark'),
 		await box(page.locator('#over-card')),
@@ -151,7 +153,7 @@ test("a mark beside a Card in a plain box sits on the Card's corner", async ({ p
 	)
 })
 
-test("a mark in an inset sits on the inset's edge, not its column's", async ({ page }) => {
+test("a badge in an inset sits on the inset's edge, not its column's", async ({ page }) => {
 	const inset = await box(page.locator('#over-inset'))
 	const line = await box(page.locator('#over-inset-line'))
 	expect(line.right, 'the theme gives the inset a margin').toBeLessThan(inset.right - 1)
@@ -163,7 +165,7 @@ test("a mark in an inset sits on the inset's edge, not its column's", async ({ p
 	)
 })
 
-test('a mark on a pinned Card stays on it and is drawn on top as the area scrolls', async ({
+test('a badge on a pinned Card stays on it and is drawn on top as the area scrolls', async ({
 	page,
 }) => {
 	const area = page.locator('#over-pin-area')
@@ -179,7 +181,7 @@ test('a mark on a pinned Card stays on it and is drawn on top as the area scroll
 	// On the start corner: WebKit's scrollbar takes points along the end edge.
 	const mark = page.locator('#over-pin-mark')
 	await expectOnCorner(mark, pinned, { x: 'left', y: 'top' }, 'the pinned box')
-	// What's drawn at a point is what a click there finds, and a floating mark lets clicks
+	// What's drawn at a point is what a click there finds, and a floating badge lets clicks
 	// through, so for this one look it takes them; a stylesheet, so the page isn't changed.
 	await page.addStyleTag({ content: '#over-pin-mark { pointer-events: auto !important; }' })
 	const drawnOnTop = await mark.evaluate((el) => {
@@ -189,8 +191,8 @@ test('a mark on a pinned Card stays on it and is drawn on top as the area scroll
 	expect(drawnOnTop, 'the mark is drawn over what scrolls under').toBe(true)
 })
 
-/** The id of what's drawn on top at a point, or of the box it's in. A floating mark lets clicks
- * through, so the marks there take them for this look; a stylesheet, so the page isn't changed. */
+/** The id of what's drawn on top at a point, or of the box it's in. A floating badge lets clicks
+ * through, so the badges there take them for this look; a stylesheet, so the page isn't changed. */
 async function drawnAt(page: Page, x: number, y: number): Promise<string> {
 	await page.addStyleTag({ content: '.sl-over { pointer-events: auto !important; }' })
 	return page.evaluate(
@@ -202,7 +204,7 @@ async function drawnAt(page: Page, x: number, y: number): Promise<string> {
 	)
 }
 
-test('in a list with no gap, a mark is drawn whole over the next item', async ({ page }) => {
+test('in a list with no gap, a badge is drawn whole over the next item', async ({ page }) => {
 	const mark = page.locator('#over-tight-mark')
 	await mark.scrollIntoViewIfNeeded()
 	const at = await box(mark)
@@ -212,7 +214,7 @@ test('in a list with no gap, a mark is drawn whole over the next item', async ({
 	expect(await drawnAt(page, at.left + at.width / 2, y), 'on top').toBe('over-tight-mark')
 })
 
-test('a mark on a Card scrolled under a pinned Card is drawn under it', async ({ page }) => {
+test('a badge on a Card scrolled under a pinned Card is drawn under it', async ({ page }) => {
 	const area = page.locator('#over-pin-area')
 	await area.evaluate((el) => el.scrollIntoView({ block: 'center' }))
 	// The marked Card's top corner under the middle of the pinned one.
@@ -229,7 +231,7 @@ test('a mark on a Card scrolled under a pinned Card is drawn under it', async ({
 	expect(await drawnAt(page, x, y), 'on top').toBe('over-pin')
 })
 
-test('Columns in a placed Stack aligned sideways measure the page, and a bar measures itself', async ({
+test('Columns in a placed Stack aligned sideways query the page, and a bar queries itself', async ({
 	page,
 }) => {
 	const sideways = page.locator('#over-sideways-columns')
@@ -243,9 +245,9 @@ test('Columns in a placed Stack aligned sideways measure the page, and a bar mea
 	expect(await columnCount(inBar), 'stacked by the bar, the page being wide').toBe(1)
 })
 
-// The browser places a popover and a dialog itself: one holding a mark keeps that placing. No app
+// The browser places a popover and a dialog itself: one holding a badge keeps that placing. No app
 // screen holds one today, so the check adds them outside the page.
-test('a popover or dialog holding a mark stays where the browser puts it', async ({ page }) => {
+test('a popover or dialog holding a badge stays where the browser puts it', async ({ page }) => {
 	await page.evaluate(() => {
 		const mark =
 			'<div class="sf-badge sl-over sl-align-x-end sl-align-y-start sf-is-overlay"></div>'
@@ -290,7 +292,7 @@ test('a popover or dialog holding a mark stays where the browser puts it', async
 	near(await onPage(), before, "what follows an open dialog doesn't move")
 })
 
-test('a mark in a divided stack has no divide line', async ({ page }) => {
+test('a badge in a divided stack has no divide line', async ({ page }) => {
 	const divided = await dividerLooks(page, 'over-divide')
 	const twin = await dividerLooks(page, 'over-divide-twin')
 	expect(divided.items[1], 'the theme draws a divide line').not.toBe(divided.items[0])

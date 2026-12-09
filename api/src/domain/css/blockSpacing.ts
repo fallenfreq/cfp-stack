@@ -18,12 +18,12 @@ import {
 //     a table cell. Each block that comes after a shown block gets space above it.
 //   A container that wears a layout class isn't a flow container (its gap spaces its
 //     children) — the document included (a drag preview is .tiptap.sl-stack) — nor is a
-//     layout's content box, which steps aside for it (nodeViews.ts).
-//   A block hidden at this width keeps its place in the page, so "after a shown block" is
-//     written once for blocks shown at every width and once per width band (slLayout.ts,
-//     widthBands). The space goes above a block rather than below: below would mean each block
-//     looking ahead for a shown one after it, which would make adding a block several times
-//     slower on long pages.
+//     layout's content box, which is `display: contents` (nodeViews.ts).
+//   A block hidden at this width keeps its place in the page, so "after a shown block" is written
+//     once for blocks shown at every width and once for each band between two breakpoints
+//     (slLayout.ts, widthBands). The space goes above a block rather than below: below would mean
+//     each block looking ahead for a shown one after it, which would make adding a block several
+//     times slower on long pages.
 
 const FLOW_CONTAINER =
 	':where([data-node-view-content], [data-container], blockquote, li, li[data-checked] > div, td, th)'

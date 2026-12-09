@@ -4,7 +4,7 @@ import { settle, steadyRequests } from '../helpers'
 
 // What the root theme draws on its surfaces can be seen (docs/theme-system/tokens.md, "Fill and
 // ink"; docs/theme-system/root-theme/README.md, "Edges", "Coloured text"): a line, a field's
-// edge or its cursor reaches 3:1 on what's behind it, words 4.5:1 (WCAG 1.4.11, 1.4.3). A
+// edge or its cursor reaches 3:1 on what's behind it, text 4.5:1 (WCAG 1.4.11, 1.4.3). A
 // targeted line is a hint and isn't measured (docs/theme-system/root-theme/parts.md, "Line
 // parts"). Measured from what the browser draws, in
 // light and dark, with the theme class on <html> as the app sets it, and with a real pointer over
@@ -120,7 +120,7 @@ const CASES: {
 		part: 'words',
 		least: 3,
 	},
-	// Quiet doesn't fade a colour, its words or its icon (docs/theme-system/root-theme/parts.md,
+	// Quiet doesn't fade a colour, its text or its icon (docs/theme-system/root-theme/parts.md,
 	// "Text parts").
 	...(
 		[
@@ -182,7 +182,7 @@ const CASES: {
 		part: 'words',
 		least: 4.5,
 	},
-	// Featured's tint is the strongest of the tints: its words pressed, its darkest step, and a link
+	// Featured's tint is the strongest of the tints: its text pressed, its darkest step, and a link
 	// on it at rest.
 	{
 		name: 'words on a featured tint, pressed',
@@ -197,21 +197,21 @@ const CASES: {
 		part: 'link',
 		least: 4.5,
 	},
-	// Picked keeps a fill's own words (docs/theme-system/root-theme/parts.md, "Text parts").
+	// Selected keeps a fill's own text (docs/theme-system/root-theme/parts.md, "Text parts").
 	{
 		name: 'words on a picked loud brand button',
 		html: '<button class="sf sf-loudness-3 sf-variant-primary sf-on-selected">Save</button>',
 		part: 'words',
 		least: 4.5,
 	},
-	// Being on never takes a fill away, so its words stay on it.
+	// Current never takes a fill away, so its text stays on it.
 	{
 		name: 'words on a loud red button that is on',
 		html: '<button class="sf sf-loudness-3 sf-variant-danger sf-on-current">Delete</button>',
 		part: 'words',
 		least: 4.5,
 	},
-	// Under the pointer a loud thing is dark, so its words are light, fill or none.
+	// Under the pointer a loud thing is dark, so its text is light, fill or none.
 	{
 		name: 'words on a loud link under the pointer',
 		html: '<a class="sf sf-loudness-3 sf-on-hover sf-on-active">Go</a>',
@@ -219,8 +219,8 @@ const CASES: {
 		least: 4.5,
 		pointer: 'over',
 	},
-	// On, it keeps the brand's words on its tint under the pointer: hover × loud alone would give
-	// light words there (1:1).
+	// Current, it keeps the brand's text on its tint under the pointer: hover × loud alone would
+	// give light text there (1:1).
 	{
 		name: 'words on a loud link that is on, under the pointer',
 		html: '<a class="sf sf-loudness-3 sf-on-hover sf-on-current">Go</a>',
@@ -228,7 +228,7 @@ const CASES: {
 		least: 4.5,
 		pointer: 'over',
 	},
-	// Under the pointer and pressed, a colour's words step towards the text colour, so they keep
+	// Under the pointer and pressed, a colour's text steps towards the text colour, so it keeps
 	// 4.5:1 on the tint (docs/theme-system/root-theme/parts.md, "Text parts"): a coloured button,
 	// one that is on, a plain thing that is on, and a menu's parent item. Dark's red and blue
 	// pressed on a menu or modal fall short, an accepted limit (seed.ts).
@@ -328,7 +328,7 @@ const putPointer = async (page: Page, pointer: Pointer | undefined) => {
 const measure = (page: Page, part: Part) =>
 	page.evaluate((part) => {
 		// The browser's own colour maths: paint each colour over the last, and read the pixel
-		// back, so any colour syntax and any see-through part come out as sRGB.
+		// back, so any colour syntax and any alpha come out as sRGB.
 		const canvas = document.createElement('canvas')
 		canvas.width = canvas.height = 1
 		const ctx = canvas.getContext('2d', { willReadFrequently: true })!
@@ -370,7 +370,7 @@ const measure = (page: Page, part: Part) =>
 			const inside = parseFloat(own.outlineOffset) + parseFloat(own.outlineWidth) <= 0
 			under = behind(inside ? box : box.parentElement)
 		} else if (part === 'cursor') {
-			// In the field, on its own background; with no colour of its own, its words'.
+			// In the field, on its own background; with no colour of its own, its text's.
 			box.focus()
 			const own = getComputedStyle(box)
 			color = own.caretColor === 'auto' ? own.color : own.caretColor
@@ -390,7 +390,7 @@ const measure = (page: Page, part: Part) =>
 	}, part)
 
 for (const mode of MODES)
-	test(`lines, focus edges and words can be seen on every surface, ${mode.name}`, async ({
+	test(`lines, focus edges and text can be seen on every surface, ${mode.name}`, async ({
 		page,
 	}) => {
 		await steadyRequests(page)
@@ -414,11 +414,11 @@ for (const mode of MODES)
 			}
 	})
 
-// Under the pointer, coloured words step towards the text colour but stay their colour, and a
+// Under the pointer, coloured text steps towards the text colour but stays its colour, and a
 // count in the colour inside the button steps with them: the editor's amber "Next warning" and
 // its count (docs/theme-system/root-theme/parts.md, "Text parts").
 for (const mode of MODES)
-	test(`a colour's words step together under the pointer, ${mode.name}`, async ({ page }) => {
+	test(`a colour's text steps together under the pointer, ${mode.name}`, async ({ page }) => {
 		await steadyRequests(page)
 		await page.goto('/')
 		await page.evaluate(
@@ -429,7 +429,7 @@ for (const mode of MODES)
 			page,
 			'<button class="sf sf-loudness-1 sf-variant-warning sf-is-contained sf-on-hover">Next <span class="sf-counter sf-loudness-1 sf-variant-warning">3</span></button>',
 		)
-		// The button's words, its count's and plain words' colour, as sRGB pixels.
+		// The button's text, its count's and plain text's colour, as sRGB pixels.
 		const colours = () =>
 			page.evaluate(() => {
 				const button = document.getElementById('contrast-case')!.firstElementChild!
@@ -458,11 +458,11 @@ for (const mode of MODES)
 		expect(apart(over.count, over.words), 'the count steps with them').toBeLessThanOrEqual(1)
 	})
 
-// A picked swatch's dot shows on any colour the tools offer: one of its two parts, the surface
+// A selected swatch's dot shows on any colour the tools offer: one of its two parts, the surface
 // inside or the text colour round it, reaches 3:1 against the swatch (WCAG 1.4.11). Every colour
 // the theme has, in light and dark.
 for (const mode of MODES)
-	test(`a picked swatch's dot can be seen on every colour, ${mode.name}`, async ({ page }) => {
+	test(`a selected swatch's dot can be seen on every colour, ${mode.name}`, async ({ page }) => {
 		await steadyRequests(page)
 		await page.goto('/')
 		await page.evaluate(

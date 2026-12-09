@@ -22,10 +22,10 @@ const BUTTONS = [
 ]
 
 // A pixel counts as changed when a channel moves by more than this: a shade anyone can see, not
-// the rounding a colour written another way gives its words.
+// the rounding a colour written another way gives its text.
 const VISIBLE_STEP = 24
 // Changed pixels that make a look different: more than the button's 1px edge alone (about 280
-// here), which is all being on once changed on a solid button.
+// here), which is all current once changed on a solid button.
 const ENOUGH = 300
 
 // The button alone on a bar, with room round it for anything drawn past its edge.

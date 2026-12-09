@@ -12,7 +12,7 @@ export interface SlashItem {
 	command: Command
 }
 
-// The menu names each block as the node path does (getNodeAlias); bold, italic and a link, which
+// The menu names each block as the breadcrumbs do (getNodeAlias); bold, italic and a link, which
 // aren't blocks, go by what they do.
 const editorComponentItems: SlashItem[] = Object.values(editorComponents).map((value) => ({
 	title: getNodeAlias(value.uuid),

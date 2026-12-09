@@ -259,7 +259,7 @@ onUnmounted(() => {
 		outline: none;
 	}
 
-	/* The full-screen buttons sit in a corner: open in the code box's bottom corner,
+	/* The full-screen buttons sit in a corner: open in the code editor's bottom corner,
 	   close in the full-screen frame's top corner. */
 	.style-fs-open {
 		position: absolute;

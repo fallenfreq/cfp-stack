@@ -131,7 +131,7 @@ onUnmounted(() => {
 <style scoped>
 @layer ui {
 	.attr-row {
-		/* In by the size's padding, as a box of that size holds its content. A button's words may
+		/* In by the size's padding, as a box of that size holds its content. A button's text may
 		   sit further in: that's the theme's. */
 		padding-inline: var(--sf-padding);
 	}

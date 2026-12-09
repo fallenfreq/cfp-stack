@@ -156,7 +156,7 @@ const onClick = (event: MouseEvent) => {
 
 	/* Open, the box is a column that clips (the browser's own popover style would scroll it), and
 	   its scroll area shrinks to the box's limit and scrolls. The area spans the box's padding
-	   (the box's own, which isn't passed down by itself), so what's at the edge keeps its room (a
+	   (the box's own, which isn't inherited by itself), so what's at the edge keeps its room (a
 	   focus ring) and the fade reaches the edge. */
 	.popover-box:popover-open {
 		display: flex;

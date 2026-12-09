@@ -70,7 +70,7 @@ const changedInPlace = (step: Step, pos: number, doc: PMNode): boolean => {
 	)
 }
 
-// The chosen blocks that move, in page order. A block and one inside it can both be chosen, but
+// The selected blocks that move, in page order. A block and one inside it can both be selected, but
 // the one inside moves with its block: moving it again would copy it.
 export const blocksToMove = (doc: PMNode, positions: NodePos[]): NodePos[] => {
 	let end = -1
@@ -320,7 +320,7 @@ export const buildMultiDragSlice = (view: EditorView, pos: number, event: DragEv
 
 	// Activate if the dragged node is one that moves or is an ancestor of one (handles the case
 	// where activeDepth shows a parent of the selected items). A block inside one that moves is
-	// dragged on its own, chosen or not; so is one block to move.
+	// dragged on its own, selected or not; so is one block to move.
 	const sorted = blocksToMove(doc, positions)
 	const isRelevant = sorted.some((p) => p === pos || (p > pos && p < pos + dragNode.nodeSize))
 	if (!isRelevant || sorted.length < 2) return null

@@ -11,11 +11,11 @@ import {
 import { computed } from 'vue'
 
 export interface FontOption {
-	name: string // the slot's name, e.g. '1', 'lg'
+	name: string // the step name, e.g. '1', 'lg'
 	value: string // resolved value (full font-family string or rem size)
 }
 
-// The Font tool's looks, each a slot's name or none.
+// The Font tool's looks, each a step name or none.
 export const FONT_SETTINGS = [
 	'fontFamily',
 	'fontSize',
@@ -46,7 +46,7 @@ export const SIZE_TO_LEADING: Record<Size, Leading> = {
 export function useFontPalette() {
 	const store = useThemeTokensStore()
 
-	// The theme's values for the fixed slots it sets.
+	// The theme's values for the fixed steps it sets.
 	function buildPalette(prefix: string, slots: readonly string[]): FontOption[] {
 		return store.rootTokens.flatMap((t) => {
 			const name = t.name.slice(prefix.length)

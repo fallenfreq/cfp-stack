@@ -2,12 +2,12 @@ import type { Locator, Page } from '@playwright/test'
 import { expect, test } from '../fixtures'
 import { settle, steadyRequests } from '../helpers'
 
-// Where the root theme's line sits, and how picked looks (docs/theme-system/root-theme/parts.md,
+// Where the root theme's line sits, and how selected looks (docs/theme-system/root-theme/parts.md,
 // "Line parts", "Fill parts"): the line lies over the element's 1px edge, big or small; an error's
 // or a warning's wholly inside the box; a swatch alone keeps a gap, its focus too. A state changes
-// no edge but a field's, which goes clear under an error or warning and keeps its width. Picked
-// looks as on does; a coloured chip keeps its own words; a picked swatch shows a dot, so focus can
-// show too.
+// no edge but a field's, which goes clear under an error or warning and keeps its width. Selected
+// looks as current does; a coloured chip keeps its own text; a selected swatch shows a dot, so
+// focus can show too.
 
 test('the line lies over the edge, an error inside it, and only a field gives up its edge', async ({
 	page,
@@ -20,7 +20,7 @@ test('the line lies over the edge, an error inside it, and only a field gives up
 		const host = document.createElement('div')
 		host.className = 'sf-depth-0'
 		document.body.append(host)
-		// Words as the pixel drawn: the browser may write one colour in different syntaxes.
+		// Text as the pixel drawn: the browser may write one colour in different syntaxes.
 		const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
 		const drawn = (color: string) => {
 			ctx.clearRect(0, 0, 1, 1)
@@ -81,7 +81,7 @@ test('the line lies over the edge, an error inside it, and only a field gives up
 		expect(field.edge).toBe('rgba(0, 0, 0, 0)')
 		expect(field.edgeWidth).toBe(measured.field.edgeWidth)
 	}
-	// Picked looks as on: its tint, edge and words, and no line; a danger chip keeps its red.
+	// Selected looks as current: its tint, edge and text, and no line; a danger chip keeps its red.
 	expect(measured.pickedChip).toMatchObject({
 		line: 'none',
 		fill: measured.current.fill,
@@ -123,7 +123,7 @@ const lineOf = (target: Locator) =>
 const hasDot = (target: Locator) =>
 	target.evaluate((el) => getComputedStyle(el, '::after').content !== 'none')
 
-test('a picked swatch shows a dot, not a line; under the pointer a swatch has a faint line in the text colour', async ({
+test('a selected swatch shows a dot, not a line; under the pointer a swatch has a faint line in the text colour', async ({
 	page,
 }) => {
 	await steadyRequests(page)
@@ -151,7 +151,7 @@ test('a picked swatch shows a dot, not a line; under the pointer a swatch has a 
 	expect(await hasDot(picked)).toBe(true)
 })
 
-test('a swatch tabbed to has its outline off its colour by the gap; a picked one keeps its dot', async ({
+test('a swatch tabbed to has its outline off its colour by the gap; a selected one keeps its dot', async ({
 	page,
 	browserName,
 }) => {

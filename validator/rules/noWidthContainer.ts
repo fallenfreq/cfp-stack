@@ -1,7 +1,7 @@
 import { keyword, property, walk } from '@eslint/css-tree'
 import type { CssRule } from '../core.ts'
 
-// What makes a box take no width from its content: a width container's type, or the size
+// What makes a box take no width from its content: a container's type, or the size
 // containment one has, which `contain` gives without the container.
 const sizeKinds: Record<string, readonly string[]> = {
 	'container-type': ['size', 'inline-size'],

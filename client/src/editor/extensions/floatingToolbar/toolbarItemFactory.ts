@@ -28,7 +28,7 @@ interface ButtonItemBase {
 	active?: (editor: Editor, context: ToolbarItemContext) => boolean
 	disabled?: (editor: Editor, context: ToolbarItemContext) => boolean
 	action: (editor: Editor, context: ToolbarItemContext) => void
-	// Shows on hover; a button without words is named by it too.
+	// Shows on hover; a button without text is named by it too.
 	tooltip: string
 }
 
@@ -38,7 +38,7 @@ type IconButtonItem = ButtonItemBase & {
 	label?: never
 }
 
-/** A button with words, which are its name. */
+/** A button with text, which is its name. */
 type TextButtonItem = ButtonItemBase & {
 	label: string
 	icon?: never

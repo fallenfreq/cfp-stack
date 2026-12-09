@@ -3,8 +3,8 @@
 
 // Layouts that space what's inside them with a gap (sl-row takes its parent grid's). The one
 // list the fixed CSS reads to tell a layout from a box of running text: block spacing leaves a
-// layout's items to its gap (blockSpacing.ts), and a layout's content box steps aside so the
-// blocks inside are its own items (nodeViews.ts).
+// layout's items to its gap (blockSpacing.ts), and a layout's content box is `display: contents`
+// so the blocks inside are its own items (nodeViews.ts).
 export const GAP_LAYOUTS = [
 	'sl-stack',
 	'sl-cluster',
@@ -24,8 +24,8 @@ export const ARRANGEMENTS = [...GAP_LAYOUTS, 'sl-scroll-frame'] as const
 // What each class that collapses a layout by its container's width starts with (sl-collapse-sm).
 export const COLLAPSE_PREFIX = 'sl-collapse-'
 
-// Layouts that become a width container when they hold a collapsing element, or (outside
-// documents) a swapping one (the collapse layer), so what's inside measures the nearest.
+// Layouts that become a container when they hold a collapsing element, or (outside
+// documents) a swapping one (the collapse layer), so what's inside queries the nearest.
 export const COLLAPSE_HOSTS = [
 	'sl-stack',
 	'sl-cluster',
@@ -37,7 +37,7 @@ export const COLLAPSE_HOSTS = [
 ] as const
 
 // Layouts that set their items side by side in columns, which collapsing puts in one. A layout
-// that collapses straight in one of their columns measures the whole layout, not its column.
+// that collapses straight in one of their columns queries the whole layout, not its column.
 export const COLUMN_LAYOUTS = ['sl-columns', 'sl-split', 'sl-grid'] as const
 
 // Every layout a collapse class stacks: those, and a cluster, whose row becomes a column. On
@@ -61,9 +61,9 @@ export const SHAPES = {
 	'sl-aspect-9-16': '9/16',
 } as const
 
-// The fills that make a picture as wide as its box, each with the fit it gives, so with a shape a
-// picture has its size before its file loads (docs/theme-system/layout.md, "A picture's space
-// before it loads"). sl-object-none keeps the file's own width, so it isn't one.
+// The sl-object-* classes that make a picture as wide as its box, each with the fit it gives, so
+// with an aspect ratio a picture has its size before its file loads (docs/theme-system/layout.md,
+// "A picture's space before it loads"). sl-object-none keeps the file's own width, so it isn't one.
 export const FILLS = {
 	'sl-object-cover': 'cover',
 	'sl-object-contain': 'contain',

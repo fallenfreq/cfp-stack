@@ -1,9 +1,9 @@
 <template>
-	<!-- A mark on what's inside, saying there's something there to look at: a count over it, or with
-	     none a mark alone. This box holds both, so the mark sits on its top end corner (sl-over and
-	     the align words); the theme draws the mark and how far it pokes out. It's for sight only,
-	     so whoever uses a badge says what it means in words too (a name, or the item it points
-	     to). -->
+	<!-- A badge on what's inside, saying there's something there to look at: a count over it, or
+	     with none a dot alone. This box holds both, so the badge sits on its top end corner
+	     (sl-over and the align words); the theme draws the badge and its overhang. It's for sight
+	     only, so whoever uses a badge says what it means in words too (a name, or the item it
+	     points to). -->
 	<span class="badge-anchor">
 		<slot />
 		<span

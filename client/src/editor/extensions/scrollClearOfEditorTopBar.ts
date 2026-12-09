@@ -1,7 +1,7 @@
 import { Extension } from '@tiptap/vue-3'
 import { ref, watch, type WatchStopHandle } from 'vue'
 
-/** The editor's top bar's height (EditorTopBar: the page's row and the node path), as it's drawn. */
+/** The editor's top bar's height (EditorTopBar: the page's row and the breadcrumbs), as drawn. */
 export const editorTopBarHeight = ref(0)
 
 /** Where a line is clear of the editor's top bar: its height and a little room. */

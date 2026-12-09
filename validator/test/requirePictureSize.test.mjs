@@ -42,7 +42,7 @@ test('a component block with no layout framing a picture is a result saying why'
 })
 
 // Each measured in the editor (Chrome): the box kept its shape with a square picture in it.
-test('its width and height, a shape with a fill, or a frame it covers is a size', () => {
+test('its width and height, an aspect ratio with a fit, or a frame it covers is a size', () => {
 	const page = `<img src="a.png" width="800" height="600" />
 <img src="a.png" class="sl-aspect-4-3 sl-object-contain" />
 <div class="sl-aspect-16-9 sl-object-cover"><img src="a.png" /></div>
@@ -57,7 +57,7 @@ test('its width and height, a shape with a fill, or a frame it covers is a size'
 	assert.deepEqual(checkHtml(requirePictureSize, page), [])
 })
 
-test('each shape and each fill in the spec counts', () => {
+test('each aspect ratio and each fit in the spec counts', () => {
 	for (const shape of ['sl-aspect-1-1', 'sl-aspect-16-9', 'sl-aspect-4-3', 'sl-aspect-9-16'])
 		for (const fill of ['sl-object-cover', 'sl-object-contain', 'sl-object-fill']) {
 			const page = `<img class="${shape} ${fill}" /><div class="${shape} ${fill}"><img /></div>`

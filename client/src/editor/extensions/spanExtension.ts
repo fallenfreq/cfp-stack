@@ -15,7 +15,7 @@ const Span = Node.create({
 		return [
 			{
 				tag: 'span',
-				// Text's looks are formatting, the text style mark's.
+				// Text styles are formatting, the text style mark's.
 				getAttrs: (el) => (isLookSpan(el) ? false : {}),
 			},
 		]

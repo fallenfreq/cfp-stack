@@ -1,5 +1,5 @@
 <template>
-	<!-- The nav is the width container: its links give way to a menu button when it is narrow.
+	<!-- The nav is the container: its links give way to a menu button when it is narrow.
 	     Its columns are the brand plus one per group that shows, so no empty column adds a gap. -->
 	<nav
 		class="site-nav sl-columns sl-align-y-center sf-gap-sm sf-depth-1"

@@ -4,14 +4,14 @@ import { computed } from 'vue'
 
 /**
  * A theme colour as its names, kept from the class it's read from to the class it's written as:
- * `primary-5` and see-through step `3` are `sf-color-primary-5 sf-color-alpha-3` on text. Never a
+ * `primary-5` and alpha step `3` are `sf-color-primary-5 sf-color-alpha-3` on text. Never a
  * colour value, so nothing has to be read back (docs/editor.md,
  * "Colours").
  */
 export interface ThemeColor {
 	/** The colour's name in the theme: its variable without `--sf-` (`primary-5`, `danger`). */
 	color: string
-	/** The see-through step's name (`3` for `--sf-alpha-3`), or null for solid. */
+	/** The alpha step's name (`3` for `--sf-alpha-3`), or null for solid. */
 	alpha: string | null
 }
 
@@ -34,7 +34,7 @@ export interface AlphaStep {
 
 /**
  * The colour a theme colour paints, for a swatch. Its variables, so the theme draws it. Solid is
- * the colour's own strength where the spec gives it one (`--sf-border_alpha` for
+ * the colour's own alpha where the spec gives it one (`--sf-border_alpha` for
  * `--sf-border_color`), as its class draws it.
  */
 export const swatchColor = ({ color, alpha }: ThemeColor): string => {
@@ -71,7 +71,7 @@ export const themeColorClasses = (
 
 const ALPHA = /^--sf-alpha-(\d+)$/
 
-// The theme's colours and see-through steps, from its tokens. A colour is a family and a shade:
+// The theme's colours and alpha steps, from its tokens. A colour is a family and a shade:
 // `--sf-primary-5` is family `primary`, shade `5`; one with no number (`--sf-fg_primary`) is a
 // family of one. A token pointing at another (`--sf-primary: var(--sf-primary-4)`) is offered by
 // its own name, so a choice of it follows the theme.
@@ -98,7 +98,7 @@ export function useColorPalette() {
 		}))
 	})
 
-	// Most see-through first, as the slider runs to solid.
+	// Lowest alpha first, as the slider runs to solid.
 	const alphaSteps = computed<AlphaStep[]>(() =>
 		store.rootTokens
 			.flatMap((tk) => {

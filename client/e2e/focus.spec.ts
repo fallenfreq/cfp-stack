@@ -70,7 +70,7 @@ const focusShows = async (page: Page, browserName: string) => {
 	await page.locator('#start').focus()
 	expect(await focusLook(page, 'start')).toMatchObject({ noRing: true })
 
-	// A picked swatch draws no line, so focus is the outline, in the text colour.
+	// A selected swatch draws no line, so focus is the outline, in the text colour.
 	await tabTo(page, browserName, 'picked')
 	expect(await focusLook(page, 'picked')).toMatchObject({ outlineInText: true })
 

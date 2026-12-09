@@ -63,7 +63,7 @@ test("none gives a Card the theme's corners, where 0 makes it square", async ({ 
 })
 
 // However a block's own size is written, the tool says so and a pick replaces it whole, leaving
-// the rest of its style.
+// the rest of its inline style.
 for (const [kind, start] of [
 	['in pixels', 'style="border-radius: 12px; padding: 4px"'],
 	['on one corner', 'style="border-top-right-radius: 3px; padding: 4px"'],
