@@ -24,15 +24,6 @@ Each is registered as not inherited, so a box's part doesn't reach the boxes ins
 or a [range token](../glossary.md#range-token) (its step after a hyphen: `--sf-primary-5`,
 `--sf-radius-2`). The full details are in tokens.md.
 
-## Pair properties
-
-The shadow family goes through two [pair properties](../glossary.md#pair-property):
-`sf-shadow-<size>` reads `--sf-shadow-color`; `sf-shadow-color-*` sets `--sf-shadow-color` to a
-value that itself reads `--sf-shadow-alpha`; and `sf-shadow-alpha-*` sets that. Because
-`--sf-shadow-color` is a pair property (not a [part](../glossary.md#part) only rules write), an
-[inline style](../glossary.md#inline-style) on a page (`style="--sf-shadow-color: ..."`) beats every
-[cascade layer](../glossary.md#cascade-layer).
-
 ## Layout channels
 
 Inside a component, a layout (the gap between a button's icon and its label, or between a

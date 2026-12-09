@@ -9,35 +9,6 @@ The [tokens](../glossary.md#token) a [theme](../glossary.md#theme) gives values 
 kinds, each colour's [fill](../glossary.md#fill) and [ink](../glossary.md#ink), how colours and
 their [alpha](../glossary.md#alpha) are written, and when a token belongs.
 
-<!-- begin token list: --sf-radius-* --sf-stroke-* --sf-shadow-* --sf-blur-* -->
-
-```text
---sf-radius-*   How rounded a box's corners are, from not at all (0) to fully rounded ends (full)
-                steps: 0, 1, 2, 3, full
-                classes: sf-radius-*
---sf-stroke-*   How thick a line is, from thinnest to thickest
-                steps: 1, 2, 3
---sf-shadow-*   The shape of a box's shadow, for how far above what's beneath it the box seems, from
-                just above (sm) to well above (xl)
-                steps: sm, md, lg, xl
-                classes: sf-shadow-*
---sf-blur-*     How much a box blurs what's behind it, from a little to more
-                steps: sm, md
-```
-
-<!-- end token list -->
-
-<!-- begin token list: --sf-shadow --sf-shadow-opacity -->
-
-```text
---sf-shadow           The colour shadows are drawn in
-                      classes: sf-bg-shadow, sf-color-shadow, sf-border-shadow,
-                      sf-shadow-color-shadow
---sf-shadow-opacity   How strongly shadows show
-```
-
-<!-- end token list -->
-
 **Component authors: a class first, then a token named for its use.** A component's author
 doesn't use the colour and [alpha](../glossary.md#alpha) classes (page-format.md, "Classes, not
 values"). They choose, in this order:

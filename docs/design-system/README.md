@@ -51,6 +51,7 @@ saved as classes, which stay with the content.
 - `essentials/colour.md`: Colour.
 - `essentials/text.md`: Text.
 - `essentials/spacing.md`: Spacing.
+- `essentials/corners-lines-shadows.md`: Corners, lines and shadows.
 - `vocabulary.md`: what joins the [vocabulary](../glossary.md#vocabulary), and how its class names
   are made.
 - `components/cascade-layers.md`: the [cascade layers](../glossary.md#cascade-layer) the system's

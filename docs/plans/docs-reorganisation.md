@@ -140,7 +140,7 @@ All four readers. In this order:
   `--sf-surface_page`, `--sf-border_color`, `--sf-border_alpha`, the five colour roles, their
   `_ink` and `fg_on_*` tokens; the paragraph on a colour role's meaning; `classes.md`, Semantic.
   For theme and component authors: `tokens.md`'s `fg_on_*` paragraph, "Fill and ink", "Colours
-  and alpha" but for "Component authors"; `custom-properties.md`, "Pair properties" but for the
+  and alpha" but for "Component authors"; `custom-properties.md`, Pair properties but for the
   shadow pair's paragraph (its rule that the colour class resets the pair property checked
   first: if only the generator does it, to How it's built).
 - **`essentials/text`, "Text".** Purpose: set type sizes, leading, tracking, weight, typefaces
@@ -154,7 +154,7 @@ All four readers. In this order:
   line widths, dividing lines, shadows and blur. From `tokens.md`: the radius, stroke, shadow and
   blur ranges, `--sf-shadow`, `--sf-shadow-opacity`; `classes.md`: Boundary, Divide, Utility's
   radius and shadow rows. For theme and component authors: Utility's shadow colour paragraph;
-  `custom-properties.md`, "Pair properties", the shadow pair's paragraph.
+  `custom-properties.md`, Pair properties, the shadow pair's paragraph.
 - **`essentials/context-and-states`, "Context and states".** Purpose: show a box's situation and
   how a person is using it. `context-and-states.md`, whole.
 - **`essentials/page-format`, "A page's HTML".** Purpose: write or read a page's HTML in its one
