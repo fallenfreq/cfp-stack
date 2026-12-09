@@ -132,7 +132,8 @@ More: [design-system/essentials/layout.md, "Theme contract"](design-system/essen
 A box whose blocks get the theme's space between them, such as the page, a quote or a list item. A
 box with a layout spaces its blocks by its own gap instead. After Andy Bell's flow utility.
 
-More: [design-system/page-format.md, "Space between blocks"](design-system/page-format.md).
+More: [design-system/essentials/page-format.md, "Space between
+blocks"](design-system/essentials/page-format.md).
 
 ### Full-bleed box
 
@@ -153,7 +154,8 @@ More: [design-system/tokens.md, "Fill and ink"](design-system/tokens.md). See al
 A `<span>` the editor keeps as an element of its own, with an id or a class, rather than as styled
 text. ProseMirror's name.
 
-More: [design-system/page-format.md, "Text styles"](design-system/page-format.md).
+More: [design-system/essentials/page-format.md, "Text
+styles"](design-system/essentials/page-format.md).
 
 ### Inset
 
@@ -330,7 +332,8 @@ See also: [Selected](#selected), [Current](#current).
 One of the looks text can take from the theme: its colour, font, size, line height or letter
 spacing, written on a span. TipTap's name.
 
-More: [design-system/page-format.md, "Text styles"](design-system/page-format.md).
+More: [design-system/essentials/page-format.md, "Text
+styles"](design-system/essentials/page-format.md).
 
 ### Theme
 
@@ -472,8 +475,8 @@ More: [design-system/high-contrast.md, "High contrast"](design-system/high-contr
 A value written in an element's own `style` attribute, such as `color: red`. It beats every theme
 rule, so a theme change doesn't reach it.
 
-More: [design-system/page-format.md, "Theme values, or a value of its
-own"](design-system/page-format.md).
+More: [design-system/essentials/page-format.md, "Theme values, or a value of its
+own"](design-system/essentials/page-format.md).
 
 ### Out of flow
 

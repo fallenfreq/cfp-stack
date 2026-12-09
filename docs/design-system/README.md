@@ -74,7 +74,7 @@ practice.
   margins, [scroll areas](../glossary.md#scroll-area), placing a box over another, and
   [collapse](../glossary.md#collapse).
 - `themes.md`: what a theme is.
-- `page-format.md`: the one form of HTML a page is written in.
+- `essentials/page-format.md`: the one form of HTML a page is written in.
 - `component-blocks.md`: [component blocks](../glossary.md#component-block), which a component
   draws, and writing one.
 - `validator-rules.md`: the rules the validator checks, in elements and in CSS.

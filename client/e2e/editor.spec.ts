@@ -3791,7 +3791,7 @@ test("code the page can't keep keeps the code view open, saying what", async ({ 
 		['<p>Kept</p><!-- a note -->', "The page can't keep comments: <!-- a note -->."],
 		// Inline code is written with a class of its own.
 		['<p><code class="mine">c</code></p>', "The page can't keep the class mine on <code>."],
-		// A text style on other formatting says where it goes (docs/design-system/page-format.md, "A
+		// A text style on other formatting says where it goes (docs/design-system/essentials/page-format.md, "A
 		// text style on other formatting").
 		[
 			'<p><strong class="sf-color-danger">B</strong></p>',
