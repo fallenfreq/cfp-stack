@@ -3,7 +3,7 @@ kind: spec
 for: [theme, component, content, maintainers]
 ---
 
-# The sf/sl Design System
+# Introduction
 
 A small [vocabulary](../glossary.md#vocabulary) of CSS classes written on a page's
 [blocks](../glossary.md#block). The active [theme](../glossary.md#theme) decides how they look,
