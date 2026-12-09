@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures'
 import { box, openTests } from './helpers'
 
-// On every layout, x is sideways and y is up and down (docs/design-system/layout.md, "Layout
+// On every layout, x is sideways and y is up and down (docs/design-system/essentials/layout.md, "Layout
 // primitives").
 
 const center = (b: { left: number; width: number }) => b.left + b.width / 2

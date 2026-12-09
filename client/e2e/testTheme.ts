@@ -5,7 +5,7 @@ import type { TokenName } from '@somefreq-app/shared/tokens'
 // border, and fill colours of its own. globalSetup.ts adds it to the tests' throwaway database
 // only; it is never seeded.
 // Every layout check runs under it as well as the root theme, because a theme changes the
-// numbers layouts read, never how they behave (docs/design-system/layout.md, "Theme contract").
+// numbers layouts read, never how they behave (docs/design-system/essentials/layout.md, "Theme contract").
 
 export const TEST_THEME_CLASS = 'theme-test'
 

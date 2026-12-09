@@ -16,7 +16,7 @@ export const GAP_LAYOUTS = [
 	'sl-cover',
 ] as const
 
-// What arranges what's inside a box, so a box takes one (docs/design-system/layout.md, "One
+// What arranges what's inside a box, so a box takes one (docs/design-system/essentials/layout.md, "One
 // arrangement per box"): the gap layouts, and the scroll frame, which wraps one scroll area and
 // spaces nothing.
 export const ARRANGEMENTS = [...GAP_LAYOUTS, 'sl-scroll-frame'] as const
@@ -62,7 +62,7 @@ export const SHAPES = {
 } as const
 
 // The sl-object-* classes that make a picture as wide as its box, each with the fit it gives, so
-// with an aspect ratio a picture has its size before its file loads (docs/design-system/layout.md,
+// with an aspect ratio a picture has its size before its file loads (docs/design-system/essentials/layout.md,
 // "A picture's space before it loads"). sl-object-none keeps the file's own width, so it isn't one.
 export const FILLS = {
 	'sl-object-cover': 'cover',

@@ -122,7 +122,7 @@ More: [design-system/tokens.md, "Fill and ink"](design-system/tokens.md). See al
 The system's own CSS, the same under every theme: what the layout classes do, high contrast's rules,
 the reset. A theme can't change it.
 
-More: [design-system/layout.md, "Theme contract"](design-system/layout.md).
+More: [design-system/essentials/layout.md, "Theme contract"](design-system/essentials/layout.md).
 
 ### Flow container
 
@@ -186,7 +186,7 @@ More: [design-system/classes.md, "Loudness"](design-system/classes.md).
 The longest a line of text gets in a reading column, 65 characters' width unless set: the
 typographer's word for a line's length.
 
-More: [design-system/layout.md, "Layout primitives"](design-system/layout.md).
+More: [design-system/essentials/layout.md, "Layout primitives"](design-system/essentials/layout.md).
 
 ### Opacity
 
@@ -364,7 +364,8 @@ More: [design-system/vocabulary.md, "Vocabulary governance"](design-system/vocab
 
 A box's width to its height, such as 16:9 for a video (`sl-aspect-*`).
 
-More: [design-system/layout.md, "A picture's space before it loads"](design-system/layout.md).
+More: [design-system/essentials/layout.md, "A picture's space before it
+loads"](design-system/essentials/layout.md).
 
 ### Backplate
 
@@ -446,7 +447,8 @@ More: [MDN, "Type selectors"](https://developer.mozilla.org/en-US/docs/Web/CSS/T
 How a picture sits in its box: cropped to cover it, whole inside it, stretched to it, or at its own
 size (`sl-object-*`; CSS's `object-fit`).
 
-More: [design-system/layout.md, "A picture's space before it loads"](design-system/layout.md).
+More: [design-system/essentials/layout.md, "A picture's space before it
+loads"](design-system/essentials/layout.md).
 
 ### High contrast
 

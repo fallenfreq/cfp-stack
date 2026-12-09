@@ -328,7 +328,7 @@ export const GLOSSARY: readonly Term[] = [
 			"The longest a line of text gets in a reading column, 65 characters' width unless set: the typographer's word for a line's length.",
 		forms: ['measure'],
 		checked: true,
-		more: [doc('docs/design-system/layout.md', 'Layout primitives')],
+		more: [doc('docs/design-system/essentials/layout.md', 'Layout primitives')],
 	},
 	{
 		name: 'Flow container',
@@ -499,7 +499,7 @@ export const GLOSSARY: readonly Term[] = [
 			"The system's own CSS, the same under every theme: what the layout classes do, high contrast's rules, the reset. A theme can't change it.",
 		forms: ['fixed CSS'],
 		checked: true,
-		more: [doc('docs/design-system/layout.md', 'Theme contract')],
+		more: [doc('docs/design-system/essentials/layout.md', 'Theme contract')],
 	},
 
 	// CSS's own
@@ -636,7 +636,7 @@ export const GLOSSARY: readonly Term[] = [
 		definition: "A box's width to its height, such as 16:9 for a video (`sl-aspect-*`).",
 		forms: ['aspect ratio', 'aspect ratios'],
 		checked: true,
-		more: [doc('docs/design-system/layout.md', "A picture's space before it loads")],
+		more: [doc('docs/design-system/essentials/layout.md', "A picture's space before it loads")],
 	},
 	{
 		name: 'Fit',
@@ -645,7 +645,7 @@ export const GLOSSARY: readonly Term[] = [
 			"How a picture sits in its box: cropped to cover it, whole inside it, stretched to it, or at its own size (`sl-object-*`; CSS's `object-fit`).",
 		forms: ['fit'],
 		checked: false,
-		more: [doc('docs/design-system/layout.md', "A picture's space before it loads")],
+		more: [doc('docs/design-system/essentials/layout.md', "A picture's space before it loads")],
 	},
 	{
 		name: 'High contrast',

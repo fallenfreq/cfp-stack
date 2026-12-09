@@ -16,7 +16,7 @@ const shapedAndFilled = (element: Element) =>
 
 // A component block (an element named with a hyphen, `layout-card`, as HTML names its own
 // elements) keeps its blocks in a box of its own, which a fill doesn't reach, unless a layout
-// makes them its items (docs/design-system/layout.md, "A picture's space before it loads").
+// makes them its items (docs/design-system/essentials/layout.md, "A picture's space before it loads").
 const keepsItsOwnBox = (element: Element) =>
 	element.tagName.includes('-') && !classesOf(element).some((name) => layouts.has(name))
 

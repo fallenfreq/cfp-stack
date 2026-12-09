@@ -68,7 +68,7 @@ practice.
   [state classes](../glossary.md#state-class) (`sf-on-*`).
 - `high-contrast.md`: the [fixed CSS](../glossary.md#fixed-css)'s rules for
   [high contrast](../glossary.md#high-contrast).
-- `layout.md`: the `sl-` layout classes, the basic layouts they make, and what a
+- `essentials/layout.md`: the `sl-` layout classes, the basic layouts they make, and what a
   [theme](../glossary.md#theme) can change.
 - `side-margins.md`, `scroll-areas.md`, `placing-over.md`, `collapse.md`: more of layout: side
   margins, [scroll areas](../glossary.md#scroll-area), placing a box over another, and
