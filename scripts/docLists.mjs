@@ -1,10 +1,18 @@
-// `pnpm docs:lists`: makes each class, token, rule and name list on the design system's pages, and
-// the glossary's entries, again from their data (shared/vocabulary.ts, shared/tokens.ts,
-// validator/rules/, shared/layouts.ts, shared/glossary.ts), which test/themeDocs.mjs and
-// test/glossary.mjs say how.
+// `pnpm docs:lists`: makes each class, token, rule and name list on the design system's pages, the
+// Reference's indexes from those lists, and the glossary's entries, again from their data
+// (shared/vocabulary.ts, shared/tokens.ts, validator/rules/, shared/layouts.ts, shared/glossary.ts),
+// which test/themeDocs.mjs and test/glossary.mjs say how.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { GLOSSARY_PAGE, glossaryProblems, loadGlossary, makeGlossary } from '../test/glossary.mjs'
-import { loadSpec, makeLists, notInData, pages } from '../test/themeDocs.mjs'
+import {
+	listPlaces,
+	loadSpec,
+	makeIndexes,
+	makeLists,
+	markdownFiles,
+	notInData,
+	pages,
+} from '../test/themeDocs.mjs'
 
 const ROOT = new URL('../', import.meta.url).pathname
 const spec = await loadSpec(ROOT)
@@ -14,11 +22,23 @@ const write = (page, text, made) => {
 	writeFileSync(ROOT + page, made)
 	console.log(`${page}: written`)
 }
+const texts = new Map()
 for (const page of pages(ROOT)) {
 	const text = readFileSync(ROOT + page, 'utf8')
 	const { made, unknown } = makeLists(text, spec)
 	if (unknown.length) {
 		for (const entry of unknown) console.error(`${page}: ${notInData(entry)}`)
+		failed = true
+	} else write(page, text, made)
+	texts.set(page, unknown.length ? text : made)
+}
+const places = listPlaces(texts)
+const cited = markdownFiles(ROOT)
+for (const [page, text] of texts) {
+	const { made, missing } = makeIndexes(text, spec, places, cited)
+	if (missing.length) {
+		for (const { kind, name } of missing)
+			console.error(`${page}: ${name} is on no ${kind} list`)
 		failed = true
 	} else write(page, text, made)
 }

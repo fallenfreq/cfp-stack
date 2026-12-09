@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { CITATION, citedDoc, sectionNames } from '../shared/docs.ts'
+import { markdownFiles } from './themeDocs.mjs'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
 const TEXT = /\.(md|ts|vue|mjs|cjs|js|css|html|sql|toml|example|json|ya?ml)$/
@@ -26,7 +27,7 @@ test('every doc cited is there, and so is each section it names', () => {
 	})
 		.split('\n')
 		.filter((file) => TEXT.test(file) && file !== 'pnpm-lock.yaml' && existsSync(ROOT + file))
-	const docs = files.filter((file) => file.endsWith('.md'))
+	const docs = markdownFiles(ROOT)
 	const sections = new Map()
 	const broken = []
 	for (const file of files) {

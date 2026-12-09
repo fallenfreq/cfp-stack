@@ -7,37 +7,61 @@
 export const TOKEN_KINDS = ['color-triplet', 'length', 'number', 'text', 'shadow-shape'] as const
 export type TokenKind = (typeof TOKEN_KINDS)[number]
 
+// A class a family makes: its prefix, and what it sets in the usual CSS or design term, as the
+// Reference lists it. A `property` or `themeColour` class sets the property its setting names, so
+// its words are that property's (PROPERTY_WORDS).
+interface MadeClassKind {
+	prefix: string
+	words: string
+}
+interface PropertyClassKind {
+	prefix: string
+}
+
 // The classes a setting makes, each family a closed set of names, each named by what it does: its
 // prefix followed by the setting's name without `--sf-` (`name`), or by its step in its range
 // (`step`).
 export const CLASS_FAMILIES = {
-	property: { classes: { sets: 'sf-' }, from: 'name' },
+	property: { classes: { sets: { prefix: 'sf-' } }, from: 'name' },
 	// The layouts' room channels.
-	room: { classes: { gap: 'sf-gap-', padding: 'sf-padding-' }, from: 'step' },
+	room: {
+		classes: {
+			gap: { prefix: 'sf-gap-', words: 'gap' },
+			padding: { prefix: 'sf-padding-', words: 'padding' },
+		},
+		from: 'step',
+	},
 	// The shape, drawn in the shadow colour.
-	shadow: { classes: { shadow: 'sf-' }, from: 'name' },
+	shadow: { classes: { shadow: { prefix: 'sf-', words: 'shadow' } }, from: 'name' },
 	colour: {
 		classes: {
-			background: 'sf-bg-',
-			words: 'sf-color-',
-			border: 'sf-border-',
-			shadow: 'sf-shadow-color-',
+			background: { prefix: 'sf-bg-', words: 'background colour' },
+			words: { prefix: 'sf-color-', words: 'text colour' },
+			border: { prefix: 'sf-border-', words: 'border colour' },
+			shadow: { prefix: 'sf-shadow-color-', words: 'shadow colour' },
 		},
 		from: 'name',
 	},
 	// How strongly each colour class above shows.
 	seeThrough: {
 		classes: {
-			background: 'sf-bg-alpha-',
-			words: 'sf-color-alpha-',
-			border: 'sf-border-alpha-',
-			shadow: 'sf-shadow-alpha-',
+			background: { prefix: 'sf-bg-alpha-', words: "background colour's alpha" },
+			words: { prefix: 'sf-color-alpha-', words: "text colour's alpha" },
+			border: { prefix: 'sf-border-alpha-', words: "border colour's alpha" },
+			shadow: { prefix: 'sf-shadow-alpha-', words: "shadow colour's alpha" },
 		},
 		from: 'step',
 	},
 	// The colour of the property the setting names.
-	themeColour: { classes: { sets: 'sf-' }, from: 'name' },
-} as const
+	themeColour: { classes: { sets: { prefix: 'sf-' } }, from: 'name' },
+} as const satisfies {
+	property: { classes: { sets: PropertyClassKind }; from: 'name' }
+	room: { classes: Record<string, MadeClassKind>; from: 'step' }
+	shadow: { classes: Record<string, MadeClassKind>; from: 'name' }
+	colour: { classes: Record<string, MadeClassKind>; from: 'name' }
+	seeThrough: { classes: Record<string, MadeClassKind>; from: 'step' }
+	themeColour: { classes: { sets: PropertyClassKind }; from: 'name' }
+}
 
 // The properties a `property` class can set, and a `themeColour` class.
 export type TokenProperty =
@@ -49,6 +73,19 @@ export type TokenProperty =
 	| 'border-radius'
 	| 'opacity'
 export type ColourProperty = 'color' | 'border-color'
+
+// What a `property` or `themeColour` class sets, in the usual CSS or design term.
+const PROPERTY_WORDS = {
+	'font-family': 'font family',
+	'font-weight': 'font weight',
+	'font-size': 'font size',
+	'line-height': 'line height',
+	'letter-spacing': 'letter spacing',
+	'border-radius': 'corner radius',
+	opacity: 'opacity',
+	color: 'text colour',
+	'border-color': 'border colour',
+} as const satisfies Record<TokenProperty | ColourProperty, string>
 
 type Families = typeof CLASS_FAMILIES
 // The families named after a range's step, which only a range makes.
@@ -325,12 +362,25 @@ for (const [name, strength] of Object.entries(STRENGTHS)) {
 // The spec's token of that name, or undefined when the spec has none.
 export const findToken = (name: string): Token | undefined => BY_NAME.get(name)
 
+// The kinds of class one family makes for a setting, each with its words.
+const kindsOf = (made: ClassFamily): MadeClassKind[] =>
+	'property' in made
+		? [
+				{
+					prefix: CLASS_FAMILIES[made.family].classes.sets.prefix,
+					words: PROPERTY_WORDS[made.property],
+				},
+			]
+		: Object.values<MadeClassKind>(CLASS_FAMILIES[made.family].classes)
+
 // The names of the classes a setting makes: a range's with `*` for its step (`sf-text-*`).
 const classNames = (name: string, makes: readonly ClassFamily[], range: boolean): string[] =>
-	makes.flatMap(({ family }) => {
-		const { classes, from } = CLASS_FAMILIES[family]
-		const end = from === 'step' ? '*' : name.slice('--sf-'.length) + (range ? '-*' : '')
-		return Object.values<string>(classes).map((prefix) => prefix + end)
+	makes.flatMap((made) => {
+		const end =
+			CLASS_FAMILIES[made.family].from === 'step'
+				? '*'
+				: name.slice('--sf-'.length) + (range ? '-*' : '')
+		return kindsOf(made).map(({ prefix }) => prefix + end)
 	})
 
 export interface ListedToken {
@@ -354,4 +404,65 @@ export const TOKEN_LIST: readonly ListedToken[] = [
 		description,
 		classes: classNames(name, makes, false),
 	})),
+]
+
+// A token or a class it makes, in full, as the Reference lists it: `listedAs` is the name the
+// token's page lists it by (a range's step by its range, `--sf-text-*`).
+export interface TokenInFull {
+	name: string
+	listedAs: string
+	description: string
+	step?: string
+}
+export interface MadeClass {
+	name: string
+	// What it sets (CLASS_FAMILIES).
+	words: string
+	token: string
+	listedAs: string
+}
+
+// Every token in full: each range's steps in order, then the semantic tokens.
+export const TOKENS_IN_FULL: readonly TokenInFull[] = [
+	...Object.entries(TOKEN_RANGES).flatMap(([range, { description, steps }]) =>
+		steps.map((step) => ({
+			name: `--sf-${range}-${step}`,
+			listedAs: `--sf-${range}-*`,
+			description,
+			step,
+		})),
+	),
+	...Object.entries(SEMANTIC_TOKENS).map(([name, { description }]) => ({
+		name,
+		listedAs: name,
+		description,
+	})),
+]
+
+// Every class the tokens make, in their tokens' order: a range's by kind, each through its steps
+// (`sf-bg-primary-1` to `-9`, then `sf-color-primary-1`).
+export const MADE_CLASSES: readonly MadeClass[] = [
+	...Object.entries(TOKEN_RANGES).flatMap(([range, { steps, makes }]) =>
+		makes.flatMap((made) => {
+			const byStep = CLASS_FAMILIES[made.family].from === 'step'
+			return kindsOf(made).flatMap(({ prefix, words }) =>
+				steps.map((step) => ({
+					name: prefix + (byStep ? step : `${range}-${step}`),
+					words,
+					token: `--sf-${range}-${step}`,
+					listedAs: `--sf-${range}-*`,
+				})),
+			)
+		}),
+	),
+	...Object.entries(SEMANTIC_TOKENS).flatMap(([name, { makes }]) =>
+		makes.flatMap((made) =>
+			kindsOf(made).map(({ prefix, words }) => ({
+				name: prefix + name.slice('--sf-'.length),
+				words,
+				token: name,
+				listedAs: name,
+			})),
+		),
+	),
 ]

@@ -2,10 +2,13 @@
 // its kind is counted, so it can only go down (docs/README.md, "The design system's docs"), and its
 // class, token, rule and name lists are as the spec's data makes them. The tests check every page;
 // the Claude hook checks the page just edited (.claude/hooks/).
-import { readdirSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { citedDoc, CONTENTS, docHeadings, docsContents, sectionName } from '../shared/docs.ts'
 
+export const INTRODUCTION = 'docs/design-system/README.md'
 export const KINDS = ['spec', 'root-theme', 'app', 'built', 'open-work', 'references']
 export const READERS = ['theme', 'component', 'content', 'maintainers']
 
@@ -20,6 +23,16 @@ export function pages(root) {
 		.map((file) => relative(root, join(folder, file)))
 	return [...found, 'docs/editor.md'].sort()
 }
+
+// Every Markdown file in the checkout, tracked or not but ignored, from its root: the docs a
+// citation may name, so a doc is cited by its name alone only where none of these shares it.
+export const markdownFiles = (root) =>
+	execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {
+		cwd: root,
+		encoding: 'utf8',
+	})
+		.split('\n')
+		.filter((file) => file.endsWith('.md') && existsSync(join(root, file)))
 
 // The front matter's kind and readers, or what's wrong with it. Only `kind:` and `for:`.
 export function frontMatter(text) {
@@ -78,26 +91,34 @@ export function count(text, kind) {
 export async function loadSpec(root) {
 	const load = (file) => import(pathToFileURL(join(root, file)).href)
 	const ruleFiles = readdirSync(join(root, RULES)).filter((file) => file.endsWith('.ts'))
-	const [{ VOCABULARY }, { TOKEN_LIST }, layouts, rules] = await Promise.all([
-		load('shared/vocabulary.ts'),
-		load('shared/tokens.ts'),
-		load(LAYOUTS),
-		Promise.all(
-			ruleFiles.map(async (file) =>
-				Object.values(await load(RULES + file)).find(
-					(value) => typeof value?.check === 'function',
+	const [{ VOCABULARY }, { TOKEN_LIST, TOKENS_IN_FULL, MADE_CLASSES }, layouts, rules] =
+		await Promise.all([
+			load('shared/vocabulary.ts'),
+			load('shared/tokens.ts'),
+			load(LAYOUTS),
+			Promise.all(
+				ruleFiles.map(async (file) =>
+					Object.values(await load(RULES + file)).find(
+						(value) => typeof value?.check === 'function',
+					),
 				),
-			),
-		).catch((cause) => {
-			throw new Error(`${RULES} can't load: run pnpm install in this checkout`, { cause })
-		}),
-	])
+			).catch((cause) => {
+				throw new Error(`${RULES} can't load: run pnpm install in this checkout`, { cause })
+			}),
+		])
 	const lists = Object.entries(layouts)
 		.filter(
 			([, items]) => Array.isArray(items) && items.every((item) => typeof item === 'string'),
 		)
 		.map(([name, items]) => ({ name, items }))
-	return { classes: VOCABULARY, tokens: TOKEN_LIST, rules, lists }
+	return {
+		classes: VOCABULARY,
+		tokens: TOKEN_LIST,
+		tokensInFull: TOKENS_IN_FULL,
+		madeClasses: MADE_CLASSES,
+		rules,
+		lists,
+	}
 }
 
 // A page's lists are made from the data by `pnpm docs:lists`. A list sits between
@@ -194,6 +215,91 @@ export const listed = (text, kind) =>
 	[...text.matchAll(LIST)]
 		.filter((found) => found[1] === kind)
 		.map((found) => found[2].split(' '))
+
+// The Reference's indexes, made from every page's lists, so the per-page hook leaves them to the
+// tests: every name in full, as a reader searches for it. A `class index` has a line for each
+// class, a `made class index` one for each class the tokens make, with what it sets and its token,
+// a `token index` one for each token, each step of a range its own; each line cites the page, and
+// the section, whose list holds the name (or its range). Between `<!-- begin class index -->` and
+// `<!-- end class index -->`, or the same for the others; one line each, as a rule's bullet.
+export const INDEX_KINDS = ['class', 'made class', 'token']
+const INDEX = new RegExp(
+	`<!-- begin (${INDEX_KINDS.join('|')}) index -->\\n[\\s\\S]*?<!-- end \\1 index -->`,
+	'g',
+)
+
+// The kinds of a page's indexes, in order.
+export const indexes = (text) => [...text.matchAll(INDEX)].map((found) => found[1])
+
+// Where each name is listed, by kind: its page, from the repo's root, and the section (the
+// nearest `##` or deeper heading) its list is under, if any. `texts` maps each page to its text.
+export function listPlaces(texts) {
+	const places = { class: new Map(), token: new Map() }
+	for (const [page, text] of texts) {
+		const headings = docHeadings(text).filter(({ depth }) => depth > 1)
+		for (const found of text.matchAll(LIST)) {
+			const heading = headings.findLast(({ at }) => at < found.index)
+			const section = heading && sectionName(heading.markdown)
+			for (const name of found[2].split(' ')) places[found[1]]?.set(name, { page, section })
+		}
+	}
+	return places
+}
+
+// The Guide's pages, from the repo's root: those its Introduction's contents list under "The
+// Guide" (shared/docs.ts, `docsContents`).
+export function guidePages(introductionText, docs) {
+	let top = ''
+	return docsContents(introductionText).flatMap(({ heading, depth, docs: listed }) => {
+		if (depth === 2) top = heading
+		return depth === 3 && top === CONTENTS
+			? listed.map(({ path }) => citedDoc(INTRODUCTION, path, docs)).filter(Boolean)
+			: []
+	})
+}
+
+// A citation of a list's place from `page`: the doc by its name where only one doc has it, else
+// by its path from the root (docs/README.md, "Citing a doc"), then its section.
+function cite({ page, section }, docs) {
+	const name = page.split('/').at(-1)
+	const path = docs.filter((doc) => doc.split('/').at(-1) === name).length === 1 ? name : page
+	return section ? `${path}, "${section}"` : path
+}
+
+// A page with each of its indexes made again from the data and `places` (listPlaces), or the
+// names no list holds. `docs` is every doc, from the root, for citations.
+export function makeIndexes(text, spec, places, docs) {
+	const missing = []
+	const place = (kind, name) => {
+		const found = places[kind].get(name)
+		if (!found) missing.push({ kind, name })
+		return found && ` (${cite(found, docs)})`
+	}
+	// A meaning is plain text (shared/vocabulary.ts), so what Markdown reads is escaped.
+	const plain = (text) => text.replace(/[\\`*_[\]<>&]/g, '\\$&')
+	const LINES = {
+		class: () =>
+			spec.classes.map(
+				({ name, description }) =>
+					`- **\`${name}\`**: ${plain(description)}${place('class', name)}`,
+			),
+		'made class': () =>
+			spec.madeClasses.map(
+				({ name, words, token, listedAs }) =>
+					`- **\`${name}\`**: ${words}, from \`${token}\`${place('token', listedAs)}`,
+			),
+		token: () =>
+			spec.tokensInFull.map(
+				({ name, listedAs, description, step }) =>
+					`- **\`${name}\`**${step ? ` (step ${step})` : ''}: ${plain(description)}${place('token', listedAs)}`,
+			),
+	}
+	const made = text.replace(INDEX, (_whole, kind) => {
+		const lines = LINES[kind]()
+		return `<!-- begin ${kind} index -->\n\n${lines.join('\n')}\n\n<!-- end ${kind} index -->`
+	})
+	return { made: missing.length ? text : made, missing }
+}
 
 // What doesn't belong in a list: a name that isn't in the data.
 export const notInData = ({ kind, name }) =>

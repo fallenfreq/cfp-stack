@@ -1,13 +1,15 @@
 // The docs' lint rule: in each section a reader can be sent to (a heading's, or a paragraph with a
 // bold lead, as citations land on both), the first use of a word the glossary checks links to its
-// entry (docs/README.md, "The glossary"). Headings, bold leads, code and the rule lists made from
-// data hold no links, so they're skipped, as are citations (a doc's path and the sections it
-// names); a longer word is matched before one inside it ("container query" before "container").
+// entry (docs/README.md, "The glossary"). Headings, bold leads, code, and the rule lists and the
+// Reference's indexes made from data hold no links, so they're skipped, as are citations (a doc's
+// path and the sections it names); a longer word is matched before one inside it ("container
+// query" before "container").
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { CITATION } from '../shared/docs.ts'
 import { GLOSSARY } from '../shared/glossary.ts'
 import { anchor } from '../test/glossary.mjs'
+import { INDEX_KINDS } from '../test/themeDocs.mjs'
 
 const PAGE = fileURLToPath(new URL('../docs/glossary.md', import.meta.url))
 const checked = GLOSSARY.filter((term) => term.checked)
@@ -22,7 +24,7 @@ const FORMS = new RegExp(
 		.join('|')})\\b`,
 	'gi',
 )
-const GENERATED = /<!-- (begin|end) rule list/
+const GENERATED = new RegExp(`<!-- (begin|end) (?:rule list|(?:${INDEX_KINDS.join('|')}) index)`)
 
 // The line and column of an offset in the page, counted from 1, as the Markdown plugin counts.
 function locOf(text, offset) {

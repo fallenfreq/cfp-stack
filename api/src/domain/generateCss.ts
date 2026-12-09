@@ -433,7 +433,7 @@ function forNodeViews(selector: string, shown: string): string | null {
 
 function emitSemanticLayer(semantic: Buckets['semantic']): string {
 	if (semantic.length === 0) return ''
-	const { sets } = CLASS_FAMILIES.themeColour.classes
+	const sets = CLASS_FAMILIES.themeColour.classes.sets.prefix
 	let out = '@layer sf-semantic {\n'
 	for (const { suffix, name, alpha, property } of semantic)
 		out += `\t.${sets}${suffix} { ${property}: rgb(var(${name}) / ${alpha}); }\n`
@@ -455,7 +455,7 @@ const SECTION_OF: Record<TokenProperty, PropertySection> = {
 
 function emitUtilityLayer(b: Buckets): string {
 	const sections: string[] = []
-	const { sets } = CLASS_FAMILIES.property.classes
+	const sets = CLASS_FAMILIES.property.classes.sets.prefix
 	const properties = (of: PropertySection, title: string = of) => {
 		const list = Object.entries(SECTION_OF).flatMap(([property, itsSection]) =>
 			itsSection === of ? [property] : [],
@@ -472,7 +472,8 @@ function emitUtilityLayer(b: Buckets): string {
 	properties('Radius')
 
 	if (b.room.length) {
-		const { gap, padding } = CLASS_FAMILIES.room.classes
+		const gap = CLASS_FAMILIES.room.classes.gap.prefix
+		const padding = CLASS_FAMILIES.room.classes.padding.prefix
 		let s = section('Spacing — sets runtime --sf-gap / --sf-padding for layout primitives')
 		for (const e of b.room) s += `\t.${gap}${e.step} { --sf-gap: var(${e.name}); }\n`
 		for (const e of b.room) s += `\t.${padding}${e.step} { --sf-padding: var(${e.name}); }\n`
@@ -480,7 +481,7 @@ function emitUtilityLayer(b: Buckets): string {
 	}
 
 	if (b.shadow.length) {
-		const { shadow } = CLASS_FAMILIES.shadow.classes
+		const shadow = CLASS_FAMILIES.shadow.classes.shadow.prefix
 		let s = section(
 			'Shadow — shape × theme colour at theme opacity; inline --sf-shadow-color overrides',
 		)
@@ -645,13 +646,13 @@ function emitEditorLayer(b: Buckets): string {
 		if (!items) continue
 		let s = section(familyTitles[fam] ?? fam)
 		for (const e of items)
-			s += `\t.${colour.background}${e.suffix} { --sf-bg-alpha: ${e.alpha}; background-color: rgb(var(${e.name}) / var(--sf-bg-alpha)); }\n`
+			s += `\t.${colour.background.prefix}${e.suffix} { --sf-bg-alpha: ${e.alpha}; background-color: rgb(var(${e.name}) / var(--sf-bg-alpha)); }\n`
 		for (const e of items)
-			s += `\t.${colour.words}${e.suffix} { --sf-color-alpha: ${e.alpha}; color: rgb(var(${e.name}) / var(--sf-color-alpha)); }\n`
+			s += `\t.${colour.words.prefix}${e.suffix} { --sf-color-alpha: ${e.alpha}; color: rgb(var(${e.name}) / var(--sf-color-alpha)); }\n`
 		for (const e of items)
-			s += `\t.${colour.border}${e.suffix} { --sf-border-alpha: ${e.alpha}; border-color: rgb(var(${e.name}) / var(--sf-border-alpha)); }\n`
+			s += `\t.${colour.border.prefix}${e.suffix} { --sf-border-alpha: ${e.alpha}; border-color: rgb(var(${e.name}) / var(--sf-border-alpha)); }\n`
 		for (const e of items)
-			s += `\t.${colour.shadow}${e.suffix} { --sf-shadow-alpha: ${e.alpha}; --sf-shadow-color: rgb(var(${e.name}) / var(--sf-shadow-alpha)); }\n`
+			s += `\t.${colour.shadow.prefix}${e.suffix} { --sf-shadow-alpha: ${e.alpha}; --sf-shadow-color: rgb(var(${e.name}) / var(--sf-shadow-alpha)); }\n`
 		sections.push(s)
 	}
 
@@ -659,13 +660,13 @@ function emitEditorLayer(b: Buckets): string {
 		const seeThrough = CLASS_FAMILIES.seeThrough.classes
 		let s = section('Alpha pairings — last so they override the reset')
 		for (const e of b.seeThrough)
-			s += `\t.${seeThrough.background}${e.step} { --sf-bg-alpha: var(${e.name}); }\n`
+			s += `\t.${seeThrough.background.prefix}${e.step} { --sf-bg-alpha: var(${e.name}); }\n`
 		for (const e of b.seeThrough)
-			s += `\t.${seeThrough.words}${e.step} { --sf-color-alpha: var(${e.name}); }\n`
+			s += `\t.${seeThrough.words.prefix}${e.step} { --sf-color-alpha: var(${e.name}); }\n`
 		for (const e of b.seeThrough)
-			s += `\t.${seeThrough.border}${e.step} { --sf-border-alpha: var(${e.name}); }\n`
+			s += `\t.${seeThrough.border.prefix}${e.step} { --sf-border-alpha: var(${e.name}); }\n`
 		for (const e of b.seeThrough)
-			s += `\t.${seeThrough.shadow}${e.step} { --sf-shadow-alpha: var(${e.name}); }\n`
+			s += `\t.${seeThrough.shadow.prefix}${e.step} { --sf-shadow-alpha: var(${e.name}); }\n`
 		sections.push(s)
 	}
 

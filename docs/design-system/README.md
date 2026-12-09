@@ -85,6 +85,8 @@ rule or a word up.
 
 ## Reference
 
+- `reference/classes.md`: Every class.
+- `reference/tokens.md`: Every [token](../glossary.md#token).
 - `reference/validator-rules.md`: Validator rules.
 - `docs/glossary.md`: Glossary.
 

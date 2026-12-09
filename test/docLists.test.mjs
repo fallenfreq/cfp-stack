@@ -5,7 +5,20 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { format } from 'prettier'
 import CONFIG from '../prettier.config.js'
-import { checkPage, listed, loadSpec, makeLists, pages } from './themeDocs.mjs'
+import {
+	checkPage,
+	guidePages,
+	INDEX_KINDS,
+	indexes,
+	INTRODUCTION,
+	listed,
+	listPlaces,
+	loadSpec,
+	makeIndexes,
+	makeLists,
+	markdownFiles,
+	pages,
+} from './themeDocs.mjs'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
 const SPEC = await loadSpec(ROOT)
@@ -29,6 +42,92 @@ for (const [kind, entries] of [
 			`a ${kind} on no list, or on more than one`,
 		)
 	})
+
+// The Reference's indexes are made from every page's lists, so the per-page hook can't check them.
+const TEXTS = new Map(pages(ROOT).map((page) => [page, readFileSync(ROOT + page, 'utf8')]))
+const PLACES = listPlaces(TEXTS)
+
+test("the Reference's indexes are as every page's lists make them", () => {
+	const stale = [...TEXTS].filter(
+		([, text]) => makeIndexes(text, SPEC, PLACES, markdownFiles(ROOT)).made !== text,
+	)
+	assert.deepEqual(
+		stale.map(([page]) => page),
+		[],
+		'an index not as the lists make it: run pnpm docs:lists',
+	)
+})
+
+test('each index is on exactly one page', () => {
+	const found = [...TEXTS.values()].flatMap(indexes)
+	assert.deepEqual(
+		INDEX_KINDS.filter((kind) => found.filter((other) => other === kind).length !== 1),
+		[],
+		'an index on no page, or on more than one',
+	)
+})
+
+test('each class and token is listed on a Guide page', () => {
+	const guide = guidePages(TEXTS.get(INTRODUCTION), markdownFiles(ROOT))
+	assert.ok(guide.length > 1)
+	assert.deepEqual(
+		['class', 'token'].flatMap((kind) =>
+			[...PLACES[kind]]
+				.filter(([, { page }]) => !guide.includes(page))
+				.map(([name, { page }]) => `${name}: on ${page}`),
+		),
+		[],
+	)
+})
+
+test('an index has a line for each name in full, citing its list, and fails for a name no list holds', async () => {
+	const spec = {
+		classes: [{ name: 'sf-a', kind: 'bundle', description: 'A <span> holding text' }],
+		tokensInFull: [
+			{ name: '--sf-b-1', listedAs: '--sf-b-*', description: 'Two', step: '1' },
+			{ name: '--sf-c', listedAs: '--sf-c', description: 'Three' },
+		],
+		madeClasses: [
+			{ name: 'sf-b-1', words: 'font size', token: '--sf-b-1', listedAs: '--sf-b-*' },
+		],
+	}
+	const places = listPlaces(
+		new Map([
+			[
+				'docs/<one>/<page>.md',
+				'# Page\n\n<!-- begin class list: sf-a -->\n<!-- end class list -->\n\n## Part ##\n\n```css\n## not a heading\n```\n\n<!-- begin token list: --sf-b-* --sf-c -->\n<!-- end token list -->\n',
+			],
+		]),
+	)
+	const index = (kind) =>
+		`---\nkind: spec\nfor: [theme]\n---\n\n<!-- begin ${kind} index -->\n<!-- end ${kind} index -->\n`
+	const body = (made) => made.slice(made.indexOf('-->\n\n') + 5, made.lastIndexOf('\n\n<!--'))
+	const docs = ['docs/<one>/<page>.md', 'docs/<two>/<page>.md']
+	const made = (kind) => makeIndexes(index(kind), spec, places, docs).made
+	assert.equal(
+		body(made('class')),
+		'- **`sf-a`**: A \\<span\\> holding text (docs/<one>/<page>.md)',
+	)
+	assert.equal(
+		body(made('made class')),
+		'- **`sf-b-1`**: font size, from `--sf-b-1` (docs/<one>/<page>.md, "Part")',
+	)
+	assert.equal(
+		body(made('token')),
+		'- **`--sf-b-1`** (step 1): Two (docs/<one>/<page>.md, "Part")\n- **`--sf-c`**: Three (docs/<one>/<page>.md, "Part")',
+	)
+	assert.equal(
+		body(makeIndexes(index('token'), spec, places, ['docs/<one>/<page>.md']).made),
+		'- **`--sf-b-1`** (step 1): Two (<page>.md, "Part")\n- **`--sf-c`**: Three (<page>.md, "Part")',
+	)
+	for (const kind of ['class', 'made class', 'token'])
+		assert.equal(await format(made(kind), { ...CONFIG, parser: 'markdown' }), made(kind))
+	const none = { class: new Map(), token: new Map() }
+	assert.deepEqual(makeIndexes(index('class'), spec, none, docs), {
+		made: index('class'),
+		missing: [{ kind: 'class', name: 'sf-a' }],
+	})
+})
 
 const page = (kind, list) =>
 	`---\nkind: spec\nfor: [theme]\n---\n<!-- begin ${kind} list: ${list} -->\n\n${'```text\n```'}\n\n<!-- end ${kind} list -->\n`

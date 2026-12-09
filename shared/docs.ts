@@ -39,16 +39,33 @@ export const sectionName = (markdown: string) =>
 /** A section's name without its closing parenthetical, which a citation may leave out. */
 export const shortSectionName = (name: string) => name.replace(/\s*\([^)]*\)$/, '')
 
+// A doc's lines outside its fenced code, each with the offset it starts at.
+function* proseLines(markdown: string) {
+	let fenced = false
+	let at = 0
+	for (const line of markdown.split('\n')) {
+		if (/^\s*(```|~~~)/.test(line)) fenced = !fenced
+		if (!fenced) yield { line, at }
+		at += line.length + 1
+	}
+}
+
+const HEADING = /^(#{1,6})\s+(.+?)[\s#]*$/
+
+/** A doc's headings: each one's offset, depth and Markdown, in order. */
+export const docHeadings = (markdown: string) =>
+	[...proseLines(markdown)].flatMap(({ line, at }) => {
+		const found = HEADING.exec(line)
+		return found?.[1] && found[2] ? [{ at, depth: found[1].length, markdown: found[2] }] : []
+	})
+
 /** What a doc's sections are named by: its headings and the bold leads of its paragraphs and list
  * items, each also without a closing parenthetical. */
 export function sectionNames(markdown: string) {
 	const names = new Set<string>()
-	let fenced = false
-	for (const line of markdown.split('\n')) {
-		if (/^\s*(```|~~~)/.test(line)) fenced = !fenced
-		if (fenced) continue
+	for (const { line } of proseLines(markdown)) {
 		const lead =
-			line.match(/^#{1,6}\s+(.+?)[\s#]*$/)?.[1]
+			HEADING.exec(line)?.[2]
 			?? line.match(
 				/^\s*(?:(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?)?\*\*([^*]+?)[.:]?\*\*/,
 			)?.[1]

@@ -41,6 +41,10 @@ tester.run('glossary-links', rule, {
 		// An everyday word the glossary doesn't check.
 		valid('The fill is bright.'),
 		valid('<!-- begin rule list: a -->\n\n- **`a`**: a container.\n\n<!-- end rule list -->'),
+		valid('<!-- begin class index -->\n\n- **`a`**: a container.\n\n<!-- end class index -->'),
+		valid(
+			'<!-- begin made class index -->\n\n- `a`, from `--b`: a container.\n\n<!-- end made class index -->',
+		),
 		valid('A [container query](glossary.md#container-query) is one word.'),
 		// A citation holds no link: its doc's path and the sections it names, wrapped or not.
 		valid('As changing-the-vocabulary.md, "Vocabulary governance" says.'),
