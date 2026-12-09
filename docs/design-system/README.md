@@ -54,7 +54,7 @@ practice.
 
 - `vocabulary.md`: what joins the [vocabulary](../glossary.md#vocabulary), and how its class names
   are made.
-- `cascade-layers.md`: the [cascade layers](../glossary.md#cascade-layer) the system's CSS goes
+- `components/cascade-layers.md`: the [cascade layers](../glossary.md#cascade-layer) the system's CSS goes
   in, and which rule wins within one.
 - `custom-properties.md`: the kinds of [custom property](../glossary.md#custom-property), the
   prefix each kind takes, and the [parts](../glossary.md#part) the app reads.

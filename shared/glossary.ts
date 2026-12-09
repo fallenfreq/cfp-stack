@@ -543,7 +543,7 @@ export const GLOSSARY: readonly Term[] = [
 		forms: ['cascade layer', 'cascade layers'],
 		checked: true,
 		more: [
-			doc('docs/design-system/cascade-layers.md', 'Cascade layers'),
+			doc('docs/design-system/components/cascade-layers.md', 'Cascade layers'),
 			mdn('Web/CSS/@layer', '@layer'),
 		],
 	},

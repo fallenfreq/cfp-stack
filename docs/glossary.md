@@ -390,7 +390,8 @@ More: [design-system/high-contrast.md, "High contrast"](design-system/high-contr
 A named tier of CSS rules: a rule in a later tier wins over one in an earlier tier, however exact
 the earlier one is. The system's tiers run from the reset up to high contrast.
 
-More: [design-system/cascade-layers.md, "Cascade layers"](design-system/cascade-layers.md); [MDN,
+More: [design-system/components/cascade-layers.md, "Cascade
+layers"](design-system/components/cascade-layers.md); [MDN,
 "@layer"](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer).
 
 ### Combinator
