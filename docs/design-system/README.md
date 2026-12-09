@@ -70,7 +70,7 @@ practice.
   [high contrast](../glossary.md#high-contrast).
 - `essentials/layout.md`: the `sl-` layout classes, the basic layouts they make, and what a
   [theme](../glossary.md#theme) can change.
-- `side-margins.md`, `scroll-areas.md`, `placing-over.md`, `collapse.md`: more of layout: side
+- `essentials/side-margins.md`, `scroll-areas.md`, `placing-over.md`, `collapse.md`: more of layout: side
   margins, [scroll areas](../glossary.md#scroll-area), placing a box over another, and
   [collapse](../glossary.md#collapse).
 - `themes.md`: what a theme is.

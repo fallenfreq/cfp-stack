@@ -11,8 +11,8 @@ import {
 } from './helpers'
 
 // The editor shows its document in the page shell, an inset, as a stored page does, and the
-// document's own blocks are the inset's items (docs/design-system/side-margins.md, "Side margins and
-// full-bleed"). Each check puts references in the shell itself, beside the document, and every case
+// document's own blocks are the inset's items (docs/design-system/essentials/side-margins.md,
+// "Side margins and full-width boxes"). Each check puts references in the shell itself, beside the document, and every case
 // on the test page ("The page's line") has to sit exactly where its reference does. Run in several
 // shells: the page, a card used as the shell (its padding is the margin), that card inside a page,
 // a page margin that grows with the screen, and right to left. Besides the usual widths, one puts

@@ -35,7 +35,8 @@ sf-element"](design-system/element-markers.md).
 
 `sl-bleed`: Reaches across its inset's side margins to its edges.
 
-More: [design-system/side-margins.md, "Side margins and full-bleed"](design-system/side-margins.md).
+More: [design-system/essentials/side-margins.md, "Side margins and full-width
+boxes"](design-system/essentials/side-margins.md).
 
 ### Block
 
@@ -135,7 +136,8 @@ More: [design-system/page-format.md, "Space between blocks"](design-system/page-
 
 A box running to both sides of the screen, such as a coloured section across a page.
 
-More: [design-system/side-margins.md, "Side margins and full-bleed"](design-system/side-margins.md).
+More: [design-system/essentials/side-margins.md, "Side margins and full-width
+boxes"](design-system/essentials/side-margins.md).
 
 ### Ink
 
@@ -156,14 +158,16 @@ More: [design-system/page-format.md, "Text styles"](design-system/page-format.md
 `sl-inset`: Places its blocks one above another inside side margins; its content starts on the
 margins' inner edge (the inset line).
 
-More: [design-system/side-margins.md, "Side margins and full-bleed"](design-system/side-margins.md).
+More: [design-system/essentials/side-margins.md, "Side margins and full-width
+boxes"](design-system/essentials/side-margins.md).
 
 ### Inset line
 
 Where an inset's content starts: the inner edge of its side margins. `sl-inset-line` puts a box's
 content back on it.
 
-More: [design-system/side-margins.md, "Side margins and full-bleed"](design-system/side-margins.md).
+More: [design-system/essentials/side-margins.md, "Side margins and full-width
+boxes"](design-system/essentials/side-margins.md).
 
 ### Layout channel
 

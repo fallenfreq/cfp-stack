@@ -293,7 +293,12 @@ export const GLOSSARY: readonly Term[] = [
 		definition: { class: 'sl-inset' },
 		forms: ['inset', 'insets'],
 		checked: true,
-		more: [doc('docs/design-system/side-margins.md', 'Side margins and full-bleed')],
+		more: [
+			doc(
+				'docs/design-system/essentials/side-margins.md',
+				'Side margins and full-width boxes',
+			),
+		],
 	},
 	{
 		name: 'Inset line',
@@ -302,7 +307,12 @@ export const GLOSSARY: readonly Term[] = [
 			"Where an inset's content starts: the inner edge of its side margins. `sl-inset-line` puts a box's content back on it.",
 		forms: ['inset line'],
 		checked: true,
-		more: [doc('docs/design-system/side-margins.md', 'Side margins and full-bleed')],
+		more: [
+			doc(
+				'docs/design-system/essentials/side-margins.md',
+				'Side margins and full-width boxes',
+			),
+		],
 	},
 	{
 		name: 'Bleed',
@@ -310,7 +320,12 @@ export const GLOSSARY: readonly Term[] = [
 		definition: { class: 'sl-bleed' },
 		forms: ['bleed', 'bleeds', 'bleeding'],
 		checked: true,
-		more: [doc('docs/design-system/side-margins.md', 'Side margins and full-bleed')],
+		more: [
+			doc(
+				'docs/design-system/essentials/side-margins.md',
+				'Side margins and full-width boxes',
+			),
+		],
 	},
 	{
 		name: 'Full-bleed box',
@@ -319,7 +334,12 @@ export const GLOSSARY: readonly Term[] = [
 			'A box running to both sides of the screen, such as a coloured section across a page.',
 		forms: ['full-bleed box', 'full-bleed boxes'],
 		checked: true,
-		more: [doc('docs/design-system/side-margins.md', 'Side margins and full-bleed')],
+		more: [
+			doc(
+				'docs/design-system/essentials/side-margins.md',
+				'Side margins and full-width boxes',
+			),
+		],
 	},
 	{
 		name: 'Measure',

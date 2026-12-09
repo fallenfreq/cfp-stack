@@ -50,7 +50,7 @@ const ROOT_TOKENS = {
 	'--sf-spacing-md': '1rem',
 	'--sf-spacing-lg': '1.5rem',
 	'--sf-spacing-xl': '2.5rem',
-	// Page margin and width: their rules are docs/design-system/side-margins.md's.
+	// Page margin and width: their rules are docs/design-system/essentials/side-margins.md's.
 	'--sf-spacing_page': 'var(--sf-spacing-lg)',
 	'--sf-width_page': '80rem',
 	// Material's symbols sit small in their square, so they're drawn larger than their text.

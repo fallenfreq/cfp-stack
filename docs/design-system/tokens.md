@@ -77,7 +77,7 @@ A [theme](../glossary.md#theme) sets each step's value; which steps a range has 
 several words joins them with underscores (`--sf-fg_primary`), but for `--sf-shadow-opacity`; a
 name of one word stands alone (`--sf-primary`).
 
-<!-- begin token list: --sf-fg_primary --sf-fg_inverted --sf-surface_page --sf-border_color --sf-border_alpha --sf-shadow --sf-shadow-opacity --sf-primary --sf-danger --sf-warning --sf-success --sf-info --sf-primary_ink --sf-danger_ink --sf-warning_ink --sf-success_ink --sf-info_ink --sf-fg_on_primary --sf-fg_on_danger --sf-fg_on_warning --sf-fg_on_success --sf-fg_on_info --sf-spacing_page --sf-width_page --sf-icon_scale -->
+<!-- begin token list: --sf-fg_primary --sf-fg_inverted --sf-surface_page --sf-border_color --sf-border_alpha --sf-shadow --sf-shadow-opacity --sf-primary --sf-danger --sf-warning --sf-success --sf-info --sf-primary_ink --sf-danger_ink --sf-warning_ink --sf-success_ink --sf-info_ink --sf-fg_on_primary --sf-fg_on_danger --sf-fg_on_warning --sf-fg_on_success --sf-fg_on_info --sf-icon_scale -->
 
 ```text
 --sf-fg_primary       The colour text is drawn in, unless something says otherwise
@@ -152,8 +152,6 @@ name of one word stands alone (`--sf-primary`).
 --sf-fg_on_info       The colour of text on a solid info fill
                       classes: sf-bg-fg_on_info, sf-color-fg_on_info, sf-border-fg_on_info,
                       sf-shadow-color-fg_on_info, sf-fg_on_info
---sf-spacing_page     The room between the screen's edges and the page's content
---sf-width_page       The widest the page's content gets
 --sf-icon_scale       How big an icon is, as a multiple of the size of the text it sits with
 ```
 
