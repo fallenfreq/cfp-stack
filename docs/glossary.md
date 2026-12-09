@@ -83,8 +83,8 @@ More: [design-system/component-blocks.md, "Component blocks"](design-system/comp
 A class saying what situation an element is in, such as touching the screen's edge or loading
 (`sf-is-*`). Code adds it while it's true, or the author writes it where it's a plain fact.
 
-More: [design-system/context-and-states.md, "Context —
-sf-context"](design-system/context-and-states.md). See also: [State class](#state-class).
+More: [design-system/essentials/context-and-states.md, "Context —
+sf-context"](design-system/essentials/context-and-states.md). See also: [State class](#state-class).
 
 ### Counter
 
@@ -291,16 +291,17 @@ More: [design-system/tokens.md, "Tokens"](design-system/tokens.md).
 A class saying how a person can use an element or is using it, such as hovering, pressing or having
 it selected (`sf-on-*`). It shows over a context class.
 
-More: [design-system/context-and-states.md, "States —
-sf-state"](design-system/context-and-states.md). See also: [Context class](#context-class).
+More: [design-system/essentials/context-and-states.md, "States —
+sf-state"](design-system/essentials/context-and-states.md). See also: [Context
+class](#context-class).
 
 ### Stuck
 
 Pinned and at the edge right now, with content passing under it (`sf-is-sticky`): CSS's own word for
 it.
 
-More: [design-system/context-and-states.md, "Context —
-sf-context"](design-system/context-and-states.md). See also: [Pinned](#pinned).
+More: [design-system/essentials/context-and-states.md, "Context —
+sf-context"](design-system/essentials/context-and-states.md). See also: [Pinned](#pinned).
 
 ### Suggestion
 

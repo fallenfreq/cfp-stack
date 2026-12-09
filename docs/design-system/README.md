@@ -64,7 +64,7 @@ practice.
 - `classes.md`: the `sf-` [bundles](../glossary.md#bundle), [variants](../glossary.md#variant),
   and the classes that set one property (semantic and utility).
 - `element-markers.md`: the [element markers](../glossary.md#element-marker).
-- `context-and-states.md`: the [context classes](../glossary.md#context-class) (`sf-is-*`) and
+- `essentials/context-and-states.md`: the [context classes](../glossary.md#context-class) (`sf-is-*`) and
   [state classes](../glossary.md#state-class) (`sf-on-*`).
 - `high-contrast.md`: the [fixed CSS](../glossary.md#fixed-css)'s rules for
   [high contrast](../glossary.md#high-contrast).
