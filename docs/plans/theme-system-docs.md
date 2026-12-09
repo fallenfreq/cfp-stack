@@ -1363,6 +1363,18 @@ Found so far; the move adds the rest.
   author group; the rest go to admins only, from the Function's own bundle. Its first deploy
   failed (Cloudflare's wrangler 3 can't bundle a JSON import's `with`); fixed by writing the docs
   as a JS module (`docs/hosting.md`, "Known issues").
+- **Clear words, themes done** (2026-12-09): "activation class" is "theme class", "class
+  definition overrides" its "own rules for classes". The API's errors still say "activation
+  class", for the owner.
+- **Clear words, placing over done** (2026-12-09): badge, overhang, overlay, direct child in the
+  class data and `no-over-in-component`'s description too. "A margin of your own loses to the
+  theme's" was untrue of an inline style's margin, now a component's.
+- **Clear words, collapse done** (2026-12-09): the widths are breakpoints, in the class data too;
+  "hide below md" means at or below md, as the CSS does (its code comment said "narrower");
+  being a surface doesn't make a box a container, where "chrome boxes aren't" read as never.
+- **Clear words, page format done** (2026-12-09): text styles, nested text styles, inline node,
+  inline style, pair properties; the renamed sections' citations follow. The video default's
+  marker is written by the editor, never kept as a setting.
 - **Resume here** (2026-12-09): the owner's reorganisation waits till the clear-words pass is
   done (owner). The pass goes on, agents in parallel in their own worktrees, the manager merging
   the shared data: placing over, collapse, themes, page format, component blocks, validator
