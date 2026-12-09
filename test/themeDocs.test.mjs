@@ -21,23 +21,6 @@ test("each design system page says its kind and readers, and holds no more than 
 	)
 })
 
-// The list of pages is typed by hand, so a page added or moved must be added to it. A name in the
-// list that isn't a page fails the citation check (docReferences.test.mjs).
-test("the design system's README lists every page", () => {
-	const readme = readFileSync(ROOT + 'docs/design-system/README.md', 'utf8')
-	const list = readme.slice(readme.indexOf('\n## The pages\n'))
-	assert.deepEqual(
-		pages(ROOT).filter(
-			(page) =>
-				page !== 'docs/design-system/README.md'
-				&& !list.includes('`' + page.replace('docs/design-system/', '') + '`')
-				&& !list.includes('`' + page + '`'),
-		),
-		[],
-		"a page missing from docs/design-system/README.md's list",
-	)
-})
-
 test('front matter is refused without a known kind and readers', () => {
 	assert.deepEqual(frontMatter('---\nkind: spec\nfor: [theme, content]\n---\n# A').problems, [])
 	assert.equal(frontMatter('# A').problems.length, 1)

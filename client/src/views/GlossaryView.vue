@@ -44,6 +44,7 @@
 <script setup lang="ts">
 // The docs' glossary as a page of the site, from the same data as docs/glossary.md
 // (docs/README.md, "The glossary").
+import { parseDoc, routeOf, sectionId } from '@/utils/docs'
 import {
 	definitionOf,
 	GLOSSARY,
@@ -52,6 +53,8 @@ import {
 	type Term,
 	type TermKind,
 } from '@somefreq-app/shared/glossary'
+import { slug } from 'github-slugger'
+import { publicDocs } from 'virtual:public-docs'
 
 const HEADINGS: Record<TermKind, string> = {
 	spec: "The system's words",
@@ -69,16 +72,22 @@ const groups = TERM_KINDS.map((kind) => ({
 	),
 })).filter((group) => group.terms.length)
 
-// A heading's id as GitHub makes one, so "See also" works the same here as on docs/glossary.md.
-const anchor = (name: string) =>
-	name
-		.toLowerCase()
-		.replace(/[^\w\s-]/g, '')
-		.replace(/\s/g, '-')
+// A heading's id as GitHub makes one, so "See also" and the docs' links to a term work the same
+// here as on docs/glossary.md.
+const anchor = (name: string) => slug(name)
 
 // The definition split at its backticks: odd parts are code.
 const parts = (term: Term) => (definitionOf(term) ?? '').split('`')
 
-const hrefOf = (item: More) => ('doc' in item ? REPOSITORY + item.doc : item.url)
+// A public doc's section on the site (a section named by the doc's title is the doc); any other
+// doc on GitHub, as the site shows maintainers' docs only to admins.
+const PUBLIC = new Map(publicDocs.map(({ file, source }) => [file, parseDoc(source, file).title]))
+function hrefOf(item: More) {
+	if (!('doc' in item)) return item.url
+	const file = item.doc.replace(/^docs\//, '')
+	const title = PUBLIC.get(file)
+	if (title === undefined) return REPOSITORY + item.doc
+	return routeOf(file) + (item.section === title ? '' : '#' + sectionId(item.section))
+}
 const labelOf = (item: More) => ('doc' in item ? `${item.doc}, "${item.section}"` : item.title)
 </script>

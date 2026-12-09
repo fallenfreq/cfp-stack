@@ -5,8 +5,8 @@
 // names); a longer word is matched before one inside it ("container query" before "container").
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { CITATION } from '../shared/docs.ts'
 import { GLOSSARY } from '../shared/glossary.ts'
-import { CITATION } from '../test/docs.mjs'
 import { anchor } from '../test/glossary.mjs'
 
 const PAGE = fileURLToPath(new URL('../docs/glossary.md', import.meta.url))

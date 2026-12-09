@@ -2,10 +2,9 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { basename, dirname, posix } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { CITATION, sectionNames } from './docs.mjs'
+import { CITATION, citedDoc, sectionNames } from '../shared/docs.ts'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
 const TEXT = /\.(md|ts|vue|mjs|cjs|js|css|html|sql|toml|example|json|ya?ml)$/
@@ -28,18 +27,11 @@ test('every doc cited is there, and so is each section it names', () => {
 		.split('\n')
 		.filter((file) => TEXT.test(file) && file !== 'pnpm-lock.yaml' && existsSync(ROOT + file))
 	const docs = files.filter((file) => file.endsWith('.md'))
-	// From the root, else from the citing file's folder, else the only doc with that name.
-	const find = (from, path) => {
-		const found = [path, posix.join(dirname(from), path)].find((doc) => docs.includes(doc))
-		if (found || path.includes('/')) return found
-		const named = docs.filter((doc) => basename(doc) === path)
-		return named.length === 1 ? named[0] : undefined
-	}
 	const sections = new Map()
 	const broken = []
 	for (const file of files) {
 		for (const { path, names } of citations(readFileSync(ROOT + file, 'utf8'))) {
-			const doc = find(file, path)
+			const doc = citedDoc(file, path, docs)
 			if (!doc) {
 				broken.push(`${file}: ${path}`)
 				continue

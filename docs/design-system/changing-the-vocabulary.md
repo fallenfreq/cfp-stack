@@ -38,7 +38,7 @@ If understanding a class needs knowing how the theme looks or what the content i
 belong.
 
 The classes the spec's pages list are the [vocabulary](../glossary.md#vocabulary) today
-(docs/design-system/README.md, "The pages"); a new [bundle](../glossary.md#bundle) family (such as
+(docs/design-system/README.md, "The Guide"); a new [bundle](../glossary.md#bundle) family (such as
 `sf-depth-*`), [variant](../glossary.md#variant) or [state class](../glossary.md#state-class) joins
 only by passing the same test.
 

@@ -37,33 +37,60 @@ content in a ready-made component (whose classes come with it), or in a plain
 [block](../glossary.md#block) and give it classes themselves in the editor. What they choose is
 saved as classes, which stay with the content.
 
-## The pages
+## What to read
+
+The Guide is in one order, from the essentials to the in-depth; the Reference is for looking a
+rule or a word up.
+
+- **Content authors**: Essentials, skipping each section "For theme and component authors".
+- **Component authors**: the whole Guide but the pages on our
+  [root theme](../glossary.md#root-theme), at the end of Themes.
+- **Theme authors**: the whole Guide but Components' part on writing a
+  [component block](../glossary.md#component-block).
+- **Maintainers**: all of it, and their own pages, at the end.
+
+## The Guide
+
+### Essentials
 
 - `essentials/naming.md`: How classes and [tokens](../glossary.md#token) are named.
+- `essentials/layout.md`: Layout.
+- `essentials/side-margins.md`: Side margins and full-width boxes.
+- `essentials/responsive.md`: Responsive layouts.
+- `essentials/scroll-areas.md`: Scrolling and [pinned](../glossary.md#pinned) bars.
+- `essentials/placing-over.md`: Placing a box over another.
 - `essentials/boxes.md`: Depth, [loudness](../glossary.md#loudness), size and variants.
 - `essentials/colour.md`: Colour.
 - `essentials/text.md`: Text.
 - `essentials/spacing.md`: Spacing.
 - `essentials/corners-lines-shadows.md`: Corners, lines and shadows.
-- `components/cascade-layers.md`: the [cascade layers](../glossary.md#cascade-layer) the system's
-  CSS goes in, and which rule wins within one.
-- `components/element-markers.md`: the [element markers](../glossary.md#element-marker).
-- `essentials/context-and-states.md`: the [context classes](../glossary.md#context-class)
-  (`sf-is-*`) and [state classes](../glossary.md#state-class) (`sf-on-*`).
-- `essentials/layout.md`: the `sl-` layout classes, the basic layouts they make, and what a
-  [theme](../glossary.md#theme) can change.
-- `essentials/side-margins.md`, `essentials/scroll-areas.md`, `essentials/placing-over.md`,
-  `essentials/responsive.md`: more of layout: side margins,
-  [scroll areas](../glossary.md#scroll-area), placing a box over another, and
-  [collapse](../glossary.md#collapse).
-- `themes/README.md`: Themes.
-- `essentials/page-format.md`: the one form of HTML a page is written in.
-- `components/README.md`: Components.
-- `reference/validator-rules.md`: the rules the validator checks, in elements and in CSS.
-- `docs/design-system/themes/root-theme/README.md` and `themes/root-theme/parts.md`: our
-  [root theme](../glossary.md#root-theme).
-- `changing-the-vocabulary.md`: Changing the [vocabulary](../glossary.md#vocabulary).
-- `maintainers/how-its-built.md`, `maintainers/references.md`, `maintainers/todo.md`: how it's
-  built, the outside work it draws on, and its open work, for the system's maintainers.
+- `essentials/context-and-states.md`: Context and states.
+- `essentials/page-format.md`: A page's HTML.
 
-How the editor's screens and [tools](../glossary.md#tools) behave: `docs/editor.md`.
+### Components
+
+- `components/cascade-layers.md`: [Cascade layers](../glossary.md#cascade-layer).
+- `components/README.md`: Components.
+- `components/element-markers.md`: [Element markers](../glossary.md#element-marker).
+
+### Themes
+
+- `themes/README.md`: Themes.
+- `themes/root-theme/README.md`: Our [root theme](../glossary.md#root-theme).
+- `themes/root-theme/parts.md`: Our root theme's parts.
+
+### Changing the vocabulary
+
+- `changing-the-vocabulary.md`: Changing the [vocabulary](../glossary.md#vocabulary).
+
+## Reference
+
+- `reference/validator-rules.md`: Validator rules.
+- `docs/glossary.md`: Glossary.
+
+## For maintainers
+
+- `maintainers/how-its-built.md`: How it's built.
+- `maintainers/references.md`: sf/sl References.
+- `maintainers/todo.md`: sf/sl System — Open Work.
+- `docs/editor.md`: The editor.
