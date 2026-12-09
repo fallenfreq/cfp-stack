@@ -3,7 +3,7 @@ import { expect, test } from '../fixtures'
 import { settle, steadyRequests } from '../helpers'
 
 // What the root theme draws on its surfaces can be seen (docs/theme-system/tokens.md, "Fill and
-// ink"; docs/theme-system/root-theme/README.md, "Edges", "Coloured words"): a line, a field's
+// ink"; docs/theme-system/root-theme/README.md, "Edges", "Coloured text"): a line, a field's
 // edge or its cursor reaches 3:1 on what's behind it, words 4.5:1 (WCAG 1.4.11, 1.4.3). A
 // targeted line is a hint and isn't measured (docs/theme-system/root-theme/parts.md, "Line
 // parts"). Measured from what the browser draws, in
@@ -150,7 +150,7 @@ const CASES: {
 		part: 'words',
 		least: 3,
 	},
-	// Coloured words (docs/theme-system/root-theme/README.md, "Coloured words"): red, the darkest,
+	// Coloured text (docs/theme-system/root-theme/README.md, "Coloured text"): red, the darkest,
 	// as an error's message or a menu's Delete row.
 	{
 		name: 'red words',

@@ -1268,10 +1268,10 @@ const ROOT_RULES: RuleSpec[] = [
 	// the depth's all-round shadow, so it lifts off what scrolls under it
 	// (docs/theme-system/root-theme/README.md, "Stuck bars"). Edge treatment is the theme's.
 	{ classNames: ['sf-is-sticky'], cssProperty: 'box-shadow', value: STUCK_SHADOW },
-	// A box flush with the page's edge on both sides is a band, the page's ground, not lifted off it,
-	// so it has no shadow; one flush on one side (a side panel) keeps its open side's. A stuck bar
-	// keeps its stuck shadow, as it lifts off what scrolls under it
-	// (docs/theme-system/root-theme/README.md, "Bands").
+	// A box flush with the screen's edge on both sides is a full-bleed box, part of the page's
+	// surface, not lifted off it, so it has no shadow; one flush on one side (a side panel) keeps its
+	// open side's. A stuck bar keeps its stuck shadow, as it lifts off what scrolls under it
+	// (docs/theme-system/root-theme/README.md, "Full-bleed boxes").
 	{
 		classNames: ['sf-is-edge-left', 'sf-is-edge-right'],
 		cssProperty: 'box-shadow',

@@ -129,9 +129,9 @@ for (const mode of MODES)
 			.toBeLessThan(0.2)
 	})
 
-// A box flush with the page's edge on both sides is a band, the page's ground, so it has no
-// shadow; one flush on one side keeps its shadow, and a stuck bar its stuck shadow
-// (docs/theme-system/root-theme/README.md, "Bands").
+// A box flush with the screen's edge on both sides is a full-bleed box, part of the page's
+// surface, so it has no shadow; one flush on one side keeps its shadow, and a stuck bar its stuck
+// shadow (docs/theme-system/root-theme/README.md, "Full-bleed boxes").
 for (const mode of MODES)
 	test(`a band has no shadow; a side panel and a stuck bar keep theirs, ${mode.name}`, async ({
 		page,
