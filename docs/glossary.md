@@ -223,8 +223,8 @@ More: [design-system/custom-properties.md, "Pair properties"](design-system/cust
 Kept at its scroll area's edge while content scrolls under it (`sl-pin-*`), like a table's header
 row.
 
-More: [design-system/scroll-areas.md, "Scroll areas and pinned
-elements"](design-system/scroll-areas.md). See also: [Stuck](#stuck).
+More: [design-system/essentials/scroll-areas.md, "Scrolling and pinned
+bars"](design-system/essentials/scroll-areas.md). See also: [Stuck](#stuck).
 
 ### Placed box
 
@@ -267,8 +267,8 @@ More: [design-system/tokens.md, "Tokens"](design-system/tokens.md); [design-syst
 
 A box whose content scrolls inside it, sideways or up and down (`sl-scroll-x`, `sl-scroll-y`).
 
-More: [design-system/scroll-areas.md, "Scroll areas and pinned
-elements"](design-system/scroll-areas.md).
+More: [design-system/essentials/scroll-areas.md, "Scrolling and pinned
+bars"](design-system/essentials/scroll-areas.md).
 
 ### Selected
 

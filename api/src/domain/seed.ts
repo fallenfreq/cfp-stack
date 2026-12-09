@@ -759,7 +759,7 @@ const ROOT_RULES: RuleSpec[] = [
 	// Edges that hold a pinned element drop their fade — the fade would cover the pinned
 	// element, and the pinned element shows the hidden content itself (rules below).
 	// Caveat: :has() also sees pinned elements inside nested scroll areas — see
-	// docs/design-system/scroll-areas.md, "Caveat — nested scroll areas".
+	// docs/design-system/essentials/scroll-areas.md, "Caveat — nested scroll areas".
 	{
 		classNames: ['sf-is-overflow-right'],
 		pseudo: ':has(.sl-pin-right)',

@@ -366,7 +366,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A box whose content scrolls inside it, sideways or up and down (`sl-scroll-x`, `sl-scroll-y`).',
 		forms: ['scroll area', 'scroll areas'],
 		checked: true,
-		more: [doc('docs/design-system/scroll-areas.md', 'Scroll areas and pinned elements')],
+		more: [doc('docs/design-system/essentials/scroll-areas.md', 'Scrolling and pinned bars')],
 	},
 	{
 		name: 'Pinned',
@@ -375,7 +375,7 @@ export const GLOSSARY: readonly Term[] = [
 			"Kept at its scroll area's edge while content scrolls under it (`sl-pin-*`), like a table's header row.",
 		forms: ['pinned'],
 		checked: true,
-		more: [doc('docs/design-system/scroll-areas.md', 'Scroll areas and pinned elements')],
+		more: [doc('docs/design-system/essentials/scroll-areas.md', 'Scrolling and pinned bars')],
 		see: ['Stuck'],
 	},
 	{
