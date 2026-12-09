@@ -150,8 +150,8 @@ test("the count and the Attributes button take a problem's colour over a suggest
 	)
 })
 
-// Each part of a block's line says one thing (docs/design-system/themes/root-theme/parts.md, "Line parts"):
-// a targeted block's line is thick and at half alpha, and keeps what else is true of it (a
+// Each part of a block's line says one thing (docs/design-system/themes/root-theme/parts.md, "Line
+// parts"): a targeted block's line is thick and at half alpha, and keeps what else is true of it (a
 // problem's colour and dashes, selected's text). Untargeted, a problem's line is full alpha.
 // Lines draw in the colours' inks. The blocks inside keep their own lines.
 test('a targeted line keeps what else is true of the block', async ({ page }) => {

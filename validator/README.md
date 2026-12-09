@@ -1,8 +1,8 @@
 # @somefreq-app/validator
 
 The rules the design system relies on that nothing else checks: elements in, as hast, and CSS, as
-CSSTree; results out. Each rule and why: `docs/design-system/reference/validator-rules.md`; where the editor
-shows them: `docs/editor.md`, "The editor".
+CSSTree; results out. Each rule and why: `docs/design-system/reference/validator-rules.md`; where
+the editor shows them: `docs/editor.md`, "The editor".
 
 **The shape.** One core holds the rules that read elements and CSS: those in, results out. It
 knows nothing of where they came from, so each place that checks reads what it has into them
@@ -24,11 +24,11 @@ IDE linter's own.
 - **A rule** carries its name, its type (ESLint's: a problem, or a suggestion that only points
   out the usual way) and its description, as an ESLint rule its `meta.docs.description`: what it
   flags and where, and the section that gives the reason, cited. The list in
-  `docs/design-system/reference/validator-rules.md` is made from them (`pnpm docs:lists`), so a rule can't
-  be built undescribed or listed unbuilt.
+  `docs/design-system/reference/validator-rules.md` is made from them (`pnpm docs:lists`), so a rule
+  can't be built undescribed or listed unbuilt.
 - **A result** is one rule broken: the rule's name and type, its message and what's involved.
-  The name is the rule's entry in `docs/design-system/reference/validator-rules.md`, as ESLint plugins make
-  a rule's docs link from its name. What's involved is the
+  The name is the rule's entry in `docs/design-system/reference/validator-rules.md`, as ESLint
+  plugins make a rule's docs link from its name. What's involved is the
   nodes themselves, the same objects the rule was given (elements, or CSS's declarations and
   values), so each place that checks finds them its own way: a block's position in the editor,
   a line in a file.

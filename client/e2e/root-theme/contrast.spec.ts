@@ -3,8 +3,8 @@ import { expect, test } from '../fixtures'
 import { settle, steadyRequests } from '../helpers'
 
 // What the root theme draws on its surfaces can be seen (docs/design-system/tokens.md, "Fill and
-// ink"; docs/design-system/themes/root-theme/README.md, "Edges", "Coloured text"): a line, a field's
-// edge or its cursor reaches 3:1 on what's behind it, text 4.5:1 (WCAG 1.4.11, 1.4.3). A
+// ink"; docs/design-system/themes/root-theme/README.md, "Edges", "Coloured text"): a line, a
+// field's edge or its cursor reaches 3:1 on what's behind it, text 4.5:1 (WCAG 1.4.11, 1.4.3). A
 // targeted line is a hint and isn't measured (docs/design-system/themes/root-theme/parts.md, "Line
 // parts"). Measured from what the browser draws, in
 // light and dark, with the theme class on <html> as the app sets it, and with a real pointer over
@@ -106,8 +106,8 @@ const CASES: {
 		part: 'hint',
 		least: 4.5,
 	},
-	// Quiet is dimmed, never past what can be read (docs/design-system/themes/root-theme/parts.md, "Text
-	// parts").
+	// Quiet is dimmed, never past what can be read (docs/design-system/themes/root-theme/parts.md,
+	// "Text parts").
 	{
 		name: 'quiet words',
 		html: '<button class="sf sf-loudness-1">Back</button>',
@@ -120,8 +120,8 @@ const CASES: {
 		part: 'words',
 		least: 3,
 	},
-	// Quiet doesn't fade a colour, its text or its icon (docs/design-system/themes/root-theme/parts.md,
-	// "Text parts").
+	// Quiet doesn't fade a colour, its text or its icon
+	// (docs/design-system/themes/root-theme/parts.md, "Text parts").
 	...(
 		[
 			['brand', 'primary'],
@@ -150,8 +150,8 @@ const CASES: {
 		part: 'words',
 		least: 3,
 	},
-	// Coloured text (docs/design-system/themes/root-theme/README.md, "Coloured text"): red, the darkest,
-	// as an error's message or a menu's Delete row.
+	// Coloured text (docs/design-system/themes/root-theme/README.md, "Coloured text"): red, the
+	// darkest, as an error's message or a menu's Delete row.
 	{
 		name: 'red words',
 		html: '<p class="sf-variant-danger">Enter a full email address.</p>',
@@ -229,8 +229,8 @@ const CASES: {
 		pointer: 'over',
 	},
 	// Under the pointer and pressed, a colour's text steps towards the text colour, so it keeps
-	// 4.5:1 on the tint (docs/design-system/themes/root-theme/parts.md, "Text parts"): a coloured button,
-	// one that is on, a plain thing that is on, and a menu's parent item. Dark's red and blue
+	// 4.5:1 on the tint (docs/design-system/themes/root-theme/parts.md, "Text parts"): a coloured
+	// button, one that is on, a plain thing that is on, and a menu's parent item. Dark's red and blue
 	// pressed on a menu or modal fall short, an accepted limit (seed.ts).
 	...(
 		[

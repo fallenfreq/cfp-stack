@@ -82,9 +82,9 @@ Undo and Redo bring back a block selected whole as one only if its kind is selec
 selects every kind whole (a click on its frame, a [breadcrumb](glossary.md#breadcrumbs), a drop).
 
 **The tools offer the theme's values only**: the colour tools its colours, Corners its sizes, the
-text tools its [text styles](glossary.md#text-style) (docs/design-system/essentials/page-format.md, "Theme
-values, or a value of its own"). If any colour at all is ever wanted, it's a tool of its own, not
-part of the [theme](glossary.md#theme)'s colour tools. No tool writes an
+text tools its [text styles](glossary.md#text-style) (docs/design-system/essentials/page-format.md,
+"Theme values, or a value of its own"). If any colour at all is ever wanted, it's a tool of its own,
+not part of the [theme](glossary.md#theme)'s colour tools. No tool writes an
 [inline style](glossary.md#inline-style): a value selected in a tool replaces a value in the
 [block](glossary.md#block)'s inline style that would override it, and keeps the rest.
 
@@ -119,9 +119,9 @@ part of the [theme](glossary.md#theme)'s colour tools. No tool writes an
 [block](glossary.md#block) a rule names wears `sf-is-error` for a
 [problem](glossary.md#problem) or `sf-is-warning` for a [suggestion](glossary.md#suggestion), and
 a block selected in the editor wears `sf-on-targeted`, so the [theme](glossary.md#theme) draws
-both (the [root theme](glossary.md#root-theme)'s: docs/design-system/themes/root-theme/parts.md, "Line
-parts"). The editor draws no look of its own, so every theme can make the warnings fit its look.
-Its [Attributes panel](glossary.md#attributes-panel) lists the block's warnings above the rows
+both (the [root theme](glossary.md#root-theme)'s: docs/design-system/themes/root-theme/parts.md,
+"Line parts"). The editor draws no look of its own, so every theme can make the warnings fit its
+look. Its [Attributes panel](glossary.md#attributes-panel) lists the block's warnings above the rows
 where most are fixed, with the classes the block wears by itself, which no row shows, so a warning
 appears or goes as a change in the class row applies. The [breadcrumbs](glossary.md#breadcrumbs)
 show which blocks around the cursor have one, and the top bar's count goes to the next. The

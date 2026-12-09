@@ -54,8 +54,8 @@ practice.
 
 - `vocabulary.md`: what joins the [vocabulary](../glossary.md#vocabulary), and how its class names
   are made.
-- `components/cascade-layers.md`: the [cascade layers](../glossary.md#cascade-layer) the system's CSS goes
-  in, and which rule wins within one.
+- `components/cascade-layers.md`: the [cascade layers](../glossary.md#cascade-layer) the system's
+  CSS goes in, and which rule wins within one.
 - `custom-properties.md`: the kinds of [custom property](../glossary.md#custom-property), the
   prefix each kind takes, and the [parts](../glossary.md#part) the app reads.
 - `tokens.md`: the [tokens](../glossary.md#token), [fill](../glossary.md#fill) and
@@ -64,14 +64,15 @@ practice.
 - `classes.md`: the `sf-` [bundles](../glossary.md#bundle), [variants](../glossary.md#variant),
   and the classes that set one property (semantic and utility).
 - `element-markers.md`: the [element markers](../glossary.md#element-marker).
-- `essentials/context-and-states.md`: the [context classes](../glossary.md#context-class) (`sf-is-*`) and
-  [state classes](../glossary.md#state-class) (`sf-on-*`).
+- `essentials/context-and-states.md`: the [context classes](../glossary.md#context-class)
+  (`sf-is-*`) and [state classes](../glossary.md#state-class) (`sf-on-*`).
 - `high-contrast.md`: the [fixed CSS](../glossary.md#fixed-css)'s rules for
   [high contrast](../glossary.md#high-contrast).
 - `essentials/layout.md`: the `sl-` layout classes, the basic layouts they make, and what a
   [theme](../glossary.md#theme) can change.
-- `essentials/side-margins.md`, `essentials/scroll-areas.md`, `essentials/placing-over.md`, `essentials/responsive.md`: more of layout: side
-  margins, [scroll areas](../glossary.md#scroll-area), placing a box over another, and
+- `essentials/side-margins.md`, `essentials/scroll-areas.md`, `essentials/placing-over.md`,
+  `essentials/responsive.md`: more of layout: side margins,
+  [scroll areas](../glossary.md#scroll-area), placing a box over another, and
   [collapse](../glossary.md#collapse).
 - `themes.md`: what a theme is.
 - `essentials/page-format.md`: the one form of HTML a page is written in.
@@ -80,7 +81,7 @@ practice.
 - `reference/validator-rules.md`: the rules the validator checks, in elements and in CSS.
 - `docs/design-system/themes/root-theme/README.md` and `themes/root-theme/parts.md`: our
   [root theme](../glossary.md#root-theme).
-- `maintainers/how-its-built.md`, `maintainers/references.md`, `maintainers/todo.md`: how it's built, the outside work it draws on,
-  and its open work, for the system's maintainers.
+- `maintainers/how-its-built.md`, `maintainers/references.md`, `maintainers/todo.md`: how it's
+  built, the outside work it draws on, and its open work, for the system's maintainers.
 
 How the editor's screens and [tools](../glossary.md#tools) behave: `docs/editor.md`.

@@ -6,12 +6,12 @@ for: [theme, maintainers]
 # Our root theme
 
 This page gives the [root theme](../../../glossary.md#root-theme)'s looks and values, in light and
-dark, with the reason for each: its [surfaces](../../../glossary.md#surface) and padding, its colours'
-[inks](../../../glossary.md#ink) and text, edges and corners, the page's margin and width, how a box
-looks in each context and state, [scroll areas](../../../glossary.md#scroll-area), and what
-[high contrast](../../../glossary.md#high-contrast) takes away. Its own `--sfx-`
-[parts](../../../glossary.md#part), which a [theme](../../../glossary.md#theme) built on it follows, are
-in parts.md.
+dark, with the reason for each: its [surfaces](../../../glossary.md#surface) and padding, its
+colours' [inks](../../../glossary.md#ink) and text, edges and corners, the page's margin and width,
+how a box looks in each context and state, [scroll areas](../../../glossary.md#scroll-area), and
+what [high contrast](../../../glossary.md#high-contrast) takes away. Its own `--sfx-`
+[parts](../../../glossary.md#part), which a [theme](../../../glossary.md#theme) built on it follows,
+are in parts.md.
 
 **Surfaces.** [Depth](../../../glossary.md#depth) 0 is the page's
 [surface](../../../glossary.md#surface) (`--sf-surface_page`): a shade of the surface range
@@ -44,8 +44,8 @@ padding only at its top and bottom.
 **Inks**: where an [ink](../../../glossary.md#ink) equals its [fill](../../../glossary.md#fill), the
 [root theme](../../../glossary.md#root-theme) sets the ink to the fill's
 [token](../../../glossary.md#token), so a [theme](../../../glossary.md#theme) that changes the fill
-moves the ink with it. This works because the [theme class](../../../glossary.md#theme-class) sits on
-`<html>` with `:root`, so `var()` resolves with the active theme's values.
+moves the ink with it. This works because the [theme class](../../../glossary.md#theme-class) sits
+on `<html>` with `:root`, so `var()` resolves with the active theme's values.
 
 **Text on a fill** (`fg_on_*`) is dark where white falls short of 4.5:1 on the
 [fill](../../../glossary.md#fill) (the brand, warning and success), as most systems do, and white on
@@ -64,42 +64,43 @@ without its tinted box, so plain, parent and current items still differ; the bra
 1.53:1 on the light header.
 
 **A variant on a box** steps up with [loudness](../../../glossary.md#loudness): a
-[variant](../../../glossary.md#variant) alone colours the text; `sf-loudness-2` gives it a tint and a
-border in that colour, its text in the colour of the text around it; `sf-loudness-3` fills it solid,
-with the matching `fg_on_*` text. The loudness-2 shades are solid: the colour mixed into a base
-each [theme](../../../glossary.md#theme) picks, so they look the same on any
-[surface](../../../glossary.md#surface). One value per [colour role](../../../glossary.md#colour-role)
-serves light and dark. Hover and press step each [fill](../../../glossary.md#fill) a little further
-without losing it. A floating or contained box keeps its fill (parts.md, "Fill parts"): the tint is
-solid, so the page doesn't show through, and a floating tint keeps its
-[depth](../../../glossary.md#depth)'s shadow (read through `--sfx-depth-shadow`).
+[variant](../../../glossary.md#variant) alone colours the text; `sf-loudness-2` gives it a tint and
+a border in that colour, its text in the colour of the text around it; `sf-loudness-3` fills it
+solid, with the matching `fg_on_*` text. The loudness-2 shades are solid: the colour mixed into a
+base each [theme](../../../glossary.md#theme) picks, so they look the same on any
+[surface](../../../glossary.md#surface). One value per
+[colour role](../../../glossary.md#colour-role) serves light and dark. Hover and press step each
+[fill](../../../glossary.md#fill) a little further without losing it. A floating or contained box
+keeps its fill (parts.md, "Fill parts"): the tint is solid, so the page doesn't show through, and a
+floating tint keeps its [depth](../../../glossary.md#depth)'s shadow (read through
+`--sfx-depth-shadow`).
 
-**Quiet is a shade of the text around it.** [Quiet](../../../glossary.md#loudness) text, quiet icons,
-and hover and press tints (except on a tinted box, or a [current](../../../glossary.md#current) or
-[selected](../../../glossary.md#selected) one, which step up their colour's tint) are made from the
-text colour where they sit (`currentColor`), not from the [theme](../../../glossary.md#theme)'s
-`fg_primary`. So a quiet close button on a solid red box is a faded version of that box's white
-text, and on a card a faded version of the card's text. Each box sets only its own text colour: a
-solid [fill](../../../glossary.md#fill) its `fg_on_*`, a [surface](../../../glossary.md#surface)
-(`sf-depth-*`) the theme's `fg_primary`, so a card inside a coloured box has normal text again. No
-rule redefines a theme's [token](../../../glossary.md#token). Quiet sets the text's
-[alpha](../../../glossary.md#alpha) rather than a colour (parts.md, "Text parts"), which a colour's
-text doesn't read, and hover sets full alpha.
+**Quiet is a shade of the text around it.** [Quiet](../../../glossary.md#loudness) text, quiet
+icons, and hover and press tints (except on a tinted box, or a
+[current](../../../glossary.md#current) or [selected](../../../glossary.md#selected) one, which step
+up their colour's tint) are made from the text colour where they sit (`currentColor`), not from the
+[theme](../../../glossary.md#theme)'s `fg_primary`. So a quiet close button on a solid red box is a
+faded version of that box's white text, and on a card a faded version of the card's text. Each box
+sets only its own text colour: a solid [fill](../../../glossary.md#fill) its `fg_on_*`, a
+[surface](../../../glossary.md#surface) (`sf-depth-*`) the theme's `fg_primary`, so a card inside a
+coloured box has normal text again. No rule redefines a theme's [token](../../../glossary.md#token).
+Quiet sets the text's [alpha](../../../glossary.md#alpha) rather than a colour (parts.md, "Text
+parts"), which a colour's text doesn't read, and hover sets full alpha.
 
 **Edges** follow what they're for. A field and the code editor (`sf-content-frame`) at rest: the
 text colour at 60%, as an empty field has nothing else to show it's there, so its edge needs 3:1
 (light 4.08, dark 6.05). Ordinary buttons and chips: the text colour at 30%, only for looks, as
 their text marks them out. Dividers, boundaries (a border on each side `sf-boundary-*` names),
-cards, tables and a [stuck](../../../glossary.md#stuck) bar's line: the border colour at the border's
-[alpha](../../../glossary.md#alpha), as they only separate. The
+cards, tables and a [stuck](../../../glossary.md#stuck) bar's line: the border colour at the
+border's [alpha](../../../glossary.md#alpha), as they only separate. The
 [root theme](../../../glossary.md#root-theme)'s border is the text colour at 16% in light (about
 1.36:1; 12% reads as washed out on the grey page) and 12% in dark: a faint text colour darkens or
 lightens whatever it's on by the same amount, so a line reads alike on the page, a bar, a menu and
 a dialog, where a fixed grey vanishes on a menu or is too strong on a bar. A
 [theme](../../../glossary.md#theme) can set a fixed colour at full alpha instead. A
 [loud](../../../glossary.md#loudness) button's and a loud chip's faint edge is the colour of its own
-text (`--sf-fg_inverted`) at 40% and 30%: its [fill](../../../glossary.md#fill) is the text colour, so
-an edge in the text colour would vanish into it. It's the fill's border
+text (`--sf-fg_inverted`) at 40% and 30%: its [fill](../../../glossary.md#fill) is the text colour,
+so an edge in the text colour would vanish into it. It's the fill's border
 [part](../../../glossary.md#part), so a loud button floating or contained keeps it, as a tint keeps
 its coloured border (parts.md, "Fill parts"). A swatch's edge is the border colour at 20%, so a
 white swatch shows on white.
@@ -108,23 +109,23 @@ white swatch shows on white.
 or `<a>` keeps its own over the element's.
 
 **The page margin** is the `lg` spacing step, 24px, so a layout that is a
-[direct child](../../../glossary.md#direct-child) of an [inset](../../../glossary.md#inset) stacks 48px
-late (responsive.md, "Which box is the container"). **The page width** is 80rem.
+[direct child](../../../glossary.md#direct-child) of an [inset](../../../glossary.md#inset) stacks
+48px late (responsive.md, "Which box is the container"). **The page width** is 80rem.
 
 **Full-bleed boxes**: a box flush with the screen's edge on both sides
-(`sf-is-edge-left sf-is-edge-right`) is a [full-bleed box](../../../glossary.md#full-bleed-box), part
-of the page's [surface](../../../glossary.md#surface) rather than lifted off it, so it has no shadow;
-its colour against the page marks it out. One flush on one side only (a side panel) keeps its
-shadow, and a [stuck](../../../glossary.md#stuck) bar its stuck shadow.
+(`sf-is-edge-left sf-is-edge-right`) is a [full-bleed box](../../../glossary.md#full-bleed-box),
+part of the page's [surface](../../../glossary.md#surface) rather than lifted off it, so it has no
+shadow; its colour against the page marks it out. One flush on one side only (a side panel) keeps
+its shadow, and a [stuck](../../../glossary.md#stuck) bar its stuck shadow.
 
 A box's corners that touch the screen's edge (`sf-is-edge-*`) are square, but a side panel (flush
-with the top, the bottom and one side) keeps its [depth](../../../glossary.md#depth)'s corners on its
-open side.
+with the top, the bottom and one side) keeps its [depth](../../../glossary.md#depth)'s corners on
+its open side.
 
 **Stuck bars**: a [stuck](../../../glossary.md#stuck) bar (`sf-is-sticky`) gives up its
-[depth](../../../glossary.md#depth)'s all-round shadow for a line under it in the border colour and a
-soft shadow below (`0 10px 32px -12px`, the [theme](../../../glossary.md#theme)'s shadow colour), so
-it lifts off what scrolls under it, a Card the same shade as the bar included. The edge is the
+[depth](../../../glossary.md#depth)'s all-round shadow for a line under it in the border colour and
+a soft shadow below (`0 10px 32px -12px`, the [theme](../../../glossary.md#theme)'s shadow colour),
+so it lifts off what scrolls under it, a Card the same shade as the bar included. The edge is the
 theme's.
 
 **Floating boxes**: the [root theme](../../../glossary.md#root-theme) draws an
@@ -136,13 +137,13 @@ that floats (a depth and `sf-is-overlay` together; neither says it alone) has an
 over a surface its own colour: a 1px border in the border colour, which takes the place of a box's
 own border (a floating button's), so nothing floating has two lines round it; a tint keeps its
 coloured one. What floats with no surface of its own (a caption over an image, a
-[badge](../../../glossary.md#badge) or [counter](../../../glossary.md#counter) on a box) has none, nor
-does a box over the page that doesn't float (a modal, over its backdrop). One contained in another
-(the drag handle in the toolbar) has no surface or edge of its own.
+[badge](../../../glossary.md#badge) or [counter](../../../glossary.md#counter) on a box) has none,
+nor does a box over the page that doesn't float (a modal, over its backdrop). One contained in
+another (the drag handle in the toolbar) has no surface or edge of its own.
 
 **Contained boxes** (`sf-is-contained`) drop their own [surface](../../../glossary.md#surface) and
-border, as the box they sit in already sets them apart; never a [fill](../../../glossary.md#fill), or
-a tint's border (parts.md, "Fill parts").
+border, as the box they sit in already sets them apart; never a [fill](../../../glossary.md#fill),
+or a tint's border (parts.md, "Fill parts").
 
 **Selected and targeted**: [selected](../../../glossary.md#selected) draws a tint, as
 [current](../../../glossary.md#current) does (parts.md, "Fill parts"), and
@@ -152,12 +153,12 @@ show both.
 **Scroll areas**: `sl-scroll-x` hides its scrollbar; `sl-scroll-y` keeps the browser's. A side of
 a [scroll area](../../../glossary.md#scroll-area) with hidden content fades out over 60px (a mask on
 the scroll area). A [pinned](../../../glossary.md#pinned) element turns solid, in its
-[depth](../../../glossary.md#depth)'s [surface](../../../glossary.md#surface), and casts a shadow onto the
-content passing under it. A scroll area in a frame (`sl-scroll-frame`) that scrolls sideways shows
-an arrow on the frame's edge. An edge that holds a pinned element drops its fade and its arrow: the
-fade would cover the pinned element, which already shows content passing under it.
+[depth](../../../glossary.md#depth)'s [surface](../../../glossary.md#surface), and casts a shadow
+onto the content passing under it. A scroll area in a frame (`sl-scroll-frame`) that scrolls
+sideways shows an arrow on the frame's edge. An edge that holds a pinned element drops its fade and
+its arrow: the fade would cover the pinned element, which already shows content passing under it.
 
-**High contrast** (docs/design-system/high-contrast.md): the [glow](../../../glossary.md#glow) round a
-box at [loudness](../../../glossary.md#loudness) 2 or 3 that is [current](../../../glossary.md#current)
-or [selected](../../../glossary.md#selected) goes, and so do cards' and modals' edges, which are
-their shadows and shades.
+**High contrast** (docs/design-system/high-contrast.md): the [glow](../../../glossary.md#glow) round
+a box at [loudness](../../../glossary.md#loudness) 2 or 3 that is
+[current](../../../glossary.md#current) or [selected](../../../glossary.md#selected) goes, and so do
+cards' and modals' edges, which are their shadows and shades.

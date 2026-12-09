@@ -4,9 +4,9 @@ import { TEST_THEME_CLASS } from './testTheme'
 
 // A context changes a box's surface, never its fill: floating, contained or pinned, a box keeps
 // the fill it has for its loudness or kind, and a tint its coloured border
-// (docs/design-system/themes/root-theme/parts.md, "Fill parts"). Each fill is compared with the same box
-// with no context, in light and dark, under the root theme and under the test theme, which sets
-// fills of its own.
+// (docs/design-system/themes/root-theme/parts.md, "Fill parts"). Each fill is compared with the
+// same box with no context, in light and dark, under the root theme and under the test theme, which
+// sets fills of its own.
 
 const FILLS = [
 	{ name: 'a loud label', html: '<span class="sf-tag sf-loudness-3">Sale</span>' },

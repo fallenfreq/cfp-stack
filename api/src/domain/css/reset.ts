@@ -5,8 +5,8 @@
 import { CHANNELS } from '@somefreq-app/shared/layouts'
 
 // The parts of the line round an element, each set by the class it means
-// (docs/design-system/themes/root-theme/parts.md, "Line parts"). Rules only, so they live here rather than
-// with the layout channels.
+// (docs/design-system/themes/root-theme/parts.md, "Line parts"). Rules only, so they live here
+// rather than with the layout channels.
 const LINE_PARTS = [
 	'--sfx-line-width',
 	'--sfx-line-color',
@@ -15,8 +15,8 @@ const LINE_PARTS = [
 	'--sfx-line-gap',
 ]
 
-// A box's own fill, set by the class that gives it one (docs/design-system/themes/root-theme/parts.md,
-// "Fill parts").
+// A box's own fill, set by the class that gives it one
+// (docs/design-system/themes/root-theme/parts.md, "Fill parts").
 const FILL_PARTS = ['--sfx-fill-color', '--sfx-fill-border-color']
 
 // A box's text: its colour, set by a colour or a fill, and its alpha, set by quiet and hover

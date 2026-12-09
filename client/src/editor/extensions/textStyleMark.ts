@@ -29,7 +29,8 @@ declare module '@tiptap/core' {
 // Text styles are one mark, each look a setting holding its step name, written as its class,
 // and `style` the span's inline style, which holds only looks (`isTextLooks`). A look span inside
 // another replaces the outer one's looks for its text, as ProseMirror reads it, and the code view
-// says to put the looks on one span (docs/design-system/essentials/page-format.md, "Nested text styles").
+// says to put the looks on one span (docs/design-system/essentials/page-format.md, "Nested text
+// styles").
 export const isLookSpan = (el: HTMLElement) =>
 	el.localName === 'span'
 	&& isTextLooks({

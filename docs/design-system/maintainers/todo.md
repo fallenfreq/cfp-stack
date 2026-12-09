@@ -34,8 +34,9 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
   `--sl-min`, `--sl-cols`, `--sl-aspect`, `--sl-cover-min`): each once, with its meaning and
   default, the layout rules' defaults and `layout.md`'s list made from it.
 - **The validator and linter.** Its built rules are listed in
-  `docs/design-system/reference/validator-rules.md`, from their code, and planned ones go here; the editor
-  runs them (`docs/editor.md`, "The editor"). Planned, each citing the section with its reason:
+  `docs/design-system/reference/validator-rules.md`, from their code, and planned ones go here; the
+  editor runs them (`docs/editor.md`, "The editor"). Planned, each citing the section with its
+  reason:
     - `no-hide-show-without-layout`: `sl-hide-below-*` or `sl-show-below-*` on an app screen with
       no layout around it: it never hides, and the rules for shown blocks can't tell, so a divide
       line after it is lost. In a page they measure the page wherever the block sits, so this is
@@ -131,11 +132,12 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
   box aligned sideways, a floating box aligned sideways) is measured; in the app, only known
   spots are left out and the author gives a box a width
   (`docs/design-system/essentials/responsive.md`, "Responsive layouts"). So one component acts
-  differently in each: a dropdown component in a Cluster on a page would stack its panel by the page's layout, not its own width; Columns in such a box
-  stack by different boxes in each. A likely fix, to measure: one rule for both, "nothing inside
-  a box sized by its contents is measured, except inside a popover, laid out on its own", but
-  as worded it would also ignore a box given a width inside one, which is the app's way out
-  today (a menu in a box with a width), so it needs that kept.
+  differently in each: a dropdown component in a Cluster on a page would stack its panel by the
+  page's layout, not its own width; Columns in such a box stack by different boxes in each. A likely
+  fix, to measure: one rule for both, "nothing inside a box sized by its contents is measured,
+  except inside a popover, laid out on its own", but as worded it would also ignore a box given a
+  width inside one, which is the app's way out today (a menu in a box with a width), so it needs
+  that kept.
 - **The Split's default alignment.** A plain `sl-split` aligns its sides to the top; the Split
   block stretches them (its align setting's default). One default at the class (dropping
   `align-items: start`) moves to-do items, which are splits (the tick box's label grows from
@@ -433,7 +435,8 @@ scroll areas"), to be settled in a session of their own:
   them, the looks text can take (`shared/textLooks.ts`) could take each look's class start and
   the property it sets from the spec, which writes them out again today.
 - **Parked: floating boxes see-through with a blur behind.** The root theme draws them solid, as
-  a blur is one more look to balance (docs/design-system/themes/root-theme/README.md, "Floating boxes").
+  a blur is one more look to balance (docs/design-system/themes/root-theme/README.md, "Floating
+  boxes").
 - **Parked: inks in wide colour** (liked best in the ink mock): light inks as
   colourful as a wide-colour (Display P3) screen allows, as dark's coloured words already are.
   Stored RGB triplets can't hold them; an ink worked out in the browser (`oklch(from …)`) could.
@@ -553,8 +556,8 @@ scroll areas"), to be settled in a session of their own:
   tint that stays after a tap). The stylesheet builder writes each rule for every device today.
   Rejected: a pressed tint in the page's colour (gone on the page, faint grey or darker elsewhere).
 - **A box says what it has; later rules read it** (a pattern for theme authors and the theme
-  editor). The line parts and the fill part (`docs/design-system/themes/root-theme/parts.md`, "Fill parts") are
-  this already. Rules that undo a later layer and put it back could follow it:
+  editor). The line parts and the fill part (`docs/design-system/themes/root-theme/parts.md`, "Fill
+  parts") are this already. Rules that undo a later layer and put it back could follow it:
   `sf-is-contained × sf-boundary-right` (the separator contained clears), hover and pressed ×
   variant (a theme's fill gives way to the root's colours on hover; words are text parts),
   the three-side panels' corners (already read `--sfx-depth-radius`), and a contained field typed
@@ -567,8 +570,8 @@ scroll areas"), to be settled in a session of their own:
   `SfBadge` does in the app's screens. By hand today: the block and a mark in a plain block
   (`docs/design-system/essentials/placing-over.md`, "Placing a box over another").
 - **Moving a placed mark by an amount, for page builders** (parked until a page needs it).
-  Component creators use `translate` (`docs/design-system/essentials/placing-over.md`, "Placing a box over
-  another"); page builders have the nine spots only, with no class for an amount.
+  Component creators use `translate` (`docs/design-system/essentials/placing-over.md`, "Placing a
+  box over another"); page builders have the nine spots only, with no class for an amount.
 - **A picture behind words** (a hero image). `sl-over` can't: a placed box is drawn over the
   box's content, and a placed picture keeps its own size (parked).
 - **Bigger controls on a touch screen.** The editor's controls are the toolbar's size, `xs`
@@ -583,11 +586,11 @@ scroll areas"), to be settled in a session of their own:
   (`require-picture-size`): its blocks are in a box of its own, which the fill doesn't reach
   (measured in Chrome: 720px, then 1241px with a square picture).
 - **Collapse by a layout's own width.** Layouts that work out their columns from their own width
-  (`docs/design-system/maintainers/references.md`, "Layouts that switch by their own width") would stack without a container
-  query. Plain blocks and component blocks would stack alike, bleeding or not, and most of the
-  collapse layer's measuring boxes would go (boxes sized by their content, the popover
-  exceptions). It must keep `sl-row` (so the grid version, not flex), gaps, and container queries
-  for hide and show. Grid maths alone gives only equal columns and can't express a split.
+  (`docs/design-system/maintainers/references.md`, "Layouts that switch by their own width") would
+  stack without a container query. Plain blocks and component blocks would stack alike, bleeding or
+  not, and most of the collapse layer's measuring boxes would go (boxes sized by their content, the
+  popover exceptions). It must keep `sl-row` (so the grid version, not flex), gaps, and container
+  queries for hide and show. Grid maths alone gives only equal columns and can't express a split.
 - **Layout blocks without a stepped-aside box** (deferred). A layout block's content
   box steps aside (`display: contents`) so its blocks are the layout's items. Putting the layout
   class on the content box itself would need each layout component to render TipTap's content

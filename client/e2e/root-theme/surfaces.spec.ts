@@ -155,7 +155,8 @@ for (const mode of MODES)
 	})
 
 // What floats with no surface of its own, a caption or a badge, has no edge; a tinted one keeps its
-// coloured edge, as any tint does (docs/design-system/themes/root-theme/README.md, "Floating boxes").
+// coloured edge, as any tint does (docs/design-system/themes/root-theme/README.md, "Floating
+// boxes").
 for (const mode of MODES)
 	test(`a caption or a badge that floats has no edge of floating's, ${mode.name}`, async ({
 		page,

@@ -247,12 +247,12 @@ const PINK_TOKEN_OVERRIDES = {
 
 type RuleSpec = ClassOnlyRuleInput | ElementRuleInput
 
-// The line round an element (docs/design-system/themes/root-theme/parts.md, "Line parts"): each class that
-// means something about it sets its part, and each draws the same line from all the parts there,
-// so whichever rule wins draws them all. Parts left unset give a thin, solid line in the brand ink
-// lying over the element's 1px edge, which stays as it is (a swatch sets a gap, so the line
-// doesn't meet its colour). With keyboard focus the line takes the place of the focus outline, so
-// it draws the ring itself, just outside the line.
+// The line round an element (docs/design-system/themes/root-theme/parts.md, "Line parts"): each
+// class that means something about it sets its part, and each draws the same line from all the
+// parts there, so whichever rule wins draws them all. Parts left unset give a thin, solid line in
+// the brand ink lying over the element's 1px edge, which stays as it is (a swatch sets a gap, so
+// the line doesn't meet its colour). With keyboard focus the line takes the place of the focus
+// outline, so it draws the ring itself, just outside the line.
 const LINE_WIDTH = 'var(--sfx-line-width, var(--sf-stroke-2))'
 const LINE_GAP = 'var(--sfx-line-gap, calc(0px - var(--sf-stroke-1)))'
 const drawsLine = (classNames: [string, ...string[]]): RuleSpec[] => [
@@ -272,10 +272,10 @@ const drawsLine = (classNames: [string, ...string[]]): RuleSpec[] => [
 	},
 ]
 
-// A box's own fill (docs/design-system/themes/root-theme/parts.md, "Fill parts"): the class that gives it
-// sets the part and draws from it. Surfaces and contexts draw from the part first, so a context
-// never changes a fill, and whichever rule wins draws the same one. A theme changes a fill by
-// setting its part.
+// A box's own fill (docs/design-system/themes/root-theme/parts.md, "Fill parts"): the class that
+// gives it sets the part and draws from it. Surfaces and contexts draw from the part first, so a
+// context never changes a fill, and whichever rule wins draws the same one. A theme changes a fill
+// by setting its part.
 type RuleSelector =
 	| Omit<ClassOnlyRuleInput, 'cssProperty' | 'value'>
 	| Omit<ElementRuleInput, 'cssProperty' | 'value'>
@@ -307,18 +307,18 @@ const FLOATING_SURFACE = 'rgb(var(--sfx-surface-color, var(--sf-surface_page)))'
 const HOVER_STEP = '25%'
 /** The hover look's tint: the text's colour, faint. */
 const HOVER_TINT = 'rgb(from currentColor r g b / var(--sf-alpha-1))'
-/** A stuck bar's shadow: soft, below it only (docs/design-system/themes/root-theme/README.md, "Stuck
- * bars"). */
+/** A stuck bar's shadow: soft, below it only (docs/design-system/themes/root-theme/README.md,
+ * "Stuck bars"). */
 const STUCK_SHADOW =
 	'0 10px 32px -12px var(--sf-shadow-color, rgb(var(--sf-shadow) / var(--sf-shadow-opacity)))'
-/** A border: the theme's border colour at its alpha (docs/design-system/themes/root-theme/README.md,
- * "Edges"). */
+/** A border: the theme's border colour at its alpha
+ * (docs/design-system/themes/root-theme/README.md, "Edges"). */
 const BORDER = 'rgb(var(--sf-border_color) / var(--sf-border_alpha))'
 
-// A box's text (docs/design-system/themes/root-theme/parts.md, "Text parts"): a colour or a fill sets
-// what its text is and draws it at the alpha set (quiet's, or full under the pointer), so a quiet
-// colour needs no rule of its own, and selected and current read the text instead of one rule per
-// colour.
+// A box's text (docs/design-system/themes/root-theme/parts.md, "Text parts"): a colour or a fill
+// sets what its text is and draws it at the alpha set (quiet's, or full under the pointer), so a
+// quiet colour needs no rule of its own, and selected and current read the text instead of one rule
+// per colour.
 const words = (selector: RuleSelector, color: string): RuleSpec[] => [
 	{ ...selector, cssProperty: '--sfx-text-color', value: color },
 	{
@@ -643,8 +643,8 @@ const ROOT_RULES: RuleSpec[] = [
 	// loudness-1: muted foreground (low-attention text/element). It sets its alpha, which a
 	// colour's text doesn't read (fullWords). Border cleared so text-only tier has no visible
 	// chrome. Pairs with sf-on-hover, which sets full alpha, for dim-at-rest, full-on-hover
-	// pattern. Strong enough to read on every surface (docs/design-system/themes/root-theme/parts.md, "Text
-	// parts").
+	// pattern. Strong enough to read on every surface (docs/design-system/themes/root-theme/parts.md,
+	// "Text parts").
 	{ classNames: ['sf-loudness-1'], cssProperty: '--sfx-text-alpha', value: 'var(--sf-alpha-7)' },
 	{
 		classNames: ['sf-loudness-1'],
@@ -1246,9 +1246,9 @@ const ROOT_RULES: RuleSpec[] = [
 	// bare rule works at any depth without duplicating colour knowledge. Theme can add a compound
 	// selector (e.g. sf-depth-3.sf-is-overlay) to override for specific depths where different
 	// treatment is needed.
-	// A context changes a box's surface, never its fill (docs/design-system/themes/root-theme/parts.md,
-	// "Fill parts"). Solid, so what it floats over doesn't show through
-	// (docs/design-system/themes/root-theme/README.md, "Floating boxes").
+	// A context changes a box's surface, never its fill
+	// (docs/design-system/themes/root-theme/parts.md, "Fill parts"). Solid, so what it floats over
+	// doesn't show through (docs/design-system/themes/root-theme/README.md, "Floating boxes").
 	{
 		classNames: ['sf-is-overlay'],
 		cssProperty: 'background',
@@ -1443,8 +1443,8 @@ const ROOT_RULES: RuleSpec[] = [
 	// Variants — semantic colour only: each sets its text, at full alpha even when quiet
 	// (fullWords). Fill weight comes from loudness × variant compound selectors below. Bare variant
 	// with no loudness class = coloured text, no fill. Each also sets the colour its tint is made
-	// from and its ink, which current and selected read (docs/design-system/themes/root-theme/parts.md,
-	// "Fill parts").
+	// from and its ink, which current and selected read
+	// (docs/design-system/themes/root-theme/parts.md, "Fill parts").
 	...COLOURS.flatMap(([variant, role]): RuleSpec[] => [
 		...fullWords({ classNames: [`sf-variant-${variant}`] }, colourWords(role)),
 		{
@@ -1569,8 +1569,8 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// Hover state — the text at full alpha (undoing quiet), in its own colour, and a subtle fill in
 	// it, so a coloured thing gets a tint in its colour. It sets the alpha rather than the text's
-	// colour, as resetting that took every colour's away (docs/design-system/themes/root-theme/parts.md,
-	// "Text parts").
+	// colour, as resetting that took every colour's away
+	// (docs/design-system/themes/root-theme/parts.md, "Text parts").
 	{ classNames: ['sf-on-hover'], cssProperty: '--sfx-text-alpha', value: '1' },
 	// Under the pointer and pressed, coloured text steps a quarter of the way towards the text
 	// colour, so it keeps 4.5:1 on the tint (at full colour light's green fell to 3.60:1 pressed,
@@ -2577,10 +2577,10 @@ const ROOT_RULES: RuleSpec[] = [
 
 // Dark shows height by lighter surfaces, a step a depth up from the page, where light makes all
 // that's raised white; and its fields are the page's colour
-// (docs/design-system/themes/root-theme/README.md, "Surfaces"). A modal takes a menu's surface, not a step
-// lighter: the scrim sets it apart, and its shadow and edge do, as in light, so the danger ink and
-// red text keep their contrast on it (owner, 2026-11-29). Its quiet text takes light's 70%: 5.88:1
-// on its lightest surface, a menu or a modal. Its tints are made from the page (tintRules).
+// (docs/design-system/themes/root-theme/README.md, "Surfaces"). A modal takes a menu's surface, not
+// a step lighter: the scrim sets it apart, and its shadow and edge do, as in light, so the danger
+// ink and red text keep their contrast on it (owner, 2026-11-29). Its quiet text takes light's 70%:
+// 5.88:1 on its lightest surface, a menu or a modal. Its tints are made from the page (tintRules).
 const DARK_RULES: RuleSpec[] = [
 	...tintRules('--sf-surface_page'),
 	// Red's text takes less red: half red was 4.07:1 on a menu. The other colours' text reaches
