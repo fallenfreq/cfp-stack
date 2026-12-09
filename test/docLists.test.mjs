@@ -111,3 +111,35 @@ test('a rule list is a bullet a rule, one line each, which prettier leaves as it
 		"a page: a rule list names c-rule, which validator/rules/ hasn't",
 	])
 })
+
+test("a name list is the layouts' arrays of names, not their other exports", () => {
+	const names = SPEC.lists.map((list) => list.name)
+	assert.ok(names.includes('COLLAPSE_HOSTS'))
+	assert.ok(!names.includes('COLLAPSE_PREFIX') && !names.includes('SHAPES'))
+})
+
+test("a name list runs an array's names in code marks, wrapped, with nothing after", async () => {
+	const many = Array.from({ length: 20 }, (_, index) => `sl-name-${index}`)
+	const spec = {
+		classes: [],
+		tokens: [],
+		rules: [],
+		lists: [
+			{ name: 'SHORT', items: ['sl-a', 'sl-b'] },
+			{ name: 'LONG', items: many },
+		],
+	}
+	const names = (array, body = '') =>
+		`---\nkind: spec\nfor: [theme]\n---\n\nOne of these:\n\n<!-- begin name list: ${array} -->\n\n${body}<!-- end name list -->\n`
+	assert.equal(makeLists(names('SHORT'), spec).made, names('SHORT', '`sl-a`, `sl-b`\n\n'))
+	const { made } = makeLists(names('LONG'), spec)
+	const lines = made.slice(made.indexOf('-->\n\n') + 5, made.lastIndexOf('\n\n<!--')).split('\n')
+	assert.ok(lines.length > 1)
+	assert.ok(lines.every((line) => line.startsWith('`') && line.length <= 100))
+	assert.equal(lines.join(' '), many.map((name) => `\`${name}\``).join(', '))
+	assert.deepEqual(checkPage('a page', made, spec), [])
+	assert.equal(await format(made, { ...CONFIG, parser: 'markdown' }), made)
+	assert.deepEqual(checkPage('a page', names('NONE'), spec), [
+		"a page: a name list names NONE, which shared/layouts.ts hasn't",
+	])
+})

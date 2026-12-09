@@ -94,8 +94,8 @@ around and inside it:
   stops sticking.
 - **Put a layout of your own around a collapsing layout in your component** (a Stack will do),
   or give your root one. A [collapsing](../glossary.md#collapse) layout queries the nearest
-  layout around it (Stack, Cluster, Columns, Split, Centre, [inset](../glossary.md#inset) or
-  grid); with none of yours, it queries the page around your [block](../glossary.md#block), so
-  when your layout stacks depends on where the block is placed. Measured: Columns in a box with no
-  layout, in one side of a Split, stacked when the whole Split was 640px (their side 312px); with
-  a Stack around them, when their side was.
+  layout around it that can be a [container](../glossary.md#container) (collapse.md, "Which box
+  is the container"); with none of yours, it queries the page around your
+  [block](../glossary.md#block), so when your layout stacks depends on where the block is placed.
+  Measured: Columns in a box with no layout, in one side of a Split, stacked when the whole Split
+  was 640px (their side 312px); with a Stack around them, when their side was.

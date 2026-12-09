@@ -1,6 +1,7 @@
-// `pnpm docs:lists`: makes each class, token and rule list on the theme system's pages, and the
-// glossary's entries, again from their data (shared/vocabulary.ts, shared/tokens.ts,
-// validator/rules/, shared/glossary.ts), which test/themeDocs.mjs and test/glossary.mjs say how.
+// `pnpm docs:lists`: makes each class, token, rule and name list on the theme system's pages, and
+// the glossary's entries, again from their data (shared/vocabulary.ts, shared/tokens.ts,
+// validator/rules/, shared/layouts.ts, shared/glossary.ts), which test/themeDocs.mjs and
+// test/glossary.mjs say how.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { GLOSSARY_PAGE, glossaryProblems, loadGlossary, makeGlossary } from '../test/glossary.mjs'
 import { loadSpec, makeLists, notInData, pages } from '../test/themeDocs.mjs'

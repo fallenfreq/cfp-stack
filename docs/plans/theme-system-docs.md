@@ -1393,9 +1393,12 @@ Found so far; the move adds the rest.
   quiet look.
 - **Resume here** (2026-12-09): the eight spec and root-theme pages are done; the owner's calls
   on what they found:
-    1. Agreed, to do: collapse.md's "a layout holding a collapsing element becomes a container" is
-       untrue of a row, cover or frame. Name the seven that do, made from `COLLAPSE_HOSTS` by
-       `pnpm docs:lists`, not typed (component-blocks.md types them too: make that one from it).
+    1. Done: collapse.md names the seven layouts that become containers in a name list, made
+       from `COLLAPSE_HOSTS` by `pnpm docs:lists`; four more of its sentences said any layout and
+       follow; component-blocks.md cites it instead of typing them. The list sits at the top
+       level: prettier 3.6.2 pushes a comment in a list item two spaces further in each run
+       (fixed in 3.9.10; the upgrade needs `prettier-plugin-multiline-arrays` 4.1.11 and
+       reformats 9 code files: its own job, not yet on the to-do).
     2. Agreed, no change: the glow on a loud box with no fill stays; one rule, and the pages say it.
     3. Done: parts.md's Bridges "Reading" (a bridge is inherited; a theme built on the root theme
        sets the bridge with its property).

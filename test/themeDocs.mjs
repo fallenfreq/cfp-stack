@@ -1,7 +1,7 @@
 // The theme system's pages: each says its kind and its readers, what doesn't belong on a page of
 // its kind is counted, so it can only go down (docs/README.md, "The theme system's docs"), and its
-// class, token and rule lists are as the spec's data makes them. The tests check every page; the Claude hook checks
-// the page just edited (.claude/hooks/).
+// class, token, rule and name lists are as the spec's data makes them. The tests check every page;
+// the Claude hook checks the page just edited (.claude/hooks/).
 import { readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -73,14 +73,16 @@ export function count(text, kind) {
 }
 
 // The spec's data from the checkout a page is in, so a page in a worktree is checked against its
-// own: the classes and their meanings (shared/vocabulary.ts), the tokens (shared/tokens.ts), and
-// the validator's rules, each file's one rule. The rules need the checkout's packages.
+// own: the classes and their meanings (shared/vocabulary.ts), the tokens (shared/tokens.ts), the
+// validator's rules, each file's one rule, and the layouts' lists of names, each array of strings
+// shared/layouts.ts exports. The rules need the checkout's packages.
 export async function loadSpec(root) {
 	const load = (file) => import(pathToFileURL(join(root, file)).href)
 	const ruleFiles = readdirSync(join(root, RULES)).filter((file) => file.endsWith('.ts'))
-	const [{ VOCABULARY }, { TOKEN_LIST }, rules] = await Promise.all([
+	const [{ VOCABULARY }, { TOKEN_LIST }, layouts, rules] = await Promise.all([
 		load('shared/vocabulary.ts'),
 		load('shared/tokens.ts'),
+		load(LAYOUTS),
 		Promise.all(
 			ruleFiles.map(async (file) =>
 				Object.values(await load(RULES + file)).find(
@@ -91,19 +93,29 @@ export async function loadSpec(root) {
 			throw new Error(`${RULES} can't load: run pnpm install in this checkout`, { cause })
 		}),
 	])
-	return { classes: VOCABULARY, tokens: TOKEN_LIST, rules }
+	const lists = Object.entries(layouts)
+		.filter(
+			([, items]) => Array.isArray(items) && items.every((item) => typeof item === 'string'),
+		)
+		.map(([name, items]) => ({ name, items }))
+	return { classes: VOCABULARY, tokens: TOKEN_LIST, rules, lists }
 }
 
 // A page's lists are made from the data by `pnpm docs:lists`. A list sits between
 // `<!-- begin class list: <names> -->` and `<!-- end class list -->`, or the same for a token or
-// rule list; the names say which and in what order. A range is named as `--sf-text-*`.
+// rule list; the names say which and in what order. A range is named as `--sf-text-*`. A name list
+// (`<!-- begin name list: COLLAPSE_HOSTS -->`) names an array shared/layouts.ts exports instead,
+// and runs its names on in a paragraph of their own.
 const RULES = 'validator/rules/'
+const LAYOUTS = 'shared/layouts.ts'
 const LISTS = {
 	class: { of: (spec) => spec.classes, file: 'shared/vocabulary.ts', make: list },
 	token: { of: (spec) => spec.tokens, file: 'shared/tokens.ts', make: list },
 	rule: { of: (spec) => spec.rules, file: RULES, make: bullets },
+	name: { of: (spec) => spec.lists, file: LAYOUTS, make: inline },
 }
-const LIST = /<!-- begin (class|token|rule) list: ([^>]*?) -->\n([\s\S]*?)<!-- end \1 list -->/g
+const LIST =
+	/<!-- begin (class|token|rule|name) list: ([^>]*?) -->\n([\s\S]*?)<!-- end \1 list -->/g
 const WIDTH = 100
 
 // Words filling lines of at most WIDTH characters, each starting with `lead` (the first with
@@ -155,6 +167,13 @@ function bullets(names, entries) {
 		.join('\n')
 }
 
+// An array's names in code marks, comma-separated and wrapped, with nothing after: the page's own
+// words lead in to them.
+function inline(arrays, entries) {
+	const names = arrays.flatMap((array) => entries.find((entry) => entry.name === array).items)
+	return wrap(names.map((name) => `\`${name}\``).join(', '), '', '').join('\n')
+}
+
 // The page with each of its lists made again from the data, or the names that aren't in it, each
 // with its list's kind.
 export function makeLists(text, spec) {
@@ -171,7 +190,7 @@ export function makeLists(text, spec) {
 	return { made, unknown }
 }
 
-// The names in each of a page's lists of a kind (`class`, `token`, `rule`).
+// The names in each of a page's lists of a kind (`class`, `token`, `rule`, `name`).
 export const listed = (text, kind) =>
 	[...text.matchAll(LIST)]
 		.filter((found) => found[1] === kind)

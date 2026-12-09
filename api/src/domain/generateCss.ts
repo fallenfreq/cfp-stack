@@ -503,9 +503,9 @@ const section = (title: string): string =>
 // can be embedded directly in @container conditions.
 // Each collapsible layout primitive gets a compound selector per breakpoint.
 //   Collapse measures the nearest width container around a block (a box can't measure
-//     itself): a layout holding a collapsing element is one. So a block in one side of a
-//     split measures the whole split; to stack by a side's width, make the side a layout (a
-//     stack). A width container takes no width from its content, so nothing sized by its
+//     itself): a layout in COLLAPSE_HOSTS holding a collapsing element is one. So a block in
+//     one side of a split measures the whole split; to stack by a side's width, make the side
+//     a layout (a stack). A width container takes no width from its content, so nothing sized by its
 //     content becomes one (SIZED_BY_CONTENT_SELECTOR, and a menu straight in a popover's scroll
 //     area or a placed box aligned sideways, hostsFor) — it would be 0 wide; what it holds
 //     measures the next box out.

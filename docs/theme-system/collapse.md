@@ -52,17 +52,26 @@ sl-show-below-md   Shown only when the space around it is at or below the md bre
 **Which box is the container.** A [container query](../glossary.md#container-query) never
 queries the box it styles, so an element queries the nearest
 [container](../glossary.md#container) around it. A container's width can't come from its content
-(CSS calls this size containment), so the system makes only these boxes containers:
+(CSS calls this size containment), so the system makes only a few boxes containers. These
+layouts become one when they hold a [collapsing](../glossary.md#collapse) element:
 
-- **A layout around it**: a layout holding a [collapsing](../glossary.md#collapse) element becomes
-  a [container](../glossary.md#container). So a [block](../glossary.md#block) that collapses
-  queries the nearest layout around it, whether it's a layout block (Columns) or classes written
-  on an element. A layout in a column of a split, Columns or a grid, with no other layout between,
-  queries the whole layout around it: Columns in a split's narrow side stack only when the whole
-  split is narrow. To stack by the column's width, put it in an `sl-stack` in that column. In an
-  [inset](../glossary.md#inset) with no layout between, a layout queries a width that takes in the
-  inset's margins, so it stacks late, by their width. That's late by only two margins, and Columns
-  in a [full-bleed box](../glossary.md#full-bleed-box) are common, so it's allowed.
+<!-- begin name list: COLLAPSE_HOSTS -->
+
+`sl-stack`, `sl-cluster`, `sl-columns`, `sl-split`, `sl-center`, `sl-inset`, `sl-grid`
+
+<!-- end name list -->
+
+So the container an element queries is one of these:
+
+- **A layout around it**: a [block](../glossary.md#block) that
+  [collapses](../glossary.md#collapse) queries the nearest of these layouts around it, whether
+  it's a layout block (Columns) or classes written on an element. A layout in a column of a split,
+  Columns or a grid, with none of these layouts between, queries the whole layout around it:
+  Columns in a split's narrow side stack only when the whole split is narrow. To stack by the
+  column's width, put it in an `sl-stack` in that column. In an [inset](../glossary.md#inset) with
+  none of these layouts between, a layout queries a width that takes in the inset's margins, so it
+  stacks late, by their width. That's late by only two margins, and Columns in a
+  [full-bleed box](../glossary.md#full-bleed-box) are common, so it's allowed.
 - **The document**, the box a page's [blocks](../glossary.md#block) sit in (in the editor and on
   published pages), is always a [container](../glossary.md#container), so a layout at the top of
   a page queries the page.
@@ -88,22 +97,22 @@ aligned sideways (`sl-align-x-*`), and the first column of a split with no colum
 of them becomes a container; what they hold queries the next container out. It knows no others:
 in a box sized by its content through a [block](../glossary.md#block)'s
 [inline style](../glossary.md#inline-style) or a component's CSS (a flex row, `fit-content`), a
-layout that holds a [collapsing](../glossary.md#collapse) block still becomes a container, so it
-is 0 wide. The app's own screens don't have this rule, as their popovers and menus sit inside
-rows; a component there keeps collapsing content out of such boxes itself. The one case they do
-have is a menu that is a [direct child](../glossary.md#direct-child) of a popover's
+layout that can be a container and holds a [collapsing](../glossary.md#collapse) block still
+becomes one, so it is 0 wide. The app's own screens don't have this rule, as their popovers and
+menus sit inside rows; a component there keeps collapsing content out of such boxes itself. The
+one case they do have is a menu that is a [direct child](../glossary.md#direct-child) of a popover's
 [scroll area](../glossary.md#scroll-area) (the next rule).
 
 **A popover is in the top layer**, outside the page's layout. What's inside one doesn't make the
 layouts around the popover [containers](../glossary.md#container), so a toolbar holding a closed
 panel keeps its width. A popover holds its content in a [scroll area](../glossary.md#scroll-area)
 (`sl-scroll-y`), so a box taller than the screen scrolls as any scroll area does
-(scroll-areas.md). Inside it, layouts become containers as usual, so a panel with a width of its
-own lays out its content by that width. The exception is a menu that is the scroll area's
+(scroll-areas.md). Inside it, the usual rules make containers, so a panel with a width of its own
+lays out its content by that width. The exception is a menu that is the scroll area's
 [direct child](../glossary.md#direct-child): a menu is as wide as its items, so it is never a
 container, and what it holds queries the next container out. A menu that should be a container of
 its own width goes in a box in the popover, with the width on either: no longer the scroll area's
-direct child, the menu is a container like any layout.
+direct child, the menu becomes a container by the usual rules.
 
 **A placed box aligned sideways is never a container** (`sl-over` with `sl-align-x-*`): it's as
 wide as its content, so it would be 0 wide. One held to both sides follows the usual rules.
@@ -111,8 +120,8 @@ wide as its content, so it would be 0 wide. One held to both sides follows the u
 **In a document, hide and show query the page.** "Hide below md" means the page is at or below the
 md [breakpoint](../glossary.md#breakpoint), wherever the element sits: the query asks for the
 document's [container](../glossary.md#container) by name, so the layouts around the element don't
-become containers for it. On the app's own screens they query the nearest layout around them;
-with none, the element always shows.
+become containers for it. On the app's own screens they query the nearest layout around them that
+can be a container; with none, the element always shows.
 
 **A hidden block leaves nothing behind.** It stays in the page, but the space between
 [blocks](../glossary.md#block), dividers (`sf-divide-*`) and a [theme](../glossary.md#theme)'s
