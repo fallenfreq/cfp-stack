@@ -1,6 +1,6 @@
 import { authFromEnv } from '../../dist/auth/index.js'
 import type { Envs } from '../../dist/config/envs.js'
-import docs from '../../dist/maintainerDocs.json' with { type: 'json' }
+import docs from '../../dist/maintainerDocs.js'
 
 // GET /maintainer-docs/index.json lists the docs only maintainers read; GET
 // /maintainer-docs/<path in docs/> gives one. Admins only: anyone else is told there's nothing
