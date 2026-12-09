@@ -514,7 +514,7 @@ const section = (title: string): string =>
 //     written per width band (slLayout.ts, widthBands), the bands block spacing and a theme's
 //     "after another block" read too, so all three agree on what's shown. In a
 //     document (the editor and published pages) they measure the document: "hide below md"
-//     means the page is narrower than md, so a layout there doesn't become a container for
+//     means the page is at or below md, so a layout there doesn't become a container for
 //     them. On app screens they measure their container; with none around them they always
 //     show.
 //   The document is always a width container, named so the swap finds it past nearer ones;

@@ -623,51 +623,51 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 		name: 'sl-collapse-xs',
 		kind: 'layout',
 		description:
-			'Stacks its items into one column when the space around it is at or below the xs width',
+			'Stacks its items into one column when the space around it is at or below the xs breakpoint',
 	},
 	{
 		name: 'sl-collapse-sm',
 		kind: 'layout',
 		description:
-			'Stacks its items into one column when the space around it is at or below the sm width',
+			'Stacks its items into one column when the space around it is at or below the sm breakpoint',
 	},
 	{
 		name: 'sl-collapse-md',
 		kind: 'layout',
 		description:
-			'Stacks its items into one column when the space around it is at or below the md width',
+			'Stacks its items into one column when the space around it is at or below the md breakpoint',
 	},
 	{
 		name: 'sl-hide-below-xs',
 		kind: 'layout',
-		description: 'Hidden when the space around it is at or below the xs width',
+		description: 'Hidden when the space around it is at or below the xs breakpoint',
 		examples: ['a row of links that a menu button replaces'],
 	},
 	{
 		name: 'sl-hide-below-sm',
 		kind: 'layout',
-		description: 'Hidden when the space around it is at or below the sm width',
+		description: 'Hidden when the space around it is at or below the sm breakpoint',
 	},
 	{
 		name: 'sl-hide-below-md',
 		kind: 'layout',
-		description: 'Hidden when the space around it is at or below the md width',
+		description: 'Hidden when the space around it is at or below the md breakpoint',
 	},
 	{
 		name: 'sl-show-below-xs',
 		kind: 'layout',
-		description: 'Shown only when the space around it is at or below the xs width',
+		description: 'Shown only when the space around it is at or below the xs breakpoint',
 		examples: ['the menu button that replaces a row of links'],
 	},
 	{
 		name: 'sl-show-below-sm',
 		kind: 'layout',
-		description: 'Shown only when the space around it is at or below the sm width',
+		description: 'Shown only when the space around it is at or below the sm breakpoint',
 	},
 	{
 		name: 'sl-show-below-md',
 		kind: 'layout',
-		description: 'Shown only when the space around it is at or below the md width',
+		description: 'Shown only when the space around it is at or below the md breakpoint',
 	},
 	{
 		name: 'sl-object-cover',
