@@ -5,7 +5,7 @@ import { requirePictureSize } from '../rules/requirePictureSize.ts'
 import { checkHtml } from './checkHtml.mjs'
 
 const jumps =
-	'The page jumps when this picture loads: give it its width and height, or a shape with a fill'
+	'The page jumps when this picture loads: give it its width and height, or an aspect ratio with a fit'
 
 test('a picture with no size of its own is a result', () => {
 	const page = `<img src="a.png" />
@@ -34,7 +34,7 @@ test('a component block with no layout framing a picture is a result saying why'
 	assert.deepEqual(checkHtml(requirePictureSize, page), [
 		{
 			message:
-				"This block's shape and fill don't reach its picture: give the block a layout such as sl-stack, or put the shape and fill on the picture",
+				"This block's aspect ratio and fit don't reach its picture: give the block a layout such as sl-stack, or put the aspect ratio and fit on the picture",
 			lines: [2],
 		},
 		{ message: jumps, lines: [4] },

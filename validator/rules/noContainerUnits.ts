@@ -6,12 +6,12 @@ const containerUnits = new Set(['cqw', 'cqh', 'cqi', 'cqb', 'cqmin', 'cqmax'])
 export const noContainerUnits: CssRule = {
 	name: 'no-container-units',
 	type: 'problem',
-	description: `In any CSS: a container unit (\`cqw\`, \`cqh\`, \`cqi\`, \`cqb\`, \`cqmin\`, \`cqmax\`) (collapse.md, "Container query units").`,
+	description: `In any CSS: a container query unit (\`cqw\`, \`cqh\`, \`cqi\`, \`cqb\`, \`cqmin\`, \`cqmax\`) (collapse.md, "Container query units").`,
 	check(tree, report) {
 		walk(tree, (node) => {
 			if (node.type === 'Dimension' && containerUnits.has(node.unit.toLowerCase()))
 				report({
-					message: `${node.unit} measures a container the system places, not one you choose`,
+					message: `${node.unit} is sized by a container the system places, not one you choose`,
 					nodes: [node],
 				})
 		})

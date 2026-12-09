@@ -67,7 +67,7 @@ test("an inline piece's warning shows on its line, and on the piece when the too
 	await selectBlock(page, 'warned-line')
 	await expect(attributes(page)).toHaveAccessibleName('Attributes: 1 warning')
 	await attributes(page).click()
-	await expect(panel(page)).toContainText('cqw measures a container')
+	await expect(panel(page)).toContainText('cqw is sized by a container')
 	await page.keyboard.press('Escape')
 
 	await piece.click()

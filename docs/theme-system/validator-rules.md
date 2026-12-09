@@ -5,20 +5,23 @@ for: [theme, component, content, maintainers]
 
 # Validator and linter
 
-The rules the system relies on that nothing else checks, each one built. Each has a name and warns
-in plain terms; its reason is in the section it names, so it's written once.
+The rules the system relies on that nothing else checks, each one built. Each has a name, and
+flags what breaks it as a [problem](../glossary.md#problem), or as a
+[suggestion](../glossary.md#suggestion) where it's marked so, with a message in plain terms. Its
+reason is in the section named in brackets at the end of its line, so it's written once.
 
-**Where a rule shows:** wherever its problem can happen (the editor: `docs/editor.md`, "The
+**Where a rule shows:** wherever what it flags can happen (the editor: `docs/editor.md`, "The
 editor"; the places to come: `todo.md`, "The validator and linter").
 
-**Rules that read elements** (a page's blocks)
+**Rules that read elements** (a page's [blocks](../glossary.md#block)). A rule holds anywhere on a
+page, unless its description says where.
 
 <!-- begin rule list: no-duplicate-id one-arrangement-per-box no-bleeding-center no-collapse-straight-in-columns no-over-with-placement no-over-in-component require-picture-size valid-heading-class prefer-center-around-video prefer-overlay-on-over max-hide-show-run -->
 
 - **`no-duplicate-id`**: Two or more elements with the same id, matched exactly (`Intro` and `intro` differ) (page-format.md, "An id is one block's").
 - **`one-arrangement-per-box`**: A box with two or more classes that arrange what's inside it, a component block's own classes included (layout.md, "Layout primitives", "One arrangement per box").
 - **`no-bleeding-center`**: `sl-center` and `sl-bleed` on one box, a Centre block included (side-margins.md, "A centred column doesn't bleed").
-- **`no-collapse-straight-in-columns`**: A layout that collapses, straight in a column of a split, Columns or a grid; one straight in an inset isn't flagged (collapse.md, "Which box is the container").
+- **`no-collapse-straight-in-columns`**: A layout that collapses in a column of a split, Columns or a grid, with no other container between; one in an inset with none between isn't flagged (collapse.md, "Which box is the container").
 - **`no-over-with-placement`**: `sl-over` with `sl-pin-*`, `sl-bleed`, `sl-center` or `sl-row` on one box (placing-over.md).
 - **`no-over-in-component`**: `sl-over` on a direct child of a component block (placing-over.md).
 - **`require-picture-size`**: A picture with no size of its own: no width and height in its HTML, no aspect ratio with a fit, and not the only block of a frame with both (layout.md, "Layout primitives", "A picture's space before it loads").
@@ -29,20 +32,21 @@ editor"; the places to come: `todo.md`, "The validator and linter").
 
 <!-- end rule list -->
 
-**Rules that read CSS**
+**Rules that read CSS**. Each description opens with the CSS its rule holds for.
 
 <!-- begin rule list: no-container-units require-channel-fallback no-width-container no-overflow-hidden no-content-sized-box prefer-theme-color prefer-theme-radius prefer-theme-text -->
 
-- **`no-container-units`**: In any CSS: a container unit (`cqw`, `cqh`, `cqi`, `cqb`, `cqmin`, `cqmax`) (collapse.md, "Container query units").
+- **`no-container-units`**: In any CSS: a container query unit (`cqw`, `cqh`, `cqi`, `cqb`, `cqmin`, `cqmax`) (collapse.md, "Container query units").
 - **`require-channel-fallback`**: In any CSS: `var(--sf-gap)` or `var(--sf-padding)` with no fallback as part of a larger value, such as `calc(var(--sf-padding) + 1rem)`; on its own, `var(--sf-padding)` is fine (custom-properties.md, "Layout channels").
-- **`no-width-container`**: In any CSS: making a box a width container, which its children can measure (`container-type` or `container` set to `size` or `inline-size`), or `contain: size`, `inline-size` or `strict`, which also stop a box growing to fit its content (component-blocks.md, "Avoid width containers of your own").
-- **`no-overflow-hidden`**: On a box that can hold blocks: `overflow: hidden`, or `hidden` on one axis (`overflow-x`, `overflow-y`, `overflow-inline`, `overflow-block`) (component-blocks.md, "Prefer overflow: clip to overflow: hidden").
-- **`no-content-sized-box`**: On a box that can hold blocks: CSS that sizes the blocks inside by their content: a flex row; a box as wide as its content (an inline or table display, a float, or `position: absolute` or `fixed`) with no width set; a width or maximum width of `fit-content`, `max-content` or `min-content`; items aligned instead of stretched; or grid columns sized by their content (collapse.md, "Nothing sized by its content is a container").
-- **`prefer-theme-color`** (a suggestion): In a block's own inline style or its text's: a fixed colour, such as a hex, `red`, or `rgb()` with no variable in it; `transparent` and `currentColor` aren't flagged (page-format.md, "Theme values, or a value of its own").
+- **`no-width-container`**: In any CSS: making a box a container, which the boxes inside it can query (`container-type` or `container` set to `size` or `inline-size`), or `contain: size`, `inline-size` or `strict`; each stops a box growing to fit its content (component-blocks.md, "Avoid width containers of your own").
+- **`no-overflow-hidden`**: On a box that can hold blocks, such as a card or a list item: `overflow: hidden`, or `hidden` on one axis (`overflow-x`, `overflow-y`, `overflow-inline`, `overflow-block`) (component-blocks.md, "Prefer overflow: clip to overflow: hidden").
+- **`no-content-sized-box`**: On a box that can hold blocks, such as a card or a list item: CSS that sizes the blocks inside by their content: a flex row; a box as wide as its content (an inline or table display, a float, or `position: absolute` or `fixed`) with no width set; a width or maximum width of `fit-content`, `max-content` or `min-content`; items aligned instead of stretched; or grid columns sized by their content (collapse.md, "Nothing sized by its content is a container").
+- **`prefer-theme-color`** (a suggestion): In a block's own inline style or its text's: a fixed colour, such as a hex, `red`, or `rgb()` with no `var()` in it; `transparent` and `currentColor` aren't flagged (page-format.md, "Theme values, or a value of its own").
 - **`prefer-theme-radius`** (a suggestion): In a block's own inline style or its text's: a corner size other than 0 (page-format.md, "Theme values, or a value of its own").
 - **`prefer-theme-text`** (a suggestion): In a block's own inline style or its text's: a font, text size, line height or letter spacing of its own, or the `font` shorthand; a size in `em` is flagged too (page-format.md, "Theme values, or a value of its own").
 
 <!-- end rule list -->
 
-None of the `prefer-theme-*` rules flags a value that uses a variable, as it may be the theme's,
-or a word every property takes, such as `inherit`.
+None of the `prefer-theme-*` rules flags a value that uses a
+[custom property](../glossary.md#custom-property) (`var()`), as it may be the
+[theme](../glossary.md#theme)'s, or a word every property takes, such as `inherit`.

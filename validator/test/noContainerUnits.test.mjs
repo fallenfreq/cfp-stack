@@ -14,7 +14,7 @@ test('each container unit is a result, wherever it is in a value', () => {
 	)
 	assert.equal(
 		results[0].message,
-		'cqw measures a container the system places, not one you choose',
+		'cqw is sized by a container the system places, not one you choose',
 	)
 })
 

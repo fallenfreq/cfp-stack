@@ -14,7 +14,7 @@ export const noOverInComponent: ElementRule = {
 			if ((element.properties.className ?? []).includes('sl-over'))
 				report({
 					message:
-						'A placed box straight in a component block sits on the wrong box: put the block and it side by side in a plain block',
+						'A placed box that is a direct child of a component block sits on the wrong box: put the block and it side by side in a plain block',
 					nodes: [element],
 				})
 		})

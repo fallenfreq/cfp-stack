@@ -39,8 +39,8 @@ export const requirePictureSize: ElementRule = {
 			if (framed && !keepsItsOwnBox(frame)) return
 			report({
 				message: framed
-					? "This block's shape and fill don't reach its picture: give the block a layout such as sl-stack, or put the shape and fill on the picture"
-					: 'The page jumps when this picture loads: give it its width and height, or a shape with a fill',
+					? "This block's aspect ratio and fit don't reach its picture: give the block a layout such as sl-stack, or put the aspect ratio and fit on the picture"
+					: 'The page jumps when this picture loads: give it its width and height, or an aspect ratio with a fit',
 				nodes: [element],
 			})
 		})

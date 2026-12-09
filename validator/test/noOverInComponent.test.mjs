@@ -5,7 +5,7 @@ import { noOverInComponent } from '../rules/noOverInComponent.ts'
 import { checkHtml } from './checkHtml.mjs'
 
 const message =
-	'A placed box straight in a component block sits on the wrong box: put the block and it side by side in a plain block'
+	'A placed box that is a direct child of a component block sits on the wrong box: put the block and it side by side in a plain block'
 
 test('a placed box straight in a component block is a result, with a layout or without', () => {
 	const page = `<layout-card>

@@ -26,6 +26,7 @@ const GLOSSARY_LINKED = [
 	'docs/theme-system/placing-over.md',
 	'docs/theme-system/collapse.md',
 	'docs/theme-system/page-format.md',
+	'docs/theme-system/validator-rules.md',
 ]
 
 // No casts, `any` or `!`, so the types hold everywhere in the files given them. A rule's `check` is
