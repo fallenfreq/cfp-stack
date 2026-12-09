@@ -126,7 +126,7 @@ All four readers. In this order:
   `tokens.md`'s `--sf-spacing_page` and `--sf-width_page`, which its "How wide the margins are"
   explains.
 - **`essentials/responsive`, "Responsive layouts".** Purpose: make a layout stack or hide by its
-  container's width. `collapse.md`, whole.
+  container's width. `responsive.md`, whole.
 - **`essentials/scroll-areas`, "Scrolling and pinned bars".** Purpose: make an area scroll and
   pin a bar to its edge. `scroll-areas.md`, whole; Components cites its component author part.
 - **`essentials/placing-over`, "Placing a box over another".** Purpose: put a badge or overlay

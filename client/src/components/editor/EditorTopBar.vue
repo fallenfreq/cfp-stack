@@ -9,7 +9,7 @@
 		     a badge in the warnings' colour; the number is its first item, as a count from two
 		     figures would cover the dots. The menu's items query this row too: a menu that's a
 		     direct child of a popover's scroll area isn't a container
-		     (docs/design-system/collapse.md, "A popover is in the top layer"). -->
+		     (docs/design-system/essentials/responsive.md, "A popover is in the top layer"). -->
 		<div
 			class="top-bar__page sl-cluster sf-gap-2xs sl-inset-line sf-depth-0 sf-size-xs sf-is-sticky sf-is-edge-left sf-is-edge-right"
 		>

@@ -47,7 +47,7 @@ not its own, so a narrow column on a wide screen never stacks.
 ## Named containers
 
 [Tailwind v4](https://tailwindcss.com/docs/responsive-design): `@container/name` names a box,
-and `@md/name:` asks that box rather than the nearest one, as `sf-document` does (collapse.md,
+and `@md/name:` asks that box rather than the nearest one, as `sf-document` does (responsive.md,
 "In a document, hide and show query the page").
 
 ## How this differs from other approaches

@@ -180,7 +180,7 @@ sf-boundary          Set apart from what's around it on every side
 for each child after the first (`> * + *`). `sf-divide-y` goes with `sl-stack`, and `sf-divide-x`
 with `sl-cluster` or `sl-columns`. A child hidden at the current width (`sl-hide-below-*`,
 `sl-show-below-*`) doesn't count, so lines go only between the children shown: hiding the first
-leaves no line at the top (collapse.md, "A hidden block leaves nothing behind").
+leaves no line at the top (responsive.md, "A hidden block leaves nothing behind").
 
 <!-- begin class list: sf-divide-x sf-divide-y -->
 

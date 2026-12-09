@@ -16,7 +16,7 @@ const swaps = (element: Element) =>
 export const maxHideShowRun: ElementRule = {
 	name: 'max-hide-show-run',
 	type: 'suggestion',
-	description: `100 or more blocks one after another in one box, each hiding or showing by width (collapse.md, "A hidden block leaves nothing behind").`,
+	description: `100 or more blocks one after another in one box, each hiding or showing by width (responsive.md, "A hidden block leaves nothing behind").`,
 	check(tree, report) {
 		visit(tree, (parent) => {
 			if (parent.type !== 'root' && parent.type !== 'element') return

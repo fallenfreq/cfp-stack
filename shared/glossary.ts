@@ -276,7 +276,7 @@ export const GLOSSARY: readonly Term[] = [
 			"One of the site's widths (xs, sm, md) at which a layout stacks its items, or an element hides or shows. They're the same under every theme.",
 		forms: ['breakpoint', 'breakpoints'],
 		checked: true,
-		more: [doc('docs/design-system/collapse.md', 'Container-responsive collapse')],
+		more: [doc('docs/design-system/essentials/responsive.md', 'Responsive layouts')],
 	},
 	{
 		name: 'Collapse',
@@ -285,7 +285,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A layout stacking its items into one column when its space is at or below a breakpoint.',
 		forms: ['collapse', 'collapses', 'collapsing'],
 		checked: true,
-		more: [doc('docs/design-system/collapse.md', 'Container-responsive collapse')],
+		more: [doc('docs/design-system/essentials/responsive.md', 'Responsive layouts')],
 	},
 	{
 		name: 'Inset',
@@ -637,7 +637,7 @@ export const GLOSSARY: readonly Term[] = [
 		forms: ['container', 'containers'],
 		checked: true,
 		more: [
-			doc('docs/design-system/collapse.md', 'Which box is the container'),
+			doc('docs/design-system/essentials/responsive.md', 'Which box is the container'),
 			mdn('Web/CSS/CSS_containment/Container_queries', 'CSS container queries'),
 		],
 	},
@@ -648,7 +648,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A CSS rule that applies by a container's width rather than the screen's (`@container`).",
 		forms: ['container query', 'container queries'],
 		checked: true,
-		more: [doc('docs/design-system/collapse.md', 'Container-responsive collapse')],
+		more: [doc('docs/design-system/essentials/responsive.md', 'Responsive layouts')],
 	},
 	{
 		name: 'Aspect ratio',

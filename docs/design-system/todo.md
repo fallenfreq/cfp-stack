@@ -39,7 +39,7 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
     - `no-hide-show-without-layout`: `sl-hide-below-*` or `sl-show-below-*` on an app screen with
       no layout around it: it never hides, and the rules for shown blocks can't tell, so a divide
       line after it is lost. In a page they measure the page wherever the block sits, so this is
-      for screens only (collapse.md).
+      for screens only (responsive.md).
     - `no-layout-on-sl-classes` (a theme's rules): a rule that sets layout on an `sl-` class.
       Themes set looks only (layout.md). Nothing holds them to it today: a non-root theme's
       rules are scoped (`@scope`), and a scoped rule beats an unscoped one of equal
@@ -129,9 +129,9 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
 - **What stacking layouts measure differs between page content and the app interface**
   (parked). In a page, nothing inside a box sized by its contents (a Cluster's item, a
   box aligned sideways, a floating box aligned sideways) is measured; in the app, only known
-  spots are left out and the author gives a box a width (`docs/design-system/collapse.md`, "Container-responsive
-  collapse"). So one component acts differently in each: a dropdown component in a Cluster on a
-  page would stack its panel by the page's layout, not its own width; Columns in such a box
+  spots are left out and the author gives a box a width
+  (`docs/design-system/essentials/responsive.md`, "Responsive layouts"). So one component acts
+  differently in each: a dropdown component in a Cluster on a page would stack its panel by the page's layout, not its own width; Columns in such a box
   stack by different boxes in each. A likely fix, to measure: one rule for both, "nothing inside
   a box sized by its contents is measured, except inside a popover, laid out on its own", but
   as worded it would also ignore a box given a width inside one, which is the app's way out

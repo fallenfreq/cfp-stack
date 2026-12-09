@@ -53,7 +53,7 @@ tester.run('glossary-links', rule, {
 		invalid(
 			'A [container](glossary.md#container) from the wrong folder.',
 			['container'],
-			at('docs/design-system/collapse.md'),
+			at('docs/design-system/essentials/responsive.md'),
 		),
 		// Each section a reader can be sent to links its own first use.
 		invalid('A [container](glossary.md#container).\n\n## Next\n\nThe container again.', [

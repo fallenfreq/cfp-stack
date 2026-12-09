@@ -109,7 +109,7 @@ or `<a>` keeps its own over the element's.
 
 **The page margin** is the `lg` spacing step, 24px, so a layout that is a
 [direct child](../../glossary.md#direct-child) of an [inset](../../glossary.md#inset) stacks 48px
-late (collapse.md, "Which box is the container"). **The page width** is 80rem.
+late (responsive.md, "Which box is the container"). **The page width** is 80rem.
 
 **Full-bleed boxes**: a box flush with the screen's edge on both sides
 (`sf-is-edge-left sf-is-edge-right`) is a [full-bleed box](../../glossary.md#full-bleed-box), part

@@ -43,7 +43,7 @@ in a component's content box:
   [sibling combinator](../glossary.md#combinator) from any [block](../glossary.md#block) to a
   later one (`* + X`, `* ~ X`) is also written once for each range of widths that the
   [breakpoints](../glossary.md#breakpoint) mark out, after a block shown in that range, so a block
-  hidden at this width isn't counted (collapse.md). A [placed box](../glossary.md#placed-box)
+  hidden at this width isn't counted (responsive.md). A [placed box](../glossary.md#placed-box)
   (`sl-over`) isn't counted either, before or after. Only a rule from "any block" is written this
   way: in `h2 + p`, a block hidden between the two still counts, as CSS can't say "the nearest
   shown block before it is a heading".
@@ -58,7 +58,7 @@ in a component's content box:
   that throws an error as soon as the code loads.
 
 Which boxes are [containers](../glossary.md#container), whose width a
-[collapsing](../glossary.md#collapse) layout queries, is in collapse.md, "Which box is the
+[collapsing](../glossary.md#collapse) layout queries, is in responsive.md, "Which box is the
 container".
 
 **Writing a component block** (component author). Content authors put
@@ -94,7 +94,7 @@ around and inside it:
   stops sticking.
 - **Put a layout of your own around a collapsing layout in your component** (a Stack will do),
   or give your root one. A [collapsing](../glossary.md#collapse) layout queries the nearest
-  layout around it that can be a [container](../glossary.md#container) (collapse.md, "Which box
+  layout around it that can be a [container](../glossary.md#container) (responsive.md, "Which box
   is the container"); with none of yours, it queries the page around your
   [block](../glossary.md#block), so when your layout stacks depends on where the block is placed.
   Measured: Columns in a box with no layout, in one side of a Split, stacked when the whole Split

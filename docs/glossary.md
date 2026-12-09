@@ -47,7 +47,8 @@ One piece of a page: a paragraph, a heading, a picture, a card.
 One of the site's widths (xs, sm, md) at which a layout stacks its items, or an element hides or
 shows. They're the same under every theme.
 
-More: [design-system/collapse.md, "Container-responsive collapse"](design-system/collapse.md).
+More: [design-system/essentials/responsive.md, "Responsive
+layouts"](design-system/essentials/responsive.md).
 
 ### Bundle
 
@@ -60,7 +61,8 @@ More: [design-system/classes.md, "Bundles — sf-bundle"](design-system/classes.
 
 A layout stacking its items into one column when its space is at or below a breakpoint.
 
-More: [design-system/collapse.md, "Container-responsive collapse"](design-system/collapse.md).
+More: [design-system/essentials/responsive.md, "Responsive
+layouts"](design-system/essentials/responsive.md).
 
 ### Colour role
 
@@ -407,15 +409,16 @@ structure"](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors/Selec
 A box that what's inside it can ask about its width, so a layout stacks when its own space is
 narrow, not the screen. Only some boxes are containers here.
 
-More: [design-system/collapse.md, "Which box is the container"](design-system/collapse.md); [MDN,
-"CSS container
+More: [design-system/essentials/responsive.md, "Which box is the
+container"](design-system/essentials/responsive.md); [MDN, "CSS container
 queries"](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries).
 
 ### Container query
 
 A CSS rule that applies by a container's width rather than the screen's (`@container`).
 
-More: [design-system/collapse.md, "Container-responsive collapse"](design-system/collapse.md).
+More: [design-system/essentials/responsive.md, "Responsive
+layouts"](design-system/essentials/responsive.md).
 
 ### Custom property
 
