@@ -1386,9 +1386,18 @@ Found so far; the move adds the rest.
 - **Clear words, root theme parts done** (2026-12-09): the glow is on every box at loudness 2 or
   3 that is current or selected, with a fill or not (its rule names only the loudness); the page,
   the glossary's Glow and the seed's comment follow.
-- **Resume here** (2026-12-09): the eight spec and root-theme pages are done. For the owner:
-  whether references and `docs/editor.md` get the pass (one of them may be the third file left
-  out); collapse.md's "a layout holding a collapsing element becomes a container" is untrue of a
-  row, cover or frame (only the seven `COLLAPSE_HOSTS` do); whether a glow on a box with no fill is
-  wanted; parts.md's Bridges "Reading" holds only for a whole other root theme; old words left in
-  the API's errors ("activation class") and in code comments. Then the owner's reorganisation.
+- **Resume here** (2026-12-09): the eight spec and root-theme pages are done; the owner's calls
+  on what they found:
+    1. Agreed, to do: collapse.md's "a layout holding a collapsing element becomes a container" is
+       untrue of a row, cover or frame. Name the seven that do, made from `COLLAPSE_HOSTS` by
+       `pnpm docs:lists`, not typed (component-blocks.md types them too: make that one from it).
+    2. Agreed, no change: the glow on a loud box with no fill stays; one rule, and the pages say it.
+    3. Done: parts.md's Bridges "Reading" (a bridge is inherited; a theme built on the root theme
+       sets the bridge with its property).
+    4. Agreed, to do: the API's two theme errors say "theme class", not "activation class"; one
+       agent sweeps code comments and the check title "a band has no shadow" for the approved
+       terms, the manager checks and commits. Rule ids stay (new vocabulary, on the to-do);
+       `how-its-built.md` stays out of the pass.
+    5. Open: the owner left out a third file besides the to-do and `how-its-built.md`; references
+       or `docs/editor.md`? Ask, then the pass on whichever remains.
+       Then the owner's reorganisation. Nothing pushed since `98d2126`: push with the owner's go-ahead.
