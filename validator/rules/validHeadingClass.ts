@@ -8,7 +8,7 @@ const list = new Intl.ListFormat('en-GB')
 export const validHeadingClass: ElementRule = {
 	name: 'valid-heading-class',
 	type: 'problem',
-	description: `An \`sf-heading-*\` class on an element that isn't a heading (h1–h6), or two on one heading (vocabulary.md, "Vocabulary governance"; classes.md, "Headings").`,
+	description: `An \`sf-heading-*\` class on an element that isn't a heading (h1–h6), or two on one heading (vocabulary.md, "Vocabulary governance"; text.md, "Headings").`,
 	check(tree, report) {
 		visit(tree, 'element', (element) => {
 			// A class worn twice is one prominence.

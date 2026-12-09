@@ -1,8 +1,8 @@
-// The text styles, each one of the theme's fixed ranges (docs/design-system/tokens.md,
-// "Tokens") written as a class, and which spans are text styles. The text style mark, the Font
-// tool and the code view's check read them here, as the validator will, so each tells a look from
-// a span's own class the same way. By step name, not prefix: sf-text-block is a wrapper, not a
-// size.
+// The text styles, each one of the theme's fixed ranges (docs/design-system/essentials/text.md,
+// "Text"; colour.md, "Colour") written as a class, and which spans are text styles. The text
+// style mark, the Font tool and the code view's check read them here, as the validator will, so
+// each tells a look from a span's own class the same way. By step name, not prefix: sf-text-block
+// is a wrapper, not a size.
 
 import { TOKEN_RANGES } from './tokens.ts'
 

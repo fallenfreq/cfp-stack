@@ -37,25 +37,6 @@ its own in between for one class.
 
 ## Bundles — `sf-bundle`
 
-**Headings**: how prominent a heading looks. `<h1>` to `<h6>` say where a heading sits in the
-page's outline; these classes say how prominent it looks, and the two don't always match: an
-`<h1>` in a deeply nested section may need to look like `sf-heading-2`:
-
-<!-- begin class list: sf-heading-1 sf-heading-2 sf-heading-3 -->
-
-```text
-sf-heading-1   The most prominent heading, whatever its place in the outline (h1–h6)
-               e.g. a page's title
-sf-heading-2   A heading one step less prominent
-               e.g. a section's title
-sf-heading-3   A heading two steps less prominent
-               e.g. a title within a section
-```
-
-<!-- end class list -->
-
-A heading wears one at most: it has one prominence.
-
 **Boundary**: sets an element apart from what's around it, on its own sides. The
 [theme](../glossary.md#theme) decides how: a border, or several properties together (a line's
 thickness, style and colour, more space). The part after the hyphen names a side, not a
@@ -99,11 +80,6 @@ passing the second-level test (vocabulary.md, "Second-level test for bundle fami
 ```text
 sf-radius-3        border-radius:   var(--sf-radius-3)
 sf-shadow-md       box-shadow:      var(--sf-shadow-md)
-sf-text-xl         font-size:       var(--sf-text-xl)
-sf-leading-snug    line-height:     var(--sf-leading-snug)
-sf-tracking-wide   letter-spacing:  var(--sf-tracking-wide)
-sf-font-1          font-family:     var(--sf-font-1)
-sf-weight-3        font-weight:     var(--sf-weight-3)
 sf-gap-md          --sf-gap:        var(--sf-spacing-md)
 sf-padding-lg      --sf-padding:    var(--sf-spacing-lg)
 ```

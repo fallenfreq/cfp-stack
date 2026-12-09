@@ -37,7 +37,7 @@ export const SfHeading = Heading.extend({
 		}
 	},
 	// Its level's `sf-heading-*`, unless it has one of its own: a heading's prominence can differ
-	// from its level (docs/design-system/classes.md, "Headings").
+	// from its level (docs/design-system/essentials/text.md, "Headings").
 	ownLook(node) {
 		const own = String(node.attrs['class'] ?? '').split(/\s+/)
 		if (own.some((name) => HEADING_CLASS.test(name))) return null

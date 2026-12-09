@@ -9,51 +9,34 @@ The [tokens](../glossary.md#token) a [theme](../glossary.md#theme) gives values 
 kinds, each colour's [fill](../glossary.md#fill) and [ink](../glossary.md#ink), how colours and
 their [alpha](../glossary.md#alpha) are written, and when a token belongs.
 
-<!-- begin token list: --sf-text-* --sf-leading-* --sf-tracking-* --sf-weight-* --sf-font-* --sf-spacing-* --sf-radius-* --sf-stroke-* --sf-shadow-* --sf-blur-* -->
+<!-- begin token list: --sf-spacing-* --sf-radius-* --sf-stroke-* --sf-shadow-* --sf-blur-* -->
 
 ```text
---sf-text-*       How big text is, from smallest to largest
-                  steps: xs, sm, base, lg, xl, 2xl, 3xl, 4xl, 5xl, 6xl, 7xl, 8xl, 9xl
-                  classes: sf-text-*
---sf-leading-*    How far apart the lines of a paragraph sit, from tightest to loosest
-                  steps: none, tight, snug, normal, relaxed, loose
-                  classes: sf-leading-*
---sf-tracking-*   How far apart letters sit, closer or wider than the font's own spacing
-                  steps: tight, normal, wide
-                  classes: sf-tracking-*
---sf-weight-*     How heavy text is, from lightest to heaviest
-                  steps: 1, 2, 3, 4
-                  classes: sf-weight-*
---sf-font-*       The theme's typefaces: 1 for the page's text, 2 and 3 for the theme to use where
-                  it wants, mono for code
-                  steps: 1, 2, 3, mono
-                  classes: sf-font-*
---sf-spacing-*    How much room sits between and around things, from none to the most
-                  steps: none, 2xs, xs, sm, md, lg, xl
-                  classes: sf-gap-*, sf-padding-*
---sf-radius-*     How rounded a box's corners are, from not at all (0) to fully rounded ends (full)
-                  steps: 0, 1, 2, 3, full
-                  classes: sf-radius-*
---sf-stroke-*     How thick a line is, from thinnest to thickest
-                  steps: 1, 2, 3
---sf-shadow-*     The shape of a box's shadow, for how far above what's beneath it the box seems,
-                  from just above (sm) to well above (xl)
-                  steps: sm, md, lg, xl
-                  classes: sf-shadow-*
---sf-blur-*       How much a box blurs what's behind it, from a little to more
-                  steps: sm, md
+--sf-spacing-*   How much room sits between and around things, from none to the most
+                 steps: none, 2xs, xs, sm, md, lg, xl
+                 classes: sf-gap-*, sf-padding-*
+--sf-radius-*    How rounded a box's corners are, from not at all (0) to fully rounded ends (full)
+                 steps: 0, 1, 2, 3, full
+                 classes: sf-radius-*
+--sf-stroke-*    How thick a line is, from thinnest to thickest
+                 steps: 1, 2, 3
+--sf-shadow-*    The shape of a box's shadow, for how far above what's beneath it the box seems,
+                 from just above (sm) to well above (xl)
+                 steps: sm, md, lg, xl
+                 classes: sf-shadow-*
+--sf-blur-*      How much a box blurs what's behind it, from a little to more
+                 steps: sm, md
 ```
 
 <!-- end token list -->
 
-<!-- begin token list: --sf-shadow --sf-shadow-opacity --sf-icon_scale -->
+<!-- begin token list: --sf-shadow --sf-shadow-opacity -->
 
 ```text
 --sf-shadow           The colour shadows are drawn in
                       classes: sf-bg-shadow, sf-color-shadow, sf-border-shadow,
                       sf-shadow-color-shadow
 --sf-shadow-opacity   How strongly shadows show
---sf-icon_scale       How big an icon is, as a multiple of the size of the text it sits with
 ```
 
 <!-- end token list -->
