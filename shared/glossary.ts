@@ -434,7 +434,7 @@ export const GLOSSARY: readonly Term[] = [
 			"One of the looks text can take from the theme: its colour, font, size, line height or letter spacing, written on a span. TipTap's name.",
 		forms: ['text style', 'text styles'],
 		checked: true,
-		more: [doc('docs/theme-system/page-format.md', "Text's looks")],
+		more: [doc('docs/theme-system/page-format.md', 'Text styles')],
 	},
 	{
 		name: 'Inline node',
@@ -443,7 +443,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A `<span>` the editor keeps as an element of its own, with an id or a class, rather than as styled text. ProseMirror's name.",
 		forms: ['inline node', 'inline nodes'],
 		checked: true,
-		more: [doc('docs/theme-system/page-format.md', "Text's looks")],
+		more: [doc('docs/theme-system/page-format.md', 'Text styles')],
 	},
 	{
 		name: 'Problem',

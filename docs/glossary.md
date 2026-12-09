@@ -149,7 +149,7 @@ More: [theme-system/tokens.md, "Fill and ink"](theme-system/tokens.md). See also
 A `<span>` the editor keeps as an element of its own, with an id or a class, rather than as styled
 text. ProseMirror's name.
 
-More: [theme-system/page-format.md, "Text's looks"](theme-system/page-format.md).
+More: [theme-system/page-format.md, "Text styles"](theme-system/page-format.md).
 
 ### Inset
 
@@ -321,7 +321,7 @@ See also: [Selected](#selected), [Current](#current).
 One of the looks text can take from the theme: its colour, font, size, line height or letter
 spacing, written on a span. TipTap's name.
 
-More: [theme-system/page-format.md, "Text's looks"](theme-system/page-format.md).
+More: [theme-system/page-format.md, "Text styles"](theme-system/page-format.md).
 
 ### Theme
 

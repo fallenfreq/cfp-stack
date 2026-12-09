@@ -11,7 +11,7 @@ const isOwnColor = (color: CssNode) =>
 export const preferThemeColor: CssRule = {
 	name: 'prefer-theme-color',
 	type: 'suggestion',
-	description: `In a block's own style or its text's: a fixed colour, such as a hex, \`red\`, or \`rgb()\` with no variable in it; \`transparent\` and \`currentColor\` aren't flagged (page-format.md, "Theme values, or a value of its own").`,
+	description: `In a block's own inline style or its text's: a fixed colour, such as a hex, \`red\`, or \`rgb()\` with no variable in it; \`transparent\` and \`currentColor\` aren't flagged (page-format.md, "Theme values, or a value of its own").`,
 	check(tree, report) {
 		walk(tree, (declaration) => {
 			if (declaration.type !== 'Declaration' || declaration.value.type !== 'Value') return

@@ -12,7 +12,7 @@ const isSize = (node: CssNode) =>
 export const preferThemeRadius: CssRule = {
 	name: 'prefer-theme-radius',
 	type: 'suggestion',
-	description: `In a block's own style or its text's: a corner size other than 0 (page-format.md, "Theme values, or a value of its own").`,
+	description: `In a block's own inline style or its text's: a corner size other than 0 (page-format.md, "Theme values, or a value of its own").`,
 	check(tree, report) {
 		walk(tree, (declaration) => {
 			if (declaration.type !== 'Declaration') return

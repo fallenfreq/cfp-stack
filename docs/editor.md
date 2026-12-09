@@ -119,4 +119,4 @@ stops on them, and nothing checks a page on the server when it's saved.
 span (`title`, `data-*`); a mark whose words didn't all come out inside what was written for it
 ("… Put the looks on one span.", "…: inline code takes no looks." or "…: inline code takes no
 other formatting."); and a look on other formatting, saying where it goes: on a span around bold,
-none on inline code (docs/theme-system/page-format.md, "Looks inside looks").
+none on inline code (docs/theme-system/page-format.md, "Nested text styles").

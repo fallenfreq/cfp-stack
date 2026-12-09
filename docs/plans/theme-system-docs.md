@@ -957,10 +957,10 @@ follow.
   that its blocks go in. More: component-blocks.md, "Component blocks".
 - **Text style** (text style, text styles ✓): one of the looks text can take from the theme: its
   colour, font, size, line height or letter spacing, written on a span. TipTap's name. More:
-  page-format.md, "Text's looks".
+  page-format.md, "Text styles".
 - **Inline node** (inline node, inline nodes ✓): a `<span>` the editor keeps as an element of its
   own, with an id or a class, rather than as styled text. ProseMirror's name. More:
-  page-format.md, "Text's looks".
+  page-format.md, "Text styles".
 - **Problem**, **suggestion** (✗): what the editor flags on a page: a problem is wrong, a
   suggestion worth changing. The theme draws them (`sf-is-error`, `sf-is-warning`). ESLint's names
   for the two kinds of rule. More: validator-rules.md, "Validator and linter".
