@@ -1,4 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
+import docs from './plugins/docs'
 import { piniaHMRPlugin } from './plugins/piniaHMR'
 import touchFileAfterBuild from './plugins/touchFileAfterBuild'
 
@@ -16,6 +17,7 @@ export default defineConfig({
 			'/styles': 'http://localhost:8788',
 			'/trpc': { target: 'http://localhost:8788', changeOrigin: false },
 			'/auth/': { target: 'http://localhost:8788', changeOrigin: false },
+			'/maintainer-docs/': { target: 'http://localhost:8788', changeOrigin: false },
 		},
 	},
 	build: {
@@ -39,6 +41,7 @@ export default defineConfig({
 	},
 	plugins: [
 		piniaHMRPlugin(),
+		docs('../docs'),
 		// wrangler pages dev doesn't reload when the built client changes, only when a function
 		// does: touching one after each build makes it pick the new client up.
 		touchFileAfterBuild('../api/functions/trpc/[[trpc]].js'),

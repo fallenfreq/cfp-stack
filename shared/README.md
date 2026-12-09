@@ -18,6 +18,8 @@ on another's build. Keep it free of dependencies.
 - `tokens.ts`: the SF system's tokens, each range or semantic token with its kind, its meaning and
   the classes it makes, for the seed's values, the generator, the editor's swatches and the theme
   system pages' token lists (`pnpm docs:lists`).
+- `docs.ts`: which docs the site shows everyone and which only admins, for the client's build
+  and the API's.
 - `test/types.ts`: what the types refuse, kept by `pnpm typecheck`.
 - `tsconfig.json` (`pnpm typecheck`): the repo's shared strict settings, as `validator/`'s are.
   A file imports another by its `.ts` ending (`textLooks.ts` imports `tokens.ts`), which the

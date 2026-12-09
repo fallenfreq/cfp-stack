@@ -5,6 +5,7 @@
 	"type": "module",
 	"exports": {
 		"./corners": "./corners.ts",
+		"./docs": "./docs.ts",
 		"./glossary": "./glossary.ts",
 		"./headings": "./headings.ts",
 		"./layouts": "./layouts.ts",

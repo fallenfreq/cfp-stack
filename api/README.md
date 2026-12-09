@@ -1,7 +1,8 @@
 # api
 
 The server: Cloudflare Pages Functions, with D1 through Drizzle. It answers the API, signs
-people in and serves the themes' stylesheet; Pages serves the built client beside it.
+people in, serves the themes' stylesheet and hands the maintainers' docs to admins; Pages serves
+the built client beside it.
 
 ## Layout
 
@@ -9,6 +10,8 @@ people in and serves the themes' stylesheet; Pages serves the built client besid
     - `trpc/[[trpc]].ts`: `/trpc`, the API.
     - `auth/[action].ts`: `/auth/…`, signing in and out (`docs/auth.md`).
     - `styles/sf-system.ts`: `/styles/sf-system`, the themes' stylesheet.
+    - `maintainer-docs/[[path]].ts`: `/maintainer-docs/…`, the docs only maintainers read
+      (`shared/docs.ts` says which; `scripts/maintainerDocs.ts` builds them in), for admins.
 - `src/`: what the Functions use, built into `dist/`.
     - `routes/`: the tRPC routers. `appRouter.ts` is the API the client's types come from.
     - `domain/`: the theme system: themes, tokens, rules, the stylesheet and the seed.
@@ -17,6 +20,8 @@ people in and serves the themes' stylesheet; Pages serves the built client besid
     - `config/`: tRPC and the settings; `lib/`: helpers the routes share.
 - `migrations/`: generated from `src/schemas` (`docs/database.md`, "Migrations").
 - `scripts/seed.mjs`: the seed's command.
+- `scripts/maintainerDocs.ts`: builds the maintainers' docs into the Function that serves them;
+  run by the build and `pnpm dev`. Type-checked by `scripts/tsconfig.json`.
 - `default-pages/`, `sample-data/`: SQL run by hand with `wrangler d1 execute`, as each file
   says: the home page, and sample collections.
 - `test/`: the tests ("Building and checking it").

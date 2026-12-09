@@ -13,9 +13,11 @@
 		"src"
 	],
 	"scripts": {
-		"dev": "concurrently \"npm run build:watch\" \"wrangler pages dev ./client_dist --live-reload\"",
+		"dev": "concurrently \"npm run build:watch\" \"npm run maintainer-docs:watch\" \"wrangler pages dev ./client_dist --live-reload\"",
 		"build:watch": "tsc --build -w --noCheck",
-		"build": "rm -rf dist functions .tsbuildinfo && tsc --build --noCheck",
+		"build": "rm -rf dist functions .tsbuildinfo && tsc --build --noCheck && node scripts/maintainerDocs.ts",
+		"maintainer-docs": "node scripts/maintainerDocs.ts",
+		"maintainer-docs:watch": "node --watch-path=../docs --watch-path=../shared/docs.ts scripts/maintainerDocs.ts",
 		"type-check": "tsc -p tsconfig.check.json",
 		"test": "tsc --build --noCheck && node --test 'test/*.test.mjs'",
 		"migrate": "drizzle-kit generate",

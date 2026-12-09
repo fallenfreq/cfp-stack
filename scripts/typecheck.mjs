@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs'
 
 const PACKAGES = {
 	api: { dir: 'api', cmd: ['tsc', '-p', 'tsconfig.check.json'] },
+	'api scripts': { dir: 'api', cmd: ['tsc', '-p', 'scripts/tsconfig.json'] },
 	client: { dir: 'client', cmd: ['vue-tsc', '--build'] },
 	shared: { dir: 'shared', cmd: ['tsc', '-p', 'tsconfig.json'] },
 	validator: { dir: 'validator', cmd: ['tsc', '-p', 'tsconfig.json'] },
@@ -25,6 +26,7 @@ function touched() {
 		if (f === 'tsconfig.base.json' || f === 'package.json')
 			for (const name of Object.keys(PACKAGES)) out.add(name)
 		if (f.startsWith('api/')) out.add('api')
+		if (f.startsWith('api/scripts/') || f === 'api/package.json') out.add('api scripts')
 		if (f.startsWith('client/')) out.add('client')
 		if (f.startsWith('validator/')) out.add('validator')
 		// The client's types come from api source (AppRouter, the schemas) and the validator, so a
@@ -34,6 +36,7 @@ function touched() {
 		if (f.startsWith('shared/')) {
 			out.add('shared')
 			out.add('api')
+			out.add('api scripts')
 			out.add('client')
 			out.add('validator')
 		}
