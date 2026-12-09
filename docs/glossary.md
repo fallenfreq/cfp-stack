@@ -430,8 +430,8 @@ An element straight inside another, with nothing between.
 Makes a box draw nothing of its own, so what's inside it is laid out as if the box weren't there. A
 layout block's inner box uses it, so its blocks are the layout's own items.
 
-More: [theme-system/component-blocks.md, "Rules are written for the content
-tree"](theme-system/component-blocks.md); [MDN,
+More: [theme-system/component-blocks.md, "Rules are written for the page's
+HTML"](theme-system/component-blocks.md); [MDN,
 "display"](https://developer.mozilla.org/en-US/docs/Web/CSS/display).
 
 ### Element selector

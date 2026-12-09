@@ -11,7 +11,7 @@ const sizeKinds: Record<string, readonly string[]> = {
 export const noWidthContainer: CssRule = {
 	name: 'no-width-container',
 	type: 'problem',
-	description: `In any CSS: making a box a container, which the boxes inside it can query (\`container-type\` or \`container\` set to \`size\` or \`inline-size\`), or \`contain: size\`, \`inline-size\` or \`strict\`; each stops a box growing to fit its content (component-blocks.md, "Avoid width containers of your own").`,
+	description: `In any CSS: making a box a container, which the boxes inside it can query (\`container-type\` or \`container\` set to \`size\` or \`inline-size\`), or \`contain: size\`, \`inline-size\` or \`strict\`; each stops a box growing to fit its content (component-blocks.md, "Avoid containers of your own").`,
 	check(tree, report) {
 		walk(tree, (declaration) => {
 			if (declaration.type !== 'Declaration' || declaration.value.type !== 'Value') return

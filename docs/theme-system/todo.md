@@ -61,7 +61,7 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
       where the docs are read (GitHub, the IDE), so a reader of a rule hunts for its reason and
       comes back. A link to the exact section needs an anchor for each cited section.
     - **`no-width-container` flags a named width container**, which component-blocks.md, "Avoid
-      width containers of your own", allows when one is needed.
+      containers of your own", allows when one is needed.
     - **"Width container" is our word for CSS's container**: the docs move to CSS's terms page by
       page (the theme docs plan, "Clear words"); the rule's name and the code comments that say
       it (`slLayout.ts`, `generateCss.ts`, `shared/layouts.ts`, `SiteNav.vue`) follow, the name

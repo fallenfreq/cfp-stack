@@ -571,7 +571,7 @@ export const GLOSSARY: readonly Term[] = [
 		forms: [],
 		checked: false,
 		more: [
-			doc('docs/theme-system/component-blocks.md', 'Rules are written for the content tree'),
+			doc('docs/theme-system/component-blocks.md', "Rules are written for the page's HTML"),
 			mdn('Web/CSS/display', 'display'),
 		],
 	},
