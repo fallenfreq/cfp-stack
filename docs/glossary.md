@@ -242,8 +242,8 @@ another"](design-system/essentials/placing-over.md).
 Something on a page the editor flags as wrong. The theme draws it (`sf-is-error`). ESLint's name for
 a rule of this kind.
 
-More: [design-system/validator-rules.md, "Validator and linter"](design-system/validator-rules.md).
-See also: [Suggestion](#suggestion).
+More: [design-system/reference/validator-rules.md, "Validator
+rules"](design-system/reference/validator-rules.md). See also: [Suggestion](#suggestion).
 
 ### Range token
 
@@ -311,8 +311,8 @@ sf-context"](design-system/essentials/context-and-states.md). See also: [Pinned]
 Something on a page the editor suggests changing, though it isn't wrong. The theme draws it
 (`sf-is-warning`). ESLint's name for a rule of this kind.
 
-More: [design-system/validator-rules.md, "Validator and linter"](design-system/validator-rules.md).
-See also: [Problem](#problem).
+More: [design-system/reference/validator-rules.md, "Validator
+rules"](design-system/reference/validator-rules.md). See also: [Problem](#problem).
 
 ### Surface
 

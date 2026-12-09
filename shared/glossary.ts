@@ -472,7 +472,7 @@ export const GLOSSARY: readonly Term[] = [
 			"Something on a page the editor flags as wrong. The theme draws it (`sf-is-error`). ESLint's name for a rule of this kind.",
 		forms: ['problem', 'problems'],
 		checked: false,
-		more: [doc('docs/design-system/validator-rules.md', 'Validator and linter')],
+		more: [doc('docs/design-system/reference/validator-rules.md', 'Validator rules')],
 		see: ['Suggestion'],
 	},
 	{
@@ -482,7 +482,7 @@ export const GLOSSARY: readonly Term[] = [
 			"Something on a page the editor suggests changing, though it isn't wrong. The theme draws it (`sf-is-warning`). ESLint's name for a rule of this kind.",
 		forms: ['suggestion', 'suggestions'],
 		checked: false,
-		more: [doc('docs/design-system/validator-rules.md', 'Validator and linter')],
+		more: [doc('docs/design-system/reference/validator-rules.md', 'Validator rules')],
 		see: ['Problem'],
 	},
 	{

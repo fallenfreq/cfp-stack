@@ -34,7 +34,7 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
   `--sl-min`, `--sl-cols`, `--sl-aspect`, `--sl-cover-min`): each once, with its meaning and
   default, the layout rules' defaults and `layout.md`'s list made from it.
 - **The validator and linter.** Its built rules are listed in
-  `docs/design-system/validator-rules.md`, from their code, and planned ones go here; the editor
+  `docs/design-system/reference/validator-rules.md`, from their code, and planned ones go here; the editor
   runs them (`docs/editor.md`, "The editor"). Planned, each citing the section with its reason:
     - `no-hide-show-without-layout`: `sl-hide-below-*` or `sl-show-below-*` on an app screen with
       no layout around it: it never hides, and the rules for shown blocks can't tell, so a divide

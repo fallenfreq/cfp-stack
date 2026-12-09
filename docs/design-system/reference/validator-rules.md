@@ -3,17 +3,17 @@ kind: spec
 for: [theme, component, content, maintainers]
 ---
 
-# Validator and linter
+# Validator rules
 
 The rules the system relies on that nothing else checks, each one built. Each has a name, and
-flags what breaks it as a [problem](../glossary.md#problem), or as a
-[suggestion](../glossary.md#suggestion) where it's marked so, with a message in plain terms. Its
+flags what breaks it as a [problem](../../glossary.md#problem), or as a
+[suggestion](../../glossary.md#suggestion) where it's marked so, with a message in plain terms. Its
 reason is in the section named in brackets at the end of its line, so it's written once.
 
 **Where a rule shows:** wherever what it flags can happen (the editor: `docs/editor.md`, "The
 editor"; the places to come: `todo.md`, "The validator and linter").
 
-**Rules that read elements** (a page's [blocks](../glossary.md#block)). A rule holds anywhere on a
+**Rules that read elements** (a page's [blocks](../../glossary.md#block)). A rule holds anywhere on a
 page, unless its description says where.
 
 <!-- begin rule list: no-duplicate-id one-arrangement-per-box no-bleeding-center no-collapse-straight-in-columns no-over-with-placement no-over-in-component require-picture-size valid-heading-class prefer-center-around-video prefer-overlay-on-over max-hide-show-run -->
@@ -48,5 +48,5 @@ page, unless its description says where.
 <!-- end rule list -->
 
 None of the `prefer-theme-*` rules flags a value that uses a
-[custom property](../glossary.md#custom-property) (`var()`), as it may be the
-[theme](../glossary.md#theme)'s, or a word every property takes, such as `inherit`.
+[custom property](../../glossary.md#custom-property) (`var()`), as it may be the
+[theme](../../glossary.md#theme)'s, or a word every property takes, such as `inherit`.

@@ -77,7 +77,7 @@ practice.
 - `essentials/page-format.md`: the one form of HTML a page is written in.
 - `component-blocks.md`: [component blocks](../glossary.md#component-block), which a component
   draws, and writing one.
-- `validator-rules.md`: the rules the validator checks, in elements and in CSS.
+- `reference/validator-rules.md`: the rules the validator checks, in elements and in CSS.
 - `docs/design-system/themes/root-theme/README.md` and `themes/root-theme/parts.md`: our
   [root theme](../glossary.md#root-theme).
 - `maintainers/how-its-built.md`, `maintainers/references.md`, `maintainers/todo.md`: how it's built, the outside work it draws on,
