@@ -328,12 +328,40 @@ what a rule means, a judgement these rules don't settle.
 Left open by the theme system docs plan's passes, each checked in the code; step 7 settles each
 on its page:
 
-- `classes`, Divide: `> * + *` is the root theme's selector (the seed's), on a spec page.
-- `classes`, Variants: "the theme's neutral look", left as written.
-- `docs/design-system/themes/root-theme/parts.md`: the default focus outline is drawn by the fixed CSS's element defaults,
-  but described with the root theme's.
+- `corners-lines-shadows.md`, Divide: `> * + *` is the root theme's selector (the seed's), on a
+  spec page.
+- `boxes.md`, Variants: "the theme's neutral look", left as written.
+- `docs/design-system/themes/root-theme/parts.md`: the default focus outline is drawn by the
+  fixed CSS's element defaults, but described with the root theme's.
 - `cascade-layers.md`, the tie rule: two reasons in running text ("as CSS ranks a scoped rule
   first", "So a theme that restyles…").
+
+Found by the moves (step 4), words left as they were:
+
+- `naming.md`: Utility's opening sentence ends in a colon that leads nowhere; Range tokens' "The
+  list gives each range's meaning…" names lists now on the value pages; the old classes page's
+  opening line ("The `sf-` classes in four cascade layers…") has no verb.
+- `boxes.md`, `text.md`, `corners-lines-shadows.md`: bundles (Bundles' opening sentence,
+  Headings, Boundary, Divide) no longer say they're bundles or which layer they're in; the
+  Utility heading is on three pages.
+- `corners-lines-shadows.md`: the shadow colour and shadow pair paragraphs both say an inline
+  `--sf-shadow-color` beats every layer, now one after the other.
+- `colour.md`, `spacing.md`, `naming.md`: citations of a section on the same page ("(below)",
+  "Layout channels", "For theme and component authors").
+- `how-its-built.md`: the sentence that a colour class resets its pair property has no bold lead
+  or citation of its page (moved there: only the generator follows it).
+- `docs/design-system/components/README.md`: Themes' rules a component meets aren't cited yet.
+  The sentence on a component's own marker stays with its paragraph on Changing the vocabulary,
+  as it leans on the sentence before it.
+- `docs/design-system/themes/README.md`: two like examples (`.theme-editorial`, `.theme-flat`);
+  "Rules are written for the page's HTML" leads into its bullets with no lead-in and names "the
+  two boxes", now on Components; the Theme author paragraph reads as a fragment and restates the
+  layout contract, which Layout holds.
+- `changing-the-vocabulary.md`: the bundle family paragraph's "in this cascade layer" lost its
+  heading; the admission test's bullets sit under Vocabulary governance with no heading of their
+  own. `element-markers.md`'s opening still names the admission test.
+- The Introduction's page list is the old list with each page's path, and a title for each new
+  page; step 5 makes it the Guide's contents.
 
 ## Fixed before the plan
 
@@ -366,3 +394,11 @@ part of the layout.
   server (`pnpm dev:vite:client`) /docs is empty, before the rename too: Vite 8 fails to resolve
   the docs folder that `client/plugins/docs.ts` watches as a whole (`addWatchFile(root)`). For
   step 5, which changes the site's docs page. Next: the moves (step 4).
+- **Step 4 done** (2026-12-09): every page in its new home. Pages moved whole by a script, the
+  rest built by an agent each from its entry, each checked against its entry and committed. A
+  throwaway script compared the old pages' sentences, headings, rows, code lines and list members
+  with the new pages': each is there once, but for the changes step 4 allows (citations, titles,
+  the page list, the old pages' openings, the generator sentence, "Theme tokens"). The rule that
+  a colour class resets its pair property went to How it's built: only the generator follows it.
+  What the moves left reading oddly is under "Found by the moves". Next: the Guide's order and
+  the site (step 5).
