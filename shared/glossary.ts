@@ -104,7 +104,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A custom property a spacing class sets for a layout to read: `sf-gap-md` sets the gap that `sl-stack` spaces its blocks by. It applies to the element wearing the class only, never to what's inside it.",
 		forms: ['layout channel', 'layout channels'],
 		checked: true,
-		more: [doc('docs/design-system/custom-properties.md', 'Layout channels')],
+		more: [doc('docs/design-system/essentials/spacing.md', 'Layout channels')],
 	},
 	{
 		name: 'Pair property',

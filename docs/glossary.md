@@ -183,7 +183,7 @@ A custom property a spacing class sets for a layout to read: `sf-gap-md` sets th
 `sl-stack` spaces its blocks by. It applies to the element wearing the class only, never to what's
 inside it.
 
-More: [design-system/custom-properties.md, "Layout channels"](design-system/custom-properties.md).
+More: [design-system/essentials/spacing.md, "Layout channels"](design-system/essentials/spacing.md).
 
 ### Loudness
 

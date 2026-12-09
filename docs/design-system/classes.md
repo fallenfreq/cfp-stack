@@ -80,14 +80,7 @@ passing the second-level test (vocabulary.md, "Second-level test for bundle fami
 ```text
 sf-radius-3        border-radius:   var(--sf-radius-3)
 sf-shadow-md       box-shadow:      var(--sf-shadow-md)
-sf-gap-md          --sf-gap:        var(--sf-spacing-md)
-sf-padding-lg      --sf-padding:    var(--sf-spacing-lg)
 ```
-
-`sf-gap-*` and `sf-padding-*` set [layout channels](../glossary.md#layout-channel) (`--sf-gap`,
-`--sf-padding`), which the `sl-` layout classes read: that's how an `sf-` class sets a layout's
-spacing, while what the layout does stays [fixed CSS](../glossary.md#fixed-css). They apply only
-to the element that wears them (custom-properties.md, "Layout channels").
 
 A shadow class (`sf-shadow-md`) draws in `rgb(var(--sf-shadow) / var(--sf-shadow-opacity))`
 unless told otherwise, both [tokens](../glossary.md#token) the [theme](../glossary.md#theme)

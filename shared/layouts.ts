@@ -45,7 +45,7 @@ export const COLUMN_LAYOUTS = ['sl-columns', 'sl-split', 'sl-grid'] as const
 export const COLLAPSING_LAYOUTS = [...COLUMN_LAYOUTS, 'sl-cluster'] as const
 
 // The layout channels: spacing a class sets on the element that wears it, and its layout reads
-// (docs/design-system/custom-properties.md, "Layout channels").
+// (docs/design-system/essentials/spacing.md, "Layout channels").
 export const CHANNELS = ['--sf-gap', '--sf-padding'] as const
 
 // What each class that hides or shows an element by its container's width starts with
