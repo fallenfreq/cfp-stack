@@ -25,7 +25,7 @@ a page, unless its description says where.
 - **`no-over-with-placement`**: `sl-over` with `sl-pin-*`, `sl-bleed`, `sl-center` or `sl-row` on one box (placing-over.md).
 - **`no-over-in-component`**: `sl-over` on a direct child of a component block (placing-over.md).
 - **`require-picture-size`**: A picture with no size of its own: no width and height in its HTML, no aspect ratio with a fit, and not the only block of a frame with both (layout.md, "Layout primitives", "A picture's space before it loads").
-- **`valid-heading-class`**: An `sf-heading-*` class on an element that isn't a heading (h1–h6), or two on one heading (vocabulary.md, "Vocabulary governance"; text.md, "Headings").
+- **`valid-heading-class`**: An `sf-heading-*` class on an element that isn't a heading (h1–h6), or two on one heading (changing-the-vocabulary.md, "Vocabulary governance"; text.md, "Headings").
 - **`prefer-center-around-video`** (a suggestion): `sl-center` on a video (page-format.md, "Defaults the author can override").
 - **`prefer-overlay-on-over`** (a suggestion): `sl-over` without `sf-is-overlay` (placing-over.md).
 - **`max-hide-show-run`** (a suggestion): 100 or more blocks one after another in one box, each hiding or showing by width (responsive.md, "A hidden block leaves nothing behind").

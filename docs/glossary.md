@@ -376,7 +376,8 @@ sf-variant"](design-system/essentials/boxes.md).
 The classes the system knows, which pages, themes and components all use. It stays small: a class
 joins only if its meaning holds under any theme.
 
-More: [design-system/vocabulary.md, "Vocabulary governance"](design-system/vocabulary.md).
+More: [design-system/changing-the-vocabulary.md, "Vocabulary
+governance"](design-system/changing-the-vocabulary.md).
 
 ## CSS's words
 

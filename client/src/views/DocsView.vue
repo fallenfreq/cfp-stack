@@ -153,7 +153,7 @@ function render(file: string, body: string) {
 		},
 	})
 	const html = marked.parse(body, { async: false })
-	// A doc named in code (`docs/auth.md`, `tokens.md`) links to it, from the repo's root or the
+	// A doc named in code (`docs/auth.md`, `layout.md`) links to it, from the repo's root or the
 	// doc's own folder, if this reader can open it.
 	const folder = file.includes('/') ? file.replace(/[^/]+$/, '') : ''
 	return html

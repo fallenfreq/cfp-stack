@@ -111,10 +111,10 @@ All four readers. In this order:
 
 - **`essentials/naming`, "How classes and tokens are named".** Purpose: read any class or token's
   name and know what kind it is, who sets it, and what the vocabulary promises under any theme.
-  From: `vocabulary.md`, Naming convention, what the vocabulary covers that an element can't
-  say, and the three ways scale steps are named; `tokens.md`, its two kinds' lead paragraphs, "a
+  From: `vocabulary`, Naming convention, what the vocabulary covers that an element can't
+  say, and the three ways scale steps are named; `tokens`, its two kinds' lead paragraphs, "a
   theme sets each step's value; which steps a range has is fixed", and "a theme changes a
-  token's value, and everything that reads the token follows"; `classes.md`, its opening line
+  token's value, and everything that reads the token follows"; `classes`, its opening line
   (the four layers), "The vocabulary is the contract", and Utility's opening sentence;
   `README.md`'s last paragraph ("consistent, not necessarily good"). For theme and component
   authors: `custom-properties`'s opening, kinds table, and its paragraph on the other `--sfx-`
@@ -123,7 +123,7 @@ All four readers. In this order:
   change about layout. `layout.md`, whole: the layout contract stays here; Themes cites it.
 - **`essentials/side-margins`, "Side margins and full-width boxes".** Purpose: line content up
   with the page and let a box reach the screen's edges. `side-margins.md`, whole; with
-  `tokens.md`'s `--sf-spacing_page` and `--sf-width_page`, which its "How wide the margins are"
+  `tokens`'s `--sf-spacing_page` and `--sf-width_page`, which its "How wide the margins are"
   explains.
 - **`essentials/responsive`, "Responsive layouts".** Purpose: make a layout stack or hide by its
   container's width. `responsive.md`, whole.
@@ -132,27 +132,27 @@ All four readers. In this order:
 - **`essentials/placing-over`, "Placing a box over another".** Purpose: put a badge or overlay
   on a box. `placing-over.md`, whole.
 - **`essentials/boxes`, "Depth, loudness, size and variants".** Purpose: pick how prominent a box
-  is and what it's for. From `classes.md`: Bundles' opening sentence, Depth, Loudness, Size,
+  is and what it's for. From `classes`: Bundles' opening sentence, Depth, Loudness, Size,
   Variants.
 - **`essentials/colour`, "Colour".** Purpose: pick a colour and its alpha, and know which colour
-  is for what. From `tokens.md`: the `--sf-primary-*`, `--sf-surface-*`, `--sf-alpha-*` and
+  is for what. From `tokens`: the `--sf-primary-*`, `--sf-surface-*`, `--sf-alpha-*` and
   `--sf-opacity-*` ranges; the semantic tokens `--sf-fg_primary`, `--sf-fg_inverted`,
   `--sf-surface_page`, `--sf-border_color`, `--sf-border_alpha`, the five colour roles, their
-  `_ink` and `fg_on_*` tokens; the paragraph on a colour role's meaning; `classes.md`, Semantic.
-  For theme and component authors: `tokens.md`'s `fg_on_*` paragraph, "Fill and ink", "Colours
+  `_ink` and `fg_on_*` tokens; the paragraph on a colour role's meaning; `classes`, Semantic.
+  For theme and component authors: `tokens`'s `fg_on_*` paragraph, "Fill and ink", "Colours
   and alpha" but for "Component authors"; `custom-properties`, Pair properties but for the
   shadow pair's paragraph (its rule that the colour class resets the pair property checked
   first: if only the generator does it, to How it's built).
 - **`essentials/text`, "Text".** Purpose: set type sizes, leading, tracking, weight, typefaces
-  and headings. From `tokens.md`: the text, leading, tracking, weight and font ranges and
-  `--sf-icon_scale`; `classes.md`: Headings, and Utility's text rows.
-- **`essentials/spacing`, "Spacing".** Purpose: set gaps and padding. From `tokens.md`: the
-  spacing range; `classes.md`: Utility's gap and padding rows. For theme and component authors:
+  and headings. From `tokens`: the text, leading, tracking, weight and font ranges and
+  `--sf-icon_scale`; `classes`: Headings, and Utility's text rows.
+- **`essentials/spacing`, "Spacing".** Purpose: set gaps and padding. From `tokens`: the
+  spacing range; `classes`: Utility's gap and padding rows. For theme and component authors:
   Utility's paragraph on layout channels; `custom-properties`, Layout channels but for its
   last paragraph.
 - **`essentials/corners-lines-shadows`, "Corners, lines and shadows".** Purpose: set corners,
-  line widths, dividing lines, shadows and blur. From `tokens.md`: the radius, stroke, shadow and
-  blur ranges, `--sf-shadow`, `--sf-shadow-opacity`; `classes.md`: Boundary, Divide, Utility's
+  line widths, dividing lines, shadows and blur. From `tokens`: the radius, stroke, shadow and
+  blur ranges, `--sf-shadow`, `--sf-shadow-opacity`; `classes`: Boundary, Divide, Utility's
   radius and shadow rows. For theme and component authors: Utility's shadow colour paragraph;
   `custom-properties`, Pair properties, the shadow pair's paragraph.
 - **`essentials/context-and-states`, "Context and states".** Purpose: show a box's situation and
@@ -171,7 +171,7 @@ Component authors, theme authors, maintainers.
   but what goes to Themes, with "Writing a component block" kept as a section, and from "Rules
   are written for the page's HTML" its bullet "A layout's content box draws nothing"; its
   sentence "The generator rewrites each rule as it writes the stylesheet" goes, as How it's
-  built already says it. From `tokens.md`, Component authors: a class first, then a token named
+  built already says it. From `tokens`, Component authors: a class first, then a token named
   for its use; `custom-properties`, Layout channels, its last paragraph; the last sentence
   of `element-markers.md`'s paragraph on a marker with no rules left (a component's own marker).
   Cites Scrolling's component author part and Themes' rules a component meets.
@@ -187,8 +187,8 @@ maintainers.
 
 - **`themes/README`, "Themes".** Purpose: know what a theme is, what CSS it may write, and write
   one. From: `themes`, whole, with `high-contrast`, whole, as its last section (37 lines:
-  a section, not a page); `README.md`'s theme author paragraph; `vocabulary.md`'s paragraph on a
-  theme styling HTML elements; `classes.md`'s opening example and its rule that a theme uses only
+  a section, not a page); `README.md`'s theme author paragraph; `vocabulary`'s paragraph on a
+  theme styling HTML elements; `classes`'s opening example and its rule that a theme uses only
   the spec's tokens; `component-blocks`, "Rules are written for the page's HTML": its opening
   sentences and the bullets "After any block means after a shown block", "A rewritten rule keeps
   its specificity" and "What can't be rewritten"; `custom-properties`, "Parts the app reads";
@@ -202,12 +202,12 @@ maintainers.
 
 - **`changing-the-vocabulary`, "Changing the vocabulary".** The Guide's last page, public: theme,
   component, maintainers. Purpose: decide whether a class or token joins, and name it. From
-  `vocabulary.md`, "Vocabulary governance", but for what moves to How classes and tokens are
-  named and Themes, with the rule for a new numbered scale; `element-markers.md`, "Rules combine
-  on one element, where they can" (a preference for those designing classes and the root theme,
+  `vocabulary`, "Vocabulary governance", but for what moves to How classes and tokens are
+  named and Themes, with the rule for a new numbered scale; `element-markers.md`, Rules combine
+  on one element, where they can (a preference for those designing classes and the root theme,
   with its known exceptions listed, as the owner put it), "Admission
-  test" and the paragraph on a marker with no rules left; `tokens.md`, "When a token belongs";
-  `classes.md`'s paragraph on a new bundle family joining.
+  test" and the paragraph on a marker with no rules left; `tokens`, "When a token belongs";
+  `classes`'s paragraph on a new bundle family joining.
 
 ### Reference
 
@@ -229,7 +229,7 @@ is. For everyone.
 Admin-only, as now: `maintainers/how-its-built`, `maintainers/references`, `maintainers/todo`,
 whole; and `docs/editor.md`, which stays with the app's docs.
 
-`vocabulary.md`, `custom-properties`, `tokens.md`, `classes.md`, `component-blocks`,
+`vocabulary`, `custom-properties`, `tokens`, `classes`, `component-blocks`,
 `themes` and `high-contrast` go: every section lands above. `custom-properties`'s
 "Theme tokens" says only what How classes and tokens are named and the token lists say, so it
 goes without a new home.
@@ -264,7 +264,7 @@ owner's go-ahead.
    stated list of what goes on purpose (the old openings, "Theme tokens", the generator sentence).
    The class and token lists split by their markers, which name each member; `pnpm docs:lists`
    refills them. Each glossary term's "More" link goes to its section's new home ("Bundles" to
-   Depth loudness size and variants, tokens.md's "Tokens" to How classes and tokens are named).
+   Depth loudness size and variants, `tokens`'s "Tokens" to How classes and tokens are named).
    Citations across folders: a bare page name where only one page has it, a `README.md` by its
    path from the repo's root.
 5. **The Guide's order and the site.** The Introduction's contents list the sections in order,
@@ -328,8 +328,8 @@ what a rule means, a judgement these rules don't settle.
 Left open by the theme system docs plan's passes, each checked in the code; step 7 settles each
 on its page:
 
-- `classes.md`, Divide: `> * + *` is the root theme's selector (the seed's), on a spec page.
-- `classes.md`, Variants: "the theme's neutral look", left as written.
+- `classes`, Divide: `> * + *` is the root theme's selector (the seed's), on a spec page.
+- `classes`, Variants: "the theme's neutral look", left as written.
 - `docs/design-system/themes/root-theme/parts.md`: the default focus outline is drawn by the fixed CSS's element defaults,
   but described with the root theme's.
 - `cascade-layers.md`, the tie rule: two reasons in running text ("as CSS ranks a scoped rule
@@ -337,7 +337,7 @@ on its page:
 
 ## Fixed before the plan
 
-Found by the reviews, and fixed: `classes.md`'s example of how themes write their rules labels
+Found by the reviews, and fixed: `classes`'s example of how themes write their rules labels
 its first rule as a root theme's, not ours, as a spec page shows the form, not our root theme's
 values; the element markers page's "never inside X" is a preference, "where they can", with its
 known exceptions listed (`sf-divide-*`'s children, and a pinned element while content passes

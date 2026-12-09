@@ -155,7 +155,7 @@ export const GLOSSARY: readonly Term[] = [
 			'The classes the system knows, which pages, themes and components all use. It stays small: a class joins only if its meaning holds under any theme.',
 		forms: ['vocabulary'],
 		checked: true,
-		more: [doc('docs/design-system/vocabulary.md', 'Vocabulary governance')],
+		more: [doc('docs/design-system/changing-the-vocabulary.md', 'Vocabulary governance')],
 	},
 	{
 		name: 'Bundle',

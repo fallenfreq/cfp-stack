@@ -43,8 +43,8 @@ tester.run('glossary-links', rule, {
 		valid('<!-- begin rule list: a -->\n\n- **`a`**: a container.\n\n<!-- end rule list -->'),
 		valid('A [container query](glossary.md#container-query) is one word.'),
 		// A citation holds no link: its doc's path and the sections it names, wrapped or not.
-		valid('As vocabulary.md, "Vocabulary governance" says.'),
-		valid('As (vocabulary.md,\n"Vocabulary governance") says.'),
+		valid('As changing-the-vocabulary.md, "Vocabulary governance" says.'),
+		valid('As (changing-the-vocabulary.md,\n"Vocabulary governance") says.'),
 	],
 	invalid: [
 		invalid('A container holds it.', ['container']),
@@ -65,6 +65,6 @@ tester.run('glossary-links', rule, {
 		// A longer word is matched first, so "container query" isn't "container".
 		invalid('A container query, then a container.', ['container query', 'container']),
 		// A use after a citation still counts.
-		invalid('As vocabulary.md says, the vocabulary stays small.', ['vocabulary']),
+		invalid('As changing-the-vocabulary.md says, the vocabulary stays small.', ['vocabulary']),
 	],
 })

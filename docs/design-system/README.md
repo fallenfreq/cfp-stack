@@ -45,15 +45,8 @@ saved as classes, which stay with the content.
 - `essentials/text.md`: Text.
 - `essentials/spacing.md`: Spacing.
 - `essentials/corners-lines-shadows.md`: Corners, lines and shadows.
-- `vocabulary.md`: what joins the [vocabulary](../glossary.md#vocabulary), and how its class names
-  are made.
 - `components/cascade-layers.md`: the [cascade layers](../glossary.md#cascade-layer) the system's
   CSS goes in, and which rule wins within one.
-- `tokens.md`: the [tokens](../glossary.md#token), [fill](../glossary.md#fill) and
-  [ink](../glossary.md#ink), colours and [alpha](../glossary.md#alpha), and when a value should be
-  a token.
-- `classes.md`: the `sf-` [bundles](../glossary.md#bundle), [variants](../glossary.md#variant),
-  and the classes that set one property (semantic and utility).
 - `components/element-markers.md`: the [element markers](../glossary.md#element-marker).
 - `essentials/context-and-states.md`: the [context classes](../glossary.md#context-class)
   (`sf-is-*`) and [state classes](../glossary.md#state-class) (`sf-on-*`).
@@ -69,6 +62,7 @@ saved as classes, which stay with the content.
 - `reference/validator-rules.md`: the rules the validator checks, in elements and in CSS.
 - `docs/design-system/themes/root-theme/README.md` and `themes/root-theme/parts.md`: our
   [root theme](../glossary.md#root-theme).
+- `changing-the-vocabulary.md`: Changing the [vocabulary](../glossary.md#vocabulary).
 - `maintainers/how-its-built.md`, `maintainers/references.md`, `maintainers/todo.md`: how it's
   built, the outside work it draws on, and its open work, for the system's maintainers.
 
