@@ -257,7 +257,8 @@ More: [design-system/tokens.md, "Tokens"](design-system/tokens.md).
 
 The theme always active under every other, so whatever a theme doesn't set keeps its value.
 
-More: [design-system/root-theme/README.md, "The root theme"](design-system/root-theme/README.md).
+More: [design-system/themes/root-theme/README.md, "Our root
+theme"](design-system/themes/root-theme/README.md).
 
 ### Scale step
 

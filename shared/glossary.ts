@@ -501,7 +501,7 @@ export const GLOSSARY: readonly Term[] = [
 			"The theme always active under every other, so whatever a theme doesn't set keeps its value.",
 		forms: ['root theme'],
 		checked: true,
-		more: [doc('docs/design-system/root-theme/README.md', 'The root theme')],
+		more: [doc('docs/design-system/themes/root-theme/README.md', 'Our root theme')],
 	},
 	{
 		name: 'Theme class',

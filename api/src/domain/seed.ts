@@ -94,7 +94,7 @@ const ROOT_TOKENS = {
 
 	// Surface palette. In light the page is 2 (--sf-surface_page) and what's raised off it is 0,
 	// white, lifted by its shadow; 3 and up are for lines and fills, as text on them would fall
-	// short (docs/design-system/root-theme/README.md, "Surfaces").
+	// short (docs/design-system/themes/root-theme/README.md, "Surfaces").
 	'--sf-surface-0': '255 255 255',
 	'--sf-surface-1': '250 250 250',
 	'--sf-surface-2': '244 244 245',
@@ -300,18 +300,18 @@ const loudEdge = (selector: RuleSelector, alpha: string): RuleSpec[] => [
 ]
 /** A surface's background, or the box's fill when it has one. */
 const underFill = (background: string) => `var(--sfx-fill-color, ${background})`
-/** A floating box's surface: its depth's (docs/design-system/root-theme/README.md, "Floating
+/** A floating box's surface: its depth's (docs/design-system/themes/root-theme/README.md, "Floating
  * boxes"). */
 const FLOATING_SURFACE = 'rgb(var(--sfx-surface-color, var(--sf-surface_page)))'
 /** How far a colour's text steps towards the text colour under the pointer and pressed. */
 const HOVER_STEP = '25%'
 /** The hover look's tint: the text's colour, faint. */
 const HOVER_TINT = 'rgb(from currentColor r g b / var(--sf-alpha-1))'
-/** A stuck bar's shadow: soft, below it only (docs/design-system/root-theme/README.md, "Stuck
+/** A stuck bar's shadow: soft, below it only (docs/design-system/themes/root-theme/README.md, "Stuck
  * bars"). */
 const STUCK_SHADOW =
 	'0 10px 32px -12px var(--sf-shadow-color, rgb(var(--sf-shadow) / var(--sf-shadow-opacity)))'
-/** A border: the theme's border colour at its alpha (docs/design-system/root-theme/README.md,
+/** A border: the theme's border colour at its alpha (docs/design-system/themes/root-theme/README.md,
  * "Edges"). */
 const BORDER = 'rgb(var(--sf-border_color) / var(--sf-border_alpha))'
 
@@ -1248,7 +1248,7 @@ const ROOT_RULES: RuleSpec[] = [
 	// treatment is needed.
 	// A context changes a box's surface, never its fill (docs/design-system/root-theme/parts.md,
 	// "Fill parts"). Solid, so what it floats over doesn't show through
-	// (docs/design-system/root-theme/README.md, "Floating boxes").
+	// (docs/design-system/themes/root-theme/README.md, "Floating boxes").
 	{
 		classNames: ['sf-is-overlay'],
 		cssProperty: 'background',
@@ -1266,12 +1266,12 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// Sticky context: a stuck bar's edge is a line under it and a soft shadow below, in place of
 	// the depth's all-round shadow, so it lifts off what scrolls under it
-	// (docs/design-system/root-theme/README.md, "Stuck bars"). Edge treatment is the theme's.
+	// (docs/design-system/themes/root-theme/README.md, "Stuck bars"). Edge treatment is the theme's.
 	{ classNames: ['sf-is-sticky'], cssProperty: 'box-shadow', value: STUCK_SHADOW },
 	// A box flush with the screen's edge on both sides is a full-bleed box, part of the page's
 	// surface, not lifted off it, so it has no shadow; one flush on one side (a side panel) keeps its
 	// open side's. A stuck bar keeps its stuck shadow, as it lifts off what scrolls under it
-	// (docs/design-system/root-theme/README.md, "Full-bleed boxes").
+	// (docs/design-system/themes/root-theme/README.md, "Full-bleed boxes").
 	{
 		classNames: ['sf-is-edge-left', 'sf-is-edge-right'],
 		cssProperty: 'box-shadow',
@@ -2577,7 +2577,7 @@ const ROOT_RULES: RuleSpec[] = [
 
 // Dark shows height by lighter surfaces, a step a depth up from the page, where light makes all
 // that's raised white; and its fields are the page's colour
-// (docs/design-system/root-theme/README.md, "Surfaces"). A modal takes a menu's surface, not a step
+// (docs/design-system/themes/root-theme/README.md, "Surfaces"). A modal takes a menu's surface, not a step
 // lighter: the scrim sets it apart, and its shadow and edge do, as in light, so the danger ink and
 // red text keep their contrast on it (owner, 2026-11-29). Its quiet text takes light's 70%: 5.88:1
 // on its lightest surface, a menu or a modal. Its tints are made from the page (tintRules).
