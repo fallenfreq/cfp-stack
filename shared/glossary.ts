@@ -395,7 +395,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A box set over another with `sl-over`, such as a badge on a card's corner. It isn't spaced or counted as a block.",
 		forms: ['placed box', 'placed boxes'],
 		checked: true,
-		more: [doc('docs/design-system/placing-over.md', 'Placing a box over another')],
+		more: [doc('docs/design-system/essentials/placing-over.md', 'Placing a box over another')],
 	},
 	{
 		name: 'Overlay',
@@ -411,7 +411,7 @@ export const GLOSSARY: readonly Term[] = [
 			"How far a badge sticks out past the corner of the box it's on. The theme sets it.",
 		forms: ['overhang'],
 		checked: true,
-		more: [doc('docs/design-system/placing-over.md', 'Placing a box over another')],
+		more: [doc('docs/design-system/essentials/placing-over.md', 'Placing a box over another')],
 	},
 	{
 		name: 'Badge',
@@ -618,7 +618,7 @@ export const GLOSSARY: readonly Term[] = [
 			"Taken out of the page's normal order, so it pushes nothing aside and nothing makes room for it.",
 		forms: ['out of flow', 'out of the flow'],
 		checked: true,
-		more: [doc('docs/design-system/placing-over.md', 'Placing a box over another')],
+		more: [doc('docs/design-system/essentials/placing-over.md', 'Placing a box over another')],
 	},
 	{
 		name: 'Top layer',

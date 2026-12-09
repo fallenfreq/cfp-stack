@@ -205,7 +205,8 @@ See also: [Alpha](#alpha).
 
 How far a badge sticks out past the corner of the box it's on. The theme sets it.
 
-More: [design-system/placing-over.md, "Placing a box over another"](design-system/placing-over.md).
+More: [design-system/essentials/placing-over.md, "Placing a box over
+another"](design-system/essentials/placing-over.md).
 
 ### Overlay
 
@@ -231,7 +232,8 @@ bars"](design-system/essentials/scroll-areas.md). See also: [Stuck](#stuck).
 A box set over another with `sl-over`, such as a badge on a card's corner. It isn't spaced or
 counted as a block.
 
-More: [design-system/placing-over.md, "Placing a box over another"](design-system/placing-over.md).
+More: [design-system/essentials/placing-over.md, "Placing a box over
+another"](design-system/essentials/placing-over.md).
 
 ### Problem
 
@@ -476,7 +478,8 @@ own"](design-system/page-format.md).
 
 Taken out of the page's normal order, so it pushes nothing aside and nothing makes room for it.
 
-More: [design-system/placing-over.md, "Placing a box over another"](design-system/placing-over.md).
+More: [design-system/essentials/placing-over.md, "Placing a box over
+another"](design-system/essentials/placing-over.md).
 
 ### Outline offset
 

@@ -565,9 +565,9 @@ scroll areas"), to be settled in a session of their own:
   its fill, so a loud Save would keep it.
 - **A Badge block for page builders**, wrapping what it marks with the mark on its corner, as
   `SfBadge` does in the app's screens. By hand today: the block and a mark in a plain block
-  (`docs/design-system/placing-over.md`, "Placing a box over another").
+  (`docs/design-system/essentials/placing-over.md`, "Placing a box over another").
 - **Moving a placed mark by an amount, for page builders** (parked until a page needs it).
-  Component creators use `translate` (`docs/design-system/placing-over.md`, "Placing a box over
+  Component creators use `translate` (`docs/design-system/essentials/placing-over.md`, "Placing a box over
   another"); page builders have the nine spots only, with no class for an amount.
 - **A picture behind words** (a hero image). `sl-over` can't: a placed box is drawn over the
   box's content, and a placed picture keeps its own size (parked).
