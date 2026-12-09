@@ -5,8 +5,6 @@ for: [theme, component, content, maintainers]
 
 # sf- classes
 
-The `sf-` classes in four [cascade layers](../glossary.md#cascade-layer):
-[bundles](../glossary.md#bundle), [variants](../glossary.md#variant), semantic and utility.
 [Element markers](../glossary.md#element-marker), [context classes](../glossary.md#context-class)
 and [state classes](../glossary.md#state-class) have pages of their own (element-markers.md,
 context-and-states.md), and the layers' order is in cascade-layers.md. Every
@@ -36,12 +34,6 @@ class's `@layer` block:
 A theme gives values through [tokens](../glossary.md#token), and chooses which CSS properties a
 class sets through its own rules for the class. It uses only the spec's tokens, with no token of
 its own in between for one class.
-
-**The vocabulary is the contract; the CSS properties a class sets are the theme's choice.** An
-`sf-depth-1` may set `background`, `box-shadow` and `border-radius` in one
-[theme](../glossary.md#theme), and `background` and `border` in another. Rules outside the class
-don't count on which properties it sets: they wear the class, or read an `--sfx-`
-[part](../glossary.md#part) the class's rules set (custom-properties.md).
 
 ## Bundles — `sf-bundle`
 
@@ -248,9 +240,6 @@ The author says "this property follows the [theme](../glossary.md#theme)'s value
 sets the value.
 
 ## Utility — `sf-utility`
-
-Classes that each set one CSS property from one [scale step](../glossary.md#scale-step) of a
-[range token](../glossary.md#range-token), named the same way, with a hyphen before the step:
 
 ```text
 sf-radius-3        border-radius:   var(--sf-radius-3)

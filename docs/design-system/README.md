@@ -44,14 +44,9 @@ content in a ready-made component (whose classes come with it), or in a plain
 [block](../glossary.md#block) and give it classes themselves in the editor. What they choose is
 saved as classes, which stay with the content.
 
-A component written before a [theme](../glossary.md#theme) existed looks **consistent** under it,
-not necessarily good: a theme that sets `--sf-spacing-xl` to a huge value breaks any component
-using `sf-padding-xl` in a tight space. The system keeps each class's meaning the same under
-every theme; choosing sensible values for each [scale step](../glossary.md#scale-step) is left to good
-practice.
-
 ## The pages
 
+- `essentials/naming.md`: How classes and [tokens](../glossary.md#token) are named.
 - `vocabulary.md`: what joins the [vocabulary](../glossary.md#vocabulary), and how its class names
   are made.
 - `components/cascade-layers.md`: the [cascade layers](../glossary.md#cascade-layer) the system's

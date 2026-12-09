@@ -9,14 +9,6 @@ The [tokens](../glossary.md#token) a [theme](../glossary.md#theme) gives values 
 kinds, each colour's [fill](../glossary.md#fill) and [ink](../glossary.md#ink), how colours and
 their [alpha](../glossary.md#alpha) are written, and when a token belongs.
 
-Tokens are CSS [custom properties](../glossary.md#custom-property): the values everything else is
-drawn from. Each starts `--sf-`, and is one of two kinds, told apart by what separates the parts
-of its name:
-
-**Range tokens** (a hyphen before the step): each range is a fixed set of
-[scale steps](../glossary.md#scale-step) with one meaning for all of them. The list gives each
-range's meaning, its steps, and the classes its steps make.
-
 <!-- begin token list: --sf-text-* --sf-leading-* --sf-tracking-* --sf-weight-* --sf-font-* --sf-spacing-* --sf-radius-* --sf-stroke-* --sf-shadow-* --sf-blur-* --sf-primary-* --sf-surface-* --sf-alpha-* --sf-opacity-* -->
 
 ```text
@@ -70,12 +62,6 @@ range's meaning, its steps, and the classes its steps make.
 ```
 
 <!-- end token list -->
-
-A [theme](../glossary.md#theme) sets each step's value; which steps a range has is fixed.
-
-**Semantic tokens**: single values, each with a meaning of its own that its name says. A name of
-several words joins them with underscores (`--sf-fg_primary`), but for `--sf-shadow-opacity`; a
-name of one word stands alone (`--sf-primary`).
 
 <!-- begin token list: --sf-fg_primary --sf-fg_inverted --sf-surface_page --sf-border_color --sf-border_alpha --sf-shadow --sf-shadow-opacity --sf-primary --sf-danger --sf-warning --sf-success --sf-info --sf-primary_ink --sf-danger_ink --sf-warning_ink --sf-success_ink --sf-info_ink --sf-fg_on_primary --sf-fg_on_danger --sf-fg_on_warning --sf-fg_on_success --sf-fg_on_info --sf-icon_scale -->
 
@@ -159,9 +145,6 @@ name of one word stands alone (`--sf-primary`).
 
 Each [colour role](../glossary.md#colour-role)'s own meaning is its `sf-variant-*` class's.
 
-A [theme](../glossary.md#theme) changes a [token](../glossary.md#token)'s value, and everything
-that reads the token follows.
-
 The `fg_on_*` tokens follow their [fill](../glossary.md#fill), not light or dark mode: a theme
 picks the text colour for its red, amber and so on once, whichever mode is on. `fg_inverted` is
 for a neutral fill (one in the text colour), where flipping with the mode is right. A theme that
@@ -224,7 +207,7 @@ written in place of a step doesn't follow.
 doesn't use the colour and [alpha](../glossary.md#alpha) classes (page-format.md, "Classes, not
 values"). They choose, in this order:
 
-1. A class that says what the element is, such as `sf-depth-1` for a card (classes.md, "The
+1. A class that says what the element is, such as `sf-depth-1` for a card (naming.md, "The
    vocabulary is the contract; the CSS properties a class sets are the theme's choice").
 2. In the component's own CSS, a [token](../glossary.md#token) named for its use, such as
    `--sf-border_color` for a dividing line.

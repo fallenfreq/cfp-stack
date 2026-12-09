@@ -5,23 +5,6 @@ for: [theme, component]
 
 # Custom property conventions
 
-The [custom properties](../glossary.md#custom-property) a [theme](../glossary.md#theme) or
-component meets, by kind: they look alike but play different roles. The prefix rule:
-
-> `--sf-*`: a value an author could reasonably write in an
-> [inline style](../glossary.md#inline-style).
-> `--sfx-*`: only CSS rules write it, for other rules to read.
-
-| Kind                                            | Example                                | Set by                                                                        | Read by                                                      |
-| ----------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| [Theme token](../glossary.md#token)             | `--sf-primary-5`, `--sf-fg_primary`    | The [theme class](../glossary.md#theme-class) (`.theme-x { --sf-name: ... }`) | Rules in every [cascade layer](../glossary.md#cascade-layer) |
-| [Pair property](../glossary.md#pair-property)   | `--sf-bg-alpha`, `--sf-shadow-color`   | A utility class in its family; an inline style beats it                       | Another class in the same family                             |
-| [Layout channel](../glossary.md#layout-channel) | `--sf-gap`, `--sf-padding`             | `sf-gap-*` / `sf-padding-*` / `sf-size-*`; never inherited                    | The element that wears the class                             |
-| [Part](../glossary.md#part) the app reads       | `--sfx-line-width`, `--sfx-ring-alpha` | The [root theme](../glossary.md#root-theme)'s rules; never inherited          | The app's own CSS                                            |
-
-Every other `--sfx-` part is a root theme's own (ours: parts.md) or kept to itself by
-the app's [fixed CSS](../glossary.md#fixed-css); no page or component sets one.
-
 ## Parts the app reads
 
 Three `--sfx-` [parts](../glossary.md#part) are read by the app's own CSS, the same under every

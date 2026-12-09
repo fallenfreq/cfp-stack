@@ -51,7 +51,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A named value a theme sets, such as a colour or a size, which classes read instead of a fixed value. Change the token and everything using it changes. In CSS it's a custom property whose name starts `--sf-`.",
 		forms: ['token', 'tokens'],
 		checked: true,
-		more: [doc('docs/design-system/tokens.md', 'Tokens')],
+		more: [doc('docs/design-system/essentials/naming.md', 'How classes and tokens are named')],
 	},
 	{
 		name: 'Range token',
@@ -60,7 +60,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A token that comes as a fixed set of scale steps, such as text sizes from xs to 9xl. The steps are the same in every theme; a theme sets each one's value. Its name ends in its step after a hyphen (`--sf-text-xl`).",
 		forms: ['range token', 'range tokens'],
 		checked: true,
-		more: [doc('docs/design-system/tokens.md', 'Tokens')],
+		more: [doc('docs/design-system/essentials/naming.md', 'How classes and tokens are named')],
 	},
 	{
 		name: 'Scale step',
@@ -69,10 +69,7 @@ export const GLOSSARY: readonly Term[] = [
 			"One value in an ordered set of names or numbers: a range token's (xs, sm, md; 1 to 9) or a class family's (`sf-depth-0` to `sf-depth-3`).",
 		forms: ['scale step', 'scale steps'],
 		checked: true,
-		more: [
-			doc('docs/design-system/tokens.md', 'Tokens'),
-			doc('docs/design-system/vocabulary.md', 'Vocabulary governance'),
-		],
+		more: [doc('docs/design-system/essentials/naming.md', 'Naming convention')],
 	},
 	{
 		name: 'Semantic token',
@@ -81,7 +78,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A single token with a meaning in its name, such as the colour text is drawn in or the page's width. Its name joins words with underscores (`--sf-fg_primary`).",
 		forms: ['semantic token', 'semantic tokens'],
 		checked: true,
-		more: [doc('docs/design-system/tokens.md', 'Tokens')],
+		more: [doc('docs/design-system/essentials/naming.md', 'How classes and tokens are named')],
 	},
 	{
 		name: 'Alpha',
@@ -531,7 +528,7 @@ export const GLOSSARY: readonly Term[] = [
 		forms: ['custom property', 'custom properties'],
 		checked: true,
 		more: [
-			doc('docs/design-system/custom-properties.md', 'Custom property conventions'),
+			doc('docs/design-system/essentials/naming.md', 'For theme and component authors'),
 			mdn('Web/CSS/Using_CSS_custom_properties', 'Using CSS custom properties'),
 		],
 	},

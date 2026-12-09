@@ -251,7 +251,8 @@ A token that comes as a fixed set of scale steps, such as text sizes from xs to 
 the same in every theme; a theme sets each one's value. Its name ends in its step after a hyphen
 (`--sf-text-xl`).
 
-More: [design-system/tokens.md, "Tokens"](design-system/tokens.md).
+More: [design-system/essentials/naming.md, "How classes and tokens are
+named"](design-system/essentials/naming.md).
 
 ### Root theme
 
@@ -265,8 +266,7 @@ theme"](design-system/themes/root-theme/README.md).
 One value in an ordered set of names or numbers: a range token's (xs, sm, md; 1 to 9) or a class
 family's (`sf-depth-0` to `sf-depth-3`).
 
-More: [design-system/tokens.md, "Tokens"](design-system/tokens.md); [design-system/vocabulary.md,
-"Vocabulary governance"](design-system/vocabulary.md).
+More: [design-system/essentials/naming.md, "Naming convention"](design-system/essentials/naming.md).
 
 ### Scroll area
 
@@ -287,7 +287,8 @@ See also: [Targeted](#targeted), [Current](#current).
 A single token with a meaning in its name, such as the colour text is drawn in or the page's width.
 Its name joins words with underscores (`--sf-fg_primary`).
 
-More: [design-system/tokens.md, "Tokens"](design-system/tokens.md).
+More: [design-system/essentials/naming.md, "How classes and tokens are
+named"](design-system/essentials/naming.md).
 
 ### State class
 
@@ -355,7 +356,8 @@ A named value a theme sets, such as a colour or a size, which classes read inste
 Change the token and everything using it changes. In CSS it's a custom property whose name starts
 `--sf-`.
 
-More: [design-system/tokens.md, "Tokens"](design-system/tokens.md).
+More: [design-system/essentials/naming.md, "How classes and tokens are
+named"](design-system/essentials/naming.md).
 
 ### Variant
 
@@ -433,8 +435,8 @@ layouts"](design-system/essentials/responsive.md).
 A named value CSS rules share, written `--name: value` and read with `var(--name)`. Tokens, layout
 channels and pair properties are all custom properties.
 
-More: [design-system/custom-properties.md, "Custom property
-conventions"](design-system/custom-properties.md); [MDN, "Using CSS custom
+More: [design-system/essentials/naming.md, "For theme and component
+authors"](design-system/essentials/naming.md); [MDN, "Using CSS custom
 properties"](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties).
 
 ### Direct child

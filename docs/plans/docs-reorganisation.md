@@ -111,7 +111,7 @@ All four readers. In this order:
 
 - **`essentials/naming`, "How classes and tokens are named".** Purpose: read any class or token's
   name and know what kind it is, who sets it, and what the vocabulary promises under any theme.
-  From: `vocabulary.md`, "Naming convention", what the vocabulary covers that an element can't
+  From: `vocabulary.md`, Naming convention, what the vocabulary covers that an element can't
   say, and the three ways scale steps are named; `tokens.md`, its two kinds' lead paragraphs, "a
   theme sets each step's value; which steps a range has is fixed", and "a theme changes a
   token's value, and everything that reads the token follows"; `classes.md`, its opening line
