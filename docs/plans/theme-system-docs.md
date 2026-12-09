@@ -532,21 +532,12 @@ Each its own session and sign-off:
    an author sets (`--sl-measure`, `--sl-min`, `--sl-cols`, `--sl-aspect`, `--sl-cover-min`):
    each once, with its meaning and default; the layout rules' defaults and `layout.md`'s list
    made from it (the list had drifted: three of five named, one default).
-5. **How the pages group things, with fresh eyes.** The owner's sense (2026-12-05) that pages may
-   mix concepts or group them in a way that doesn't make the most sense to a reader. Once the
-   pages are clean: read them as each reader would, and regroup where a reader would look
-   elsewhere.
+5. **How the pages group things, with fresh eyes**: now its own plan,
+   `docs/plans/docs-reorganisation.md`, with 6.
 6. **Guides per role** where a page's role parts outgrow it (component authors' first: Writing a
    component block).
-7. **Examples: how they're stored, tested and used**, before step 3's examples pass. The side
-   margins example and its check (`test/docExamples.test.mjs`) stand until then. To settle: one
-   copy for the docs and the tests, or two (Storybook's stories and Rust's doctests are one,
-   ESLint keeps its docs' examples apart from its rule tests and checks both), as the docs'
-   examples, the layout test cases (`/editor?seed=tests`) and the validator's rule tests each
-   hold HTML today; where an example is required, so a case can't be missed (each validator rule
-   with one example that breaks it and one that doesn't? each layout class a test case?); class
-   names in an example checked against the class data, which the check misses today; and the
-   to-do's "For the docs" examples, which aren't checked.
+7. **Examples: how they're stored, tested and used**, with step 3's examples pass: now
+   `docs/plans/docs-reorganisation.md`, step 9.
 
 ## Step 3: clean each page
 
@@ -1409,5 +1400,6 @@ Found so far; the move adds the rest.
        identifiers stay; `how-its-built.md` stays out of the pass.
     5. Done: `references.md` stays out with the to-do and `how-its-built.md` (owner);
        `docs/editor.md` had the pass (below).
-       Then the owner's reorganisation (their plan, to come), before the examples session.
+       Then the owner's reorganisation (`docs/plans/docs-reorganisation.md`), before the
+       examples session.
        Nothing pushed since `98d2126`: push with the owner's go-ahead.
