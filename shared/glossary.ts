@@ -86,7 +86,7 @@ export const GLOSSARY: readonly Term[] = [
 		definition: { range: 'alpha' },
 		forms: ['alpha'],
 		checked: true,
-		more: [doc('docs/design-system/tokens.md', 'Colours and alpha')],
+		more: [doc('docs/design-system/essentials/colour.md', 'Colours and alpha')],
 		see: ['Opacity'],
 	},
 	{
@@ -113,7 +113,7 @@ export const GLOSSARY: readonly Term[] = [
 			'The custom property through which two classes make one colour together: `sf-bg-primary-5` picks the colour, and `sf-bg-alpha-3` how strongly it shows.',
 		forms: ['pair property', 'pair properties'],
 		checked: true,
-		more: [doc('docs/design-system/custom-properties.md', 'Pair properties')],
+		more: [doc('docs/design-system/essentials/colour.md', 'Pair properties')],
 	},
 
 	// The spec: colour
@@ -124,7 +124,7 @@ export const GLOSSARY: readonly Term[] = [
 			"The colour a coloured box is painted with, such as a loud button, a tint or an avatar. It stays bright, so a thin line in it may not show: that's the ink's job.",
 		forms: ['fill', 'fills'],
 		checked: false,
-		more: [doc('docs/design-system/tokens.md', 'Fill and ink')],
+		more: [doc('docs/design-system/essentials/colour.md', 'Fill and ink')],
 		see: ['Ink'],
 	},
 	{
@@ -134,7 +134,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A colour's version for lines and marks on the page, such as the line round a field, a tick or a coloured icon. It stands out from the page enough to be seen (3:1, WCAG 1.4.11).",
 		forms: ['ink', 'inks'],
 		checked: true,
-		more: [doc('docs/design-system/tokens.md', 'Fill and ink')],
+		more: [doc('docs/design-system/essentials/colour.md', 'Fill and ink')],
 		see: ['Fill'],
 	},
 	{

@@ -94,19 +94,6 @@ A new family of [bundles](../glossary.md#bundle) joins the
 [vocabulary](../glossary.md#vocabulary), in this [cascade layer](../glossary.md#cascade-layer), by
 passing the second-level test (vocabulary.md, "Second-level test for bundle families").
 
-## Semantic — `sf-semantic`
-
-Classes that each set one CSS property from a [semantic token](../glossary.md#semantic-token),
-named after it, underscores and all:
-
-```text
-sf-fg_primary    color:        rgb(var(--sf-fg_primary))
-sf-border_color  border-color: rgb(var(--sf-border_color) / var(--sf-border_alpha))
-```
-
-The author says "this property follows the [theme](../glossary.md#theme)'s value", and the theme
-sets the value.
-
 ## Utility — `sf-utility`
 
 ```text

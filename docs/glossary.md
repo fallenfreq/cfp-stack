@@ -14,8 +14,8 @@ links a word's first use in each section here. Entries are made from `shared/glo
 `--sf-alpha-*`: How strongly one colour shows, from faint (1) to nearly solid (9), so a tint or a
 faint line can be drawn in it.
 
-More: [design-system/tokens.md, "Colours and alpha"](design-system/tokens.md). See also:
-[Opacity](#opacity).
+More: [design-system/essentials/colour.md, "Colours and alpha"](design-system/essentials/colour.md).
+See also: [Opacity](#opacity).
 
 ### Badge
 
@@ -120,7 +120,8 @@ sf-element"](design-system/element-markers.md).
 The colour a coloured box is painted with, such as a loud button, a tint or an avatar. It stays
 bright, so a thin line in it may not show: that's the ink's job.
 
-More: [design-system/tokens.md, "Fill and ink"](design-system/tokens.md). See also: [Ink](#ink).
+More: [design-system/essentials/colour.md, "Fill and ink"](design-system/essentials/colour.md). See
+also: [Ink](#ink).
 
 ### Fixed CSS
 
@@ -149,7 +150,8 @@ boxes"](design-system/essentials/side-margins.md).
 A colour's version for lines and marks on the page, such as the line round a field, a tick or a
 coloured icon. It stands out from the page enough to be seen (3:1, WCAG 1.4.11).
 
-More: [design-system/tokens.md, "Fill and ink"](design-system/tokens.md). See also: [Fill](#fill).
+More: [design-system/essentials/colour.md, "Fill and ink"](design-system/essentials/colour.md). See
+also: [Fill](#fill).
 
 ### Inline node
 
@@ -221,7 +223,7 @@ another"](design-system/essentials/placing-over.md).
 The custom property through which two classes make one colour together: `sf-bg-primary-5` picks the
 colour, and `sf-bg-alpha-3` how strongly it shows.
 
-More: [design-system/custom-properties.md, "Pair properties"](design-system/custom-properties.md).
+More: [design-system/essentials/colour.md, "Pair properties"](design-system/essentials/colour.md).
 
 ### Pinned
 

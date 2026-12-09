@@ -26,33 +26,12 @@ or a [range token](../glossary.md#range-token) (its step after a hyphen: `--sf-p
 
 ## Pair properties
 
-A [pair property](../glossary.md#pair-property) lets two classes make one CSS property together,
-without an [inline style](../glossary.md#inline-style). The colour class sets the CSS property,
-reading the pair property; the [alpha](../glossary.md#alpha) class sets the pair property.
-
-```css
-@layer sf-utility {
-	.sf-bg-primary-5 {
-		--sf-bg-alpha: 1; /* reset */
-		background-color: rgb(var(--sf-primary-5) / var(--sf-bg-alpha));
-	}
-	.sf-bg-alpha-3 {
-		--sf-bg-alpha: var(--sf-alpha-3); /* sets the pair property */
-	}
-}
-```
-
-The colour class must reset the pair property: otherwise, with no alpha class, the colour takes
-whatever alpha it inherits or another rule sets.
-
-The pairs, each in one family: `sf-bg-*` + `sf-bg-alpha-*`, `sf-color-*` + `sf-color-alpha-*`,
-`sf-border-*` + `sf-border-alpha-*`, `sf-shadow-color-*` + `sf-shadow-alpha-*`.
-
-The shadow family goes through two pair properties: `sf-shadow-<size>` reads `--sf-shadow-color`;
-`sf-shadow-color-*` sets `--sf-shadow-color` to a value that itself reads `--sf-shadow-alpha`;
-and `sf-shadow-alpha-*` sets that. Because `--sf-shadow-color` is a pair property (not a
-[part](../glossary.md#part) only rules write), an inline style on a page
-(`style="--sf-shadow-color: ..."`) beats every [cascade layer](../glossary.md#cascade-layer).
+The shadow family goes through two [pair properties](../glossary.md#pair-property):
+`sf-shadow-<size>` reads `--sf-shadow-color`; `sf-shadow-color-*` sets `--sf-shadow-color` to a
+value that itself reads `--sf-shadow-alpha`; and `sf-shadow-alpha-*` sets that. Because
+`--sf-shadow-color` is a pair property (not a [part](../glossary.md#part) only rules write), an
+[inline style](../glossary.md#inline-style) on a page (`style="--sf-shadow-color: ..."`) beats every
+[cascade layer](../glossary.md#cascade-layer).
 
 ## Layout channels
 

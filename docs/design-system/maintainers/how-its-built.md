@@ -61,6 +61,9 @@ which the generator writes last.
 scroll area and says which sides have content hidden past them; a component binds its four
 answers as `sf-is-overflow-*` on the scroll area.
 
+The colour class must reset the pair property: otherwise, with no alpha class, the colour takes
+whatever alpha it inherits or another rule sets.
+
 **A page's form, underneath** (page-format.md):
 
 - Text's looks are one TipTap mark, its text style (`textStyleMark.ts`): a setting for each look,

@@ -161,10 +161,10 @@ const ROOT_TOKENS = {
 	// 16% in light: on the grey page, a fainter line read as washed out.
 	'--sf-border_alpha': '0.16',
 	'--sf-shadow': '0 0 0',
-	// Colour roles' fills and inks (docs/design-system/tokens.md, "Fill and ink"). Brand, danger and
-	// info inks: as colourful as standard colour allows at 4.5:1 on the page; amber and green darker
-	// would turn brown and dull. The brand's ink isn't a step of its scale (those are washed out),
-	// so a theme that sets the scale sets the ink too.
+	// Colour roles' fills and inks (docs/design-system/essentials/colour.md, "Fill and ink"). Brand,
+	// danger and info inks: as colourful as standard colour allows at 4.5:1 on the page; amber and
+	// green darker would turn brown and dull. The brand's ink isn't a step of its scale (those are
+	// washed out), so a theme that sets the scale sets the ink too.
 	'--sf-primary_ink': '155 47 255',
 	'--sf-danger': '200 16 58',
 	'--sf-danger_ink': '224 0 63',

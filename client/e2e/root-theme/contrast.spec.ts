@@ -2,13 +2,13 @@ import type { Page } from '@playwright/test'
 import { expect, test } from '../fixtures'
 import { settle, steadyRequests } from '../helpers'
 
-// What the root theme draws on its surfaces can be seen (docs/design-system/tokens.md, "Fill and
-// ink"; docs/design-system/themes/root-theme/README.md, "Edges", "Coloured text"): a line, a
-// field's edge or its cursor reaches 3:1 on what's behind it, text 4.5:1 (WCAG 1.4.11, 1.4.3). A
-// targeted line is a hint and isn't measured (docs/design-system/themes/root-theme/parts.md, "Line
-// parts"). Measured from what the browser draws, in
-// light and dark, with the theme class on <html> as the app sets it, and with a real pointer over
-// the element (and pressing it) where a case says so.
+// What the root theme draws on its surfaces can be seen (docs/design-system/essentials/colour.md,
+// "Fill and ink"; docs/design-system/themes/root-theme/README.md, "Edges", "Coloured text"): a
+// line, a field's edge or its cursor reaches 3:1 on what's behind it, text 4.5:1 (WCAG 1.4.11,
+// 1.4.3). A targeted line is a hint and isn't measured
+// (docs/design-system/themes/root-theme/parts.md, "Line parts"). Measured from what the browser
+// draws, in light and dark, with the theme class on <html> as the app sets it, and with a real
+// pointer over the element (and pressing it) where a case says so.
 
 const MODES = [
 	{ name: 'light', dark: false },

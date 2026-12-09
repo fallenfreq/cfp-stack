@@ -400,7 +400,7 @@ scroll areas"), to be settled in a session of their own:
   which makes it a box, as the reset does for the other compact markers (element-markers.md,
   "What a marker never carries: arrangement"). Move that default to the reset; centring the
   initials stays the theme's look.
-- **Strengths written as numbers** (tokens.md, "Colours and alpha"): the root theme writes 15 as
+- **Strengths written as numbers** (colour.md, "Colours and alpha"): the root theme writes 15 as
   numbers of their own (a loud thing's hover at `0.85` and `0.7`, the glow at `0.65` and `0.35`),
   which a theme built on it can't change by its steps. Each becomes an alpha step, one worked out
   from a step, or, where it's one recurring look, a token of its own (names for the owner). Then
