@@ -60,9 +60,8 @@ const PATTERNS = {
 	},
 }
 
-// How many of each are on a page today. Above fails; below fails until the number here is
-// lowered, so a fall can't be taken back. Step 3 of docs/plans/theme-system-docs.md brings each
-// to 0.
+// How many of each a page may keep: none on every page (docs/README.md, "A clean page"). Above
+// fails; below fails until the number here is lowered, so a fall can't be taken back.
 export const COUNTS = {}
 
 export function count(text, kind) {

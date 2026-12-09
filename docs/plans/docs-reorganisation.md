@@ -323,6 +323,18 @@ what a rule means, a judgement these rules don't settle.
 - **Nothing outside the entry.** A problem found on the way joins the findings.
 - **A clean page's rules hold** (step 2 moves them to `docs/README.md`), and the guards stay at 0.
 
+## Found before the copy
+
+Left open by the theme system docs plan's passes, each checked in the code; step 7 settles each
+on its page:
+
+- `classes.md`, Divide: `> * + *` is the root theme's selector (the seed's), on a spec page.
+- `classes.md`, Variants: "the theme's neutral look", left as written.
+- `docs/theme-system/root-theme/parts.md`: the default focus outline is drawn by the fixed CSS's element defaults,
+  but described with the root theme's.
+- `cascade-layers.md`, the tie rule: two reasons in running text ("as CSS ranks a scoped rule
+  first", "So a theme that restyles…").
+
 ## Fixed before the plan
 
 Found by the reviews, and fixed: `classes.md`'s example of how themes write their rules labels
@@ -342,3 +354,8 @@ part of the layout.
 - **Step 1 done** (2026-12-09): the owner approved the section names, page titles and folders as
   listed under "The structure", the two titles in the glossary's terms ("Depth, loudness, size
   and variants", "Context and states") kept. None is a new glossary term. Next: step 2.
+- **Step 2 done** (2026-12-09): the theme system docs plan deleted. Its clean-page rules in
+  `docs/README.md`, "A clean page"; its parts, layer order and layout sizes as data, and how a
+  theme reaches a site, in the to-do's "Bigger work"; two editor questions for the owner and the
+  unused-terms test, agreed but not built, in the to-do; four open points of its passes under
+  "Found before the copy". Next: the rename (step 3).

@@ -78,6 +78,23 @@ An example is HTML an author could copy, kept to the validator: `pnpm test` runs
 rules and fails one that breaks any (`test/docExamples.test.mjs`). One that shows what not to do
 is fenced `html incorrect`, as ESLint marks its rule docs' examples, and must break one.
 
+**A clean page** keeps to these, and every change leaves it so:
+
+- **Opens with what it covers**, and goes in an order a reader can follow.
+- **One kind per paragraph**, in its home (the table above); a paragraph that mixes kinds is
+  split and each part goes home. A part for one reader leads with that reader's name and holds
+  only what's theirs.
+- **No history**: no dates, `(owner, …)`, "used to" or "was".
+- **No code names on a spec page**: which file does it is `how-its-built.md`'s or a code
+  comment's.
+- **Clear words**: where CSS or UI already has a name for a thing, the page uses it, defined once
+  in the glossary ("The glossary", below); a word of our own only where none exists.
+- **Stands alone**: no "above" or "below" leaning on text on another page; another page's section
+  is cited ("Citing a doc", below).
+- **True**: counts and lists match what they describe.
+- **Nothing true dropped**: what leaves a page lands in its home, and what cites it follows.
+- **The guard at 0**: every page's counts in `test/themeDocs.mjs` are 0.
+
 ## Citing a doc
 
 Code and docs name a section as `(docs/auth.md, "Settings")`: the file's path from the repo's

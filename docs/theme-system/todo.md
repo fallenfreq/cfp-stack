@@ -11,15 +11,28 @@ messages.
 
 ## Current state (resume here)
 
-Next: the theme system's docs (`docs/plans/theme-system-docs.md`): step 1, the move, and step 2,
-the class, token and rule lists from data, are done; step 3, cleaning each page, is under way
-(the plan's Progress says which).
+Next: the docs reorganisation (`docs/plans/docs-reorganisation.md`); its Progress says where it
+stands.
 Waiting: pasting warns of what the page can't keep ("Ideas").
 
 ## Bigger work
 
 - **A review of the whole theme** when the theme editor is built, in place of one for contrast
   on white and the page's surfaces alone, never reviewed as a whole.
+- **How a theme reaches a site**, designed with the theme editor. Nothing in the app makes or
+  saves a theme yet: themes are rows in the seed, and the theme API only reads. The docs say how
+  to write a theme's CSS and leave where it's stored to the app.
+- **The `--sfx-` parts, the layer order and the author's layout sizes as data**, as the class and
+  token lists are. Each part once, with what it says, who sets and reads it, and its group (spec,
+  root theme, the fixed CSS's own); each page's table made from it by group, and the guard's
+  allowed parts (`test/themeDocs.mjs`) and the reset's registered lists too. A part the theme
+  editor comes to use changes its group, not its page (as Node's stability index and API
+  Extractor's release tags: one entry, a status on it). The layer order is typed in three places
+  (the generator's header, the app's `main.css`, `cascade-layers.md`), nothing checking they
+  agree: one list, the header and the page's line made from it, and a check that `main.css`'s
+  copy matches, as plain CSS can't import it. The layout sizes an author sets (`--sl-measure`,
+  `--sl-min`, `--sl-cols`, `--sl-aspect`, `--sl-cover-min`): each once, with its meaning and
+  default, the layout rules' defaults and `layout.md`'s list made from it.
 - **The validator and linter.** Its built rules are listed in
   `docs/theme-system/validator-rules.md`, from their code, and planned ones go here; the editor
   runs them (`docs/editor.md`, "The editor"). Planned, each citing the section with its reason:
@@ -201,6 +214,10 @@ scroll areas"), to be settled in a session of their own:
 
 ## Editor
 
+- **The code view's messages say "looks"** (". Put the looks on one span", ": inline code takes
+  no looks", `cantKeep.ts`), where the docs say text styles. For the owner.
+- **Save turns to the danger variant when a save fails** (`EditorTopBar.vue`), where
+  `docs/editor.md` says it keeps one quiet look. Which is meant is for the owner.
 - **Icons for the table's toolbar buttons**: "+ Row ↑", "Del Col" and the rest are words; icons
   are wanted there instead, if Material has fitting ones.
 - **Exit's limits.** It opens the entry before the editor's in the tab's history, so after an
@@ -470,6 +487,8 @@ scroll areas"), to be settled in a session of their own:
 
 ## Small clean-ups
 
+- A glossary term no page links to isn't flagged: a test for it, agreed, once every page that
+  takes glossary links has them (`GLOSSARY_LINKED`, `eslint.config.js`).
 - **A flaky check:** "the editor opens a stored page where its cursor was left" (`app.spec.ts`)
   is 1–2px out about 1 run in 100. Likely the font arriving late: the bar grows
   88→90px then, and `openSeeded`'s `document.fonts.ready` can resolve before a box asks for its
