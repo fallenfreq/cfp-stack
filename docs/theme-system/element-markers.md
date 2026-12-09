@@ -147,10 +147,13 @@ drop it, and leave the look to those classes. The exception is a component's own
 classes may cover its default look, but a theme still needs a name to style that component by,
 so the marker may start with no rules, as that hook.
 
-**Rules combine on one element, never "inside X".** A [theme](../glossary.md#theme)'s rule is an
-element and the classes and states on that same element, never picked out by an element it's
-inside: no descendant or child [combinator](../glossary.md#combinator). When a component needs a
-look for one kind of thing, it puts that kind on the element itself: an HTML element where one
-exists (`menu.sf-is-nested`, a nested group in a menu), else a marker (`sf-tree.sf-is-nested`,
-once trees exist). A theme's rules stay "this element with these classes looks like this", which a
-theme editor can show.
+**Rules combine on one element, where they can.** A [theme](../glossary.md#theme)'s rule favours
+an element and the classes and states on that same element over an element picked out by one
+it's inside (a descendant or child [combinator](../glossary.md#combinator)). The known
+exceptions: `sf-divide-*`, whose rules are for the children it sets apart (classes.md, "Divide");
+and a [pinned](../glossary.md#pinned) element while content passes under it, picked out inside
+its [scroll area](../glossary.md#scroll-area)'s `sf-is-overflow-*` (scroll-areas.md, "Theme
+author"). When a component needs a look for one kind of thing, it puts that kind on the element
+itself: an HTML element where one exists (`menu.sf-is-nested`, a nested group in a menu), else a
+marker (`sf-tree.sf-is-nested`, once trees exist). A theme's rules stay "this element with these
+classes looks like this", which a theme editor can show.

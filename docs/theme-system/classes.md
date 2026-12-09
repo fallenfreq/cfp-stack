@@ -16,9 +16,9 @@ class's `@layer` block:
 
 ```css
 @layer sf-bundle {
-	/* the root theme's rule: its values from tokens */
+	/* a root theme's rule: its values from tokens */
 	.sf-depth-1 {
-		background: rgb(var(--sf-surface-2));
+		background: rgb(var(--sf-surface-0));
 		box-shadow: var(--sf-shadow-md);
 		border-radius: var(--sf-radius-2);
 	}

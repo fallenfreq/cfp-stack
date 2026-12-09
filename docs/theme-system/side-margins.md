@@ -77,7 +77,7 @@ screen edge at any width. Common cases:
 | Full-bleed box or bar, row of controls                            | `sl-bleed sl-inset-line`                                                                              |
 | Scrolling table: starts on the inset line, scrolls to the edge    | box with no padding `sl-bleed`, [scroll area](../glossary.md#scroll-area) `sl-scroll-x sl-inset-line` |
 | Screen-wide bar, content full width (a toolbar)                   | `sl-inset-line`, outside any inset                                                                    |
-| Screen-wide bar, content lines up with the page (a nav)           | wrapper `sl-inset` (with `sf-is-sticky` and `sf-is-edge-*`), bar `sl-bleed sl-inset-line`             |
+| Screen-wide bar, content lines up with the page (a nav)           | wrapper `sl-inset`, bar `sl-bleed sl-inset-line`                                                      |
 
 A padded box around an `sl-inset-line` element adds its padding: the content ends up one padding
 further in. In a scroll area that is also `sl-inset-line`, a [pinned](../glossary.md#pinned) item
