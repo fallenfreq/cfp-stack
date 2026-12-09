@@ -1375,8 +1375,20 @@ Found so far; the move adds the rest.
 - **Clear words, page format done** (2026-12-09): text styles, nested text styles, inline node,
   inline style, pair properties; the renamed sections' citations follow. The video default's
   marker is written by the editor, never kept as a setting.
-- **Resume here** (2026-12-09): the owner's reorganisation waits till the clear-words pass is
-  done (owner). The pass goes on, agents in parallel in their own worktrees, the manager merging
-  the shared data: placing over, collapse, themes, page format, component blocks, validator
-  rules, the root theme's two, then references and `docs/editor.md`. The to-do and
-  `how-its-built.md` are left out (owner).
+- **Clear words, validator rules done** (2026-12-09): the approved terms reach the rules'
+  descriptions and messages too; `no-collapse-straight-in-columns` says "no other container
+  between", what it checks, where "straight in" read as a direct child.
+- **Clear words, component blocks done** (2026-12-09): combinators, specificity,
+  `display: contents`, container; "Rules are written for the page's HTML" and "Avoid containers of
+  your own", their citations following.
+- **Clear words, the root theme's page done** (2026-12-09): a box flush on three sides keeps its
+  corners only as a side panel, as the seed does.
+- **Clear words, root theme parts done** (2026-12-09): the glow is on every box at loudness 2 or
+  3 that is current or selected, with a fill or not (its rule names only the loudness); the page,
+  the glossary's Glow and the seed's comment follow.
+- **Resume here** (2026-12-09): the eight spec and root-theme pages are done. For the owner:
+  whether references and `docs/editor.md` get the pass (one of them may be the third file left
+  out); collapse.md's "a layout holding a collapsing element becomes a container" is untrue of a
+  row, cover or frame (only the seven `COLLAPSE_HOSTS` do); whether a glow on a box with no fill is
+  wanted; parts.md's Bridges "Reading" holds only for a whole other root theme; old words left in
+  the API's errors ("activation class") and in code comments. Then the owner's reorganisation.
