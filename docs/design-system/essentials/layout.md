@@ -50,8 +50,8 @@ sl-aspect    Gives it an aspect ratio: a set ratio of width to height, which the
 
 `sl-grid` takes its columns' minimum width from `--sl-min` (250px when unset), `sl-center` its
 maximum width, the [measure](../../glossary.md#measure), from `--sl-measure` (65ch when unset),
-`sl-aspect` its [aspect ratio](../../glossary.md#aspect-ratio) from `--sl-aspect`, and `sl-cover` its
-minimum height from `--sl-cover-min`.
+`sl-aspect` its [aspect ratio](../../glossary.md#aspect-ratio) from `--sl-aspect`, and `sl-cover`
+its minimum height from `--sl-cover-min`.
 
 **One arrangement per box.** A box takes one of the classes that arrange what's inside it:
 `sl-stack`, `sl-cluster`, `sl-columns`, `sl-split`, `sl-grid`, `sl-inset`, `sl-cover` or `sl-row`
@@ -93,9 +93,9 @@ A row of items side by side (`sl-columns`, `sl-split`, `sl-grid`, `sl-row`) stre
 height unless it's aligned. An aspect ratio (`sl-aspect-*`) counts as a height of the block's own:
 a block with one keeps its aspect ratio at the top of the row instead of stretching (and widening
 to keep its aspect ratio). A centred column (`sl-center`) is as wide as its
-[measure](../../glossary.md#measure) allows in a row, a stack or an [inset](../../glossary.md#inset),
-not as wide as its text; in a layout aligned sideways it takes its content's width, as the other
-items do.
+[measure](../../glossary.md#measure) allows in a row, a stack or an
+[inset](../../glossary.md#inset), not as wide as its text; in a layout aligned sideways it takes its
+content's width, as the other items do.
 
 **A picture's space before it loads.** Until its file arrives a picture has no height, and the
 page grows when it does, unless it has a size of its own: its width and height in the HTML (the
@@ -173,16 +173,16 @@ flexible: one side keeps its width, the other takes the rest.
 ## Theme contract
 
 [Themes](../../glossary.md#theme) can change layout's **sizes** through the
-[tokens](../../glossary.md#token) the layout classes read: gap and padding, and the page's margin and
-width (`--sf-spacing_page`, `--sf-width_page`). Authors set gap and padding with `sf-` classes
+[tokens](../../glossary.md#token) the layout classes read: gap and padding, and the page's margin
+and width (`--sf-spacing_page`, `--sf-width_page`). Authors set gap and padding with `sf-` classes
 (`sf-gap-md`, `sf-padding-lg`); a theme decides what size each
-[scale step](../../glossary.md#scale-step) is. A [surface](../../glossary.md#surface)'s padding must go
-through `--sf-padding` (classes.md, "Size"), since an [inset](../../glossary.md#inset) on it uses
+[scale step](../../glossary.md#scale-step) is. A [surface](../../glossary.md#surface)'s padding must
+go through `--sf-padding` (boxes.md, "Size"), since an [inset](../../glossary.md#inset) on it uses
 that padding as its side margins.
 
 Themes can't change layout's **behaviour**. `sl-columns` is always a grid. `sl-split` always has
 one fixed side and one flexible. No theme can make `sl-stack` horizontal. What each `sl-` class
 does is [fixed CSS](../../glossary.md#fixed-css), the same under every theme, in a
-[cascade layer](../../glossary.md#cascade-layer) after the theme's (cascade-layers.md). A theme's own
-rules on `sl-` classes set looks only, such as hiding `sl-scroll-x`'s scrollbar or drawing arrows
-on a scroll frame.
+[cascade layer](../../glossary.md#cascade-layer) after the theme's (cascade-layers.md). A theme's
+own rules on `sl-` classes set looks only, such as hiding `sl-scroll-x`'s scrollbar or drawing
+arrows on a scroll frame.

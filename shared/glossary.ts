@@ -144,7 +144,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A colour with a meaning: primary (the brand), danger, warning, success or info. A class names the role, and the theme picks its colour. Material's name.",
 		forms: ['colour role', 'colour roles'],
 		checked: true,
-		more: [doc('docs/design-system/classes.md', 'Variants — sf-variant')],
+		more: [doc('docs/design-system/essentials/boxes.md', 'Variants — sf-variant')],
 	},
 
 	// The spec: classes
@@ -164,7 +164,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A class that sets several looks together for one meaning, such as a depth or a heading's level. Which CSS properties it sets is the theme's choice.",
 		forms: ['bundle', 'bundles'],
 		checked: true,
-		more: [doc('docs/design-system/classes.md', 'Bundles — sf-bundle')],
+		more: [doc('docs/design-system/essentials/boxes.md', 'Depth, loudness, size and variants')],
 	},
 	{
 		name: 'Depth',
@@ -173,7 +173,7 @@ export const GLOSSARY: readonly Term[] = [
 			'How far above the page a box seems, from 0 (flat on the page) to 3 (above everything, like a modal). The theme shows it its own way: by shade, shadow or edge. Material calls it elevation.',
 		forms: ['depth', 'depths'],
 		checked: false,
-		more: [doc('docs/design-system/classes.md', 'Depth')],
+		more: [doc('docs/design-system/essentials/boxes.md', 'Depth')],
 	},
 	{
 		name: 'Surface',
@@ -182,7 +182,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A box with a depth, such as the page, a card or a toolbar, and the neutral shades such boxes are painted from (`--sf-surface-*`). Material's name.",
 		forms: ['surface', 'surfaces'],
 		checked: false,
-		more: [doc('docs/design-system/classes.md', 'Depth')],
+		more: [doc('docs/design-system/essentials/boxes.md', 'Depth')],
 	},
 	{
 		name: 'Loudness',
@@ -191,7 +191,7 @@ export const GLOSSARY: readonly Term[] = [
 			"How much attention a block asks for, from 1 (quiet, like a footnote) to 3 (loud, like a screen's main action), the same on every page. The theme decides how each level looks. Material calls it emphasis.",
 		forms: ['loudness', 'loud', 'quiet'],
 		checked: true,
-		more: [doc('docs/design-system/classes.md', 'Loudness')],
+		more: [doc('docs/design-system/essentials/boxes.md', 'Loudness')],
 	},
 	{
 		name: 'Variant',
@@ -200,7 +200,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A class saying what role an element plays (danger, featured, success), which the theme shows in its own way; never a way to make something louder.',
 		forms: ['variant', 'variants'],
 		checked: false,
-		more: [doc('docs/design-system/classes.md', 'Variants — sf-variant')],
+		more: [doc('docs/design-system/essentials/boxes.md', 'Variants — sf-variant')],
 	},
 	{
 		name: 'Element marker',

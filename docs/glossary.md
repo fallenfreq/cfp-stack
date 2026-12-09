@@ -55,7 +55,8 @@ layouts"](design-system/essentials/responsive.md).
 A class that sets several looks together for one meaning, such as a depth or a heading's level.
 Which CSS properties it sets is the theme's choice.
 
-More: [design-system/classes.md, "Bundles — sf-bundle"](design-system/classes.md).
+More: [design-system/essentials/boxes.md, "Depth, loudness, size and
+variants"](design-system/essentials/boxes.md).
 
 ### Collapse
 
@@ -69,7 +70,8 @@ layouts"](design-system/essentials/responsive.md).
 A colour with a meaning: primary (the brand), danger, warning, success or info. A class names the
 role, and the theme picks its colour. Material's name.
 
-More: [design-system/classes.md, "Variants — sf-variant"](design-system/classes.md).
+More: [design-system/essentials/boxes.md, "Variants —
+sf-variant"](design-system/essentials/boxes.md).
 
 ### Component block
 
@@ -103,7 +105,7 @@ See also: [Selected](#selected), [Targeted](#targeted).
 How far above the page a box seems, from 0 (flat on the page) to 3 (above everything, like a modal).
 The theme shows it its own way: by shade, shadow or edge. Material calls it elevation.
 
-More: [design-system/classes.md, "Depth"](design-system/classes.md).
+More: [design-system/essentials/boxes.md, "Depth"](design-system/essentials/boxes.md).
 
 ### Element marker
 
@@ -187,7 +189,7 @@ How much attention a block asks for, from 1 (quiet, like a footnote) to 3 (loud,
 main action), the same on every page. The theme decides how each level looks. Material calls it
 emphasis.
 
-More: [design-system/classes.md, "Loudness"](design-system/classes.md).
+More: [design-system/essentials/boxes.md, "Loudness"](design-system/essentials/boxes.md).
 
 ### Measure
 
@@ -320,7 +322,7 @@ rules"](design-system/reference/validator-rules.md). See also: [Problem](#proble
 A box with a depth, such as the page, a card or a toolbar, and the neutral shades such boxes are
 painted from (`--sf-surface-*`). Material's name.
 
-More: [design-system/classes.md, "Depth"](design-system/classes.md).
+More: [design-system/essentials/boxes.md, "Depth"](design-system/essentials/boxes.md).
 
 ### Targeted
 
@@ -364,7 +366,8 @@ named"](design-system/essentials/naming.md).
 A class saying what role an element plays (danger, featured, success), which the theme shows in its
 own way; never a way to make something louder.
 
-More: [design-system/classes.md, "Variants — sf-variant"](design-system/classes.md).
+More: [design-system/essentials/boxes.md, "Variants —
+sf-variant"](design-system/essentials/boxes.md).
 
 ### Vocabulary
 

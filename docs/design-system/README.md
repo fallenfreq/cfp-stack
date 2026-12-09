@@ -47,6 +47,7 @@ saved as classes, which stay with the content.
 ## The pages
 
 - `essentials/naming.md`: How classes and [tokens](../glossary.md#token) are named.
+- `essentials/boxes.md`: Depth, [loudness](../glossary.md#loudness), size and variants.
 - `vocabulary.md`: what joins the [vocabulary](../glossary.md#vocabulary), and how its class names
   are made.
 - `components/cascade-layers.md`: the [cascade layers](../glossary.md#cascade-layer) the system's
