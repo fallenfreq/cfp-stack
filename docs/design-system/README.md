@@ -78,7 +78,7 @@ practice.
 - `component-blocks.md`: [component blocks](../glossary.md#component-block), which a component
   draws, and writing one.
 - `validator-rules.md`: the rules the validator checks, in elements and in CSS.
-- `docs/design-system/themes/root-theme/README.md` and `root-theme/parts.md`: our
+- `docs/design-system/themes/root-theme/README.md` and `themes/root-theme/parts.md`: our
   [root theme](../glossary.md#root-theme).
 - `how-its-built.md`, `references.md`, `todo.md`: how it's built, the outside work it draws on,
   and its open work, for the system's maintainers.

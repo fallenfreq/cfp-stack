@@ -47,7 +47,7 @@ included, goes edge to edge instead of staying centred. That combination isn't s
 a chrome box that is also an inset publishes its padding as the margin for everything inside it,
 so nested insets and `sl-inset-line` elements share its line. Unlike the layout channels it is
 deliberately inherited — lining up with the nearest inset is the point. With no inset above,
-readers fall back to the page margin. The inset compounds are per-bundle (which root-theme/parts.md, "Bridges", warns against) only in naming which
+readers fall back to the page margin. The inset compounds are per-bundle (which parts.md, "Bridges", warns against) only in naming which
 classes own padding; the value comes from the padding contract, not a hard-coded token.
 
 **Component blocks** (component-blocks.md, "Rules are written for the page's HTML"): each rule is

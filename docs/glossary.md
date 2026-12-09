@@ -512,21 +512,24 @@ More: [MDN, "Top layer"](https://developer.mozilla.org/en-US/docs/Glossary/Top_l
 
 A part a depth sets so a later rule can read its value, such as its surface's colour.
 
-More: [design-system/root-theme/parts.md, "Bridges"](design-system/root-theme/parts.md).
+More: [design-system/themes/root-theme/parts.md,
+"Bridges"](design-system/themes/root-theme/parts.md).
 
 ### Glow
 
 The ring of colour round a box at loudness 2 or 3 that is current or selected, whether or not it has
 a fill of its own.
 
-More: [design-system/root-theme/parts.md, "Fill parts"](design-system/root-theme/parts.md).
+More: [design-system/themes/root-theme/parts.md, "Fill
+parts"](design-system/themes/root-theme/parts.md).
 
 ### Part
 
 A custom property the root theme's rules set for each other to read (`--sfx-*`), such as a line's
 thickness. Pages and components never set one; the app reads three.
 
-More: [design-system/root-theme/parts.md, "Parts"](design-system/root-theme/parts.md).
+More: [design-system/themes/root-theme/parts.md, "Our root theme's
+parts"](design-system/themes/root-theme/parts.md).
 
 ## The editor's words
 

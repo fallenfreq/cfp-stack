@@ -5,7 +5,7 @@
 import { CHANNELS } from '@somefreq-app/shared/layouts'
 
 // The parts of the line round an element, each set by the class it means
-// (docs/design-system/root-theme/parts.md, "Line parts"). Rules only, so they live here rather than
+// (docs/design-system/themes/root-theme/parts.md, "Line parts"). Rules only, so they live here rather than
 // with the layout channels.
 const LINE_PARTS = [
 	'--sfx-line-width',
@@ -15,21 +15,21 @@ const LINE_PARTS = [
 	'--sfx-line-gap',
 ]
 
-// A box's own fill, set by the class that gives it one (docs/design-system/root-theme/parts.md,
+// A box's own fill, set by the class that gives it one (docs/design-system/themes/root-theme/parts.md,
 // "Fill parts").
 const FILL_PARTS = ['--sfx-fill-color', '--sfx-fill-border-color']
 
 // A box's text: its colour, set by a colour or a fill, and its alpha, set by quiet and hover
-// (docs/design-system/root-theme/parts.md, "Text parts"). Its step (--sfx-text-step) isn't
+// (docs/design-system/themes/root-theme/parts.md, "Text parts"). Its step (--sfx-text-step) isn't
 // registered, so it's inherited: a coloured word inside a box under the pointer steps with it.
 const TEXT_PARTS = ['--sfx-text-color', '--sfx-text-alpha']
 
 // A colour's tint colour and ink, set by the colour and read by current and selected
-// (docs/design-system/root-theme/parts.md, "Fill parts").
+// (docs/design-system/themes/root-theme/parts.md, "Fill parts").
 const COLOUR_PARTS = ['--sfx-tint-color', '--sfx-ink-color']
 
 // The focus ring's alpha, set by a look that shows focus another way
-// (docs/design-system/root-theme/parts.md, "Keyboard focus").
+// (docs/design-system/themes/root-theme/parts.md, "Keyboard focus").
 const RING_PARTS = ['--sfx-ring-alpha']
 
 // Typeless and with no starting value, so a reader's own default still applies when it's unset.

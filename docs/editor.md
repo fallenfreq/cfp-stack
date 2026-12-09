@@ -119,7 +119,7 @@ part of the [theme](glossary.md#theme)'s colour tools. No tool writes an
 [block](glossary.md#block) a rule names wears `sf-is-error` for a
 [problem](glossary.md#problem) or `sf-is-warning` for a [suggestion](glossary.md#suggestion), and
 a block selected in the editor wears `sf-on-targeted`, so the [theme](glossary.md#theme) draws
-both (the [root theme](glossary.md#root-theme)'s: docs/design-system/root-theme/parts.md, "Line
+both (the [root theme](glossary.md#root-theme)'s: docs/design-system/themes/root-theme/parts.md, "Line
 parts"). The editor draws no look of its own, so every theme can make the warnings fit its look.
 Its [Attributes panel](glossary.md#attributes-panel) lists the block's warnings above the rows
 where most are fixed, with the classes the block wears by itself, which no row shows, so a warning

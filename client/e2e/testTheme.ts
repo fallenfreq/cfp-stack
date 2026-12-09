@@ -31,7 +31,7 @@ export const TEST_THEME_RULES = [
 		value: '0 -3px 0 rgb(var(--sf-border_color))',
 	},
 	// Fills of its own, set as the fill part on the root theme's selectors
-	// (docs/design-system/root-theme/parts.md, "Fill parts"): a context keeps a theme's fill as it
+	// (docs/design-system/themes/root-theme/parts.md, "Fill parts"): a context keeps a theme's fill as it
 	// keeps the root's.
 	{ classNames: ['sf-avatar'], cssProperty: '--sfx-fill-color', value: 'rgb(128 0 128)' },
 	{

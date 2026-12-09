@@ -707,7 +707,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A custom property the root theme's rules set for each other to read (`--sfx-*`), such as a line's thickness. Pages and components never set one; the app reads three.",
 		forms: ['part', 'parts'],
 		checked: false,
-		more: [doc('docs/design-system/root-theme/parts.md', 'Parts')],
+		more: [doc('docs/design-system/themes/root-theme/parts.md', "Our root theme's parts")],
 	},
 	{
 		name: 'Bridge',
@@ -716,7 +716,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A part a depth sets so a later rule can read its value, such as its surface's colour.",
 		forms: ['bridge', 'bridges'],
 		checked: true,
-		more: [doc('docs/design-system/root-theme/parts.md', 'Bridges')],
+		more: [doc('docs/design-system/themes/root-theme/parts.md', 'Bridges')],
 	},
 	{
 		name: 'Glow',
@@ -725,7 +725,7 @@ export const GLOSSARY: readonly Term[] = [
 			'The ring of colour round a box at loudness 2 or 3 that is current or selected, whether or not it has a fill of its own.',
 		forms: ['glow'],
 		checked: true,
-		more: [doc('docs/design-system/root-theme/parts.md', 'Fill parts')],
+		more: [doc('docs/design-system/themes/root-theme/parts.md', 'Fill parts')],
 	},
 
 	// The editor's

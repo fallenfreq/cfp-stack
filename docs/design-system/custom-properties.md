@@ -19,7 +19,7 @@ component meets, by kind: they look alike but play different roles. The prefix r
 | [Layout channel](../glossary.md#layout-channel) | `--sf-gap`, `--sf-padding`             | `sf-gap-*` / `sf-padding-*` / `sf-size-*`; never inherited                    | The element that wears the class                             |
 | [Part](../glossary.md#part) the app reads       | `--sfx-line-width`, `--sfx-ring-alpha` | The [root theme](../glossary.md#root-theme)'s rules; never inherited          | The app's own CSS                                            |
 
-Every other `--sfx-` part is a root theme's own (ours: root-theme/parts.md) or kept to itself by
+Every other `--sfx-` part is a root theme's own (ours: parts.md) or kept to itself by
 the app's [fixed CSS](../glossary.md#fixed-css); no page or component sets one.
 
 ## Parts the app reads

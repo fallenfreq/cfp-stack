@@ -94,7 +94,7 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
 - **A theme's save** (later, once there's a theme editor) checks its rules with the rules that
   read CSS, and refuses a selector outside the closed set (`valid-selector-shape`). A candidate:
   a fill's background or a tint's border set directly instead of through its part, as a
-  context would then change that fill (root-theme/parts.md, "Fill parts").
+  context would then change that fill (parts.md, "Fill parts").
 - **The toolbar's context should carry its block's place** (not designed). `ToolbarItemContext`
   holds the block and its depth, but not its position or parent, so the block tools find them
   again with `resolveActivePos` (14 calls in `defaultItemsBlock.ts` and `defaultItemsShared.ts`).
@@ -553,7 +553,7 @@ scroll areas"), to be settled in a session of their own:
   tint that stays after a tap). The stylesheet builder writes each rule for every device today.
   Rejected: a pressed tint in the page's colour (gone on the page, faint grey or darker elsewhere).
 - **A box says what it has; later rules read it** (a pattern for theme authors and the theme
-  editor). The line parts and the fill part (`docs/design-system/root-theme/parts.md`, "Fill parts") are
+  editor). The line parts and the fill part (`docs/design-system/themes/root-theme/parts.md`, "Fill parts") are
   this already. Rules that undo a later layer and put it back could follow it:
   `sf-is-contained × sf-boundary-right` (the separator contained clears), hover and pressed ×
   variant (a theme's fill gives way to the root's colours on hover; words are text parts),

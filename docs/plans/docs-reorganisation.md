@@ -330,7 +330,7 @@ on its page:
 
 - `classes.md`, Divide: `> * + *` is the root theme's selector (the seed's), on a spec page.
 - `classes.md`, Variants: "the theme's neutral look", left as written.
-- `docs/design-system/root-theme/parts.md`: the default focus outline is drawn by the fixed CSS's element defaults,
+- `docs/design-system/themes/root-theme/parts.md`: the default focus outline is drawn by the fixed CSS's element defaults,
   but described with the root theme's.
 - `cascade-layers.md`, the tie rule: two reasons in running text ("as CSS ranks a scoped rule
   first", "So a theme that restyles…").

@@ -247,7 +247,7 @@ const PINK_TOKEN_OVERRIDES = {
 
 type RuleSpec = ClassOnlyRuleInput | ElementRuleInput
 
-// The line round an element (docs/design-system/root-theme/parts.md, "Line parts"): each class that
+// The line round an element (docs/design-system/themes/root-theme/parts.md, "Line parts"): each class that
 // means something about it sets its part, and each draws the same line from all the parts there,
 // so whichever rule wins draws them all. Parts left unset give a thin, solid line in the brand ink
 // lying over the element's 1px edge, which stays as it is (a swatch sets a gap, so the line
@@ -272,7 +272,7 @@ const drawsLine = (classNames: [string, ...string[]]): RuleSpec[] => [
 	},
 ]
 
-// A box's own fill (docs/design-system/root-theme/parts.md, "Fill parts"): the class that gives it
+// A box's own fill (docs/design-system/themes/root-theme/parts.md, "Fill parts"): the class that gives it
 // sets the part and draws from it. Surfaces and contexts draw from the part first, so a context
 // never changes a fill, and whichever rule wins draws the same one. A theme changes a fill by
 // setting its part.
@@ -315,7 +315,7 @@ const STUCK_SHADOW =
  * "Edges"). */
 const BORDER = 'rgb(var(--sf-border_color) / var(--sf-border_alpha))'
 
-// A box's text (docs/design-system/root-theme/parts.md, "Text parts"): a colour or a fill sets
+// A box's text (docs/design-system/themes/root-theme/parts.md, "Text parts"): a colour or a fill sets
 // what its text is and draws it at the alpha set (quiet's, or full under the pointer), so a quiet
 // colour needs no rule of its own, and selected and current read the text instead of one rule per
 // colour.
@@ -411,7 +411,7 @@ const COLOURS = [
 const tintOf = (color: string, percent: number, base: string) =>
 	`color-mix(in oklab, ${color} ${percent}%, rgb(var(${base})))`
 /** Current is its colour's tint, the brand's when it has none
- * (docs/design-system/root-theme/parts.md, "Fill parts"). */
+ * (docs/design-system/themes/root-theme/parts.md, "Fill parts"). */
 const CURRENT_TINT_COLOR = 'rgb(var(--sfx-tint-color, var(--sf-primary)))'
 // Selected looks as current does: a toggle that's on and a selected option share one look, as in
 // Material, Fluent and Spectrum, and two looks that only just differed read as a mistake (owner,
@@ -425,7 +425,7 @@ const TINT_STEPS = [
 	['sf-on-active', 20],
 ] as const
 // A tinted box's tint is its fill part, which the root theme draws
-// (docs/design-system/root-theme/parts.md, "Fill parts").
+// (docs/design-system/themes/root-theme/parts.md, "Fill parts").
 const tintRules = (base: string): RuleSpec[] => [
 	...COLOURS.flatMap(([variant, role]): RuleSpec[] => {
 		const rest = variant === 'featured' ? TINT_REST + 10 : TINT_REST
@@ -643,7 +643,7 @@ const ROOT_RULES: RuleSpec[] = [
 	// loudness-1: muted foreground (low-attention text/element). It sets its alpha, which a
 	// colour's text doesn't read (fullWords). Border cleared so text-only tier has no visible
 	// chrome. Pairs with sf-on-hover, which sets full alpha, for dim-at-rest, full-on-hover
-	// pattern. Strong enough to read on every surface (docs/design-system/root-theme/parts.md, "Text
+	// pattern. Strong enough to read on every surface (docs/design-system/themes/root-theme/parts.md, "Text
 	// parts").
 	{ classNames: ['sf-loudness-1'], cssProperty: '--sfx-text-alpha', value: 'var(--sf-alpha-7)' },
 	{
@@ -1246,7 +1246,7 @@ const ROOT_RULES: RuleSpec[] = [
 	// bare rule works at any depth without duplicating colour knowledge. Theme can add a compound
 	// selector (e.g. sf-depth-3.sf-is-overlay) to override for specific depths where different
 	// treatment is needed.
-	// A context changes a box's surface, never its fill (docs/design-system/root-theme/parts.md,
+	// A context changes a box's surface, never its fill (docs/design-system/themes/root-theme/parts.md,
 	// "Fill parts"). Solid, so what it floats over doesn't show through
 	// (docs/design-system/themes/root-theme/README.md, "Floating boxes").
 	{
@@ -1290,7 +1290,7 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// Contained context — element sits inside a container that already sets it apart.
 	// Default treatment: drop its own surface (background, border), never a fill or a tint's border
-	// (docs/design-system/root-theme/parts.md, "Fill parts"). Theme is free to override
+	// (docs/design-system/themes/root-theme/parts.md, "Fill parts"). Theme is free to override
 	// with a subtler treatment (reduced padding, muted colour, etc.). Element-agnostic — fires
 	// on any tag that would otherwise draw its own container.
 	// sf-is-nested — repeated at each level, so the look adds up by itself: a guide line on
@@ -1314,7 +1314,7 @@ const ROOT_RULES: RuleSpec[] = [
 	},
 	// A contained field with a focus look, typed in: a tint of its text's colour, as hover's but
 	// stronger, so it shows on any surface, the page's own included; no edge, as contained has none,
-	// and no ring (docs/design-system/root-theme/parts.md, "A contained field shows focus as a
+	// and no ring (docs/design-system/themes/root-theme/parts.md, "A contained field shows focus as a
 	// field"). A state rule, so hover doesn't take its place while typing.
 	...(
 		[
@@ -1327,7 +1327,7 @@ const ROOT_RULES: RuleSpec[] = [
 		value,
 	})),
 	// A field typed into shows focus with its cursor, not the ring, as browsers show focus on one
-	// clicked as well as tabbed to (docs/design-system/root-theme/parts.md, "A field typed into
+	// clicked as well as tabbed to (docs/design-system/themes/root-theme/parts.md, "A field typed into
 	// shows focus with its cursor"). Not a select: it has no cursor, and a click doesn't show its
 	// ring. A quiet one's text is at full alpha while typed in, as it's what's being
 	// written (owner, 2026-11-27); quiet named here, so the rule is in quiet's layer and wins.
@@ -1443,7 +1443,7 @@ const ROOT_RULES: RuleSpec[] = [
 	// Variants — semantic colour only: each sets its text, at full alpha even when quiet
 	// (fullWords). Fill weight comes from loudness × variant compound selectors below. Bare variant
 	// with no loudness class = coloured text, no fill. Each also sets the colour its tint is made
-	// from and its ink, which current and selected read (docs/design-system/root-theme/parts.md,
+	// from and its ink, which current and selected read (docs/design-system/themes/root-theme/parts.md,
 	// "Fill parts").
 	...COLOURS.flatMap(([variant, role]): RuleSpec[] => [
 		...fullWords({ classNames: [`sf-variant-${variant}`] }, colourWords(role)),
@@ -1569,7 +1569,7 @@ const ROOT_RULES: RuleSpec[] = [
 
 	// Hover state — the text at full alpha (undoing quiet), in its own colour, and a subtle fill in
 	// it, so a coloured thing gets a tint in its colour. It sets the alpha rather than the text's
-	// colour, as resetting that took every colour's away (docs/design-system/root-theme/parts.md,
+	// colour, as resetting that took every colour's away (docs/design-system/themes/root-theme/parts.md,
 	// "Text parts").
 	{ classNames: ['sf-on-hover'], cssProperty: '--sfx-text-alpha', value: '1' },
 	// Under the pointer and pressed, coloured text steps a quarter of the way towards the text
@@ -2096,7 +2096,7 @@ const ROOT_RULES: RuleSpec[] = [
 	// A loud button keeps a faint edge in its text's colour: its fill is the text colour, so an
 	// edge in the text colour (a border, or the ordinary 30% edge) would vanish into it. The edge
 	// goes with the fill, as its part, so floating or contained keeps it
-	// (docs/design-system/root-theme/parts.md, "Fill parts").
+	// (docs/design-system/themes/root-theme/parts.md, "Fill parts").
 	...loudEdge(
 		{ elementSelector: 'button', classNames: ['sf', 'sf-loudness-3'] },
 		'var(--sf-alpha-4)',

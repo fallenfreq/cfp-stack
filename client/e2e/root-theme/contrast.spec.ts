@@ -5,7 +5,7 @@ import { settle, steadyRequests } from '../helpers'
 // What the root theme draws on its surfaces can be seen (docs/design-system/tokens.md, "Fill and
 // ink"; docs/design-system/themes/root-theme/README.md, "Edges", "Coloured text"): a line, a field's
 // edge or its cursor reaches 3:1 on what's behind it, text 4.5:1 (WCAG 1.4.11, 1.4.3). A
-// targeted line is a hint and isn't measured (docs/design-system/root-theme/parts.md, "Line
+// targeted line is a hint and isn't measured (docs/design-system/themes/root-theme/parts.md, "Line
 // parts"). Measured from what the browser draws, in
 // light and dark, with the theme class on <html> as the app sets it, and with a real pointer over
 // the element (and pressing it) where a case says so.
@@ -106,7 +106,7 @@ const CASES: {
 		part: 'hint',
 		least: 4.5,
 	},
-	// Quiet is dimmed, never past what can be read (docs/design-system/root-theme/parts.md, "Text
+	// Quiet is dimmed, never past what can be read (docs/design-system/themes/root-theme/parts.md, "Text
 	// parts").
 	{
 		name: 'quiet words',
@@ -120,7 +120,7 @@ const CASES: {
 		part: 'words',
 		least: 3,
 	},
-	// Quiet doesn't fade a colour, its text or its icon (docs/design-system/root-theme/parts.md,
+	// Quiet doesn't fade a colour, its text or its icon (docs/design-system/themes/root-theme/parts.md,
 	// "Text parts").
 	...(
 		[
@@ -197,7 +197,7 @@ const CASES: {
 		part: 'link',
 		least: 4.5,
 	},
-	// Selected keeps a fill's own text (docs/design-system/root-theme/parts.md, "Text parts").
+	// Selected keeps a fill's own text (docs/design-system/themes/root-theme/parts.md, "Text parts").
 	{
 		name: 'words on a picked loud brand button',
 		html: '<button class="sf sf-loudness-3 sf-variant-primary sf-on-selected">Save</button>',
@@ -229,7 +229,7 @@ const CASES: {
 		pointer: 'over',
 	},
 	// Under the pointer and pressed, a colour's text steps towards the text colour, so it keeps
-	// 4.5:1 on the tint (docs/design-system/root-theme/parts.md, "Text parts"): a coloured button,
+	// 4.5:1 on the tint (docs/design-system/themes/root-theme/parts.md, "Text parts"): a coloured button,
 	// one that is on, a plain thing that is on, and a menu's parent item. Dark's red and blue
 	// pressed on a menu or modal fall short, an accepted limit (seed.ts).
 	...(
@@ -416,7 +416,7 @@ for (const mode of MODES)
 
 // Under the pointer, coloured text steps towards the text colour but stays its colour, and a
 // count in the colour inside the button steps with them: the editor's amber "Next warning" and
-// its count (docs/design-system/root-theme/parts.md, "Text parts").
+// its count (docs/design-system/themes/root-theme/parts.md, "Text parts").
 for (const mode of MODES)
 	test(`a colour's text steps together under the pointer, ${mode.name}`, async ({ page }) => {
 		await steadyRequests(page)

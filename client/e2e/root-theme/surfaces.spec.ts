@@ -216,7 +216,7 @@ test('a counter has padding only with a fill', async ({ page }) => {
 })
 
 // A loud button's faint edge is in its text's colour, as its fill is the text colour; it goes with
-// the fill, so floating or contained keeps it (docs/design-system/root-theme/parts.md, "Fill
+// the fill, so floating or contained keeps it (docs/design-system/themes/root-theme/parts.md, "Fill
 // parts").
 for (const mode of MODES)
 	test(`a loud button keeps its faint edge floating or contained, ${mode.name}`, async ({
