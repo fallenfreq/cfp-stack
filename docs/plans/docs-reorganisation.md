@@ -81,7 +81,7 @@ Changed, each with its reason:
 - **Examples come last** (step 9), after the structure and copy are right. Writing a theme's CSS
   gets its words in step 7 and its CSS in step 9.
 
-For the owner: the section names, page titles and folder names below (step 1).
+- **The names** (2026-12-09): the section names, page titles and folder names below.
 
 ## The structure
 
@@ -339,3 +339,6 @@ part of the layout.
   simplified to Vue's shape on the owner's steer; that one reviewed, its fifteen findings checked
   and fixed here. The "never inside X" rule a preference with its exceptions listed (owner).
   Next: the names (step 1).
+- **Step 1 done** (2026-12-09): the owner approved the section names, page titles and folders as
+  listed under "The structure", the two titles in the glossary's terms ("Depth, loudness, size
+  and variants", "Context and states") kept. None is a new glossary term. Next: step 2.
