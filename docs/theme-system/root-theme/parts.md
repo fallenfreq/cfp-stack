@@ -39,9 +39,11 @@ Two rules for writing them:
   rule might plausibly want to read as an `--sfx-` part beside the property itself. Cheap to add
   at the start; awkward to add once themes have shipped without it.
 - **Reading**: a rule reading a [bridge](../../glossary.md#bridge) gives a fallback in CSS,
-  `var(--sfx-name, safe-default)`. If a theme drops the property from the
-  [bundle](../../glossary.md#bundle) (and so stops setting the bridge), the rule falls back to
-  it rather than picking up a stale value.
+  `var(--sfx-name, safe-default)`, for a box with no [surface](../../glossary.md#surface) around
+  it; a bridge is inherited, so a box reads the nearest surface's. A
+  [theme](../../glossary.md#theme) built on the [root theme](../../glossary.md#root-theme) that
+  changes a [bundle](../../glossary.md#bundle)'s property sets its bridge too: the root theme's
+  rules always set it, so otherwise readers get the root theme's value.
 
 Why: reading the [token](../../glossary.md#token) beneath instead (`var(--sf-radius-2)`), or
 writing [compound selectors](../../glossary.md#compound-selector) for each bundle, ties the reader
