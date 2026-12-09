@@ -2805,7 +2805,9 @@ test('changes that write a block anew leave its id where it was', async ({ page 
 	await settle(page)
 	expect.soft(await changed(), 'unwrapped').toEqual(['paragraph "Change me"'])
 	await cursorInView(page, 'change-p', 1)
-	await (await openMenu(page, 'change_circle'))
+	await (
+		await openMenu(page, 'change_circle')
+	)
 		.getByRole('button', { name: 'heading 2', exact: true })
 		.click()
 	await settle(page)
@@ -3378,7 +3380,9 @@ test('ids the author gives are kept, even two the same', async ({ page }) => {
 		.toBeGreaterThan((await withId(page, 'move-under'))[0]!.at)
 	await cursorInView(page, 'written', 1)
 	await page.keyboard.type('x')
-	await (await openMenu(page, 'change_circle'))
+	await (
+		await openMenu(page, 'change_circle')
+	)
 		.getByRole('button', { name: 'heading 2', exact: true })
 		.click()
 	await page.locator('.floating-toolbar').getByRole('button', { name: 'blockquote' }).click()

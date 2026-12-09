@@ -437,23 +437,19 @@ const tintRules = (base: string): RuleSpec[] => [
 				cssProperty: '--sfx-fill-color',
 				value: tintOf(color, rest, base),
 			},
-			...TINT_STEPS.map(
-				([state, more]): RuleSpec => ({
-					classNames: [state, ...tinted],
-					cssProperty: 'background',
-					value: tintOf(color, rest + more, base),
-				}),
-			),
+			...TINT_STEPS.map(([state, more]): RuleSpec => ({
+				classNames: [state, ...tinted],
+				cssProperty: 'background',
+				value: tintOf(color, rest + more, base),
+			})),
 		]
 	}),
 	...ON_STATES.flatMap((on) =>
-		([[undefined, 0], ...TINT_STEPS] as const).map(
-			([step, more]): RuleSpec => ({
-				classNames: step ? [step, on] : [on],
-				cssProperty: 'background',
-				value: underFill(tintOf(CURRENT_TINT_COLOR, TINT_REST + more, base)),
-			}),
-		),
+		([[undefined, 0], ...TINT_STEPS] as const).map(([step, more]): RuleSpec => ({
+			classNames: step ? [step, on] : [on],
+			cssProperty: 'background',
+			value: underFill(tintOf(CURRENT_TINT_COLOR, TINT_REST + more, base)),
+		})),
 	),
 ]
 
@@ -1262,13 +1258,11 @@ const ROOT_RULES: RuleSpec[] = [
 	// colour (a white menu on a white card); what floats with no surface of its own, a caption or a
 	// badge, has none. A border, so it takes the place of a box's own (a floating button's) rather
 	// than adding a second; a tint keeps its coloured one.
-	...(['1', '2', '3'] as const).map(
-		(depth): RuleSpec => ({
-			classNames: [`sf-depth-${depth}`, 'sf-is-overlay'],
-			cssProperty: 'border',
-			value: `1px solid var(--sfx-fill-border-color, ${BORDER})`,
-		}),
-	),
+	...(['1', '2', '3'] as const).map((depth): RuleSpec => ({
+		classNames: [`sf-depth-${depth}`, 'sf-is-overlay'],
+		cssProperty: 'border',
+		value: `1px solid var(--sfx-fill-border-color, ${BORDER})`,
+	})),
 
 	// Sticky context: a stuck bar's edge is a line under it and a soft shadow below, in place of
 	// the depth's all-round shadow, so it lifts off what scrolls under it
@@ -1327,13 +1321,11 @@ const ROOT_RULES: RuleSpec[] = [
 			['background', underFill('rgb(from currentColor r g b / var(--sf-alpha-2))')],
 			['--sfx-ring-alpha', '0'],
 		] as const
-	).map(
-		([cssProperty, value]): RuleSpec => ({
-			classNames: ['sf-field', 'sf-is-contained', 'sf-on-focus'],
-			cssProperty,
-			value,
-		}),
-	),
+	).map(([cssProperty, value]): RuleSpec => ({
+		classNames: ['sf-field', 'sf-is-contained', 'sf-on-focus'],
+		cssProperty,
+		value,
+	})),
 	// A field typed into shows focus with its cursor, not the ring, as browsers show focus on one
 	// clicked as well as tabbed to (docs/theme-system/root-theme/parts.md, "A field typed into
 	// shows focus with its cursor"). Not a select: it has no cursor, and a click doesn't show its
@@ -1587,13 +1579,11 @@ const ROOT_RULES: RuleSpec[] = [
 	// a coloured count inside a button steps with it. Accepted: dark's red and blue pressed on a
 	// menu or modal, 4.07 and 3.82:1, as the tint is made from the text and lightens with it
 	// (owner, 2026-12-03).
-	...(['sf-on-hover', 'sf-on-active'] as const).map(
-		(state): RuleSpec => ({
-			classNames: [state],
-			cssProperty: '--sfx-text-step',
-			value: HOVER_STEP,
-		}),
-	),
+	...(['sf-on-hover', 'sf-on-active'] as const).map((state): RuleSpec => ({
+		classNames: [state],
+		cssProperty: '--sfx-text-step',
+		value: HOVER_STEP,
+	})),
 	{ classNames: ['sf-on-hover'], cssProperty: 'background', value: HOVER_TINT },
 	// A floating box keeps its surface under the tint, as what it floats over would show through
 	// the tint alone; one contained in another (the drag handle in the toolbar's slot) has none.
@@ -1937,14 +1927,12 @@ const ROOT_RULES: RuleSpec[] = [
 			],
 			['text-decoration', 'underline'],
 		] as const
-	).map(
-		([cssProperty, value]): RuleSpec => ({
-			elementSelector: 'a',
-			pseudo: ':where(p *, li *, dd *, td *, th *, blockquote *, figcaption *, address *, h1 *, h2 *, h3 *, h4 *, h5 *, h6 *)',
-			cssProperty,
-			value,
-		}),
-	),
+	).map(([cssProperty, value]): RuleSpec => ({
+		elementSelector: 'a',
+		pseudo: ':where(p *, li *, dd *, td *, th *, blockquote *, figcaption *, address *, h1 *, h2 *, h3 *, h4 *, h5 *, h6 *)',
+		cssProperty,
+		value,
+	})),
 	// A link-button reads as a button wherever it sits, including inside text; loudness
 	// and variant classes set its colour.
 	{ elementSelector: 'a', classNames: ['sf'], cssProperty: 'color', value: 'inherit' },
@@ -1994,14 +1982,12 @@ const ROOT_RULES: RuleSpec[] = [
 			['padding', 'var(--sf-padding)'],
 			['border', '1px solid rgb(var(--sf-fg_primary) / var(--sf-alpha-3))'],
 		] as const
-	).map(
-		([cssProperty, value]): RuleSpec => ({
-			elementSelector: 'summary',
-			classNames: ['sf'],
-			cssProperty,
-			value,
-		}),
-	),
+	).map(([cssProperty, value]): RuleSpec => ({
+		elementSelector: 'summary',
+		classNames: ['sf'],
+		cssProperty,
+		value,
+	})),
 
 	// ─── Code element ─────────────────────────────────────────────────────────
 	// Inline code / identifier content. Applied via <code class="sf">, matching
@@ -2155,15 +2141,13 @@ const ROOT_RULES: RuleSpec[] = [
 			['--sf-padding', '0.2em'],
 			['inline-size', '2.5em'],
 		] as const
-	).map(
-		([cssProperty, value]): RuleSpec => ({
-			elementSelector: 'button',
-			classNames: ['sf-switch'],
-			pseudo: ':is([role="switch"])',
-			cssProperty,
-			value,
-		}),
-	),
+	).map(([cssProperty, value]): RuleSpec => ({
+		elementSelector: 'button',
+		classNames: ['sf-switch'],
+		pseudo: ':is([role="switch"])',
+		cssProperty,
+		value,
+	})),
 	// A toast is a short message you glance at, so its text is heavier, whatever its colour.
 	{ classNames: ['sf-toast'], cssProperty: 'font-weight', value: 'var(--sf-weight-3)' },
 	// The knob: round, one text-em across, muted at rest and primary when on. Its icon
@@ -2195,20 +2179,20 @@ const ROOT_RULES: RuleSpec[] = [
 		...fill({ classNames: [unit, 'sf-loudness-3'] }, 'rgb(var(--sf-fg_primary))'),
 		...words({ classNames: [unit, 'sf-loudness-3'] }, 'rgb(var(--sf-fg_inverted))'),
 	]),
-	...(['sf-chip', 'sf-tag', 'sf-status'] as const).map(
-		(unit): RuleSpec => ({ classNames: [unit], cssProperty: 'padding', value: UNIT_PADDING }),
-	),
+	...(['sf-chip', 'sf-tag', 'sf-status'] as const).map((unit): RuleSpec => ({
+		classNames: [unit],
+		cssProperty: 'padding',
+		value: UNIT_PADDING,
+	})),
 	// Padding gives a fill room, so a counter has it only with one: loud, or tinted in a colour.
 	// One with none is a number among words, and in a button it made the button taller than the
 	// rest of its bar (34px to 42px).
 	{ classNames: ['sf-counter', 'sf-loudness-3'], cssProperty: 'padding', value: UNIT_PADDING },
-	...COLOURS.map(
-		([variant]): RuleSpec => ({
-			classNames: ['sf-counter', 'sf-loudness-2', `sf-variant-${variant}`],
-			cssProperty: 'padding',
-			value: UNIT_PADDING,
-		}),
-	),
+	...COLOURS.map(([variant]): RuleSpec => ({
+		classNames: ['sf-counter', 'sf-loudness-2', `sf-variant-${variant}`],
+		cssProperty: 'padding',
+		value: UNIT_PADDING,
+	})),
 	// A loud chip keeps a faint edge in its text's colour, as a loud button does.
 	...loudEdge({ classNames: ['sf-chip', 'sf-loudness-3'] }, 'var(--sf-alpha-3)'),
 	// A chip you press or follow is still a chip: it keeps the chip's own corners and edge over the
@@ -2243,9 +2227,11 @@ const ROOT_RULES: RuleSpec[] = [
 			['border', '1px solid rgb(var(--sf-fg_primary) / var(--sf-alpha-3))'],
 			['cursor', 'pointer'],
 		] as const
-	).map(
-		([cssProperty, value]): RuleSpec => ({ classNames: ['sf-menu-item'], cssProperty, value }),
-	),
+	).map(([cssProperty, value]): RuleSpec => ({
+		classNames: ['sf-menu-item'],
+		cssProperty,
+		value,
+	})),
 
 	// ─── sf-badge, and a counter over another element ──────────────────────────
 	// A badge, with nothing in it (sf-badge), or a count over a box (sf-counter sf-is-overlay): the
@@ -2349,14 +2335,12 @@ const ROOT_RULES: RuleSpec[] = [
 			['background', 'rgb(var(--sfx-surface-color, var(--sf-surface_page)))'],
 			['border', '1.5px solid rgb(var(--sf-fg_primary))'],
 		] as const
-	).map(
-		([cssProperty, value]): RuleSpec => ({
-			classNames: ['sf-swatch', 'sf-on-selected'],
-			pseudo: '::after',
-			cssProperty,
-			value,
-		}),
-	),
+	).map(([cssProperty, value]): RuleSpec => ({
+		classNames: ['sf-swatch', 'sf-on-selected'],
+		pseudo: '::after',
+		cssProperty,
+		value,
+	})),
 
 	// ─── sf-avatar ────────────────────────────────────────────────────────────
 	// User / entity identity indicator. Solid-fill compact element for initials,

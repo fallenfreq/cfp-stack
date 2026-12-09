@@ -26,8 +26,7 @@ const languageName = (language: string): string => languages[language]?.name ?? 
 
 function getExtensionOptions<T = any>(editor: Editor, name: string): T | undefined {
 	return editor.extensionManager.extensions.find((ext) => ext.name === name)?.options as
-		| T
-		| undefined
+		T | undefined
 }
 
 const prettifySelectedCode = async (editor: Editor) => {

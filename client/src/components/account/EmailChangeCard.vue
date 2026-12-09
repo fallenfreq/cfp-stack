@@ -112,8 +112,8 @@ const canVerify = computed(() => emailStatus.value !== 'verifying' && !!verifica
 
 		<template v-else-if="emailStatus === 'code' || emailStatus === 'verifying'">
 			<p class="sf-text-sm sf-loudness-1">
-				A verification code has been sent to <strong>{{ pendingEmail }}</strong
-				>. Your current email remains active until you verify the new one.
+				A verification code has been sent to <strong>{{ pendingEmail }}</strong>. Your
+				current email remains active until you verify the new one.
 			</p>
 			<div class="sl-cluster sl-align-y-end sf-gap-sm">
 				<label class="code-field sl-stack sf-gap-2xs">

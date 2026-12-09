@@ -1396,9 +1396,9 @@ Found so far; the move adds the rest.
     1. Done: collapse.md names the seven layouts that become containers in a name list, made
        from `COLLAPSE_HOSTS` by `pnpm docs:lists`; four more of its sentences said any layout and
        follow; component-blocks.md cites it instead of typing them. The list sits at the top
-       level: prettier 3.6.2 pushes a comment in a list item two spaces further in each run
-       (fixed in 3.9.10; the upgrade needs `prettier-plugin-multiline-arrays` 4.1.11 and
-       reformats 9 code files: its own job, not yet on the to-do).
+       level. Prettier is now 3.10.2: 3.6.2 moved a list in a list item further each run. 3.10.2
+       settles in one, but with the item's text two spaces deeper than its comments (tab width
+       4), so a list made inside an item would have to be written in that shape.
     2. Agreed, no change: the glow on a loud box with no fill stays; one rule, and the pages say it.
     3. Done: parts.md's Bridges "Reading" (a bridge is inherited; a theme built on the root theme
        sets the bridge with its property).
@@ -1409,4 +1409,5 @@ Found so far; the move adds the rest.
        identifiers stay; `how-its-built.md` stays out of the pass.
     5. Done: `references.md` stays out with the to-do and `how-its-built.md` (owner);
        `docs/editor.md` had the pass (below).
-       Then the owner's reorganisation. Nothing pushed since `98d2126`: push with the owner's go-ahead.
+       Then the owner's reorganisation (their plan, to come), before the examples session.
+       Nothing pushed since `98d2126`: push with the owner's go-ahead.

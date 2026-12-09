@@ -33,13 +33,7 @@ import { computed, ref, watch } from 'vue'
 
 export type ButtonLoudness = 1 | 2 | 3
 export type ButtonVariant =
-	| 'featured'
-	| 'primary'
-	| 'danger'
-	| 'warning'
-	| 'success'
-	| 'info'
-	| 'alt-1'
+	'featured' | 'primary' | 'danger' | 'warning' | 'success' | 'info' | 'alt-1'
 export type ButtonSize = '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export interface ButtonProps {
 	// No loudness means the theme's plain button, as no size means its normal size.

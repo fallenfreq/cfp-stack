@@ -87,9 +87,8 @@ watch(
 		if (hidden.value) return
 		hidden.value = undefined
 		const index = await fetch('/maintainer-docs/index.json')
-			.then(
-				(answer): Promise<unknown> =>
-					answer.ok ? answer.json() : Promise.reject(answer.status),
+			.then((answer): Promise<unknown> =>
+				answer.ok ? answer.json() : Promise.reject(answer.status),
 			)
 			.catch((error: unknown) => {
 				console.warn("Couldn't list the maintainers' docs:", error)

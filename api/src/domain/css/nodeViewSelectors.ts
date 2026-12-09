@@ -260,7 +260,7 @@ function checkArgument(argument: string, ctx: Context): void {
 function splitList(text: string): string[] {
 	const out: string[] = []
 	let start = 0
-	for (let i = 0; i < text.length; ) {
+	for (let i = 0; i < text.length;) {
 		if (text.charAt(i) === ',') {
 			out.push(text.slice(start, i).trim())
 			start = ++i

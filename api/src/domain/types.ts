@@ -32,12 +32,7 @@ export const KIND_SORT_ORDER: Record<ClassKind, number> = {
 // bundles/variants/states override — as an element selector's rules are a base
 // style that classes stack on top of.
 export type Layer =
-	| 'sf-element'
-	| 'sf-bundle'
-	| 'sf-variant'
-	| 'sf-context'
-	| 'sf-state'
-	| 'sl-layout'
+	'sf-element' | 'sf-bundle' | 'sf-variant' | 'sf-context' | 'sf-state' | 'sl-layout'
 
 export const KIND_TO_LAYER: Record<ClassKind, Layer> = {
 	element: 'sf-element',

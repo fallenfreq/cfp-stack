@@ -243,8 +243,7 @@ export interface ElementRuleInput {
 }
 
 export type CreateClassRuleInput =
-	| (ClassOnlyRuleInput & { themeId: string })
-	| (ElementRuleInput & { themeId: string })
+	(ClassOnlyRuleInput & { themeId: string }) | (ElementRuleInput & { themeId: string })
 
 const CSS_PROPERTY_RE = /^--[a-z][a-z0-9-]*$|^[a-z][a-z0-9-]*$/
 
