@@ -498,13 +498,14 @@ More: [theme-system/root-theme/parts.md, "Bridges"](theme-system/root-theme/part
 
 ### Glow
 
-The ring of colour round a filled box that is current or selected.
+The ring of colour round a box at loudness 2 or 3 that is current or selected, whether or not it has
+a fill of its own.
 
 More: [theme-system/root-theme/parts.md, "Fill parts"](theme-system/root-theme/parts.md).
 
 ### Part
 
-A custom property the root theme's rules pass among themselves (`--sfx-*`), such as a line's
+A custom property the root theme's rules set for each other to read (`--sfx-*`), such as a line's
 thickness. Pages and components never set one; the app reads three.
 
 More: [theme-system/root-theme/parts.md, "Parts"](theme-system/root-theme/parts.md).

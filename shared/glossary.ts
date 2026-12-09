@@ -679,7 +679,7 @@ export const GLOSSARY: readonly Term[] = [
 		name: 'Part',
 		kind: 'root-theme',
 		definition:
-			"A custom property the root theme's rules pass among themselves (`--sfx-*`), such as a line's thickness. Pages and components never set one; the app reads three.",
+			"A custom property the root theme's rules set for each other to read (`--sfx-*`), such as a line's thickness. Pages and components never set one; the app reads three.",
 		forms: ['part', 'parts'],
 		checked: false,
 		more: [doc('docs/theme-system/root-theme/parts.md', 'Parts')],
@@ -696,7 +696,8 @@ export const GLOSSARY: readonly Term[] = [
 	{
 		name: 'Glow',
 		kind: 'root-theme',
-		definition: 'The ring of colour round a filled box that is current or selected.',
+		definition:
+			'The ring of colour round a box at loudness 2 or 3 that is current or selected, whether or not it has a fill of its own.',
 		forms: ['glow'],
 		checked: true,
 		more: [doc('docs/theme-system/root-theme/parts.md', 'Fill parts')],

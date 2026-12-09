@@ -457,8 +457,10 @@ const tintRules = (base: string): RuleSpec[] => [
 	),
 ]
 
-// Being on, for a box with a fill (tinted or loud). It keeps its fill, so it can't show on by a
-// tint, and shading the fill read as off or as hovered (owner, 2026-11-29). It lights up instead:
+// Being on, for a box at loudness 2 or 3: the rule names only the loudness, so one with no fill of
+// its own (a loudness-2 button with no colour, a loud card) glows as well as taking the on tint. A
+// box with a fill (tinted or loud) keeps it, so it can't show on by a tint, and shading the fill
+// read as off or as hovered (owner, 2026-11-29). It lights up instead:
 // a glow round it in its colour's ink, the brand's when it has none, dimmed under the pointer as a
 // step towards off. The glow is an outer shadow on a see-through copy of the box's shape
 // (::before), so it lights only round the box, never its fill or words, and leaves the box's own
