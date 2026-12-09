@@ -583,7 +583,7 @@ scroll areas"), to be settled in a session of their own:
   (`require-picture-size`): its blocks are in a box of its own, which the fill doesn't reach
   (measured in Chrome: 720px, then 1241px with a square picture).
 - **Collapse by a layout's own width.** Layouts that work out their columns from their own width
-  (`docs/design-system/references.md`, "Layouts that switch by their own width") would stack without a container
+  (`docs/design-system/maintainers/references.md`, "Layouts that switch by their own width") would stack without a container
   query. Plain blocks and component blocks would stack alike, bleeding or not, and most of the
   collapse layer's measuring boxes would go (boxes sized by their content, the popover
   exceptions). It must keep `sl-row` (so the grid version, not flex), gaps, and container queries

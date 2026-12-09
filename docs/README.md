@@ -5,19 +5,19 @@ that home, or is generated from it where a copy must exist.
 
 ## The docs
 
-| File                               | What it is                                                      |
-| ---------------------------------- | --------------------------------------------------------------- |
-| `README.md`                        | The project: what it is, setting it up, the commands            |
-| Each package's `README.md`         | What the package is                                             |
-| `docs/database.md`                 | How the API uses Drizzle and D1                                 |
-| `docs/auth.md`                     | Signing in: sessions held by our server                         |
-| `docs/hosting.md`                  | What runs the site in Cloudflare, and the settings              |
-| `docs/design-system/README.md`     | The sf/sl design system: the spec, and a page per topic (below) |
-| `docs/design-system/references.md` | Outside work the design system draws on                         |
-| `docs/design-system/todo.md`       | The design system's known issues and ideas                      |
-| `docs/editor.md`                   | How the editor's screens and tools behave                       |
-| `docs/glossary.md`                 | The docs' words, each defined once (made from its data)         |
-| `CLAUDE.md`                        | What Claude needs in every session                              |
+| File                                           | What it is                                                      |
+| ---------------------------------------------- | --------------------------------------------------------------- |
+| `README.md`                                    | The project: what it is, setting it up, the commands            |
+| Each package's `README.md`                     | What the package is                                             |
+| `docs/database.md`                             | How the API uses Drizzle and D1                                 |
+| `docs/auth.md`                                 | Signing in: sessions held by our server                         |
+| `docs/hosting.md`                              | What runs the site in Cloudflare, and the settings              |
+| `docs/design-system/README.md`                 | The sf/sl design system: the spec, and a page per topic (below) |
+| `docs/design-system/maintainers/references.md` | Outside work the design system draws on                         |
+| `docs/design-system/todo.md`                   | The design system's known issues and ideas                      |
+| `docs/editor.md`                               | How the editor's screens and tools behave                       |
+| `docs/glossary.md`                             | The docs' words, each defined once (made from its data)         |
+| `CLAUDE.md`                                    | What Claude needs in every session                              |
 
 ## Where things go
 
@@ -55,18 +55,18 @@ classes in the Attributes panel or read the code view, and those who write a pag
 `maintainers` (who build the generator, the editor and the validator). `pnpm test` refuses a page
 without them, and counts what doesn't belong on it (`test/themeDocs.mjs`).
 
-| Kind (`kind:`) | Test                                                                                                   | Home                                                              |
-| -------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| Spec (`spec`)  | Would any theme, component or page have to follow it, whichever root theme is underneath?              | `docs/design-system/`                                             |
-| Why            | Explains a rule                                                                                        | A note under the rule, with no names or dates                     |
-| Example        | Shows a rule as a page's HTML                                                                          | A fenced `html` block under the rule                              |
-| Guide          | Steps or a recipe for theme, component or content authors                                              | The page for its topic, starting with who it's for                |
-| Root theme     | True because our root theme is underneath: its values and looks, and the rules for a theme built on it | `docs/design-system/root-theme/` (`kind: root-theme`)             |
-| App (`app`)    | How the app's screens and tools behave                                                                 | `docs/editor.md`                                                  |
-| How it's built | Which file or function does it; how the generator or validator works inside                            | `docs/design-system/maintainers/how-its-built.md` (`kind: built`) |
-| Open work      | Not done: a follow-up, a possible fix, "not yet covered", "(later)"                                    | `docs/design-system/todo.md` (`kind: open-work`)                  |
-| References     | Outside work the system draws on or could learn from                                                   | `docs/design-system/references.md` (`kind: references`)           |
-| History        | What it was, who decided it and when                                                                   | The commit message                                                |
+| Kind (`kind:`) | Test                                                                                                   | Home                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Spec (`spec`)  | Would any theme, component or page have to follow it, whichever root theme is underneath?              | `docs/design-system/`                                               |
+| Why            | Explains a rule                                                                                        | A note under the rule, with no names or dates                       |
+| Example        | Shows a rule as a page's HTML                                                                          | A fenced `html` block under the rule                                |
+| Guide          | Steps or a recipe for theme, component or content authors                                              | The page for its topic, starting with who it's for                  |
+| Root theme     | True because our root theme is underneath: its values and looks, and the rules for a theme built on it | `docs/design-system/root-theme/` (`kind: root-theme`)               |
+| App (`app`)    | How the app's screens and tools behave                                                                 | `docs/editor.md`                                                    |
+| How it's built | Which file or function does it; how the generator or validator works inside                            | `docs/design-system/maintainers/how-its-built.md` (`kind: built`)   |
+| Open work      | Not done: a follow-up, a possible fix, "not yet covered", "(later)"                                    | `docs/design-system/todo.md` (`kind: open-work`)                    |
+| References     | Outside work the system draws on or could learn from                                                   | `docs/design-system/maintainers/references.md` (`kind: references`) |
+| History        | What it was, who decided it and when                                                                   | The commit message                                                  |
 
 The app's fixed CSS is sent whatever the root theme, and some `--sfx-` parts are split by who
 relies on them: those the app's own code reads from the root theme are spec (`--sfx-line-width`,
