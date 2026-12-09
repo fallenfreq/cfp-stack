@@ -11,7 +11,7 @@ import {
 	shellWidths,
 } from './helpers'
 
-// Collapse and hide/show query the space around a layout (docs/theme-system/collapse.md,
+// Collapse and hide/show query the space around a layout (docs/design-system/collapse.md,
 // "Container-responsive collapse"). Each case names the box it should query, and the check is the
 // rule itself: it queries that box, and stacks (or hides) exactly when that box is at or below its
 // breakpoint. That holds whatever the theme's spacing, so it runs at several widths and under both

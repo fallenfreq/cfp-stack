@@ -1,7 +1,7 @@
 // High contrast (Windows' forced colours): the browser swaps every colour for the person's own,
 // drops fills, tints and shadows, and keeps lines and text. These rules keep what must still
 // show there: current and selected, the switch's knob, and colour that is the content (a swatch).
-// Everything else is left to the browser, as on most sites (docs/theme-system/high-contrast.md,
+// Everything else is left to the browser, as on most sites (docs/design-system/high-contrast.md,
 // "High contrast"). The colours are the person's, so a theme has nothing to say here: the rules are
 // the app's, for every theme, and hang off what the classes mean. In the last layer, so they win
 // over a theme's rules whatever their specificity.

@@ -14,7 +14,7 @@ the built client beside it.
       (`shared/docs.ts` says which; `scripts/maintainerDocs.ts` builds them in), for admins.
 - `src/`: what the Functions use, built into `dist/`.
     - `routes/`: the tRPC routers. `appRouter.ts` is the API the client's types come from.
-    - `domain/`: the theme system: themes, tokens, rules, the stylesheet and the seed.
+    - `domain/`: the design system: themes, tokens, rules, the stylesheet and the seed.
     - `auth/`, `providers/`: signing in, and the provider (Zitadel).
     - `schemas/`: the tables; `db.ts`: the database (`docs/database.md`).
     - `config/`: tRPC and the settings; `lib/`: helpers the routes share.

@@ -5,7 +5,7 @@
 	     as the rows' text says what they are. It's as wide as its items: as a direct child of a
 	     popover's scroll area it's never a container, so items that show or hide by width query
 	     the next box out (in the editor's "⋮", its bar). To query a width of its own, put it in a
-	     box with that width (docs/theme-system/collapse.md, "A popover is in the top layer"). -->
+	     box with that width (docs/design-system/collapse.md, "A popover is in the top layer"). -->
 	<menu class="menu-list sl-stack sf-gap-2xs">
 		<slot />
 	</menu>

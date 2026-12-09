@@ -50,7 +50,7 @@ The [vocabulary](../glossary.md#vocabulary) covers what the element alone can't 
 prominent it looks, and the two can differ. `sf-variant-danger` exists because a `<button>` alone
 doesn't say it destroys something.
 
-The classes the spec's pages list are the vocabulary today (docs/theme-system/README.md, "The
+The classes the spec's pages list are the vocabulary today (docs/design-system/README.md, "The
 pages"); a new [bundle](../glossary.md#bundle) family (such as `sf-depth-*`),
 [variant](../glossary.md#variant) or [state class](../glossary.md#state-class) joins only by
 passing the same test.

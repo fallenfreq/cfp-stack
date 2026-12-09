@@ -2,7 +2,7 @@ import { visit } from 'unist-util-visit'
 import type { ElementRule } from '../core.ts'
 
 // What's true of a placed box, so the theme can draw it as floating
-// (docs/theme-system/placing-over.md, "Placing a box over another").
+// (docs/design-system/placing-over.md, "Placing a box over another").
 export const preferOverlayOnOver: ElementRule = {
 	name: 'prefer-overlay-on-over',
 	type: 'suggestion',

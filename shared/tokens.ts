@@ -1,6 +1,6 @@
 // The SF system's tokens: the settings a theme gives values to, each with its kind, its meaning
 // and the classes it makes, whichever root theme is underneath. The seed's values are typed by
-// them, the generator makes their classes from them, and the theme system's pages make their token
+// them, the generator makes their classes from them, and the design system's pages make their token
 // lists from them (`pnpm docs:lists`).
 
 // What a value is, so a tool knows how to edit it.

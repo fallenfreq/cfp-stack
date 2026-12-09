@@ -7,7 +7,7 @@ for: [maintainers]
 
 Outside work the system draws on, or could learn from: layouts that switch by their own width,
 breakout grids, a block editor with the same full-bleed problem and named containers; then how
-the system differs from other approaches. The spec is `docs/theme-system/README.md`; open work is
+the system differs from other approaches. The spec is `docs/design-system/README.md`; open work is
 `todo.md`.
 
 ## Layouts that switch by their own width

@@ -13,7 +13,7 @@ import {
 } from './helpers'
 
 // A placed box (sl-over) sits over the box it's in, where its align words say; a side with no
-// word is filled (docs/theme-system/placing-over.md, "Placing a box over another"). A floating
+// word is filled (docs/design-system/placing-over.md, "Placing a box over another"). A floating
 // badge overhangs its corner by its own margin, the theme's, so each is measured against that
 // margin.
 

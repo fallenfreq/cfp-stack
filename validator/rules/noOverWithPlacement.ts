@@ -2,7 +2,7 @@ import { visit } from 'unist-util-visit'
 import type { ElementRule } from '../core.ts'
 
 // Each sets the position, margins or grid place sl-over sets, so one loses by the stylesheet's
-// order (docs/theme-system/placing-over.md, "Placing a box over another"). Measured: a pin never
+// order (docs/design-system/placing-over.md, "Placing a box over another"). Measured: a pin never
 // sticks, a centred column or a block bleeding in a page loses its corner, a row its columns.
 const places = (name: string) =>
 	name.startsWith('sl-pin-') || name === 'sl-bleed' || name === 'sl-center' || name === 'sl-row'

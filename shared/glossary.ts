@@ -51,7 +51,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A named value a theme sets, such as a colour or a size, which classes read instead of a fixed value. Change the token and everything using it changes. In CSS it's a custom property whose name starts `--sf-`.",
 		forms: ['token', 'tokens'],
 		checked: true,
-		more: [doc('docs/theme-system/tokens.md', 'Tokens')],
+		more: [doc('docs/design-system/tokens.md', 'Tokens')],
 	},
 	{
 		name: 'Range token',
@@ -60,7 +60,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A token that comes as a fixed set of scale steps, such as text sizes from xs to 9xl. The steps are the same in every theme; a theme sets each one's value. Its name ends in its step after a hyphen (`--sf-text-xl`).",
 		forms: ['range token', 'range tokens'],
 		checked: true,
-		more: [doc('docs/theme-system/tokens.md', 'Tokens')],
+		more: [doc('docs/design-system/tokens.md', 'Tokens')],
 	},
 	{
 		name: 'Scale step',
@@ -70,8 +70,8 @@ export const GLOSSARY: readonly Term[] = [
 		forms: ['scale step', 'scale steps'],
 		checked: true,
 		more: [
-			doc('docs/theme-system/tokens.md', 'Tokens'),
-			doc('docs/theme-system/vocabulary.md', 'Vocabulary governance'),
+			doc('docs/design-system/tokens.md', 'Tokens'),
+			doc('docs/design-system/vocabulary.md', 'Vocabulary governance'),
 		],
 	},
 	{
@@ -81,7 +81,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A single token with a meaning in its name, such as the colour text is drawn in or the page's width. Its name joins words with underscores (`--sf-fg_primary`).",
 		forms: ['semantic token', 'semantic tokens'],
 		checked: true,
-		more: [doc('docs/theme-system/tokens.md', 'Tokens')],
+		more: [doc('docs/design-system/tokens.md', 'Tokens')],
 	},
 	{
 		name: 'Alpha',
@@ -89,7 +89,7 @@ export const GLOSSARY: readonly Term[] = [
 		definition: { range: 'alpha' },
 		forms: ['alpha'],
 		checked: true,
-		more: [doc('docs/theme-system/tokens.md', 'Colours and alpha')],
+		more: [doc('docs/design-system/tokens.md', 'Colours and alpha')],
 		see: ['Opacity'],
 	},
 	{
@@ -107,7 +107,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A custom property a spacing class sets for a layout to read: `sf-gap-md` sets the gap that `sl-stack` spaces its blocks by. It applies to the element wearing the class only, never to what's inside it.",
 		forms: ['layout channel', 'layout channels'],
 		checked: true,
-		more: [doc('docs/theme-system/custom-properties.md', 'Layout channels')],
+		more: [doc('docs/design-system/custom-properties.md', 'Layout channels')],
 	},
 	{
 		name: 'Pair property',
@@ -116,7 +116,7 @@ export const GLOSSARY: readonly Term[] = [
 			'The custom property through which two classes make one colour together: `sf-bg-primary-5` picks the colour, and `sf-bg-alpha-3` how strongly it shows.',
 		forms: ['pair property', 'pair properties'],
 		checked: true,
-		more: [doc('docs/theme-system/custom-properties.md', 'Pair properties')],
+		more: [doc('docs/design-system/custom-properties.md', 'Pair properties')],
 	},
 
 	// The spec: colour
@@ -127,7 +127,7 @@ export const GLOSSARY: readonly Term[] = [
 			"The colour a coloured box is painted with, such as a loud button, a tint or an avatar. It stays bright, so a thin line in it may not show: that's the ink's job.",
 		forms: ['fill', 'fills'],
 		checked: false,
-		more: [doc('docs/theme-system/tokens.md', 'Fill and ink')],
+		more: [doc('docs/design-system/tokens.md', 'Fill and ink')],
 		see: ['Ink'],
 	},
 	{
@@ -137,7 +137,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A colour's version for lines and marks on the page, such as the line round a field, a tick or a coloured icon. It stands out from the page enough to be seen (3:1, WCAG 1.4.11).",
 		forms: ['ink', 'inks'],
 		checked: true,
-		more: [doc('docs/theme-system/tokens.md', 'Fill and ink')],
+		more: [doc('docs/design-system/tokens.md', 'Fill and ink')],
 		see: ['Fill'],
 	},
 	{
@@ -147,7 +147,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A colour with a meaning: primary (the brand), danger, warning, success or info. A class names the role, and the theme picks its colour. Material's name.",
 		forms: ['colour role', 'colour roles'],
 		checked: true,
-		more: [doc('docs/theme-system/classes.md', 'Variants — sf-variant')],
+		more: [doc('docs/design-system/classes.md', 'Variants — sf-variant')],
 	},
 
 	// The spec: classes
@@ -158,7 +158,7 @@ export const GLOSSARY: readonly Term[] = [
 			'The classes the system knows, which pages, themes and components all use. It stays small: a class joins only if its meaning holds under any theme.',
 		forms: ['vocabulary'],
 		checked: true,
-		more: [doc('docs/theme-system/vocabulary.md', 'Vocabulary governance')],
+		more: [doc('docs/design-system/vocabulary.md', 'Vocabulary governance')],
 	},
 	{
 		name: 'Bundle',
@@ -167,7 +167,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A class that sets several looks together for one meaning, such as a depth or a heading's level. Which CSS properties it sets is the theme's choice.",
 		forms: ['bundle', 'bundles'],
 		checked: true,
-		more: [doc('docs/theme-system/classes.md', 'Bundles — sf-bundle')],
+		more: [doc('docs/design-system/classes.md', 'Bundles — sf-bundle')],
 	},
 	{
 		name: 'Depth',
@@ -176,7 +176,7 @@ export const GLOSSARY: readonly Term[] = [
 			'How far above the page a box seems, from 0 (flat on the page) to 3 (above everything, like a modal). The theme shows it its own way: by shade, shadow or edge. Material calls it elevation.',
 		forms: ['depth', 'depths'],
 		checked: false,
-		more: [doc('docs/theme-system/classes.md', 'Depth')],
+		more: [doc('docs/design-system/classes.md', 'Depth')],
 	},
 	{
 		name: 'Surface',
@@ -185,7 +185,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A box with a depth, such as the page, a card or a toolbar, and the neutral shades such boxes are painted from (`--sf-surface-*`). Material's name.",
 		forms: ['surface', 'surfaces'],
 		checked: false,
-		more: [doc('docs/theme-system/classes.md', 'Depth')],
+		more: [doc('docs/design-system/classes.md', 'Depth')],
 	},
 	{
 		name: 'Loudness',
@@ -194,7 +194,7 @@ export const GLOSSARY: readonly Term[] = [
 			"How much attention a block asks for, from 1 (quiet, like a footnote) to 3 (loud, like a screen's main action), the same on every page. The theme decides how each level looks. Material calls it emphasis.",
 		forms: ['loudness', 'loud', 'quiet'],
 		checked: true,
-		more: [doc('docs/theme-system/classes.md', 'Loudness')],
+		more: [doc('docs/design-system/classes.md', 'Loudness')],
 	},
 	{
 		name: 'Variant',
@@ -203,7 +203,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A class saying what role an element plays (danger, featured, success), which the theme shows in its own way; never a way to make something louder.',
 		forms: ['variant', 'variants'],
 		checked: false,
-		more: [doc('docs/theme-system/classes.md', 'Variants — sf-variant')],
+		more: [doc('docs/design-system/classes.md', 'Variants — sf-variant')],
 	},
 	{
 		name: 'Element marker',
@@ -212,7 +212,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A class naming a kind of thing HTML has no element for, such as a chip or a tag, so a theme can style it as it styles a button.',
 		forms: ['element marker', 'element markers'],
 		checked: true,
-		more: [doc('docs/theme-system/element-markers.md', 'Element markers — sf-element')],
+		more: [doc('docs/design-system/element-markers.md', 'Element markers — sf-element')],
 	},
 	{
 		name: 'Base style',
@@ -221,7 +221,7 @@ export const GLOSSARY: readonly Term[] = [
 			"The look a theme gives an element on its own, before any class: a button's, a field's. Classes on the element build on it.",
 		forms: ['base style', 'base styles'],
 		checked: true,
-		more: [doc('docs/theme-system/element-markers.md', 'Element markers — sf-element')],
+		more: [doc('docs/design-system/element-markers.md', 'Element markers — sf-element')],
 	},
 	{
 		name: 'Context class',
@@ -230,7 +230,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A class saying what situation an element is in, such as touching the screen's edge or loading (`sf-is-*`). Code adds it while it's true, or the author writes it where it's a plain fact.",
 		forms: ['context class', 'context classes'],
 		checked: true,
-		more: [doc('docs/theme-system/context-and-states.md', 'Context — sf-context')],
+		more: [doc('docs/design-system/context-and-states.md', 'Context — sf-context')],
 		see: ['State class'],
 	},
 	{
@@ -240,7 +240,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A class saying how a person can use an element or is using it, such as hovering, pressing or having it selected (`sf-on-*`). It shows over a context class.',
 		forms: ['state class', 'state classes'],
 		checked: true,
-		more: [doc('docs/theme-system/context-and-states.md', 'States — sf-state')],
+		more: [doc('docs/design-system/context-and-states.md', 'States — sf-state')],
 		see: ['Context class'],
 	},
 	{
@@ -276,7 +276,7 @@ export const GLOSSARY: readonly Term[] = [
 			"One of the site's widths (xs, sm, md) at which a layout stacks its items, or an element hides or shows. They're the same under every theme.",
 		forms: ['breakpoint', 'breakpoints'],
 		checked: true,
-		more: [doc('docs/theme-system/collapse.md', 'Container-responsive collapse')],
+		more: [doc('docs/design-system/collapse.md', 'Container-responsive collapse')],
 	},
 	{
 		name: 'Collapse',
@@ -285,7 +285,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A layout stacking its items into one column when its space is at or below a breakpoint.',
 		forms: ['collapse', 'collapses', 'collapsing'],
 		checked: true,
-		more: [doc('docs/theme-system/collapse.md', 'Container-responsive collapse')],
+		more: [doc('docs/design-system/collapse.md', 'Container-responsive collapse')],
 	},
 	{
 		name: 'Inset',
@@ -293,7 +293,7 @@ export const GLOSSARY: readonly Term[] = [
 		definition: { class: 'sl-inset' },
 		forms: ['inset', 'insets'],
 		checked: true,
-		more: [doc('docs/theme-system/side-margins.md', 'Side margins and full-bleed')],
+		more: [doc('docs/design-system/side-margins.md', 'Side margins and full-bleed')],
 	},
 	{
 		name: 'Inset line',
@@ -302,7 +302,7 @@ export const GLOSSARY: readonly Term[] = [
 			"Where an inset's content starts: the inner edge of its side margins. `sl-inset-line` puts a box's content back on it.",
 		forms: ['inset line'],
 		checked: true,
-		more: [doc('docs/theme-system/side-margins.md', 'Side margins and full-bleed')],
+		more: [doc('docs/design-system/side-margins.md', 'Side margins and full-bleed')],
 	},
 	{
 		name: 'Bleed',
@@ -310,7 +310,7 @@ export const GLOSSARY: readonly Term[] = [
 		definition: { class: 'sl-bleed' },
 		forms: ['bleed', 'bleeds', 'bleeding'],
 		checked: true,
-		more: [doc('docs/theme-system/side-margins.md', 'Side margins and full-bleed')],
+		more: [doc('docs/design-system/side-margins.md', 'Side margins and full-bleed')],
 	},
 	{
 		name: 'Full-bleed box',
@@ -319,7 +319,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A box running to both sides of the screen, such as a coloured section across a page.',
 		forms: ['full-bleed box', 'full-bleed boxes'],
 		checked: true,
-		more: [doc('docs/theme-system/side-margins.md', 'Side margins and full-bleed')],
+		more: [doc('docs/design-system/side-margins.md', 'Side margins and full-bleed')],
 	},
 	{
 		name: 'Measure',
@@ -328,7 +328,7 @@ export const GLOSSARY: readonly Term[] = [
 			"The longest a line of text gets in a reading column, 65 characters' width unless set: the typographer's word for a line's length.",
 		forms: ['measure'],
 		checked: true,
-		more: [doc('docs/theme-system/layout.md', 'Layout primitives')],
+		more: [doc('docs/design-system/layout.md', 'Layout primitives')],
 	},
 	{
 		name: 'Flow container',
@@ -337,7 +337,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A box whose blocks get the theme's space between them, such as the page, a quote or a list item. A box with a layout spaces its blocks by its own gap instead. After Andy Bell's flow utility.",
 		forms: ['flow container', 'flow containers'],
 		checked: true,
-		more: [doc('docs/theme-system/page-format.md', 'Space between blocks')],
+		more: [doc('docs/design-system/page-format.md', 'Space between blocks')],
 	},
 	{
 		name: 'Scroll area',
@@ -346,7 +346,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A box whose content scrolls inside it, sideways or up and down (`sl-scroll-x`, `sl-scroll-y`).',
 		forms: ['scroll area', 'scroll areas'],
 		checked: true,
-		more: [doc('docs/theme-system/scroll-areas.md', 'Scroll areas and pinned elements')],
+		more: [doc('docs/design-system/scroll-areas.md', 'Scroll areas and pinned elements')],
 	},
 	{
 		name: 'Pinned',
@@ -355,7 +355,7 @@ export const GLOSSARY: readonly Term[] = [
 			"Kept at its scroll area's edge while content scrolls under it (`sl-pin-*`), like a table's header row.",
 		forms: ['pinned'],
 		checked: true,
-		more: [doc('docs/theme-system/scroll-areas.md', 'Scroll areas and pinned elements')],
+		more: [doc('docs/design-system/scroll-areas.md', 'Scroll areas and pinned elements')],
 		see: ['Stuck'],
 	},
 	{
@@ -365,7 +365,7 @@ export const GLOSSARY: readonly Term[] = [
 			"Pinned and at the edge right now, with content passing under it (`sf-is-sticky`): CSS's own word for it.",
 		forms: ['stuck'],
 		checked: true,
-		more: [doc('docs/theme-system/context-and-states.md', 'Context — sf-context')],
+		more: [doc('docs/design-system/context-and-states.md', 'Context — sf-context')],
 		see: ['Pinned'],
 	},
 	{
@@ -375,7 +375,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A box set over another with `sl-over`, such as a badge on a card's corner. It isn't spaced or counted as a block.",
 		forms: ['placed box', 'placed boxes'],
 		checked: true,
-		more: [doc('docs/theme-system/placing-over.md', 'Placing a box over another')],
+		more: [doc('docs/design-system/placing-over.md', 'Placing a box over another')],
 	},
 	{
 		name: 'Overlay',
@@ -391,7 +391,7 @@ export const GLOSSARY: readonly Term[] = [
 			"How far a badge sticks out past the corner of the box it's on. The theme sets it.",
 		forms: ['overhang'],
 		checked: true,
-		more: [doc('docs/theme-system/placing-over.md', 'Placing a box over another')],
+		more: [doc('docs/design-system/placing-over.md', 'Placing a box over another')],
 	},
 	{
 		name: 'Badge',
@@ -425,7 +425,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A block drawn by a component, such as a Card or Columns, rather than a plain HTML element. It's two boxes: its own, and one inside that its blocks go in.",
 		forms: ['component block', 'component blocks'],
 		checked: true,
-		more: [doc('docs/theme-system/component-blocks.md', 'Component blocks')],
+		more: [doc('docs/design-system/component-blocks.md', 'Component blocks')],
 	},
 	{
 		name: 'Text style',
@@ -434,7 +434,7 @@ export const GLOSSARY: readonly Term[] = [
 			"One of the looks text can take from the theme: its colour, font, size, line height or letter spacing, written on a span. TipTap's name.",
 		forms: ['text style', 'text styles'],
 		checked: true,
-		more: [doc('docs/theme-system/page-format.md', 'Text styles')],
+		more: [doc('docs/design-system/page-format.md', 'Text styles')],
 	},
 	{
 		name: 'Inline node',
@@ -443,7 +443,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A `<span>` the editor keeps as an element of its own, with an id or a class, rather than as styled text. ProseMirror's name.",
 		forms: ['inline node', 'inline nodes'],
 		checked: true,
-		more: [doc('docs/theme-system/page-format.md', 'Text styles')],
+		more: [doc('docs/design-system/page-format.md', 'Text styles')],
 	},
 	{
 		name: 'Problem',
@@ -452,7 +452,7 @@ export const GLOSSARY: readonly Term[] = [
 			"Something on a page the editor flags as wrong. The theme draws it (`sf-is-error`). ESLint's name for a rule of this kind.",
 		forms: ['problem', 'problems'],
 		checked: false,
-		more: [doc('docs/theme-system/validator-rules.md', 'Validator and linter')],
+		more: [doc('docs/design-system/validator-rules.md', 'Validator and linter')],
 		see: ['Suggestion'],
 	},
 	{
@@ -462,7 +462,7 @@ export const GLOSSARY: readonly Term[] = [
 			"Something on a page the editor suggests changing, though it isn't wrong. The theme draws it (`sf-is-warning`). ESLint's name for a rule of this kind.",
 		forms: ['suggestion', 'suggestions'],
 		checked: false,
-		more: [doc('docs/theme-system/validator-rules.md', 'Validator and linter')],
+		more: [doc('docs/design-system/validator-rules.md', 'Validator and linter')],
 		see: ['Problem'],
 	},
 	{
@@ -472,7 +472,7 @@ export const GLOSSARY: readonly Term[] = [
 			'Token values and rules that decide how the classes look. A theme sets only what it changes.',
 		forms: ['theme', 'themes'],
 		checked: false,
-		more: [doc('docs/theme-system/themes.md', 'Themes')],
+		more: [doc('docs/design-system/themes.md', 'Themes')],
 	},
 	{
 		name: 'Root theme',
@@ -481,7 +481,7 @@ export const GLOSSARY: readonly Term[] = [
 			"The theme always active under every other, so whatever a theme doesn't set keeps its value.",
 		forms: ['root theme'],
 		checked: true,
-		more: [doc('docs/theme-system/root-theme/README.md', 'The root theme')],
+		more: [doc('docs/design-system/root-theme/README.md', 'The root theme')],
 	},
 	{
 		name: 'Theme class',
@@ -490,7 +490,7 @@ export const GLOSSARY: readonly Term[] = [
 			'The class that turns a theme on for its element and everything inside, usually on `<html>` (`.theme-editorial`).',
 		forms: ['theme class'],
 		checked: true,
-		more: [doc('docs/theme-system/themes.md', 'Themes')],
+		more: [doc('docs/design-system/themes.md', 'Themes')],
 	},
 	{
 		name: 'Fixed CSS',
@@ -499,7 +499,7 @@ export const GLOSSARY: readonly Term[] = [
 			"The system's own CSS, the same under every theme: what the layout classes do, high contrast's rules, the reset. A theme can't change it.",
 		forms: ['fixed CSS'],
 		checked: true,
-		more: [doc('docs/theme-system/layout.md', 'Theme contract')],
+		more: [doc('docs/design-system/layout.md', 'Theme contract')],
 	},
 
 	// CSS's own
@@ -511,7 +511,7 @@ export const GLOSSARY: readonly Term[] = [
 		forms: ['custom property', 'custom properties'],
 		checked: true,
 		more: [
-			doc('docs/theme-system/custom-properties.md', 'Custom property conventions'),
+			doc('docs/design-system/custom-properties.md', 'Custom property conventions'),
 			mdn('Web/CSS/Using_CSS_custom_properties', 'Using CSS custom properties'),
 		],
 	},
@@ -523,7 +523,7 @@ export const GLOSSARY: readonly Term[] = [
 		forms: ['cascade layer', 'cascade layers'],
 		checked: true,
 		more: [
-			doc('docs/theme-system/cascade-layers.md', 'Cascade layers'),
+			doc('docs/design-system/cascade-layers.md', 'Cascade layers'),
 			mdn('Web/CSS/@layer', '@layer'),
 		],
 	},
@@ -571,7 +571,7 @@ export const GLOSSARY: readonly Term[] = [
 		forms: [],
 		checked: false,
 		more: [
-			doc('docs/theme-system/component-blocks.md', "Rules are written for the page's HTML"),
+			doc('docs/design-system/component-blocks.md', "Rules are written for the page's HTML"),
 			mdn('Web/CSS/display', 'display'),
 		],
 	},
@@ -582,7 +582,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A value written in an element's own `style` attribute, such as `color: red`. It beats every theme rule, so a theme change doesn't reach it.",
 		forms: ['inline style', 'inline styles'],
 		checked: true,
-		more: [doc('docs/theme-system/page-format.md', 'Theme values, or a value of its own')],
+		more: [doc('docs/design-system/page-format.md', 'Theme values, or a value of its own')],
 	},
 	{
 		name: 'Direct child',
@@ -598,7 +598,7 @@ export const GLOSSARY: readonly Term[] = [
 			"Taken out of the page's normal order, so it pushes nothing aside and nothing makes room for it.",
 		forms: ['out of flow', 'out of the flow'],
 		checked: true,
-		more: [doc('docs/theme-system/placing-over.md', 'Placing a box over another')],
+		more: [doc('docs/design-system/placing-over.md', 'Placing a box over another')],
 	},
 	{
 		name: 'Top layer',
@@ -617,7 +617,7 @@ export const GLOSSARY: readonly Term[] = [
 		forms: ['container', 'containers'],
 		checked: true,
 		more: [
-			doc('docs/theme-system/collapse.md', 'Which box is the container'),
+			doc('docs/design-system/collapse.md', 'Which box is the container'),
 			mdn('Web/CSS/CSS_containment/Container_queries', 'CSS container queries'),
 		],
 	},
@@ -628,7 +628,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A CSS rule that applies by a container's width rather than the screen's (`@container`).",
 		forms: ['container query', 'container queries'],
 		checked: true,
-		more: [doc('docs/theme-system/collapse.md', 'Container-responsive collapse')],
+		more: [doc('docs/design-system/collapse.md', 'Container-responsive collapse')],
 	},
 	{
 		name: 'Aspect ratio',
@@ -636,7 +636,7 @@ export const GLOSSARY: readonly Term[] = [
 		definition: "A box's width to its height, such as 16:9 for a video (`sl-aspect-*`).",
 		forms: ['aspect ratio', 'aspect ratios'],
 		checked: true,
-		more: [doc('docs/theme-system/layout.md', "A picture's space before it loads")],
+		more: [doc('docs/design-system/layout.md', "A picture's space before it loads")],
 	},
 	{
 		name: 'Fit',
@@ -645,7 +645,7 @@ export const GLOSSARY: readonly Term[] = [
 			"How a picture sits in its box: cropped to cover it, whole inside it, stretched to it, or at its own size (`sl-object-*`; CSS's `object-fit`).",
 		forms: ['fit'],
 		checked: false,
-		more: [doc('docs/theme-system/layout.md', "A picture's space before it loads")],
+		more: [doc('docs/design-system/layout.md', "A picture's space before it loads")],
 	},
 	{
 		name: 'High contrast',
@@ -654,7 +654,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A setting (on Windows) that swaps every colour for the person's own and drops fills and shadows. CSS calls it forced colours.",
 		forms: ['high contrast'],
 		checked: true,
-		more: [doc('docs/theme-system/high-contrast.md', 'High contrast')],
+		more: [doc('docs/design-system/high-contrast.md', 'High contrast')],
 	},
 	{
 		name: 'Backplate',
@@ -663,7 +663,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A block of background colour the browser puts behind text in high contrast, so the text can be read.',
 		forms: ['backplate'],
 		checked: true,
-		more: [doc('docs/theme-system/high-contrast.md', 'High contrast')],
+		more: [doc('docs/design-system/high-contrast.md', 'High contrast')],
 	},
 	{
 		name: 'Outline offset',
@@ -682,7 +682,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A custom property the root theme's rules set for each other to read (`--sfx-*`), such as a line's thickness. Pages and components never set one; the app reads three.",
 		forms: ['part', 'parts'],
 		checked: false,
-		more: [doc('docs/theme-system/root-theme/parts.md', 'Parts')],
+		more: [doc('docs/design-system/root-theme/parts.md', 'Parts')],
 	},
 	{
 		name: 'Bridge',
@@ -691,7 +691,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A part a depth sets so a later rule can read its value, such as its surface's colour.",
 		forms: ['bridge', 'bridges'],
 		checked: true,
-		more: [doc('docs/theme-system/root-theme/parts.md', 'Bridges')],
+		more: [doc('docs/design-system/root-theme/parts.md', 'Bridges')],
 	},
 	{
 		name: 'Glow',
@@ -700,7 +700,7 @@ export const GLOSSARY: readonly Term[] = [
 			'The ring of colour round a box at loudness 2 or 3 that is current or selected, whether or not it has a fill of its own.',
 		forms: ['glow'],
 		checked: true,
-		more: [doc('docs/theme-system/root-theme/parts.md', 'Fill parts')],
+		more: [doc('docs/design-system/root-theme/parts.md', 'Fill parts')],
 	},
 
 	// The editor's
@@ -755,7 +755,7 @@ export const GLOSSARY: readonly Term[] = [
 		definition: "A block the editor draws with a Vue component. TipTap's name.",
 		forms: ['node view', 'node views'],
 		checked: true,
-		more: [doc('docs/theme-system/component-blocks.md', 'Component blocks')],
+		more: [doc('docs/design-system/component-blocks.md', 'Component blocks')],
 	},
 ]
 

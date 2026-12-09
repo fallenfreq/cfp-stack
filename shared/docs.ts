@@ -1,6 +1,6 @@
 // Which docs the site shows to everyone, and which only to admins: a doc is public when its front
 // matter names an author group among its readers (`for:` theme, component or content;
-// docs/README.md, "The theme system's docs"). The rest are the maintainers'. One rule for the
+// docs/README.md, "The design system's docs"). The rest are the maintainers'. One rule for the
 // client's build, which carries the public ones, and the API's, which keeps the others.
 
 const AUTHORS = ['theme', 'component', 'content']

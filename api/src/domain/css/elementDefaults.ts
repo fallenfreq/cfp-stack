@@ -10,7 +10,7 @@ export const SF_ELEMENT_DEFAULTS = `@layer sf-element {
 		line-height: var(--sf-leading-relaxed);
 	}
 	/* Keyboard focus: a ring in the text colour, against the element. An element with a line
-	   shows it with the line's own rules (docs/theme-system/root-theme/parts.md, "Line parts").
+	   shows it with the line's own rules (docs/design-system/root-theme/parts.md, "Line parts").
 	   A look that shows focus another way sets the ring's alpha to 0, which forced colours
 	   still draws. */
 	*:focus-visible {

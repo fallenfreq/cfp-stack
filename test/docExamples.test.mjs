@@ -11,7 +11,7 @@ const SPEC = await loadSpec(ROOT)
 
 // Which rules read elements and which read CSS: the rules page's two lists say, in that order.
 const [elementNames, cssNames] = listed(
-	readFileSync(ROOT + 'docs/theme-system/validator-rules.md', 'utf8'),
+	readFileSync(ROOT + 'docs/design-system/validator-rules.md', 'utf8'),
 	'rule',
 )
 const rulesNamed = (names) => names.map((name) => SPEC.rules.find((rule) => rule.name === name))

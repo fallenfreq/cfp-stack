@@ -8,7 +8,7 @@ import { checkPage, COUNTS, frontMatter, loadSpec, pages } from './themeDocs.mjs
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
 const SPEC = await loadSpec(ROOT)
 
-test("each theme system page says its kind and readers, and holds no more than it's kept to", () => {
+test("each design system page says its kind and readers, and holds no more than it's kept to", () => {
 	const all = pages(ROOT)
 	assert.deepEqual(
 		all.flatMap((page) => checkPage(page, readFileSync(ROOT + page, 'utf8'), SPEC)),
@@ -23,18 +23,18 @@ test("each theme system page says its kind and readers, and holds no more than i
 
 // The list of pages is typed by hand, so a page added or moved must be added to it. A name in the
 // list that isn't a page fails the citation check (docReferences.test.mjs).
-test("the theme system's README lists every page", () => {
-	const readme = readFileSync(ROOT + 'docs/theme-system/README.md', 'utf8')
+test("the design system's README lists every page", () => {
+	const readme = readFileSync(ROOT + 'docs/design-system/README.md', 'utf8')
 	const list = readme.slice(readme.indexOf('\n## The pages\n'))
 	assert.deepEqual(
 		pages(ROOT).filter(
 			(page) =>
-				page !== 'docs/theme-system/README.md'
-				&& !list.includes('`' + page.replace('docs/theme-system/', '') + '`')
+				page !== 'docs/design-system/README.md'
+				&& !list.includes('`' + page.replace('docs/design-system/', '') + '`')
 				&& !list.includes('`' + page + '`'),
 		),
 		[],
-		"a page missing from docs/theme-system/README.md's list",
+		"a page missing from docs/design-system/README.md's list",
 	)
 })
 

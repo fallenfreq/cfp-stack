@@ -5,7 +5,7 @@ for: [maintainers]
 
 # How it's built
 
-Which code does what in the theme system, and why it's built that way: the fixed `sl-` layout
+Which code does what in the design system, and why it's built that way: the fixed `sl-` layout
 CSS and collapse, a document in an inset and the parts the layout CSS keeps to itself, component
 blocks, high contrast, scroll areas, and a page's form underneath.
 

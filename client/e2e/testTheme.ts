@@ -5,7 +5,7 @@ import type { TokenName } from '@somefreq-app/shared/tokens'
 // border, and fill colours of its own. globalSetup.ts adds it to the tests' throwaway database
 // only; it is never seeded.
 // Every layout check runs under it as well as the root theme, because a theme changes the
-// numbers layouts read, never how they behave (docs/theme-system/layout.md, "Theme contract").
+// numbers layouts read, never how they behave (docs/design-system/layout.md, "Theme contract").
 
 export const TEST_THEME_CLASS = 'theme-test'
 
@@ -31,7 +31,7 @@ export const TEST_THEME_RULES = [
 		value: '0 -3px 0 rgb(var(--sf-border_color))',
 	},
 	// Fills of its own, set as the fill part on the root theme's selectors
-	// (docs/theme-system/root-theme/parts.md, "Fill parts"): a context keeps a theme's fill as it
+	// (docs/design-system/root-theme/parts.md, "Fill parts"): a context keeps a theme's fill as it
 	// keeps the root's.
 	{ classNames: ['sf-avatar'], cssProperty: '--sfx-fill-color', value: 'rgb(128 0 128)' },
 	{

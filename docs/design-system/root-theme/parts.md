@@ -110,7 +110,7 @@ only line is an error or warning is drawn in the context layer, so a shadow that
 the outline, with an error the dashed line and the ring outside it. A field typed into shows its
 cursor instead (below). In [high contrast](../../glossary.md#high-contrast) (CSS's forced colours)
 the ring isn't drawn, but the line is, in the person's highlight colour while focused; current and
-selected draw their own (docs/theme-system/high-contrast.md).
+selected draw their own (docs/design-system/high-contrast.md).
 
 The ring's [alpha](../../glossary.md#alpha) is a part, `--sfx-ring-alpha` (full when unset), which
 both rings read: the element's default outline and the shadow past a line. A look that shows focus

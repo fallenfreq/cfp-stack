@@ -2,7 +2,7 @@ import type { Locator, Page } from '@playwright/test'
 import { expect, test } from '../fixtures'
 import { settle, steadyRequests } from '../helpers'
 
-// Where the root theme's line sits, and how selected looks (docs/theme-system/root-theme/parts.md,
+// Where the root theme's line sits, and how selected looks (docs/design-system/root-theme/parts.md,
 // "Line parts", "Fill parts"): the line lies over the element's 1px edge, big or small; an error's
 // or a warning's wholly inside the box; a swatch alone keeps a gap, its focus too. A state changes
 // no edge but a field's, which goes clear under an error or warning and keeps its width. Selected

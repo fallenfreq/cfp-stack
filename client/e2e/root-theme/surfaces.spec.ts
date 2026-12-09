@@ -81,7 +81,7 @@ for (const mode of MODES)
 // Under the pointer, a floating box keeps its surface, with the hover's tint over it, as the tint
 // alone let what it floats over show through; one contained in another (the drag handle in the
 // toolbar's slot) has no surface, at rest or under the pointer
-// (docs/theme-system/root-theme/README.md, "Floating boxes").
+// (docs/design-system/root-theme/README.md, "Floating boxes").
 for (const mode of MODES)
 	test(`a floating box under the pointer keeps its surface; a contained one has none, ${mode.name}`, async ({
 		page,
@@ -131,7 +131,7 @@ for (const mode of MODES)
 
 // A box flush with the screen's edge on both sides is a full-bleed box, part of the page's
 // surface, so it has no shadow; one flush on one side keeps its shadow, and a stuck bar its stuck
-// shadow (docs/theme-system/root-theme/README.md, "Full-bleed boxes").
+// shadow (docs/design-system/root-theme/README.md, "Full-bleed boxes").
 for (const mode of MODES)
 	test(`a full-bleed box has no shadow; a side panel and a stuck bar keep theirs, ${mode.name}`, async ({
 		page,
@@ -155,7 +155,7 @@ for (const mode of MODES)
 	})
 
 // What floats with no surface of its own, a caption or a badge, has no edge; a tinted one keeps its
-// coloured edge, as any tint does (docs/theme-system/root-theme/README.md, "Floating boxes").
+// coloured edge, as any tint does (docs/design-system/root-theme/README.md, "Floating boxes").
 for (const mode of MODES)
 	test(`a caption or a badge that floats has no edge of floating's, ${mode.name}`, async ({
 		page,
@@ -216,7 +216,7 @@ test('a counter has padding only with a fill', async ({ page }) => {
 })
 
 // A loud button's faint edge is in its text's colour, as its fill is the text colour; it goes with
-// the fill, so floating or contained keeps it (docs/theme-system/root-theme/parts.md, "Fill
+// the fill, so floating or contained keeps it (docs/design-system/root-theme/parts.md, "Fill
 // parts").
 for (const mode of MODES)
 	test(`a loud button keeps its faint edge floating or contained, ${mode.name}`, async ({

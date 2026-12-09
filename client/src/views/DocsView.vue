@@ -47,8 +47,8 @@ interface Doc {
 }
 
 // The entry page shows the overview up to its own list of pages, and lists the pages in that
-// list's order (docs/theme-system/README.md, "The pages"). Paths here are inside docs/.
-const OVERVIEW = 'docs/theme-system/README.md'.replace(/^docs\//, '')
+// list's order (docs/design-system/README.md, "The pages"). Paths here are inside docs/.
+const OVERVIEW = 'docs/design-system/README.md'.replace(/^docs\//, '')
 const ROLES = [
 	{ reader: 'theme', heading: 'For theme authors' },
 	{ reader: 'component', heading: 'For component authors' },
@@ -229,7 +229,7 @@ const overviewOrder = (() => {
 	const overview = PUBLIC.get(OVERVIEW)?.body ?? ''
 	const section = overview.match(/^## The pages\n([\s\S]*)/m)?.[1] ?? ''
 	return [...section.matchAll(/`([\w./-]+\.md)`/g)].map(([, name = '']) =>
-		name.startsWith('docs/') ? name.replace(/^docs\//, '') : `theme-system/${name}`,
+		name.startsWith('docs/') ? name.replace(/^docs\//, '') : `design-system/${name}`,
 	)
 })()
 const placeOf = (file: string) => {

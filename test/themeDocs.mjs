@@ -1,5 +1,5 @@
-// The theme system's pages: each says its kind and its readers, what doesn't belong on a page of
-// its kind is counted, so it can only go down (docs/README.md, "The theme system's docs"), and its
+// The design system's pages: each says its kind and its readers, what doesn't belong on a page of
+// its kind is counted, so it can only go down (docs/README.md, "The design system's docs"), and its
 // class, token, rule and name lists are as the spec's data makes them. The tests check every page;
 // the Claude hook checks the page just edited (.claude/hooks/).
 import { readdirSync } from 'node:fs'
@@ -11,10 +11,10 @@ export const READERS = ['theme', 'component', 'content', 'maintainers']
 
 // Whether a path, from the repo's root, is a page these checks hold.
 export const isPage = (path) =>
-	(path.startsWith('docs/theme-system/') && path.endsWith('.md')) || path === 'docs/editor.md'
+	(path.startsWith('docs/design-system/') && path.endsWith('.md')) || path === 'docs/editor.md'
 
 export function pages(root) {
-	const folder = join(root, 'docs/theme-system')
+	const folder = join(root, 'docs/design-system')
 	const found = readdirSync(folder, { recursive: true, encoding: 'utf8' })
 		.filter((file) => file.endsWith('.md'))
 		.map((file) => relative(root, join(folder, file)))

@@ -14,7 +14,7 @@ links a word's first use in each section here. Entries are made from `shared/glo
 `--sf-alpha-*`: How strongly one colour shows, from faint (1) to nearly solid (9), so a tint or a
 faint line can be drawn in it.
 
-More: [theme-system/tokens.md, "Colours and alpha"](theme-system/tokens.md). See also:
+More: [design-system/tokens.md, "Colours and alpha"](design-system/tokens.md). See also:
 [Opacity](#opacity).
 
 ### Badge
@@ -28,14 +28,14 @@ See also: [Counter](#counter).
 The look a theme gives an element on its own, before any class: a button's, a field's. Classes on
 the element build on it.
 
-More: [theme-system/element-markers.md, "Element markers —
-sf-element"](theme-system/element-markers.md).
+More: [design-system/element-markers.md, "Element markers —
+sf-element"](design-system/element-markers.md).
 
 ### Bleed
 
 `sl-bleed`: Reaches across its inset's side margins to its edges.
 
-More: [theme-system/side-margins.md, "Side margins and full-bleed"](theme-system/side-margins.md).
+More: [design-system/side-margins.md, "Side margins and full-bleed"](design-system/side-margins.md).
 
 ### Block
 
@@ -46,42 +46,42 @@ One piece of a page: a paragraph, a heading, a picture, a card.
 One of the site's widths (xs, sm, md) at which a layout stacks its items, or an element hides or
 shows. They're the same under every theme.
 
-More: [theme-system/collapse.md, "Container-responsive collapse"](theme-system/collapse.md).
+More: [design-system/collapse.md, "Container-responsive collapse"](design-system/collapse.md).
 
 ### Bundle
 
 A class that sets several looks together for one meaning, such as a depth or a heading's level.
 Which CSS properties it sets is the theme's choice.
 
-More: [theme-system/classes.md, "Bundles — sf-bundle"](theme-system/classes.md).
+More: [design-system/classes.md, "Bundles — sf-bundle"](design-system/classes.md).
 
 ### Collapse
 
 A layout stacking its items into one column when its space is at or below a breakpoint.
 
-More: [theme-system/collapse.md, "Container-responsive collapse"](theme-system/collapse.md).
+More: [design-system/collapse.md, "Container-responsive collapse"](design-system/collapse.md).
 
 ### Colour role
 
 A colour with a meaning: primary (the brand), danger, warning, success or info. A class names the
 role, and the theme picks its colour. Material's name.
 
-More: [theme-system/classes.md, "Variants — sf-variant"](theme-system/classes.md).
+More: [design-system/classes.md, "Variants — sf-variant"](design-system/classes.md).
 
 ### Component block
 
 A block drawn by a component, such as a Card or Columns, rather than a plain HTML element. It's two
 boxes: its own, and one inside that its blocks go in.
 
-More: [theme-system/component-blocks.md, "Component blocks"](theme-system/component-blocks.md).
+More: [design-system/component-blocks.md, "Component blocks"](design-system/component-blocks.md).
 
 ### Context class
 
 A class saying what situation an element is in, such as touching the screen's edge or loading
 (`sf-is-*`). Code adds it while it's true, or the author writes it where it's a plain fact.
 
-More: [theme-system/context-and-states.md, "Context —
-sf-context"](theme-system/context-and-states.md). See also: [State class](#state-class).
+More: [design-system/context-and-states.md, "Context —
+sf-context"](design-system/context-and-states.md). See also: [State class](#state-class).
 
 ### Counter
 
@@ -100,70 +100,70 @@ See also: [Selected](#selected), [Targeted](#targeted).
 How far above the page a box seems, from 0 (flat on the page) to 3 (above everything, like a modal).
 The theme shows it its own way: by shade, shadow or edge. Material calls it elevation.
 
-More: [theme-system/classes.md, "Depth"](theme-system/classes.md).
+More: [design-system/classes.md, "Depth"](design-system/classes.md).
 
 ### Element marker
 
 A class naming a kind of thing HTML has no element for, such as a chip or a tag, so a theme can
 style it as it styles a button.
 
-More: [theme-system/element-markers.md, "Element markers —
-sf-element"](theme-system/element-markers.md).
+More: [design-system/element-markers.md, "Element markers —
+sf-element"](design-system/element-markers.md).
 
 ### Fill
 
 The colour a coloured box is painted with, such as a loud button, a tint or an avatar. It stays
 bright, so a thin line in it may not show: that's the ink's job.
 
-More: [theme-system/tokens.md, "Fill and ink"](theme-system/tokens.md). See also: [Ink](#ink).
+More: [design-system/tokens.md, "Fill and ink"](design-system/tokens.md). See also: [Ink](#ink).
 
 ### Fixed CSS
 
 The system's own CSS, the same under every theme: what the layout classes do, high contrast's rules,
 the reset. A theme can't change it.
 
-More: [theme-system/layout.md, "Theme contract"](theme-system/layout.md).
+More: [design-system/layout.md, "Theme contract"](design-system/layout.md).
 
 ### Flow container
 
 A box whose blocks get the theme's space between them, such as the page, a quote or a list item. A
 box with a layout spaces its blocks by its own gap instead. After Andy Bell's flow utility.
 
-More: [theme-system/page-format.md, "Space between blocks"](theme-system/page-format.md).
+More: [design-system/page-format.md, "Space between blocks"](design-system/page-format.md).
 
 ### Full-bleed box
 
 A box running to both sides of the screen, such as a coloured section across a page.
 
-More: [theme-system/side-margins.md, "Side margins and full-bleed"](theme-system/side-margins.md).
+More: [design-system/side-margins.md, "Side margins and full-bleed"](design-system/side-margins.md).
 
 ### Ink
 
 A colour's version for lines and marks on the page, such as the line round a field, a tick or a
 coloured icon. It stands out from the page enough to be seen (3:1, WCAG 1.4.11).
 
-More: [theme-system/tokens.md, "Fill and ink"](theme-system/tokens.md). See also: [Fill](#fill).
+More: [design-system/tokens.md, "Fill and ink"](design-system/tokens.md). See also: [Fill](#fill).
 
 ### Inline node
 
 A `<span>` the editor keeps as an element of its own, with an id or a class, rather than as styled
 text. ProseMirror's name.
 
-More: [theme-system/page-format.md, "Text styles"](theme-system/page-format.md).
+More: [design-system/page-format.md, "Text styles"](design-system/page-format.md).
 
 ### Inset
 
 `sl-inset`: Places its blocks one above another inside side margins; its content starts on the
 margins' inner edge (the inset line).
 
-More: [theme-system/side-margins.md, "Side margins and full-bleed"](theme-system/side-margins.md).
+More: [design-system/side-margins.md, "Side margins and full-bleed"](design-system/side-margins.md).
 
 ### Inset line
 
 Where an inset's content starts: the inner edge of its side margins. `sl-inset-line` puts a box's
 content back on it.
 
-More: [theme-system/side-margins.md, "Side margins and full-bleed"](theme-system/side-margins.md).
+More: [design-system/side-margins.md, "Side margins and full-bleed"](design-system/side-margins.md).
 
 ### Layout channel
 
@@ -171,7 +171,7 @@ A custom property a spacing class sets for a layout to read: `sf-gap-md` sets th
 `sl-stack` spaces its blocks by. It applies to the element wearing the class only, never to what's
 inside it.
 
-More: [theme-system/custom-properties.md, "Layout channels"](theme-system/custom-properties.md).
+More: [design-system/custom-properties.md, "Layout channels"](design-system/custom-properties.md).
 
 ### Loudness
 
@@ -179,14 +179,14 @@ How much attention a block asks for, from 1 (quiet, like a footnote) to 3 (loud,
 main action), the same on every page. The theme decides how each level looks. Material calls it
 emphasis.
 
-More: [theme-system/classes.md, "Loudness"](theme-system/classes.md).
+More: [design-system/classes.md, "Loudness"](design-system/classes.md).
 
 ### Measure
 
 The longest a line of text gets in a reading column, 65 characters' width unless set: the
 typographer's word for a line's length.
 
-More: [theme-system/layout.md, "Layout primitives"](theme-system/layout.md).
+More: [design-system/layout.md, "Layout primitives"](design-system/layout.md).
 
 ### Opacity
 
@@ -199,7 +199,7 @@ See also: [Alpha](#alpha).
 
 How far a badge sticks out past the corner of the box it's on. The theme sets it.
 
-More: [theme-system/placing-over.md, "Placing a box over another"](theme-system/placing-over.md).
+More: [design-system/placing-over.md, "Placing a box over another"](design-system/placing-over.md).
 
 ### Overlay
 
@@ -210,29 +210,29 @@ More: [theme-system/placing-over.md, "Placing a box over another"](theme-system/
 The custom property through which two classes make one colour together: `sf-bg-primary-5` picks the
 colour, and `sf-bg-alpha-3` how strongly it shows.
 
-More: [theme-system/custom-properties.md, "Pair properties"](theme-system/custom-properties.md).
+More: [design-system/custom-properties.md, "Pair properties"](design-system/custom-properties.md).
 
 ### Pinned
 
 Kept at its scroll area's edge while content scrolls under it (`sl-pin-*`), like a table's header
 row.
 
-More: [theme-system/scroll-areas.md, "Scroll areas and pinned
-elements"](theme-system/scroll-areas.md). See also: [Stuck](#stuck).
+More: [design-system/scroll-areas.md, "Scroll areas and pinned
+elements"](design-system/scroll-areas.md). See also: [Stuck](#stuck).
 
 ### Placed box
 
 A box set over another with `sl-over`, such as a badge on a card's corner. It isn't spaced or
 counted as a block.
 
-More: [theme-system/placing-over.md, "Placing a box over another"](theme-system/placing-over.md).
+More: [design-system/placing-over.md, "Placing a box over another"](design-system/placing-over.md).
 
 ### Problem
 
 Something on a page the editor flags as wrong. The theme draws it (`sf-is-error`). ESLint's name for
 a rule of this kind.
 
-More: [theme-system/validator-rules.md, "Validator and linter"](theme-system/validator-rules.md).
+More: [design-system/validator-rules.md, "Validator and linter"](design-system/validator-rules.md).
 See also: [Suggestion](#suggestion).
 
 ### Range token
@@ -241,28 +241,28 @@ A token that comes as a fixed set of scale steps, such as text sizes from xs to 
 the same in every theme; a theme sets each one's value. Its name ends in its step after a hyphen
 (`--sf-text-xl`).
 
-More: [theme-system/tokens.md, "Tokens"](theme-system/tokens.md).
+More: [design-system/tokens.md, "Tokens"](design-system/tokens.md).
 
 ### Root theme
 
 The theme always active under every other, so whatever a theme doesn't set keeps its value.
 
-More: [theme-system/root-theme/README.md, "The root theme"](theme-system/root-theme/README.md).
+More: [design-system/root-theme/README.md, "The root theme"](design-system/root-theme/README.md).
 
 ### Scale step
 
 One value in an ordered set of names or numbers: a range token's (xs, sm, md; 1 to 9) or a class
 family's (`sf-depth-0` to `sf-depth-3`).
 
-More: [theme-system/tokens.md, "Tokens"](theme-system/tokens.md); [theme-system/vocabulary.md,
-"Vocabulary governance"](theme-system/vocabulary.md).
+More: [design-system/tokens.md, "Tokens"](design-system/tokens.md); [design-system/vocabulary.md,
+"Vocabulary governance"](design-system/vocabulary.md).
 
 ### Scroll area
 
 A box whose content scrolls inside it, sideways or up and down (`sl-scroll-x`, `sl-scroll-y`).
 
-More: [theme-system/scroll-areas.md, "Scroll areas and pinned
-elements"](theme-system/scroll-areas.md).
+More: [design-system/scroll-areas.md, "Scroll areas and pinned
+elements"](design-system/scroll-areas.md).
 
 ### Selected
 
@@ -276,30 +276,30 @@ See also: [Targeted](#targeted), [Current](#current).
 A single token with a meaning in its name, such as the colour text is drawn in or the page's width.
 Its name joins words with underscores (`--sf-fg_primary`).
 
-More: [theme-system/tokens.md, "Tokens"](theme-system/tokens.md).
+More: [design-system/tokens.md, "Tokens"](design-system/tokens.md).
 
 ### State class
 
 A class saying how a person can use an element or is using it, such as hovering, pressing or having
 it selected (`sf-on-*`). It shows over a context class.
 
-More: [theme-system/context-and-states.md, "States — sf-state"](theme-system/context-and-states.md).
-See also: [Context class](#context-class).
+More: [design-system/context-and-states.md, "States —
+sf-state"](design-system/context-and-states.md). See also: [Context class](#context-class).
 
 ### Stuck
 
 Pinned and at the edge right now, with content passing under it (`sf-is-sticky`): CSS's own word for
 it.
 
-More: [theme-system/context-and-states.md, "Context —
-sf-context"](theme-system/context-and-states.md). See also: [Pinned](#pinned).
+More: [design-system/context-and-states.md, "Context —
+sf-context"](design-system/context-and-states.md). See also: [Pinned](#pinned).
 
 ### Suggestion
 
 Something on a page the editor suggests changing, though it isn't wrong. The theme draws it
 (`sf-is-warning`). ESLint's name for a rule of this kind.
 
-More: [theme-system/validator-rules.md, "Validator and linter"](theme-system/validator-rules.md).
+More: [design-system/validator-rules.md, "Validator and linter"](design-system/validator-rules.md).
 See also: [Problem](#problem).
 
 ### Surface
@@ -307,7 +307,7 @@ See also: [Problem](#problem).
 A box with a depth, such as the page, a card or a toolbar, and the neutral shades such boxes are
 painted from (`--sf-surface-*`). Material's name.
 
-More: [theme-system/classes.md, "Depth"](theme-system/classes.md).
+More: [design-system/classes.md, "Depth"](design-system/classes.md).
 
 ### Targeted
 
@@ -321,20 +321,20 @@ See also: [Selected](#selected), [Current](#current).
 One of the looks text can take from the theme: its colour, font, size, line height or letter
 spacing, written on a span. TipTap's name.
 
-More: [theme-system/page-format.md, "Text styles"](theme-system/page-format.md).
+More: [design-system/page-format.md, "Text styles"](design-system/page-format.md).
 
 ### Theme
 
 Token values and rules that decide how the classes look. A theme sets only what it changes.
 
-More: [theme-system/themes.md, "Themes"](theme-system/themes.md).
+More: [design-system/themes.md, "Themes"](design-system/themes.md).
 
 ### Theme class
 
 The class that turns a theme on for its element and everything inside, usually on `<html>`
 (`.theme-editorial`).
 
-More: [theme-system/themes.md, "Themes"](theme-system/themes.md).
+More: [design-system/themes.md, "Themes"](design-system/themes.md).
 
 ### Token
 
@@ -342,21 +342,21 @@ A named value a theme sets, such as a colour or a size, which classes read inste
 Change the token and everything using it changes. In CSS it's a custom property whose name starts
 `--sf-`.
 
-More: [theme-system/tokens.md, "Tokens"](theme-system/tokens.md).
+More: [design-system/tokens.md, "Tokens"](design-system/tokens.md).
 
 ### Variant
 
 A class saying what role an element plays (danger, featured, success), which the theme shows in its
 own way; never a way to make something louder.
 
-More: [theme-system/classes.md, "Variants — sf-variant"](theme-system/classes.md).
+More: [design-system/classes.md, "Variants — sf-variant"](design-system/classes.md).
 
 ### Vocabulary
 
 The classes the system knows, which pages, themes and components all use. It stays small: a class
 joins only if its meaning holds under any theme.
 
-More: [theme-system/vocabulary.md, "Vocabulary governance"](theme-system/vocabulary.md).
+More: [design-system/vocabulary.md, "Vocabulary governance"](design-system/vocabulary.md).
 
 ## CSS's words
 
@@ -364,20 +364,20 @@ More: [theme-system/vocabulary.md, "Vocabulary governance"](theme-system/vocabul
 
 A box's width to its height, such as 16:9 for a video (`sl-aspect-*`).
 
-More: [theme-system/layout.md, "A picture's space before it loads"](theme-system/layout.md).
+More: [design-system/layout.md, "A picture's space before it loads"](design-system/layout.md).
 
 ### Backplate
 
 A block of background colour the browser puts behind text in high contrast, so the text can be read.
 
-More: [theme-system/high-contrast.md, "High contrast"](theme-system/high-contrast.md).
+More: [design-system/high-contrast.md, "High contrast"](design-system/high-contrast.md).
 
 ### Cascade layer
 
 A named tier of CSS rules: a rule in a later tier wins over one in an earlier tier, however exact
 the earlier one is. The system's tiers run from the reset up to high contrast.
 
-More: [theme-system/cascade-layers.md, "Cascade layers"](theme-system/cascade-layers.md); [MDN,
+More: [design-system/cascade-layers.md, "Cascade layers"](design-system/cascade-layers.md); [MDN,
 "@layer"](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer).
 
 ### Combinator
@@ -402,23 +402,23 @@ structure"](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors/Selec
 A box that what's inside it can ask about its width, so a layout stacks when its own space is
 narrow, not the screen. Only some boxes are containers here.
 
-More: [theme-system/collapse.md, "Which box is the container"](theme-system/collapse.md); [MDN, "CSS
-container
+More: [design-system/collapse.md, "Which box is the container"](design-system/collapse.md); [MDN,
+"CSS container
 queries"](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries).
 
 ### Container query
 
 A CSS rule that applies by a container's width rather than the screen's (`@container`).
 
-More: [theme-system/collapse.md, "Container-responsive collapse"](theme-system/collapse.md).
+More: [design-system/collapse.md, "Container-responsive collapse"](design-system/collapse.md).
 
 ### Custom property
 
 A named value CSS rules share, written `--name: value` and read with `var(--name)`. Tokens, layout
 channels and pair properties are all custom properties.
 
-More: [theme-system/custom-properties.md, "Custom property
-conventions"](theme-system/custom-properties.md); [MDN, "Using CSS custom
+More: [design-system/custom-properties.md, "Custom property
+conventions"](design-system/custom-properties.md); [MDN, "Using CSS custom
 properties"](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties).
 
 ### Direct child
@@ -430,8 +430,8 @@ An element straight inside another, with nothing between.
 Makes a box draw nothing of its own, so what's inside it is laid out as if the box weren't there. A
 layout block's inner box uses it, so its blocks are the layout's own items.
 
-More: [theme-system/component-blocks.md, "Rules are written for the page's
-HTML"](theme-system/component-blocks.md); [MDN,
+More: [design-system/component-blocks.md, "Rules are written for the page's
+HTML"](design-system/component-blocks.md); [MDN,
 "display"](https://developer.mozilla.org/en-US/docs/Web/CSS/display).
 
 ### Element selector
@@ -446,28 +446,28 @@ More: [MDN, "Type selectors"](https://developer.mozilla.org/en-US/docs/Web/CSS/T
 How a picture sits in its box: cropped to cover it, whole inside it, stretched to it, or at its own
 size (`sl-object-*`; CSS's `object-fit`).
 
-More: [theme-system/layout.md, "A picture's space before it loads"](theme-system/layout.md).
+More: [design-system/layout.md, "A picture's space before it loads"](design-system/layout.md).
 
 ### High contrast
 
 A setting (on Windows) that swaps every colour for the person's own and drops fills and shadows. CSS
 calls it forced colours.
 
-More: [theme-system/high-contrast.md, "High contrast"](theme-system/high-contrast.md).
+More: [design-system/high-contrast.md, "High contrast"](design-system/high-contrast.md).
 
 ### Inline style
 
 A value written in an element's own `style` attribute, such as `color: red`. It beats every theme
 rule, so a theme change doesn't reach it.
 
-More: [theme-system/page-format.md, "Theme values, or a value of its
-own"](theme-system/page-format.md).
+More: [design-system/page-format.md, "Theme values, or a value of its
+own"](design-system/page-format.md).
 
 ### Out of flow
 
 Taken out of the page's normal order, so it pushes nothing aside and nothing makes room for it.
 
-More: [theme-system/placing-over.md, "Placing a box over another"](theme-system/placing-over.md).
+More: [design-system/placing-over.md, "Placing a box over another"](design-system/placing-over.md).
 
 ### Outline offset
 
@@ -494,21 +494,21 @@ More: [MDN, "Top layer"](https://developer.mozilla.org/en-US/docs/Glossary/Top_l
 
 A part a depth sets so a later rule can read its value, such as its surface's colour.
 
-More: [theme-system/root-theme/parts.md, "Bridges"](theme-system/root-theme/parts.md).
+More: [design-system/root-theme/parts.md, "Bridges"](design-system/root-theme/parts.md).
 
 ### Glow
 
 The ring of colour round a box at loudness 2 or 3 that is current or selected, whether or not it has
 a fill of its own.
 
-More: [theme-system/root-theme/parts.md, "Fill parts"](theme-system/root-theme/parts.md).
+More: [design-system/root-theme/parts.md, "Fill parts"](design-system/root-theme/parts.md).
 
 ### Part
 
 A custom property the root theme's rules set for each other to read (`--sfx-*`), such as a line's
 thickness. Pages and components never set one; the app reads three.
 
-More: [theme-system/root-theme/parts.md, "Parts"](theme-system/root-theme/parts.md).
+More: [design-system/root-theme/parts.md, "Parts"](design-system/root-theme/parts.md).
 
 ## The editor's words
 
@@ -535,7 +535,7 @@ More: [editor.md, "The code view refuses what isn't the page's form"](editor.md)
 
 A block the editor draws with a Vue component. TipTap's name.
 
-More: [theme-system/component-blocks.md, "Component blocks"](theme-system/component-blocks.md).
+More: [design-system/component-blocks.md, "Component blocks"](design-system/component-blocks.md).
 
 ### Tools
 

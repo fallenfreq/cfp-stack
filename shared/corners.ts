@@ -1,6 +1,6 @@
 // The CSS properties that set a box's corners, read by the Corners tool (to find a block's own
 // corner size and take it off) and the validator (to point one out), so each finds the same ones
-// (docs/theme-system/page-format.md, "Theme values, or a value of its own").
+// (docs/design-system/page-format.md, "Theme values, or a value of its own").
 export const CORNER_PROPERTIES = [
 	'border-radius',
 	'border-top-left-radius',

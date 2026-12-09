@@ -16,7 +16,7 @@ export const GAP_LAYOUTS = [
 	'sl-cover',
 ] as const
 
-// What arranges what's inside a box, so a box takes one (docs/theme-system/layout.md, "One
+// What arranges what's inside a box, so a box takes one (docs/design-system/layout.md, "One
 // arrangement per box"): the gap layouts, and the scroll frame, which wraps one scroll area and
 // spaces nothing.
 export const ARRANGEMENTS = [...GAP_LAYOUTS, 'sl-scroll-frame'] as const
@@ -45,7 +45,7 @@ export const COLUMN_LAYOUTS = ['sl-columns', 'sl-split', 'sl-grid'] as const
 export const COLLAPSING_LAYOUTS = [...COLUMN_LAYOUTS, 'sl-cluster'] as const
 
 // The layout channels: spacing a class sets on the element that wears it, and its layout reads
-// (docs/theme-system/custom-properties.md, "Layout channels").
+// (docs/design-system/custom-properties.md, "Layout channels").
 export const CHANNELS = ['--sf-gap', '--sf-padding'] as const
 
 // What each class that hides or shows an element by its container's width starts with
@@ -62,7 +62,7 @@ export const SHAPES = {
 } as const
 
 // The sl-object-* classes that make a picture as wide as its box, each with the fit it gives, so
-// with an aspect ratio a picture has its size before its file loads (docs/theme-system/layout.md,
+// with an aspect ratio a picture has its size before its file loads (docs/design-system/layout.md,
 // "A picture's space before it loads"). sl-object-none keeps the file's own width, so it isn't one.
 export const FILLS = {
 	'sl-object-cover': 'cover',

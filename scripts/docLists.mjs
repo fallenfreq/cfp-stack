@@ -1,4 +1,4 @@
-// `pnpm docs:lists`: makes each class, token, rule and name list on the theme system's pages, and
+// `pnpm docs:lists`: makes each class, token, rule and name list on the design system's pages, and
 // the glossary's entries, again from their data (shared/vocabulary.ts, shared/tokens.ts,
 // validator/rules/, shared/layouts.ts, shared/glossary.ts), which test/themeDocs.mjs and
 // test/glossary.mjs say how.

@@ -1,5 +1,5 @@
 // The SF system's classes: each one's kind and meaning, whichever root theme is underneath. The
-// database's vocabulary is seeded from it, and the theme system's pages make their class lists from
+// database's vocabulary is seeded from it, and the design system's pages make their class lists from
 // it (`pnpm docs:lists`).
 
 // A kind decides a class's cascade layer, and where it goes among the classes of a selector.

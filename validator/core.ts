@@ -5,7 +5,7 @@ import type { Element, Root } from 'hast'
 
 /** A rule: the tree it reads, and the parts of that tree a result names. */
 export interface Rule<Tree, Node> {
-	/** `no-duplicate-id`, its entry's name in docs/theme-system/validator-rules.md. */
+	/** `no-duplicate-id`, its entry's name in docs/design-system/validator-rules.md. */
 	name: string
 	/** ESLint's: a problem, or a suggestion that only points out the usual way. */
 	type: 'problem' | 'suggestion'

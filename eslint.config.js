@@ -4,32 +4,20 @@ import markdown from '@eslint/markdown'
 import stylistic from '@stylistic/eslint-plugin'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import tseslint from 'typescript-eslint'
 import glossaryLinks from './lint/glossaryLinks.mjs'
+import { isPublicDoc } from './shared/docs.ts'
+import { pages } from './test/themeDocs.mjs'
 
-// The docs whose glossary words are linked (docs/README.md, "The glossary"): the clear-words pass
-// adds each page as it's done, till every doc is here.
+// The docs whose glossary words are linked (docs/README.md, "The glossary"): every page the site
+// shows to everyone, from its front matter, and the editor's. The maintainers' other pages join
+// as the clear-words pass reaches them.
 const GLOSSARY_LINKED = [
-	'docs/theme-system/README.md',
-	'docs/theme-system/vocabulary.md',
-	'docs/theme-system/cascade-layers.md',
-	'docs/theme-system/custom-properties.md',
-	'docs/theme-system/tokens.md',
-	'docs/theme-system/classes.md',
-	'docs/theme-system/element-markers.md',
-	'docs/theme-system/context-and-states.md',
-	'docs/theme-system/high-contrast.md',
-	'docs/theme-system/layout.md',
-	'docs/theme-system/side-margins.md',
-	'docs/theme-system/scroll-areas.md',
-	'docs/theme-system/themes.md',
-	'docs/theme-system/placing-over.md',
-	'docs/theme-system/collapse.md',
-	'docs/theme-system/page-format.md',
-	'docs/theme-system/validator-rules.md',
-	'docs/theme-system/component-blocks.md',
-	'docs/theme-system/root-theme/README.md',
-	'docs/theme-system/root-theme/parts.md',
+	...pages(import.meta.dirname).filter((path) =>
+		isPublicDoc(readFileSync(join(import.meta.dirname, path), 'utf8')),
+	),
 	'docs/editor.md',
 ]
 
@@ -82,8 +70,8 @@ export default defineConfig([
 	{
 		files: ['**/*.md'],
 		plugins: { markdown },
-		// The docs use GitHub's markdown (task lists, tables); the theme system's pages start with
-		// front matter (docs/README.md, "The theme system's docs").
+		// The docs use GitHub's markdown (task lists, tables); the design system's pages start with
+		// front matter (docs/README.md, "The design system's docs").
 		language: 'markdown/gfm',
 		languageOptions: { frontmatter: 'yaml' },
 		extends: ['markdown/recommended'],

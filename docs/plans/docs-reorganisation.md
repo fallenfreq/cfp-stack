@@ -1,6 +1,6 @@
 # Plan: the design system's docs, shaped like Vue's
 
-The theme system's pages are split by how the system works inside: a page of tokens, one of
+The design system's pages are split by how the system works inside: a page of tokens, one of
 classes, one of custom properties, one of cascade layers. A reader comes with a subject or a task
 (colour, spacing, a card, a theme) and finds it spread over several pages. This plan shapes the
 docs as Vue's are: a Guide in one reading order, from the essentials to the in-depth, with pages
@@ -252,9 +252,9 @@ owner's go-ahead.
    with `pnpm test` passing: citations and links; `shared/glossary.ts`'s "More" links;
    `client/src/views/DocsView.vue` (its overview path, and the prefix it adds to a bare page name,
    which fails silently, so the site's order is checked in Chrome); `test/themeDocs.mjs`, the
-   examples and glossary-link tests; `.claude/rules/theme-system.md`, renamed for the new folder,
-   and the docs hook; `docs/README.md`; the root `README.md`; the to-do's "Current state"; memory
-   notes naming the folder. The glossary lint's page list in `eslint.config.js` is made from the
+   examples and glossary-link tests; the folder's Claude rules, renamed
+   `.claude/rules/design-system.md`, and the docs hook; `docs/README.md`; the root `README.md`;
+   the to-do's "Current state"; memory notes naming the folder. The glossary lint's page list in `eslint.config.js` is made from the
    pages' front matter (the public ones) instead of typed.
 4. **Moves.** One target page at a time, from its entry above, words unchanged. Allowed: front
    matter, titles, heading levels, a glossary link's depth (a level deeper in a subfolder), a
@@ -330,7 +330,7 @@ on its page:
 
 - `classes.md`, Divide: `> * + *` is the root theme's selector (the seed's), on a spec page.
 - `classes.md`, Variants: "the theme's neutral look", left as written.
-- `docs/theme-system/root-theme/parts.md`: the default focus outline is drawn by the fixed CSS's element defaults,
+- `docs/design-system/root-theme/parts.md`: the default focus outline is drawn by the fixed CSS's element defaults,
   but described with the root theme's.
 - `cascade-layers.md`, the tie rule: two reasons in running text ("as CSS ranks a scoped rule
   first", "So a theme that restyles…").
@@ -359,3 +359,10 @@ part of the layout.
   theme reaches a site, in the to-do's "Bigger work"; two editor questions for the owner and the
   unused-terms test, agreed but not built, in the to-do; four open points of its passes under
   "Found before the copy". Next: the rename (step 3).
+- **Step 3 done** (2026-12-09): `docs/design-system/`, "design system" throughout, the Claude
+  rules file and memory notes with it. The glossary lint's pages are every public page, from its
+  front matter, and `docs/editor.md`, which is linked but for maintainers only. The site's order
+  checked in Chrome on a build: each author's list in the overview's order. Found: in the dev
+  server (`pnpm dev:vite:client`) /docs is empty, before the rename too: Vite 8 fails to resolve
+  the docs folder that `client/plugins/docs.ts` watches as a whole (`addWatchFile(root)`). For
+  step 5, which changes the site's docs page. Next: the moves (step 4).

@@ -4,7 +4,7 @@ import { settle, steadyRequests, useTheme } from './helpers'
 
 // High contrast (Windows' forced colours) swaps every colour for the person's own and keeps only
 // lines and text. What must still show there does, under every theme
-// (docs/theme-system/high-contrast.md, "High contrast"): current and selected in the person's
+// (docs/design-system/high-contrast.md, "High contrast"): current and selected in the person's
 // selection colours, all inside them too, the switch's knob and its icon, a swatch's colour, and
 // focus.
 

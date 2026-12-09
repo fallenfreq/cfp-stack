@@ -14,7 +14,7 @@ block (`node.attrs.class`), and text's on a span around it. Component and
 [theme](glossary.md#theme) authors' tools are outside the editor.
 
 **A page is saved as TipTap's JSON** (`getJSON()`), made from its written form, the HTML
-(docs/theme-system/page-format.md, "A page's form").
+(docs/design-system/page-format.md, "A page's form").
 
 **Where a page is shown.** The editor, the home page and the preview show a page in the page shell
 (`SfPageShell`), so a page is edited as it sits there. A collection's sheet (`StackableSheet`) is
@@ -82,7 +82,7 @@ Undo and Redo bring back a block selected whole as one only if its kind is selec
 selects every kind whole (a click on its frame, a [breadcrumb](glossary.md#breadcrumbs), a drop).
 
 **The tools offer the theme's values only**: the colour tools its colours, Corners its sizes, the
-text tools its [text styles](glossary.md#text-style) (docs/theme-system/page-format.md, "Theme
+text tools its [text styles](glossary.md#text-style) (docs/design-system/page-format.md, "Theme
 values, or a value of its own"). If any colour at all is ever wanted, it's a tool of its own, not
 part of the [theme](glossary.md#theme)'s colour tools. No tool writes an
 [inline style](glossary.md#inline-style): a value selected in a tool replaces a value in the
@@ -119,7 +119,7 @@ part of the [theme](glossary.md#theme)'s colour tools. No tool writes an
 [block](glossary.md#block) a rule names wears `sf-is-error` for a
 [problem](glossary.md#problem) or `sf-is-warning` for a [suggestion](glossary.md#suggestion), and
 a block selected in the editor wears `sf-on-targeted`, so the [theme](glossary.md#theme) draws
-both (the [root theme](glossary.md#root-theme)'s: docs/theme-system/root-theme/parts.md, "Line
+both (the [root theme](glossary.md#root-theme)'s: docs/design-system/root-theme/parts.md, "Line
 parts"). The editor draws no look of its own, so every theme can make the warnings fit its look.
 Its [Attributes panel](glossary.md#attributes-panel) lists the block's warnings above the rows
 where most are fixed, with the classes the block wears by itself, which no row shows, so a warning
@@ -139,4 +139,4 @@ keep, saying what to write where the form has another way:
   the looks on one span.", "…: inline code takes no looks." or "…: inline code takes no other
   formatting.");
 - a text style on other formatting, saying where it goes: on a span around bold, none on inline
-  code (docs/theme-system/page-format.md, "Nested text styles").
+  code (docs/design-system/page-format.md, "Nested text styles").

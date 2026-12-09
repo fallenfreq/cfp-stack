@@ -14,7 +14,7 @@ on another's build. Keep it free of dependencies.
   whether a class is one, and whether a span is text's looks or a span block, for the text style
   mark, the Font tool and the code view's check, and later the validator.
 - `vocabulary.ts`: the SF system's classes, each with its kind and meaning, for the API's seed
-  and the theme system pages' class lists (`pnpm docs:lists`).
+  and the design system pages' class lists (`pnpm docs:lists`).
 - `tokens.ts`: the SF system's tokens, each range or semantic token with its kind, its meaning and
   the classes it makes, for the seed's values, the generator, the editor's swatches and the theme
   system pages' token lists (`pnpm docs:lists`).

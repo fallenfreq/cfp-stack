@@ -1,4 +1,4 @@
-// After Claude edits a file: if it's a theme system page, its checks run now, while writing, not
+// After Claude edits a file: if it's a design system page, its checks run now, while writing, not
 // at the end (docs/README.md, "Decisions"). Claude Code gives the edit as JSON on stdin; exit 2
 // hands the message on stderr back to Claude.
 import { existsSync, readFileSync } from 'node:fs'
@@ -24,7 +24,7 @@ if (path && isPage(path)) {
 	)
 	if (problems.length) {
 		process.stderr.write(
-			`${problems.join('\n')}\nWrite each kind in its home (docs/README.md, "The theme system's docs").\n`,
+			`${problems.join('\n')}\nWrite each kind in its home (docs/README.md, "The design system's docs").\n`,
 		)
 		process.exit(2)
 	}

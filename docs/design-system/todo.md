@@ -5,8 +5,8 @@ for: [maintainers]
 
 # sf/sl System — Open Work
 
-The theme system's open work: what isn't done, ideas not yet decided, and known issues that are
-still true. The spec is `docs/theme-system/README.md`; what was done, and why, is in the commit
+The design system's open work: what isn't done, ideas not yet decided, and known issues that are
+still true. The spec is `docs/design-system/README.md`; what was done, and why, is in the commit
 messages.
 
 ## Current state (resume here)
@@ -34,7 +34,7 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
   `--sl-min`, `--sl-cols`, `--sl-aspect`, `--sl-cover-min`): each once, with its meaning and
   default, the layout rules' defaults and `layout.md`'s list made from it.
 - **The validator and linter.** Its built rules are listed in
-  `docs/theme-system/validator-rules.md`, from their code, and planned ones go here; the editor
+  `docs/design-system/validator-rules.md`, from their code, and planned ones go here; the editor
   runs them (`docs/editor.md`, "The editor"). Planned, each citing the section with its reason:
     - `no-hide-show-without-layout`: `sl-hide-below-*` or `sl-show-below-*` on an app screen with
       no layout around it: it never hides, and the rules for shown blocks can't tell, so a divide
@@ -129,7 +129,7 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
 - **What stacking layouts measure differs between page content and the app interface**
   (parked). In a page, nothing inside a box sized by its contents (a Cluster's item, a
   box aligned sideways, a floating box aligned sideways) is measured; in the app, only known
-  spots are left out and the author gives a box a width (`docs/theme-system/collapse.md`, "Container-responsive
+  spots are left out and the author gives a box a width (`docs/design-system/collapse.md`, "Container-responsive
   collapse"). So one component acts differently in each: a dropdown component in a Cluster on a
   page would stack its panel by the page's layout, not its own width; Columns in such a box
   stack by different boxes in each. A likely fix, to measure: one rule for both, "nothing inside
@@ -533,7 +533,7 @@ scroll areas"), to be settled in a session of their own:
 - **A class for one corner** (docs/editor.md, "Corners") waits until someone needs one: adding
   it later changes nothing stored.
 - **The system on its own.** The owner may make the repository private and split the system (the
-  editor, the theme system) from the site, versioned, to build other sites with it; whether it
+  editor, the design system) from the site, versioned, to build other sites with it; whether it
   stays open source is open.
 
 - **A theme says which root theme it's built on.** A site can swap its root
@@ -542,7 +542,7 @@ scroll areas"), to be settled in a session of their own:
   name their parent (`Template:`), and the site refuses a child without it.
 
 - **A prefix for each group of `--sfx-` parts.** They fall in three groups
-  (`docs/README.md`, "The theme system's docs"): read by the app from any root
+  (`docs/README.md`, "The design system's docs"): read by the app from any root
   theme, kept to itself by the fixed CSS, and our root theme's own. One prefix hides which.
 
 - **Pressing clears the hover look.** With a mouse, pressing would show the
@@ -553,7 +553,7 @@ scroll areas"), to be settled in a session of their own:
   tint that stays after a tap). The stylesheet builder writes each rule for every device today.
   Rejected: a pressed tint in the page's colour (gone on the page, faint grey or darker elsewhere).
 - **A box says what it has; later rules read it** (a pattern for theme authors and the theme
-  editor). The line parts and the fill part (`docs/theme-system/root-theme/parts.md`, "Fill parts") are
+  editor). The line parts and the fill part (`docs/design-system/root-theme/parts.md`, "Fill parts") are
   this already. Rules that undo a later layer and put it back could follow it:
   `sf-is-contained × sf-boundary-right` (the separator contained clears), hover and pressed ×
   variant (a theme's fill gives way to the root's colours on hover; words are text parts),
@@ -565,9 +565,9 @@ scroll areas"), to be settled in a session of their own:
   its fill, so a loud Save would keep it.
 - **A Badge block for page builders**, wrapping what it marks with the mark on its corner, as
   `SfBadge` does in the app's screens. By hand today: the block and a mark in a plain block
-  (`docs/theme-system/placing-over.md`, "Placing a box over another").
+  (`docs/design-system/placing-over.md`, "Placing a box over another").
 - **Moving a placed mark by an amount, for page builders** (parked until a page needs it).
-  Component creators use `translate` (`docs/theme-system/placing-over.md`, "Placing a box over
+  Component creators use `translate` (`docs/design-system/placing-over.md`, "Placing a box over
   another"); page builders have the nine spots only, with no class for an amount.
 - **A picture behind words** (a hero image). `sl-over` can't: a placed box is drawn over the
   box's content, and a placed picture keeps its own size (parked).
@@ -583,7 +583,7 @@ scroll areas"), to be settled in a session of their own:
   (`require-picture-size`): its blocks are in a box of its own, which the fill doesn't reach
   (measured in Chrome: 720px, then 1241px with a square picture).
 - **Collapse by a layout's own width.** Layouts that work out their columns from their own width
-  (`docs/theme-system/references.md`, "Layouts that switch by their own width") would stack without a container
+  (`docs/design-system/references.md`, "Layouts that switch by their own width") would stack without a container
   query. Plain blocks and component blocks would stack alike, bleeding or not, and most of the
   collapse layer's measuring boxes would go (boxes sized by their content, the popover
   exceptions). It must keep `sl-row` (so the grid version, not flex), gaps, and container queries

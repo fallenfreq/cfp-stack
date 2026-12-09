@@ -157,7 +157,7 @@ content passing under it. A scroll area in a frame (`sl-scroll-frame`) that scro
 an arrow on the frame's edge. An edge that holds a pinned element drops its fade and its arrow: the
 fade would cover the pinned element, which already shows content passing under it.
 
-**High contrast** (docs/theme-system/high-contrast.md): the [glow](../../glossary.md#glow) round a
+**High contrast** (docs/design-system/high-contrast.md): the [glow](../../glossary.md#glow) round a
 box at [loudness](../../glossary.md#loudness) 2 or 3 that is [current](../../glossary.md#current)
 or [selected](../../glossary.md#selected) goes, and so do cards' and modals' edges, which are
 their shadows and shades.
