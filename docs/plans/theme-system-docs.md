@@ -1360,11 +1360,15 @@ Found so far; the move adds the rest.
   theme-neutral; the stop-at-the-end swipe is `sl-scroll-x`'s only (its code comment said every
   `sl-scroll-*`, fixed). Next: `placing-over.md`.
 - **Docs on the site, by reader** (2026-12-09): /docs shows only the docs whose `for:` names an
-  author group; the rest go to admins only, from the Function's own bundle.
-- **Resume here** (2026-12-09): the clear-words pass, from `placing-over.md` (its agent was
-  stopped by the usage limit before changing anything: start it fresh with the brief), then
-  collapse, themes, page format, component blocks, validator rules, the root theme's two, how it's
-  built, references, to-do, then `docs/editor.md`. The owner has a new rough plan to cut and
-  reorganise the docs again: the entry page the editor's "Docs" opens on holds what an editor user
-  doesn't need, and repeats what will go out of date. Settle that plan before or after the pass,
-  with the owner.
+  author group; the rest go to admins only, from the Function's own bundle. Its first deploy
+  failed (Cloudflare's wrangler 3 can't bundle a JSON import's `with`); fixed by writing the docs
+  as a JS module (`docs/hosting.md`, "Known issues").
+- **Resume here** (2026-12-09): first, the owner's new rough plan to cut and reorganise the docs:
+  the entry page the editor's "Docs" opens on holds what an editor user doesn't need, and repeats
+  what will go out of date. Recommended to the owner: settle it before the clear-words pass goes
+  on, so no page is reworded and then cut or moved. Ask the owner for the plan (rough is fine),
+  then make it a measured today/after table of pages and moves, checked against the rules. Then
+  the clear-words pass over the pages that remain, from `placing-over.md` (its agent was stopped
+  by the usage limit before changing anything: start it fresh with the brief), then collapse,
+  themes, page format, component blocks, validator rules, the root theme's two, how it's built,
+  references, to-do, then `docs/editor.md`, in the new order if the plan changes it.

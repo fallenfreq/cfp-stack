@@ -59,3 +59,11 @@ production only; previews have none. For development, `api/.dev.vars` (copied fr
   stylesheet request checks `GOOGLE_MAPS_API_KEY` is set, so on a preview both should answer 500
   (read in the code, not tried on a preview). Nor can a preview sign in (`docs/auth.md`,
   "Settings").
+- **Functions are bundled with Cloudflare's own wrangler**, 3.114 on the build image, not the
+  project's, so a Function can't use syntax its bundler can't read, such as a JSON import's
+  `with { type: 'json' }` (the maintainers' docs are written as a JS module for this). A build
+  that passes here can fail there; `npx wrangler@3.114.17 pages functions build ./functions` in `api/` after a
+  build tries it as Cloudflare does.
+- **"Failed to touch file" for `api/functions/trpc/[[trpc]].js`** in the build log is harmless: the
+  client's build touches it so `pnpm dev` reloads, and on Cloudflare the API's build, running
+  at the same time, has just deleted the folder.
