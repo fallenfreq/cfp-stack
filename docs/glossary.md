@@ -345,14 +345,14 @@ styles"](design-system/essentials/page-format.md).
 
 Token values and rules that decide how the classes look. A theme sets only what it changes.
 
-More: [design-system/themes.md, "Themes"](design-system/themes.md).
+More: [design-system/themes/README.md, "Themes"](design-system/themes/README.md).
 
 ### Theme class
 
 The class that turns a theme on for its element and everything inside, usually on `<html>`
 (`.theme-editorial`).
 
-More: [design-system/themes.md, "Themes"](design-system/themes.md).
+More: [design-system/themes/README.md, "Themes"](design-system/themes/README.md).
 
 ### Token
 
@@ -391,7 +391,7 @@ loads"](design-system/essentials/layout.md).
 
 A block of background colour the browser puts behind text in high contrast, so the text can be read.
 
-More: [design-system/high-contrast.md, "High contrast"](design-system/high-contrast.md).
+More: [design-system/themes/README.md, "High contrast"](design-system/themes/README.md).
 
 ### Cascade layer
 
@@ -477,7 +477,7 @@ loads"](design-system/essentials/layout.md).
 A setting (on Windows) that swaps every colour for the person's own and drops fills and shadows. CSS
 calls it forced colours.
 
-More: [design-system/high-contrast.md, "High contrast"](design-system/high-contrast.md).
+More: [design-system/themes/README.md, "High contrast"](design-system/themes/README.md).
 
 ### Inline style
 

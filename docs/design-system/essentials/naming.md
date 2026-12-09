@@ -13,7 +13,7 @@ who sets it, and what the [vocabulary](../../glossary.md#vocabulary) promises un
 `sf-depth-1` may set `background`, `box-shadow` and `border-radius` in one
 [theme](../../glossary.md#theme), and `background` and `border` in another. Rules outside the class
 don't count on which properties it sets: they wear the class, or read an `--sfx-`
-[part](../../glossary.md#part) the class's rules set (custom-properties.md).
+[part](../../glossary.md#part) the class's rules set (naming.md, "For theme and component authors").
 
 The [vocabulary](../../glossary.md#vocabulary) covers what the element alone can't say:
 `sf-heading-*` exists because h1–h6 say a heading's place in the document's outline, not how

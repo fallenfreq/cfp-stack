@@ -489,7 +489,7 @@ export const GLOSSARY: readonly Term[] = [
 			'Token values and rules that decide how the classes look. A theme sets only what it changes.',
 		forms: ['theme', 'themes'],
 		checked: false,
-		more: [doc('docs/design-system/themes.md', 'Themes')],
+		more: [doc('docs/design-system/themes/README.md', 'Themes')],
 	},
 	{
 		name: 'Root theme',
@@ -507,7 +507,7 @@ export const GLOSSARY: readonly Term[] = [
 			'The class that turns a theme on for its element and everything inside, usually on `<html>` (`.theme-editorial`).',
 		forms: ['theme class'],
 		checked: true,
-		more: [doc('docs/design-system/themes.md', 'Themes')],
+		more: [doc('docs/design-system/themes/README.md', 'Themes')],
 	},
 	{
 		name: 'Fixed CSS',
@@ -676,7 +676,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A setting (on Windows) that swaps every colour for the person's own and drops fills and shadows. CSS calls it forced colours.",
 		forms: ['high contrast'],
 		checked: true,
-		more: [doc('docs/design-system/high-contrast.md', 'High contrast')],
+		more: [doc('docs/design-system/themes/README.md', 'High contrast')],
 	},
 	{
 		name: 'Backplate',
@@ -685,7 +685,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A block of background colour the browser puts behind text in high contrast, so the text can be read.',
 		forms: ['backplate'],
 		checked: true,
-		more: [doc('docs/design-system/high-contrast.md', 'High contrast')],
+		more: [doc('docs/design-system/themes/README.md', 'High contrast')],
 	},
 	{
 		name: 'Outline offset',

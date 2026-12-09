@@ -35,20 +35,10 @@ goes wrong.
 If understanding a class needs knowing how the theme looks or what the content is, it doesn't
 belong.
 
-A theme can style HTML's elements too, and is meant to: where an element already says both what it
-is and what to style (`<button>`, `<table>`, `<input>`), the theme's rule names the element
-itself, with an [element selector](../glossary.md#element-selector). An element and classes make a
-[compound selector](../glossary.md#compound-selector) just as classes do together:
-`button.sf-variant-danger` is a button whose intent is danger, in the same way as
-`.sf-depth-1.sf-variant-featured`. A rule with only an element selector goes in the `sf-element`
-[cascade layer](../glossary.md#cascade-layer), below `sf-bundle`, so any class on the element wins
-over it (cascade-layers.md). A rule that names classes too goes in the layer of its highest class,
-as any rule does.
-
-The classes the spec's pages list are the [vocabulary](../glossary.md#vocabulary) today (docs/design-system/README.md, "The
-pages"); a new [bundle](../glossary.md#bundle) family (such as `sf-depth-*`),
-[variant](../glossary.md#variant) or [state class](../glossary.md#state-class) joins only by
-passing the same test.
+The classes the spec's pages list are the [vocabulary](../glossary.md#vocabulary) today
+(docs/design-system/README.md, "The pages"); a new [bundle](../glossary.md#bundle) family (such as
+`sf-depth-*`), [variant](../glossary.md#variant) or [state class](../glossary.md#state-class) joins
+only by passing the same test.
 
 **Second-level test for bundle families:** do an element's role and its look ever need to differ?
 `sf-heading-*` exists because they do: a nested h1 may need to look like a second-level heading

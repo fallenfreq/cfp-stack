@@ -50,12 +50,12 @@ deliberately inherited — lining up with the nearest inset is the point. With n
 readers fall back to the page margin. The inset compounds are per-bundle (which parts.md, "Bridges", warns against) only in naming which
 classes own padding; the value comes from the padding contract, not a hard-coded token.
 
-**Component blocks** (component-blocks.md, "Rules are written for the page's HTML"): each rule is
-rewritten by `throughNodeViews` (`api/src/domain/css/nodeViewSelectors.ts`), used through
-`forBlocks` in `slLayout.ts`. A layout's content box steps aside in `nodeViews.ts`.
+**Component blocks** (docs/design-system/themes/README.md, "Rules are written for the page's
+HTML"): each rule is rewritten by `throughNodeViews` (`api/src/domain/css/nodeViewSelectors.ts`),
+used through `forBlocks` in `slLayout.ts`. A layout's content box steps aside in `nodeViews.ts`.
 
-**High contrast** (high-contrast.md): the fixed rules are `api/src/domain/css/highContrast.ts`,
-which the generator writes last.
+**High contrast** (docs/design-system/themes/README.md, "High contrast"): the fixed rules are
+`api/src/domain/css/highContrast.ts`, which the generator writes last.
 
 **Scroll areas.** `useScrollOverflow` (`client/src/composables/useScrollOverflow.ts`) measures a
 scroll area and says which sides have content hidden past them; a component binds its four

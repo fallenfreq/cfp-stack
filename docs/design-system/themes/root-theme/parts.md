@@ -8,7 +8,7 @@ for: [theme, maintainers]
 The [root theme](../../../glossary.md#root-theme)'s own `--sfx-` [parts](../../../glossary.md#part),
 which a [theme](../../../glossary.md#theme) built on it follows. The app's
 [fixed CSS](../../../glossary.md#fixed-css) reads three of them from any root theme
-(custom-properties.md, "Parts the app reads").
+(docs/design-system/themes/README.md, "Parts the app reads").
 
 | Kind                                  | Example                                       | Set by                                                                                | Read by                                                                                                                |
 | ------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -22,8 +22,8 @@ which a [theme](../../../glossary.md#theme) built on it follows. The app's
 ## Bridges
 
 A [bridge](../../../glossary.md#bridge) carries a value from one rule to another: a
-[bundle](../../../glossary.md#bundle) sets it as an `--sfx-` [part](../../../glossary.md#part) beside
-the property it belongs to, and a context, state or utility rule in a later
+[bundle](../../../glossary.md#bundle) sets it as an `--sfx-` [part](../../../glossary.md#part)
+beside the property it belongs to, and a context, state or utility rule in a later
 [cascade layer](../../../glossary.md#cascade-layer) that needs the value reads it. Neither theme
 authors nor content authors touch these.
 
@@ -41,13 +41,13 @@ Two rules for writing them:
 - **Reading**: a rule reading a [bridge](../../../glossary.md#bridge) gives a fallback in CSS,
   `var(--sfx-name, safe-default)`, for a box with no [surface](../../../glossary.md#surface) around
   it; a bridge is inherited, so a box reads the nearest surface's. A
-  [theme](../../../glossary.md#theme) built on the [root theme](../../../glossary.md#root-theme) that
-  changes a [bundle](../../../glossary.md#bundle)'s property sets its bridge too: the root theme's
-  rules always set it, so otherwise readers get the root theme's value.
+  [theme](../../../glossary.md#theme) built on the [root theme](../../../glossary.md#root-theme)
+  that changes a [bundle](../../../glossary.md#bundle)'s property sets its bridge too: the root
+  theme's rules always set it, so otherwise readers get the root theme's value.
 
 Why: reading the [token](../../../glossary.md#token) beneath instead (`var(--sf-radius-2)`), or
-writing [compound selectors](../../../glossary.md#compound-selector) for each bundle, ties the reader
-to the current theme's choice, and breaks under any theme that draws the bundle another way.
+writing [compound selectors](../../../glossary.md#compound-selector) for each bundle, ties the
+reader to the current theme's choice, and breaks under any theme that draws the bundle another way.
 
 ## Line parts
 
@@ -67,10 +67,10 @@ Each class sets its part (`--sfx-line-color`, `--sfx-line-style`, `--sfx-line-wi
 draws it, from all the parts there, with the defaults above (a colour swatch draws it faint while
 hovered, a hint). Every one draws the same line, so it doesn't matter which rule wins, and no other
 combination needs its own rule. The gap is the line's
-[outline offset](../../../glossary.md#outline-offset). A swatch that can be pressed keeps a margin as
-wide as its gap, all round, so even set the smallest spacing apart, its line and focus stay off the
-next one; a colour shown inside a button has none, so it doesn't grow the button. The dashes repeat
-the colour on purpose, so a warning doesn't rest on colour alone.
+[outline offset](../../../glossary.md#outline-offset). A swatch that can be pressed keeps a margin
+as wide as its gap, all round, so even set the smallest spacing apart, its line and focus stay off
+the next one; a colour shown inside a button has none, so it doesn't grow the button. The dashes
+repeat the colour on purpose, so a warning doesn't rest on colour alone.
 
 Why: an error or warning is at full alpha, so it reaches 3:1 wherever it is (at half alpha,
 2.0–2.5:1).
@@ -95,38 +95,38 @@ keeping its width, so nothing moves. Fields show focus as everything else does, 
 into (below).
 
 **Keyboard focus** is a 2px ring in the text colour, as the brand colour falls short of 3:1 on
-white, and the text colour reads on any [theme](../../../glossary.md#theme)'s page. With no line it is
-the element's default outline. A line would replace that, so each class that draws the line also
+white, and the text colour reads on any [theme](../../../glossary.md#theme)'s page. With no line it
+is the element's default outline. A line would replace that, so each class that draws the line also
 draws the ring with focus, as a shadow reaching just past the line: the line stays where it is, and
 focus and every [part](../../../glossary.md#part) of the line show together. A shadow can't leave a
-hole, so under the line it takes the colour of the [surface](../../../glossary.md#surface) the element
-sits on (`--sfx-surface-color`): a dashed or faint line's gaps look as they do unfocused. On a
-[fill](../../../glossary.md#fill) that isn't a surface (a [loud](../../../glossary.md#loudness) button, a
-hover tint), or round an element that is itself one, the gaps show that surface instead: 1px, an
-accepted limit. The element's own shadow gives way while it's focused. Focus on an element whose
-only line is an error or warning is drawn in the context layer, so a shadow that outranks it there
-(an `sf-shadow-*` utility, a [compound selector](../../../glossary.md#compound-selector) with
+hole, so under the line it takes the colour of the [surface](../../../glossary.md#surface) the
+element sits on (`--sfx-surface-color`): a dashed or faint line's gaps look as they do unfocused. On
+a [fill](../../../glossary.md#fill) that isn't a surface (a [loud](../../../glossary.md#loudness)
+button, a hover tint), or round an element that is itself one, the gaps show that surface instead:
+1px, an accepted limit. The element's own shadow gives way while it's focused. Focus on an element
+whose only line is an error or warning is drawn in the context layer, so a shadow that outranks it
+there (an `sf-shadow-*` utility, a [compound selector](../../../glossary.md#compound-selector) with
 `sf-is-overlay`) shows instead of the ring. A dropdown is no different: with focus alone it shows
 the outline, with an error the dashed line and the ring outside it. A field typed into shows its
-cursor instead (below). In [high contrast](../../../glossary.md#high-contrast) (CSS's forced colours)
-the ring isn't drawn, but the line is, in the person's highlight colour while focused; current and
-selected draw their own (docs/design-system/high-contrast.md).
+cursor instead (below). In [high contrast](../../../glossary.md#high-contrast) (CSS's forced
+colours) the ring isn't drawn, but the line is, in the person's highlight colour while focused;
+current and selected draw their own (docs/design-system/themes/README.md, "High contrast").
 
-The ring's [alpha](../../../glossary.md#alpha) is a part, `--sfx-ring-alpha` (full when unset), which
-both rings read: the element's default outline and the shadow past a line. A look that shows focus
-another way sets it to 0, never `outline`, which is also an error's line. Alpha, not width: high
-contrast draws a transparent outline in its own colour, so focus still shows there, but no outline
-0 wide. It is registered as not inherited, like the line's parts.
+The ring's [alpha](../../../glossary.md#alpha) is a part, `--sfx-ring-alpha` (full when unset),
+which both rings read: the element's default outline and the shadow past a line. A look that shows
+focus another way sets it to 0, never `outline`, which is also an error's line. Alpha, not width:
+high contrast draws a transparent outline in its own colour, so focus still shows there, but no
+outline 0 wide. It is registered as not inherited, like the line's parts.
 
 **A field typed into shows focus with its cursor** (`input` and `textarea` with `sf-field`): no
-ring, its [alpha](../../../glossary.md#alpha) set to 0. Browsers show focus (`:focus-visible`) on such
-a field clicked as well as tabbed to, unlike a button, so the ring would make a click look like
+ring, its [alpha](../../../glossary.md#alpha) set to 0. Browsers show focus (`:focus-visible`) on
+such a field clicked as well as tabbed to, unlike a button, so the ring would make a click look like
 Tab, which most sites don't. The browser's own cursor is the focus indicator: the W3C's guidance
 names it a text field's (Understanding 2.4.7, its examples; 1.4.11, its text input figure), so its
 colour is never restyled. A dropdown has no cursor, so it keeps the ring, which a click doesn't
 show. [High contrast](../../../glossary.md#high-contrast) still draws the outline. A
-[quiet](../../../glossary.md#loudness) field's text is at full alpha while it's typed in, contained or
-not, as it's what's being written; the rule names quiet, so it's in quiet's layer and wins.
+[quiet](../../../glossary.md#loudness) field's text is at full alpha while it's typed in, contained
+or not, as it's what's being written; the rule names quiet, so it's in quiet's layer and wins.
 
 **A contained field shows focus as a field** (`sf-field sf-is-contained sf-on-focus`): while it's
 typed in, it takes a tint of its text's colour at the theme's second
@@ -144,13 +144,14 @@ classes taken off. Its ring's alpha is set to 0, so an error's line stays. The r
 ## Fill parts
 
 A box's [fill](../../../glossary.md#fill) is what it has for its
-[loudness](../../../glossary.md#loudness) or kind (a loud button, a tinted danger box) or an element's
-own colour (an avatar, a [badge](../../../glossary.md#badge)). Its
-[surface](../../../glossary.md#surface) is what it's made of (a [depth](../../../glossary.md#depth)'s
-surface, a field, an ordinary button's faint tint). A context (`sf-is-overlay`, `sf-is-contained`,
-a [pinned](../../../glossary.md#pinned) cell) changes the surface, never the fill. A context's rules
-are in a later [cascade layer](../../../glossary.md#cascade-layer) than a fill's, so otherwise they
-would wipe out a loud label's fill when it floated, and every fill when contained.
+[loudness](../../../glossary.md#loudness) or kind (a loud button, a tinted danger box) or an
+element's own colour (an avatar, a [badge](../../../glossary.md#badge)). Its
+[surface](../../../glossary.md#surface) is what it's made of (a
+[depth](../../../glossary.md#depth)'s surface, a field, an ordinary button's faint tint). A context
+(`sf-is-overlay`, `sf-is-contained`, a [pinned](../../../glossary.md#pinned) cell) changes the
+surface, never the fill. A context's rules are in a later
+[cascade layer](../../../glossary.md#cascade-layer) than a fill's, so otherwise they would wipe out
+a loud label's fill when it floated, and every fill when contained.
 
 The fill is a [part](../../../glossary.md#part), as the line's are. The class that gives a box its
 fill sets `--sfx-fill-color` and draws `background: var(--sfx-fill-color)`; a tint also sets
@@ -161,9 +162,9 @@ inside a loud one doesn't take its fill.
 
 A [theme](../../../glossary.md#theme) changes a fill by setting its part, never `background`:
 
-- On the selector the [root theme](../../../glossary.md#root-theme) draws the fill with, or a stronger
-  one: a weaker selector loses to the root's ([specificity](../../../glossary.md#specificity) counts
-  before a theme's scope).
+- On the selector the [root theme](../../../glossary.md#root-theme) draws the fill with, or a
+  stronger one: a weaker selector loses to the root's
+  ([specificity](../../../glossary.md#specificity) counts before a theme's scope).
 - A fill the root theme doesn't have sets the part and draws from it.
 - A surface or context background of its own draws `var(--sfx-fill-color, <its own>)`, and a
   context's border `var(--sfx-fill-border-color, <its own>)`, or it paints over a fill.
@@ -177,8 +178,8 @@ A [theme](../../../glossary.md#theme) changes a fill by setting its part, never 
   also shows it by a [glow](../../../glossary.md#glow) round it in its colour's ink, drawn by its
   `::before`, which takes the ink part from the box: one with a fill keeps its fill and its fill's
   edge, and one without (a loudness-2 button with no colour, a loud card) shows the tint as well.
-  [Selected](../../../glossary.md#selected) (`sf-on-selected`) looks the same; a swatch, whose colour
-  hides a tint, shows it its own way.
+  [Selected](../../../glossary.md#selected) (`sf-on-selected`) looks the same; a swatch, whose
+  colour hides a tint, shows it its own way.
 
 ## Text parts
 
@@ -201,11 +202,11 @@ alpha, the editor's "Untitled" too.
 
 Quiet is dimmed, never past what can be read: quiet text reaches 4.5:1 and a quiet icon or the drag
 handle 3:1 on the page, a bar, a menu and a modal. [Selected](../../../glossary.md#selected) and
-[current](../../../glossary.md#current) read the colour, `var(--sfx-text-color, <the brand's text>)`:
-a coloured thing keeps its colour and a loud one its fill's text, one rule each; each says it again
-with hover, or the rule for hover on a loud box (below) would win on a loud link that is current or
-selected. Under the pointer a loud thing turns dark, so its text is its fill's, or light where it
-has no fill of its own (an author's loud link).
+[current](../../../glossary.md#current) read the colour, `var(--sfx-text-color, <the brand's
+text>)`: a coloured thing keeps its colour and a loud one its fill's text, one rule each; each says
+it again with hover, or the rule for hover on a loud box (below) would win on a loud link that is
+current or selected. Under the pointer a loud thing turns dark, so its text is its fill's, or light
+where it has no fill of its own (an author's loud link).
 
 Why: hover sets full alpha and a step, and leaves the colour: a warning stays amber under the
 pointer, a step towards the text colour, on a tint in its colour. Setting the text back to its
@@ -216,7 +217,7 @@ its text doesn't beat a loud fill's (violet on lilac, 2.72:1).
 Limits, none in the app: a plain loud button that is current or selected doesn't darken under the
 pointer; a quiet coloured avatar's text is at quiet's alpha on its fill.
 
-A [theme](../../../glossary.md#theme) changes text by setting the part, never `color`, as with fills.
-The colour and alpha parts are registered as not inherited: a box inside a red or a quiet one
+A [theme](../../../glossary.md#theme) changes text by setting the part, never `color`, as with
+fills. The colour and alpha parts are registered as not inherited: a box inside a red or a quiet one
 doesn't take its text. The step isn't registered, so it's inherited: a coloured counter inside a
 button under the pointer steps with the button's text.

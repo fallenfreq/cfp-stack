@@ -47,11 +47,11 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
       specificity, so a theme rule setting an `sl-` class's layout would win.
     - `valid-selector-shape` (a theme's rules): a selector outside a closed set of shapes, as
       selectors are free text today. The shapes that can't reach through component blocks are
-      outside it (component-blocks.md).
+      outside it (docs/design-system/themes/README.md, "Rules are written for the page's HTML").
     - `no-after-particular-block` (a theme's rules): a rule that picks a block right after a
       particular one (`h2 + p`): a block hidden between them still counts, and a theme author
       can't know where pages hide blocks. "After any block" (`* + *`) counts only shown blocks
-      (component-blocks.md).
+      (docs/design-system/themes/README.md, "Rules are written for the page's HTML").
     - `require-container-name` (a component's styles): an `@container` query without a name
       (docs/design-system/components/README.md, "Writing a component block").
     - `no-root-height` (a component's styles): a height on the component's root (`height`,

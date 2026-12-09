@@ -13,9 +13,10 @@ import {
 
 // A block rendered by a component is two boxes: the component's own box (the block, wearing its
 // classes) and a content box holding its blocks. These check that layout rules reach through the
-// content box as they do for plain blocks (docs/design-system/component-blocks.md, "Component
-// blocks"). Looks are the theme's, so a block is compared with a plain twin rather than with a
-// particular look.
+// content box as they do for plain blocks (docs/design-system/components/README.md,
+// "Components"; docs/design-system/themes/README.md, "Rules are written for the page's HTML").
+// Looks are the theme's, so a block is compared with a plain twin rather than with a particular
+// look.
 
 test.beforeEach(async ({ page, themeClass }) => {
 	await openTests(page, themeClass)

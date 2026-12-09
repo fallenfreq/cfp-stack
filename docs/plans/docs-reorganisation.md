@@ -117,7 +117,7 @@ All four readers. In this order:
   token's value, and everything that reads the token follows"; `classes.md`, its opening line
   (the four layers), "The vocabulary is the contract", and Utility's opening sentence;
   `README.md`'s last paragraph ("consistent, not necessarily good"). For theme and component
-  authors: `custom-properties.md`'s opening, kinds table, and its paragraph on the other `--sfx-`
+  authors: `custom-properties`'s opening, kinds table, and its paragraph on the other `--sfx-`
   parts.
 - **`essentials/layout`, "Layout".** Purpose: arrange boxes, and know what a theme can and can't
   change about layout. `layout.md`, whole: the layout contract stays here; Themes cites it.
@@ -140,7 +140,7 @@ All four readers. In this order:
   `--sf-surface_page`, `--sf-border_color`, `--sf-border_alpha`, the five colour roles, their
   `_ink` and `fg_on_*` tokens; the paragraph on a colour role's meaning; `classes.md`, Semantic.
   For theme and component authors: `tokens.md`'s `fg_on_*` paragraph, "Fill and ink", "Colours
-  and alpha" but for "Component authors"; `custom-properties.md`, Pair properties but for the
+  and alpha" but for "Component authors"; `custom-properties`, Pair properties but for the
   shadow pair's paragraph (its rule that the colour class resets the pair property checked
   first: if only the generator does it, to How it's built).
 - **`essentials/text`, "Text".** Purpose: set type sizes, leading, tracking, weight, typefaces
@@ -148,13 +148,13 @@ All four readers. In this order:
   `--sf-icon_scale`; `classes.md`: Headings, and Utility's text rows.
 - **`essentials/spacing`, "Spacing".** Purpose: set gaps and padding. From `tokens.md`: the
   spacing range; `classes.md`: Utility's gap and padding rows. For theme and component authors:
-  Utility's paragraph on layout channels; `custom-properties.md`, Layout channels but for its
+  Utility's paragraph on layout channels; `custom-properties`, Layout channels but for its
   last paragraph.
 - **`essentials/corners-lines-shadows`, "Corners, lines and shadows".** Purpose: set corners,
   line widths, dividing lines, shadows and blur. From `tokens.md`: the radius, stroke, shadow and
   blur ranges, `--sf-shadow`, `--sf-shadow-opacity`; `classes.md`: Boundary, Divide, Utility's
   radius and shadow rows. For theme and component authors: Utility's shadow colour paragraph;
-  `custom-properties.md`, Pair properties, the shadow pair's paragraph.
+  `custom-properties`, Pair properties, the shadow pair's paragraph.
 - **`essentials/context-and-states`, "Context and states".** Purpose: show a box's situation and
   how a person is using it. `context-and-states.md`, whole.
 - **`essentials/page-format`, "A page's HTML".** Purpose: write or read a page's HTML in its one
@@ -167,12 +167,12 @@ Component authors, theme authors, maintainers.
 - **`components/cascade-layers`, "Cascade layers".** Purpose: know which layer CSS goes in and
   which rule wins. `cascade-layers.md`, whole.
 - **`components/README`, "Components".** Purpose: know the rules a component's markup and CSS
-  follow, write a component block, and know what it must do. From `component-blocks.md`: all
+  follow, write a component block, and know what it must do. From `component-blocks`: all
   but what goes to Themes, with "Writing a component block" kept as a section, and from "Rules
   are written for the page's HTML" its bullet "A layout's content box draws nothing"; its
   sentence "The generator rewrites each rule as it writes the stylesheet" goes, as How it's
   built already says it. From `tokens.md`, Component authors: a class first, then a token named
-  for its use; `custom-properties.md`, Layout channels, its last paragraph; the last sentence
+  for its use; `custom-properties`, Layout channels, its last paragraph; the last sentence
   of `element-markers.md`'s paragraph on a marker with no rules left (a component's own marker).
   Cites Scrolling's component author part and Themes' rules a component meets.
 - **`components/element-markers`, "Element markers".** Purpose: know what each marker names and
@@ -186,12 +186,12 @@ Theme authors, component authors, maintainers; the root theme's pages theme auth
 maintainers.
 
 - **`themes/README`, "Themes".** Purpose: know what a theme is, what CSS it may write, and write
-  one. From: `themes.md`, whole, with `high-contrast.md`, whole, as its last section (37 lines:
+  one. From: `themes`, whole, with `high-contrast`, whole, as its last section (37 lines:
   a section, not a page); `README.md`'s theme author paragraph; `vocabulary.md`'s paragraph on a
   theme styling HTML elements; `classes.md`'s opening example and its rule that a theme uses only
-  the spec's tokens; `component-blocks.md`, "Rules are written for the page's HTML": its opening
+  the spec's tokens; `component-blocks`, "Rules are written for the page's HTML": its opening
   sentences and the bullets "After any block means after a shown block", "A rewritten rule keeps
-  its specificity" and "What can't be rewritten"; `custom-properties.md`, "Parts the app reads";
+  its specificity" and "What can't be rewritten"; `custom-properties`, "Parts the app reads";
   and a new section, "Writing a theme's CSS" (Agreed).
 - **`themes/root-theme/README`, "Our root theme", and `themes/root-theme/parts`, "Our root
   theme's parts".** Last in Themes, after the spec. Purpose: know our root theme's looks, and
@@ -229,8 +229,8 @@ is. For everyone.
 Admin-only, as now: `maintainers/how-its-built`, `maintainers/references`, `maintainers/todo`,
 whole; and `docs/editor.md`, which stays with the app's docs.
 
-`vocabulary.md`, `custom-properties.md`, `tokens.md`, `classes.md`, `component-blocks.md`,
-`themes.md` and `high-contrast.md` go: every section lands above. `custom-properties.md`'s
+`vocabulary.md`, `custom-properties`, `tokens.md`, `classes.md`, `component-blocks`,
+`themes` and `high-contrast` go: every section lands above. `custom-properties`'s
 "Theme tokens" says only what How classes and tokens are named and the token lists say, so it
 goes without a new home.
 

@@ -27,14 +27,7 @@ Two prefixes:
 Three actors, the theme, component and content authors, share the
 [vocabulary](../glossary.md#vocabulary); each can work without knowing about the others.
 
-**Theme author** decides how the `sf-` classes look. Sets the [tokens](../glossary.md#token)'
-values, such as each [scale step](../glossary.md#scale-step) of a [range token](../glossary.md#range-token)
-(how much room `--sf-spacing-xl` is), and writes its own rules for classes where a look needs
-different CSS properties, not just different values. A [theme](../glossary.md#theme)'s rules set
-looks, never layout: its selectors may name `sl-` classes, to style a
-[pinned](../glossary.md#pinned) element or a [scroll area](../glossary.md#scroll-area),
-and it places its own `::before` and `::after` decorations, but it never lays out, places or
-aligns elements. A box's own padding and border are its looks.
+**Theme author**: docs/design-system/themes/README.md.
 
 **Component author** writes classes into a component's own markup: a `Card` might always wear
 `sf-depth-1`, and a `Dialog` `sf-depth-3`. These choices are in the component's code.
@@ -56,8 +49,6 @@ saved as classes, which stay with the content.
   are made.
 - `components/cascade-layers.md`: the [cascade layers](../glossary.md#cascade-layer) the system's
   CSS goes in, and which rule wins within one.
-- `custom-properties.md`: the kinds of [custom property](../glossary.md#custom-property), the
-  prefix each kind takes, and the [parts](../glossary.md#part) the app reads.
 - `tokens.md`: the [tokens](../glossary.md#token), [fill](../glossary.md#fill) and
   [ink](../glossary.md#ink), colours and [alpha](../glossary.md#alpha), and when a value should be
   a token.
@@ -66,19 +57,15 @@ saved as classes, which stay with the content.
 - `components/element-markers.md`: the [element markers](../glossary.md#element-marker).
 - `essentials/context-and-states.md`: the [context classes](../glossary.md#context-class)
   (`sf-is-*`) and [state classes](../glossary.md#state-class) (`sf-on-*`).
-- `high-contrast.md`: the [fixed CSS](../glossary.md#fixed-css)'s rules for
-  [high contrast](../glossary.md#high-contrast).
 - `essentials/layout.md`: the `sl-` layout classes, the basic layouts they make, and what a
   [theme](../glossary.md#theme) can change.
 - `essentials/side-margins.md`, `essentials/scroll-areas.md`, `essentials/placing-over.md`,
   `essentials/responsive.md`: more of layout: side margins,
   [scroll areas](../glossary.md#scroll-area), placing a box over another, and
   [collapse](../glossary.md#collapse).
-- `themes.md`: what a theme is.
+- `themes/README.md`: Themes.
 - `essentials/page-format.md`: the one form of HTML a page is written in.
 - `components/README.md`: Components.
-- `component-blocks.md`: [component blocks](../glossary.md#component-block), which a component
-  draws, and writing one.
 - `reference/validator-rules.md`: the rules the validator checks, in elements and in CSS.
 - `docs/design-system/themes/root-theme/README.md` and `themes/root-theme/parts.md`: our
   [root theme](../glossary.md#root-theme).
