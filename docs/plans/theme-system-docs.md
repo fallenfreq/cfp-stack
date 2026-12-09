@@ -1355,12 +1355,16 @@ Found so far; the move adds the rest.
 - **Clear words, side margins done** (2026-12-05): "the line" is "the inset line", in the class
   data too; "band" is "full-bleed box". `sl-inset-line` "whatever the box's own width" was untrue
   (its padding is worked out from the full width), now said as the reason to use it on one.
-- **Resume here** (2026-12-05): the docs are on the site at /docs (the ⋮ menu's "Docs"). Next:
-  `scroll-areas.md`, its stopped agent's half-done changes in `git stash` ("scroll-areas
-  clear-words, unfinished": check or drop them, then run the brief), then the rest of "The pages"
-  in order (placing over, collapse, themes, page format, component blocks, validator rules, the
-  root theme's two, how it's built, references, to-do), then `docs/editor.md`.
 - **Clear words, scroll areas done** (2026-12-05): "a surface's class" is "styles a box as a
   surface"; the caveat's "a stray shadow or a missing fade" was the root theme's look, now
   theme-neutral; the stop-at-the-end swipe is `sl-scroll-x`'s only (its code comment said every
   `sl-scroll-*`, fixed). Next: `placing-over.md`.
+- **Docs on the site, by reader** (2026-12-09): /docs shows only the docs whose `for:` names an
+  author group; the rest go to admins only, from the Function's own bundle.
+- **Resume here** (2026-12-09): the clear-words pass, from `placing-over.md` (its agent was
+  stopped by the usage limit before changing anything: start it fresh with the brief), then
+  collapse, themes, page format, component blocks, validator rules, the root theme's two, how it's
+  built, references, to-do, then `docs/editor.md`. The owner has a new rough plan to cut and
+  reorganise the docs again: the entry page the editor's "Docs" opens on holds what an editor user
+  doesn't need, and repeats what will go out of date. Settle that plan before or after the pass,
+  with the owner.
