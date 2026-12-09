@@ -23,11 +23,3 @@ Each is registered as not inherited, so a box's part doesn't reach the boxes ins
 [semantic token](../glossary.md#semantic-token) (words joined by an underscore: `--sf-fg_primary`)
 or a [range token](../glossary.md#range-token) (its step after a hyphen: `--sf-primary-5`,
 `--sf-radius-2`). The full details are in tokens.md.
-
-## Layout channels
-
-Inside a component, a layout (the gap between a button's icon and its label, or between a
-picker's controls) reads the channel with a [scale step](../glossary.md#scale-step) as its
-fallback: `gap: var(--sf-gap, var(--sf-spacing-xs))`, so `sf-gap-*` on that same element changes
-it. A scale step alone (`var(--sf-spacing-xs)`) isn't the way: it leaves `sf-gap-*` nothing to
-change.

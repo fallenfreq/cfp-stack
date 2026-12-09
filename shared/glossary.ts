@@ -442,7 +442,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A block drawn by a component, such as a Card or Columns, rather than a plain HTML element. It's two boxes: its own, and one inside that its blocks go in.",
 		forms: ['component block', 'component blocks'],
 		checked: true,
-		more: [doc('docs/design-system/component-blocks.md', 'Component blocks')],
+		more: [doc('docs/design-system/components/README.md', 'Components')],
 	},
 	{
 		name: 'Text style',
@@ -588,7 +588,7 @@ export const GLOSSARY: readonly Term[] = [
 		forms: [],
 		checked: false,
 		more: [
-			doc('docs/design-system/component-blocks.md', "Rules are written for the page's HTML"),
+			doc('docs/design-system/components/README.md', "A layout's content box draws nothing"),
 			mdn('Web/CSS/display', 'display'),
 		],
 	},
@@ -777,7 +777,7 @@ export const GLOSSARY: readonly Term[] = [
 		definition: "A block the editor draws with a Vue component. TipTap's name.",
 		forms: ['node view', 'node views'],
 		checked: true,
-		more: [doc('docs/design-system/component-blocks.md', 'Component blocks')],
+		more: [doc('docs/design-system/components/README.md', 'Components')],
 	},
 ]
 

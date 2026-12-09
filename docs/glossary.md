@@ -78,7 +78,7 @@ sf-variant"](design-system/essentials/boxes.md).
 A block drawn by a component, such as a Card or Columns, rather than a plain HTML element. It's two
 boxes: its own, and one inside that its blocks go in.
 
-More: [design-system/component-blocks.md, "Component blocks"](design-system/component-blocks.md).
+More: [design-system/components/README.md, "Components"](design-system/components/README.md).
 
 ### Context class
 
@@ -453,8 +453,8 @@ An element straight inside another, with nothing between.
 Makes a box draw nothing of its own, so what's inside it is laid out as if the box weren't there. A
 layout block's inner box uses it, so its blocks are the layout's own items.
 
-More: [design-system/component-blocks.md, "Rules are written for the page's
-HTML"](design-system/component-blocks.md); [MDN,
+More: [design-system/components/README.md, "A layout's content box draws
+nothing"](design-system/components/README.md); [MDN,
 "display"](https://developer.mozilla.org/en-US/docs/Web/CSS/display).
 
 ### Element selector
@@ -563,7 +563,7 @@ More: [editor.md, "The code view refuses what isn't the page's form"](editor.md)
 
 A block the editor draws with a Vue component. TipTap's name.
 
-More: [design-system/component-blocks.md, "Component blocks"](design-system/component-blocks.md).
+More: [design-system/components/README.md, "Components"](design-system/components/README.md).
 
 ### Tools
 

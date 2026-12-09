@@ -53,14 +53,14 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
       can't know where pages hide blocks. "After any block" (`* + *`) counts only shown blocks
       (component-blocks.md).
     - `require-container-name` (a component's styles): an `@container` query without a name
-      (component-blocks.md, "Writing a component block").
+      (docs/design-system/components/README.md, "Writing a component block").
     - `no-root-height` (a component's styles): a height on the component's root (`height`,
       `block-size`): it fills a row however the page builder aligns the row's blocks
-      (component-blocks.md, "Writing a component block").
+      (docs/design-system/components/README.md, "Writing a component block").
     - `require-cascade-layer` (a component's styles): CSS outside a cascade layer
-      (component-blocks.md, "Writing a component block").
-    - A component's code, each citing component-blocks.md, "Writing a component block":
-      `one-root-element`, more than one root element, or `inheritAttrs: false`, so the root
+      (docs/design-system/components/README.md, "Writing a component block").
+    - A component's code, each citing docs/design-system/components/README.md, "Writing a component
+      block": `one-root-element`, more than one root element, or `inheritAttrs: false`, so the root
       doesn't wear the node's classes; `require-slot-in-root`, `<slot />` that isn't a direct
       child of the root; `no-editor-events-in-emits`, `click`, `pointerdown`, `mousedown`, `copy`,
       `cut` or `paste` in `emits`; `no-collapse-measuring-outside`, a collapsing layout in a
@@ -74,8 +74,9 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
     - **A citation's link lands on the page's top**, not its section: bold leads get no anchor
       where the docs are read (GitHub, the IDE), so a reader of a rule hunts for its reason and
       comes back. A link to the exact section needs an anchor for each cited section.
-    - **`no-width-container` flags a named width container**, which component-blocks.md, "Avoid
-      containers of your own", allows when one is needed.
+    - **`no-width-container` flags a named width container**, which
+      docs/design-system/components/README.md, "Avoid containers of your own", allows when one is
+      needed.
     - **"Width container" is our word for CSS's container**: the docs move to CSS's terms page by
       page (the theme docs plan, "Clear words"); the rule's name and the code comments that say
       it (`slLayout.ts`, `generateCss.ts`, `shared/layouts.ts`, `SiteNav.vue`) follow, the name

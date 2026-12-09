@@ -106,8 +106,9 @@ isn't enough: the width still comes from the file. A size in the picture's
 [inline style](../../glossary.md#inline-style) doesn't count, so there's one way to give a picture
 its size. A frame is a plain box or a block with a layout: a Card with none keeps its blocks in an
 inner box of its own, which the fit doesn't reach through (only a layout's inner box has
-[`display: contents`](../../glossary.md#display-contents), component-blocks.md), so a Card that
-frames a picture takes a layout too, such as Stack.
+[`display: contents`](../../glossary.md#display-contents), docs/design-system/components/README.md,
+"A layout's content box draws nothing"), so a Card that frames a picture takes a layout too, such as
+Stack.
 
 <!-- begin class list: sl-aspect-16-9 sl-aspect-4-3 sl-aspect-1-1 sl-aspect-9-16 sl-object-cover sl-object-contain sl-object-fill sl-object-none -->
 

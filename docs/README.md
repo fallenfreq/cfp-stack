@@ -41,7 +41,7 @@ that home, or is generated from it where a copy must exist.
 | What Claude needs in every session                            | `CLAUDE.md`: the rules for every task and which commands Claude runs when; it cites the READMEs for the rest                                                                                                                     |
 | What one person's Claude has learnt about working with them   | Claude's memory, outside the repo; anything about the project goes in the repo                                                                                                                                                   |
 | Help for content authors                                      | The editor; the rules their pages follow are the design system's pages for `content` (below)                                                                                                                                     |
-| Guides for theme and component authors                        | The page for its topic, starting with who it's for: `docs/design-system/component-blocks.md`, "Writing a component block"                                                                                                        |
+| Guides for theme and component authors                        | The page for its topic, starting with who it's for: `docs/design-system/components/README.md`, "Writing a component block"                                                                                                       |
 
 **Plans** run their course: when one is done, what it found that's still open goes to its doc's
 known issues, its lasting facts to their homes, and the plan is deleted. Git keeps it.

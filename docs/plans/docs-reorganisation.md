@@ -148,7 +148,7 @@ All four readers. In this order:
   `--sf-icon_scale`; `classes.md`: Headings, and Utility's text rows.
 - **`essentials/spacing`, "Spacing".** Purpose: set gaps and padding. From `tokens.md`: the
   spacing range; `classes.md`: Utility's gap and padding rows. For theme and component authors:
-  Utility's paragraph on layout channels; `custom-properties.md`, "Layout channels" but for its
+  Utility's paragraph on layout channels; `custom-properties.md`, Layout channels but for its
   last paragraph.
 - **`essentials/corners-lines-shadows`, "Corners, lines and shadows".** Purpose: set corners,
   line widths, dividing lines, shadows and blur. From `tokens.md`: the radius, stroke, shadow and
@@ -171,8 +171,8 @@ Component authors, theme authors, maintainers.
   but what goes to Themes, with "Writing a component block" kept as a section, and from "Rules
   are written for the page's HTML" its bullet "A layout's content box draws nothing"; its
   sentence "The generator rewrites each rule as it writes the stylesheet" goes, as How it's
-  built already says it. From `tokens.md`, "Component authors: a class first, then a token named
-  for its use"; `custom-properties.md`, "Layout channels", its last paragraph; the last sentence
+  built already says it. From `tokens.md`, Component authors: a class first, then a token named
+  for its use; `custom-properties.md`, Layout channels, its last paragraph; the last sentence
   of `element-markers.md`'s paragraph on a marker with no rules left (a component's own marker).
   Cites Scrolling's component author part and Themes' rules a component meets.
 - **`components/element-markers`, "Element markers".** Purpose: know what each marker names and

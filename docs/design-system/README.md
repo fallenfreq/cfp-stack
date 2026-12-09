@@ -76,6 +76,7 @@ saved as classes, which stay with the content.
   [collapse](../glossary.md#collapse).
 - `themes.md`: what a theme is.
 - `essentials/page-format.md`: the one form of HTML a page is written in.
+- `components/README.md`: Components.
 - `component-blocks.md`: [component blocks](../glossary.md#component-block), which a component
   draws, and writing one.
 - `reference/validator-rules.md`: the rules the validator checks, in elements and in CSS.

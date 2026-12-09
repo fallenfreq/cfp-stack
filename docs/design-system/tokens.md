@@ -9,19 +9,6 @@ The [tokens](../glossary.md#token) a [theme](../glossary.md#theme) gives values 
 kinds, each colour's [fill](../glossary.md#fill) and [ink](../glossary.md#ink), how colours and
 their [alpha](../glossary.md#alpha) are written, and when a token belongs.
 
-**Component authors: a class first, then a token named for its use.** A component's author
-doesn't use the colour and [alpha](../glossary.md#alpha) classes (page-format.md, "Classes, not
-values"). They choose, in this order:
-
-1. A class that says what the element is, such as `sf-depth-1` for a card (naming.md, "The
-   vocabulary is the contract; the CSS properties a class sets are the theme's choice").
-2. In the component's own CSS, a [token](../glossary.md#token) named for its use, such as
-   `--sf-border_color` for a dividing line.
-3. Only if no such token fits, a step of a range, such as `--sf-primary-3`.
-
-Why: so the component still looks right when the theme changes. Each theme decides how a card or a
-dividing line looks; a range step is only a value, and it may not suit another theme.
-
 ## When a token belongs
 
 Three rules:
