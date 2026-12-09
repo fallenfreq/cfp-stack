@@ -1386,6 +1386,11 @@ Found so far; the move adds the rest.
 - **Clear words, root theme parts done** (2026-12-09): the glow is on every box at loudness 2 or
   3 that is current or selected, with a fill or not (its rule names only the loudness); the page,
   the glossary's Glow and the seed's comment follow.
+- **Clear words, the editor page done** (2026-12-09): block tools' classes go on the block, text
+  tools' on a span (it said all on the block); the glossary's Breadcrumbs (the top bar's second
+  row) and Tools (a block or its text) follow. For the owner: the code view's messages still say
+  "looks"; Save turns to the danger variant when a save fails, where the page says it keeps one
+  quiet look.
 - **Resume here** (2026-12-09): the eight spec and root-theme pages are done; the owner's calls
   on what they found:
     1. Agreed, to do: collapse.md's "a layout holding a collapsing element becomes a container" is
@@ -1398,6 +1403,6 @@ Found so far; the move adds the rest.
        agent sweeps code comments and the check title "a band has no shadow" for the approved
        terms, the manager checks and commits. Rule ids stay (new vocabulary, on the to-do);
        `how-its-built.md` stays out of the pass.
-    5. Open: the owner left out a third file besides the to-do and `how-its-built.md`; references
-       or `docs/editor.md`? Ask, then the pass on whichever remains.
+    5. Done: `references.md` stays out with the to-do and `how-its-built.md` (owner);
+       `docs/editor.md` had the pass (below).
        Then the owner's reorganisation. Nothing pushed since `98d2126`: push with the owner's go-ahead.

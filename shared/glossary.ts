@@ -727,7 +727,7 @@ export const GLOSSARY: readonly Term[] = [
 		name: 'Breadcrumbs',
 		kind: 'editor',
 		definition:
-			"The row under the editor's top bar naming the blocks around the cursor; a click on one selects it.",
+			"The second row of the editor's top bar, naming the blocks around the cursor; a click on one selects it.",
 		forms: ['breadcrumbs'],
 		checked: true,
 		more: [doc('docs/editor.md', "The editor's screen")],
@@ -744,7 +744,7 @@ export const GLOSSARY: readonly Term[] = [
 		name: 'Tools',
 		kind: 'editor',
 		definition:
-			"The editor's controls that set a block's classes: the colours, Corners and the text styles.",
+			"The editor's controls that set classes on a block or on its text: the colours, Corners and the text styles.",
 		forms: ['tools'],
 		checked: false,
 		more: [doc('docs/editor.md', "The tools offer the theme's values only")],

@@ -30,6 +30,7 @@ const GLOSSARY_LINKED = [
 	'docs/theme-system/component-blocks.md',
 	'docs/theme-system/root-theme/README.md',
 	'docs/theme-system/root-theme/parts.md',
+	'docs/editor.md',
 ]
 
 // No casts, `any` or `!`, so the types hold everywhere in the files given them. A rule's `check` is

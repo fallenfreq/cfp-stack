@@ -6,117 +6,137 @@ for: [maintainers]
 # The editor
 
 How the app's page editor behaves, and why: how a page is saved and where it's shown, the
-editor's screen and its top bar, how editing keeps a block's settings, the tools, the warnings,
-and the code view.
+editor's screen and its top bar, how editing keeps a [block](glossary.md#block)'s settings, the
+[tools](glossary.md#tools), the warnings, and the [code view](glossary.md#code-view).
 
-The editor exposes the content-author surface — picker controls translate to `sf-` and
-`sl-` classes on `node.attrs.class`. Component-author and theme-author surfaces live
-outside the editor.
+The editor gives content authors their tools, which set `sf-` and `sl-` classes: a block's on the
+block (`node.attrs.class`), and text's on a span around it. Component and
+[theme](glossary.md#theme) authors' tools are outside the editor.
 
 **A page is saved as TipTap's JSON** (`getJSON()`), made from its written form, the HTML
 (docs/theme-system/page-format.md, "A page's form").
 
 **Where a page is shown.** The editor, the home page and the preview show a page in the page shell
 (`SfPageShell`), so a page is edited as it sits there. A collection's sheet (`StackableSheet`) is
-an inset whose margin is its padding, so a page there sits on the sheet's line and bleeds to its
+an [inset](glossary.md#inset) whose margin is its padding, so a page there sits on the sheet's
+[inset line](glossary.md#inset-line), and its blocks can [bleed](glossary.md#bleed) to the sheet's
 edges.
 
 **The site's frame** puts the page margin (`--sf-spacing_page`) above the site's header and
-between the header, the page and the footer, as at the page's sides, so a page adds no top or
-bottom room of its own. The editor shows its own bars in place of the header and footer, and
-while the page is editable it scrolls on until its last line sits under them; that room isn't
-the theme's.
+between the header, the page and the footer, as at the page's sides, so a page adds no space above
+or below of its own. The editor shows its own bars in place of the header and footer, and while the
+page is editable it scrolls on until its last line sits just below the top bar; that space is the
+editor's, not the [theme](glossary.md#theme)'s.
 
 **The editor's screen** is full screen, as page editors' are (WordPress's since 5.4,
-Squarespace, Webflow): the site's header and footer go (the route's `editor` meta), and its top
-bar has two rows at every width, so each control has one place a phone and a desktop share. The
-page's row holds Exit, the name, the warnings, Save, Code view and "⋮"; the node path has the
-second row to itself, as wide as the screen. Exit opens the page the editor was opened from, as a
-link does, so the Leave question always applies; with none, home. Save says how the page stands
-in words ("Save", "Saving…", "Saved") and shows only to whoever could save. The editors scroll the
-line being written clear of the bar (`scrollClearOfEditorTopBar.ts`).
+Squarespace, Webflow): the site's header and footer are hidden (the route's `editor` meta), and its
+top bar has two rows at every width, so each control is in the same place on a phone and a desktop.
+The page's row holds Exit, the page's name, the warnings, Save, [Code view](glossary.md#code-view)
+and "⋮"; the [breadcrumbs](glossary.md#breadcrumbs) have the second row to themselves, as wide as
+the screen. Exit opens the page the editor was opened from, as a link does, so the
+[unsaved-changes prompt](glossary.md#unsaved-changes-prompt) always applies; with none, the home
+page. Save shows only to someone who could save. Both editors, the page's and the code view's,
+scroll the line being written clear of the bar (`scrollClearOfEditorTopBar.ts`).
 
-The page's row is on the page's surface (depth 0), padded by its size; the path's row is a bar
-(depth 1) dividing it from the page. The page's Cards (depth 1) scroll under the path's row, the
-same shade: its stuck line and soft shadow lift it off them. Depth 2, a layer above them, would put
-its coloured words on the menu shade and let the ⋮ menu blend into it.
+The page's row is on the page's [surface](glossary.md#surface) ([depth](glossary.md#depth) 0),
+padded by its size; the breadcrumbs' row is a bar (depth 1) dividing it from the page. The page's
+Cards (depth 1) scroll under the breadcrumbs' row, which is the same shade: its line and soft
+shadow while [stuck](glossary.md#stuck) lift it off them. Depth 2, a level above them, would put
+its coloured text on the menu's shade and let the ⋮ menu blend into it.
 
-Exit is an arrow back, not ✕, which reads as closing and throwing away. Where the page's row is
-narrow (`xs`, a phone), the warnings and Code view go into "⋮", as the site's nav puts its links
-in a menu, so the name keeps its room in any theme; "⋮" then wears a mark (`SfBadge`). The badge
-is the mark's own component, not the menu's, so anything can wear one. The mark is a dot in the
-warnings' colour, as apps mark a "⋮" with something in it; the number is the menu's first item. A
-count from two figures would grow back over the narrow dots. The dot sits on the top end corner,
-so the page's row is a size up (`sf-size-xs`, the path's `sf-size-2xs`): its padding gives the dot
-room under the top of the screen, as the theme's own padding beats any the bar could add.
+Exit is an arrow back, not ✕, which reads as closing and throwing away. Where the page's row is at
+or below the `xs` [breakpoint](glossary.md#breakpoint) (a phone), the warnings and Code view go
+into "⋮", as the site's nav puts its links in a menu, so the name keeps its space whatever the
+[theme](glossary.md#theme); "⋮" then wears a [badge](glossary.md#badge) (`SfBadge`). The badge is
+its own component, not the menu's, so anything can wear one. It's a dot in the warnings' colour, as
+apps put a badge on a "⋮" with something in it; the number is the menu's first item. A
+[counter](glossary.md#counter) would grow over the narrow dots of "⋮" once it reached two figures.
+The dot sits on the top-end corner, so the page's row is a size up (`sf-size-xs`; the breadcrumbs'
+row is `sf-size-2xs`): its padding gives the dot room below the top of the screen, as the theme's
+own padding is better than any the bar could add.
 
-Changes not yet saved show as a mark on the page's name, as editors mark an edited document by its
-name; Save keeps one quiet look and says how the page stands in words ("Save", "Saving…",
-"Saved"), which screen readers hear. A filled Save isn't the sign, and a coloured mark could read
-as "saved". The name's box is as wide as the name, and the mark follows it on its line, centred, a
-gap after the box, as editors put an unsaved dot after a file's name; on the box's corner it would
-sit on the box's edge. Cmd+S (Ctrl+S) saves too, from anywhere in the editor; Save stays in the bar
-for touch screens.
+Changes not yet saved show as a badge after the page's name, as editors mark an edited document
+by its name; Save keeps one [quiet](glossary.md#loudness) look and says how the page stands in
+words ("Save", "Saving…", "Saved"), which screen readers hear. A filled Save isn't the sign, and a
+coloured badge could read as "saved". The name's box is as wide as the name, and the badge follows
+it on its line, centred, a gap after the box, as code editors put an unsaved dot after a file's
+name; on the box's corner it would sit on the box's edge. Cmd+S (Ctrl+S) saves too, from anywhere
+in the editor; Save stays in the bar for touch screens.
 
 A tool changes a block's settings in place (`updateAttributesAt`), never by writing the block
 anew, so a block selected whole stays selected and keeps its other settings; only a change of the
-block's kind replaces it. A block inside a line (an icon, a span block) too. A lint rule keeps it
-so (`client/eslint.config.js`).
+block's kind replaces it. The same goes for a block inside a line of text (an icon, an
+[inline node](glossary.md#inline-node)). A lint rule enforces it (`client/eslint.config.js`).
 
-**Enter keeps a block's classes.** The line it makes wears the classes of the block it splits, not
-its id, so the line after a heading with an `sf-heading-*` class gets it too.
+**Enter keeps a block's classes.** The [block](glossary.md#block) it makes wears the classes of the
+block it splits, but not its id, so the line after a heading with an `sf-heading-*` class gets it
+too.
 
-**A copy's edges** (`copyAndPaste.ts`): a span block at an edge that the copy holds words of goes
-in whole, as part of bold text pastes bold; one it holds nothing of is left out. A click just after
-an icon puts the cursor inside it, at its end, and a copy from there would hold the icon empty.
+**A copy's edges** (`copyAndPaste.ts`): an [inline node](glossary.md#inline-node) at an edge of
+the copy, holding some of the copied text, is copied whole, as part of bold text pastes bold; one
+holding none of it is left out. A click just after an icon puts the cursor inside it, at its end,
+and a copy from there would otherwise hold an empty icon.
 
-Every kind of block can be selected whole, none is marked not selectable: Undo and Redo bring a
-block selected whole back as one only if its kind is selectable, and the app selects every kind
-whole (a frame click, a crumb, a drop).
+Every kind of [block](glossary.md#block) can be selected whole; none is marked not selectable.
+Undo and Redo bring back a block selected whole as one only if its kind is selectable, and the app
+selects every kind whole (a click on its frame, a [breadcrumb](glossary.md#breadcrumbs), a drop).
 
 **The tools offer the theme's values only**: the colour tools its colours, Corners its sizes, the
-text tools its looks (docs/theme-system/page-format.md, "Theme values, or a value of its own"). If
-free colours are ever wanted, they're a tool of their own, not part of the theme's colour tools.
-No tool writes a value into a block's style: a pick replaces a value of the block's own that it
-would override, and keeps the rest.
+text tools its [text styles](glossary.md#text-style) (docs/theme-system/page-format.md, "Theme
+values, or a value of its own"). If any colour at all is ever wanted, it's a tool of its own, not
+part of the [theme](glossary.md#theme)'s colour tools. No tool writes an
+[inline style](glossary.md#inline-style): a value selected in a tool replaces a value in the
+[block](glossary.md#block)'s inline style that would override it, and keeps the rest.
 
-- **Colours**: the tools keep a theme colour as its names, the colour's and its see-through
-  step's (`primary-5`, `3`), from the class they read to the class they write, so nothing is
-  turned into a colour value and read back: a class the theme makes no colour for
-  (`sf-color-brand`) is written back as it came, and a see-through step needs no theme tokens to
-  be kept. Every colour is offered in the colour tools by its own name, one that points at
-  another included (the brand, the inks, the page's surface, the border colour), with classes
-  that read it, so an author's choice follows a theme that points it elsewhere later. A colour
-  with a strength of its own (`--sf-border_color`'s is `--sf-border_alpha`) is offered at that
-  strength, which a strength class still changes.
-- **Text**: a pick sets only its own looks and keeps the others: a theme colour picked over a
-  pasted red shows, and a size picked keeps a pasted font. `font` isn't a property the looks set,
-  so no pick takes it out: it's taken off in the code view.
-- **Corners**: the row is "none", then the theme's sizes (`sf-radius-0` … `sf-radius-full`).
-  None takes the setting off, so the block's corners are the theme's for it: a Card's are rounded
-  (8px in the default theme), a paragraph's square, and a theme change reaches them. 0 is square
-  whatever the theme does for the block: a Card set to 0 stays square. A corner size of the
-  block's own makes the tool say "Not a theme size", as it does for a size class the theme doesn't
-  have; picking a size or none replaces it. The tool doesn't read the size's value, so any way of
-  writing one (a single corner, logical corners, oval corners) is kept whole, and `0` or a theme
-  size written in the style says "Not a theme size" too, as the colour tools say of a colour in a
-  block's style.
+- **Colours**: the tools keep a [theme](glossary.md#theme) colour by its names, the colour's and
+  its [alpha](glossary.md#alpha) step's (`primary-5`, `3`), from the class they read to the class
+  they write, so nothing is turned into a colour value and read back: a class the theme makes no
+  colour for (`sf-color-brand`) is written back as it came, and an alpha step is kept without the
+  theme's [tokens](glossary.md#token). Every colour is offered in the colour tools by its own
+  name, including one that points at another (the brand, the [inks](glossary.md#ink), the page's
+  [surface](glossary.md#surface), the border colour), with classes that read it, so a colour an
+  author selects follows a theme that later points it elsewhere. A colour with an alpha of its own
+  (`--sf-border_color`'s is `--sf-border_alpha`) is offered at that alpha, which an alpha class
+  still changes.
+- **Text**: a value selected sets only its own [text style](glossary.md#text-style) and keeps the
+  others: a [theme](glossary.md#theme) colour selected over a pasted red shows, and a size selected
+  keeps a pasted font. `font` isn't one of the properties text styles set, so selecting a value
+  never takes it out: it's taken off in the [code view](glossary.md#code-view).
+- **Corners**: the row is "none", then the [theme](glossary.md#theme)'s sizes (`sf-radius-0` …
+  `sf-radius-full`). None takes the setting off, so the [block](glossary.md#block)'s corners are
+  the theme's for it: a Card's are rounded (8px in the [root theme](glossary.md#root-theme)), a
+  paragraph's square, and a theme change reaches them. 0 is square whatever the theme does for the
+  block: a Card set to 0 stays square. A corner size in the block's
+  [inline style](glossary.md#inline-style) makes the tool say "Not a theme size", as it does for a
+  size class the theme doesn't have; selecting a size or none replaces it. The tool doesn't read
+  the size's value, so any way of writing one (a single corner, logical corners, oval corners) is
+  kept whole, and `0` or a theme size written in the inline style says "Not a theme size" too, as
+  the colour tools say of a colour in a block's inline style.
 
-**The editor** runs every rule that can break on a page, on its blocks, their own style and the
-styles their text and inline blocks are written with, after each change. A block a rule names
-wears `sf-is-error` for a problem or `sf-is-warning` for a suggestion, and a selected block wears
-`sf-on-targeted`, so the theme draws both (the root theme's: docs/theme-system/root-theme/parts.md,
-"Line parts"). The editor draws no look of its own: every theme can make its warnings fit. Its
-Attributes panel lists why, above the rows where most are fixed, with the classes the block wears
-by itself, which no row shows, so a warning appears or goes as the class row's change applies. The
-node path shows the blocks around the cursor that have one, and the top bar's count goes to the
-next. The Attributes button, the path's crumbs and the count each take the colour of the warnings
-they point to, as a block's line does: the error colour where a problem is among them, the warning
-colour for suggestions alone. Warnings are for the person editing: a save never waits for them or
-stops on them, and nothing checks a page on the server when it's saved.
+**The editor** runs every validator rule a page can break, on its blocks, their
+[inline styles](glossary.md#inline-style) and the inline styles their text and
+[inline nodes](glossary.md#inline-node) are written with, after each change. A
+[block](glossary.md#block) a rule names wears `sf-is-error` for a
+[problem](glossary.md#problem) or `sf-is-warning` for a [suggestion](glossary.md#suggestion), and
+a block selected in the editor wears `sf-on-targeted`, so the [theme](glossary.md#theme) draws
+both (the [root theme](glossary.md#root-theme)'s: docs/theme-system/root-theme/parts.md, "Line
+parts"). The editor draws no look of its own, so every theme can make the warnings fit its look.
+Its [Attributes panel](glossary.md#attributes-panel) lists the block's warnings above the rows
+where most are fixed, with the classes the block wears by itself, which no row shows, so a warning
+appears or goes as a change in the class row applies. The [breadcrumbs](glossary.md#breadcrumbs)
+show which blocks around the cursor have one, and the top bar's count goes to the next. The
+Attributes button, the breadcrumbs and the count each take the colour of the warnings they point
+to, as a block's line does: the error colour where a problem is among them, the warning colour
+for suggestions alone. Warnings are for the person editing: a save never waits for them or stops
+on them, and nothing checks a page on the server when it's saved.
 
-**The code view refuses what isn't the page's form**, saying what to write: other attributes on a
-span (`title`, `data-*`); a mark whose words didn't all come out inside what was written for it
-("… Put the looks on one span.", "…: inline code takes no looks." or "…: inline code takes no
-other formatting."); and a look on other formatting, saying where it goes: on a span around bold,
-none on inline code (docs/theme-system/page-format.md, "Nested text styles").
+**The code view refuses what isn't the page's form**, and its message names what the page can't
+keep, saying what to write where the form has another way:
+
+- other attributes on a span (`title`, `data-*`);
+- formatting inside formatting that can't hold it, so some of its text came out outside it:
+  [text styles](glossary.md#text-style) inside text styles, or inline code inside bold ("… Put
+  the looks on one span.", "…: inline code takes no looks." or "…: inline code takes no other
+  formatting.");
+- a text style on other formatting, saying where it goes: on a span around bold, none on inline
+  code (docs/theme-system/page-format.md, "Nested text styles").

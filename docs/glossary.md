@@ -520,7 +520,8 @@ More: [editor.md, "The editor"](editor.md).
 
 ### Breadcrumbs
 
-The row under the editor's top bar naming the blocks around the cursor; a click on one selects it.
+The second row of the editor's top bar, naming the blocks around the cursor; a click on one selects
+it.
 
 More: [editor.md, "The editor's screen"](editor.md).
 
@@ -538,7 +539,8 @@ More: [theme-system/component-blocks.md, "Component blocks"](theme-system/compon
 
 ### Tools
 
-The editor's controls that set a block's classes: the colours, Corners and the text styles.
+The editor's controls that set classes on a block or on its text: the colours, Corners and the text
+styles.
 
 More: [editor.md, "The tools offer the theme's values only"](editor.md).
 
