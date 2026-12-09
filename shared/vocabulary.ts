@@ -574,7 +574,7 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 		name: 'sl-over',
 		kind: 'layout',
 		description: "Sits over the box it's in, out of the flow; alone it covers the box",
-		examples: ["a mark on a card's corner", 'a caption over a picture'],
+		examples: ["a badge on a card's corner", 'a caption over a picture'],
 	},
 	{
 		name: 'sl-row',

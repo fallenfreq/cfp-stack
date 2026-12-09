@@ -7,7 +7,7 @@ import type { ElementRule } from '../core.ts'
 export const noOverInComponent: ElementRule = {
 	name: 'no-over-in-component',
 	type: 'problem',
-	description: `\`sl-over\` straight in a component block (placing-over.md).`,
+	description: `\`sl-over\` on a direct child of a component block (placing-over.md).`,
 	check(tree, report) {
 		visit(tree, 'element', (element, _index, parent) => {
 			if (parent?.type !== 'element' || !parent.tagName.includes('-')) return

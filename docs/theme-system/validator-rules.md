@@ -20,7 +20,7 @@ editor"; the places to come: `todo.md`, "The validator and linter").
 - **`no-bleeding-center`**: `sl-center` and `sl-bleed` on one box, a Centre block included (side-margins.md, "A centred column doesn't bleed").
 - **`no-collapse-straight-in-columns`**: A layout that collapses, straight in a column of a split, Columns or a grid; one straight in an inset isn't flagged (collapse.md, "Which box is the container").
 - **`no-over-with-placement`**: `sl-over` with `sl-pin-*`, `sl-bleed`, `sl-center` or `sl-row` on one box (placing-over.md).
-- **`no-over-in-component`**: `sl-over` straight in a component block (placing-over.md).
+- **`no-over-in-component`**: `sl-over` on a direct child of a component block (placing-over.md).
 - **`require-picture-size`**: A picture with no size of its own: no width and height in its HTML, no aspect ratio with a fit, and not the only block of a frame with both (layout.md, "Layout primitives", "A picture's space before it loads").
 - **`valid-heading-class`**: An `sf-heading-*` class on an element that isn't a heading (h1–h6), or two on one heading (vocabulary.md, "Vocabulary governance"; classes.md, "Headings").
 - **`prefer-center-around-video`** (a suggestion): `sl-center` on a video (page-format.md, "Defaults the author can override").
