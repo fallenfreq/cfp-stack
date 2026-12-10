@@ -335,36 +335,30 @@ what a rule means, a judgement these rules don't settle.
 - **Nothing outside the entry.** A problem found on the way joins the findings.
 - **A clean page's rules hold** (step 2 moves them to `docs/README.md`), and the guards stay at 0.
 
-## Left after the copy
+## Left after the reader walks
 
-Small points the copy found on other pages, for the reader walks (step 8) or Done (step 10):
+For examples (step 9) or Done (step 10):
 
-- The glossary's "Overhang" says a badge's; a floating counter has one too. Its "Part" says pages
-  and components never set one, not that a theme on our root theme does.
-- placing-over.md restates that a component block is two boxes: it could cite
-  docs/design-system/components/README.md, "A component block's two boxes".
-- The rule that a rule naming several classes goes in the layer of its highest class is only on
-  Themes; its natural home is cascade-layers.md. boxes.md and colour.md cite Themes without a
-  section.
-- naming.md says `heading-1..3` follow the document's outline; text.md says a heading class is
-  prominence whatever its place in the outline.
-- The to-do's "The vocabulary's name patterns" still calls primary, alpha and weight numbered by
-  their own direction: settled by "Numbered scales say no direction" but for its loudness
-  question.
-- Not checked in a browser: `sl-squeeze` keeping icons' and controls' size (no rule of its own,
-  the browser's min-content default); text pasted from another app always carrying more than
-  text styles, and Enter inside an inline node doing nothing (page-format.md); Components'
-  measured root heights and the Columns-in-a-Split widths.
-- Step 9: Themes' `.theme-editorial` example changes `--sf-primary` without `--sf-fg_on_primary`,
-  against Colour's rule, and is much like `.theme-flat`.
-
-## Found by the copy
-
-For the owner, each checked in the code; the page's words left as they were until decided:
-
-- Settled on the page: Divide's `> * + *` stays as a rule for every theme, in the theme authors'
-  part: the spec's promise that a hidden child leaves no divider holds only for a rule written
-  from any child, the form the generator rewrites.
+- Step 9: examples write a box as a plain `<div class="sl-…">`, which the code view refuses: the
+  editor reads a box only as `<div data-container>` (layout.md, side-margins.md, placing-over.md,
+  the Introduction). The docs' example check runs the validator, not the editor. Themes'
+  `.theme-editorial` changes `--sf-primary` without `--sf-fg_on_primary`, against Colour's rule,
+  and is much like `.theme-flat`.
+- Not checked in a browser: `sl-squeeze` keeping icons' and controls' size; text pasted from
+  another app always carrying more than text styles, and Enter inside an inline node doing
+  nothing; Components' measured root heights and the Columns-in-a-Split widths; a Columns or Split
+  block also given `--sl-cols` or `--sl-template` in its inline style.
+- For the owner, vocabulary examples: `sf-is-contained`'s "a button in a card" reads as any button
+  in a card; `sf-is-overlay`'s examples have no caption over a picture, which the pages now say
+  wears it. A link with a button's look has no way yet (the to-do's "Only marked elements get the
+  theme's look").
+- Code: five components keep CSS outside `@layer ui` (`BasicCard.vue`, `MaterialIcon.vue`,
+  `ToolbarColorControl.vue`, `AdminCollectionsView.vue`, `TiptapEditor.vue`); comments citing
+  scroll-areas.md's "Caveat — nested scroll areas" for the selectors' cause (`seed.ts`,
+  `slCombined.ts`, the to-do) and `noOverInComponent.ts` citing "Placing a box over another" for
+  the two boxes now find the cause elsewhere on the page. `docs/editor.md` could say a block's
+  text colour is set in the Attributes panel or code view, as the colour tool sets a block's
+  background.
 
 ## Fixed before the plan
 
@@ -457,3 +451,13 @@ part of the layout.
   from the code's; Page format's elements include `pre.sf`; our root theme's Inks say which follow
   their fill. Parked in the to-do: one list of the elements `sf` can mark, pages and a warning
   following it. Next: the reader walks (step 8).
+- **Step 8 done** (2026-12-10): three readers (content, component and theme authors, each with a
+  task in their own words, public pages only) and a cross-check; 67 findings. The owner decided ten:
+  themes stack and a dark mode switch is a component (Themes); a public page cites only public
+  pages, checked by `pnpm test`; our root theme's token values and the breakpoints' widths made
+  from the seed; no loudness class makes no claim; Element markers for content authors too; a
+  colour class read by its whole name (code); the top bar's `sf-is-sticky` and component blocks
+  from their own files (to-do); a corner label needs nothing new. The rest fixed by five agents,
+  a page set each, checked against the code and committed; the glossary's and to-do's by the
+  manager. The copy's leftovers settled but what's under "Left after the reader walks". Next:
+  examples (step 9).
