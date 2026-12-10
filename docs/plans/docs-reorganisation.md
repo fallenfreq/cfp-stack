@@ -285,8 +285,11 @@ owner's go-ahead.
    these two to `pnpm test`); `pnpm test` checks every class and token is on a Guide page.
 7. **Copy, one page at a time.** Each page's purpose and readers agreed first (its entry
    above). Then: it opens with what it covers; a part for one author leads with that author; a
-   rule said on another page becomes a citation of it; a sentence that trips a reader of that
-   page is rewritten; a fact is checked in the code. Themes gains the words of "Writing a theme's
+   rule said on another page becomes a citation of it; each section is written as clearly and
+   briefly as its own point needs, judged one section at a time, as a simple point needs a
+   sentence and a hard one its explanation, example or steps, so a page's sections aren't one
+   length or shape (owner, 2026-12-10: no length rule fits every point); a fact is checked in
+   the code. Themes gains the words of "Writing a theme's
    CSS", the root theme's page "A theme built on ours". Nothing true dropped: what leaves a page
    is a copy of its home, or lands in it.
 8. **Reader walks,** the acceptance test. Three agents at once, one per author, each with a task
@@ -307,7 +310,7 @@ owner's go-ahead.
 
 **How a step runs.** The session manages; an agent does each target page, one at a time, as
 pages share files. Its brief is that page's entry above (or its finding) and the rules below,
-never "make it clearer" or "shorter". It runs `pnpm test`, the glossary lint and prettier, and
+never a length target such as "shorter". It runs `pnpm test`, the glossary lint and prettier, and
 returns what changed and anything unexpected, without committing. The manager checks the diff
 against the entry and the code, commits, and records it under Progress. The owner hears only the
 unexpected: a claim found untrue, a fact not checked, content with no home above, a change to
