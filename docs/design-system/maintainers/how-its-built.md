@@ -61,8 +61,9 @@ used through `forBlocks` in `slLayout.ts`. A layout's content box steps aside in
 scroll area and says which sides have content hidden past them; a component binds its four
 answers as `sf-is-overflow-*` on the scroll area.
 
-The colour class must reset the pair property: otherwise, with no alpha class, the colour takes
-whatever alpha it inherits or another rule sets.
+**Pair properties** (colour.md, "Pair properties"): the generator's colour class resets the pair
+property: otherwise, with no alpha class, the colour takes whatever alpha it inherits or another
+rule sets.
 
 **A page's form, underneath** (page-format.md):
 
