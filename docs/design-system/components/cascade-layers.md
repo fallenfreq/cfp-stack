@@ -5,10 +5,9 @@ for: [theme, component]
 
 # Cascade layers
 
-The layers the system's CSS goes in, in order, and how ties within one are settled.
-
-[Cascade layers](../../glossary.md#cascade-layer) decide which rule wins, whatever order the rules
-are written in:
+The design system's CSS goes in [cascade layers](../../glossary.md#cascade-layer), and the layers
+decide which rule wins, whatever order the rules are written in. Each kind of CSS has its layer;
+within one layer, a modifier wins its ties.
 
 ```css
 @layer reset, ui, sf-element, sf-bundle, sf-variant, sf-context, sf-semantic, sf-utility, sf-state, sl-layout, high-contrast;
@@ -31,33 +30,36 @@ all.
 | `sl-layout`     | `sl-*`: layout, above the [theme](../../glossary.md#theme)'s layers, so it wins where it sets a property                                                                                                                                                         |
 | `high-contrast` | The app's fixed rules for [high contrast](../../glossary.md#high-contrast), for every theme (docs/design-system/themes/README.md, "High contrast"). Highest                                                                                                      |
 
-An author starts from bundles. A class that sets one property (in `sf-semantic` or `sf-utility`)
-changes just that property, and outranks a [variant](../../glossary.md#variant): a property the
-author set outright beats what a bundle means. A variant changes only the properties it sets; the
-bundle's other properties stay.
+An author starts from bundles, and a [variant](../../glossary.md#variant) changes only the bundle
+properties it sets (boxes.md, "Variants"). A class that sets one property (in `sf-semantic` or
+`sf-utility`) changes just that property, and outranks a variant: a property the author set
+outright beats what a bundle means.
 
 `sf-utility` holds two groups of classes: those set to a scale step (`sf-text-xl`), and the
 editor's colour and alpha pairs (`sf-bg-primary-5` with `sf-bg-alpha-3`). Both are written as
 `@layer sf-utility` blocks, so they share one cascade order.
 
 `sl-` classes decide the layout. Most set properties no `sf-` class sets; where both set one, the
-layout class wins, as designed (except for its defaults, which are in `reset`). `sl-inset` and
-`sl-inset-line` replace a [surface](../../glossary.md#surface)'s side padding with the
-[inset](../../glossary.md#inset)'s side margins, and keep its top and bottom padding.
+layout class wins, as `sl-layout` is above every `sf-` layer. `sl-inset` and `sl-inset-line` on a
+[surface](../../glossary.md#surface) are the usual case: they replace its side padding with the
+[inset](../../glossary.md#inset)'s side margins, and its top and bottom padding stay
+(side-margins.md, "How wide the margins are"). A layout class's defaults are the exception: they're
+in `reset`, so any value set elsewhere beats them.
 
 Every rule for a class, the [root theme](../../glossary.md#root-theme)'s and other themes' alike,
-must be inside its layer's `@layer` block. **CSS outside any layer beats all CSS in a layer**,
-whatever its [specificity](../../glossary.md#specificity), so a rule written outside a layer would
-quietly undo the order. A theme's [token](../../glossary.md#token) values
-(`.theme-x { --sf-name: … }`) are the exception:
-[custom properties](../../glossary.md#custom-property) cascade one property at a time, by
-specificity, and don't need a layer.
+must be inside its layer's `@layer` block. A theme's [token](../../glossary.md#token) values
+(`.theme-x { --sf-name: … }`) are the exception: they don't need a layer.
+
+Why: CSS outside any layer beats all CSS in a layer, whatever its
+[specificity](../../glossary.md#specificity), so a rule written outside a layer would quietly undo
+the order. Token values are [custom properties](../../glossary.md#custom-property), which cascade
+one property at a time, by specificity.
 
 ## Ties within a layer
 
 When two classes on one element set the same property in the same layer, with equal
-[specificity](../../glossary.md#specificity), **a modifier beats the thing it modifies**, whichever
-name comes first alphabetically: `sl-split sl-align-y-end` aligns to the end, and `sf-size-xs`
+[specificity](../../glossary.md#specificity), **a modifier beats the thing it modifies**, whatever
+the two names' alphabetical order: `sl-split sl-align-y-end` aligns to the end, and `sf-size-xs`
 sets the padding of an `sf-depth-1` card. For `sf-` classes, each class carries an order number
 (0 unless set) that settles these ties; modifiers such as `sf-size-*` carry a higher one. The
 number only breaks ties: it never crosses layers and never beats a more specific
@@ -67,11 +69,24 @@ number only breaks ties: it never crosses layers and never beats a more specific
 `sl-inset-line`) are written after the layouts they modify.
 
 Themes restyle classes; they don't outrank compound selectors. A theme's rule for a class beats the
-[root theme](../../glossary.md#root-theme)'s rule for the same class, and the nearest theme wins
-when themes nest. The order number settles ties within the root theme's rules and within one
-theme's: a theme's rule beats the root theme's in the same layer whatever their numbers, as CSS
-ranks a scoped rule first. So a theme that restyles what a modifier changes (a
+[root theme](../../glossary.md#root-theme)'s rule for the same class in the same layer, whatever
+their order numbers, and the nearest theme wins when themes nest. It doesn't beat a more specific
+compound selector of the root theme's (`.sf-depth-1.sf-loudness-3`). The order number settles ties
+only among the root theme's rules, or among one theme's.
+
+Why: a theme's rules are scoped to the theme, and a scope adds no specificity. CSS ranks rules by
+specificity first; then a scoped rule above an unscoped one, and the nearer scope first; and only
+then by the order the rules are written in, which the order number sets.
+
+Theme authors: a theme that restyles what a modifier changes (a
 [depth](../../glossary.md#depth)'s padding, which a size sets) restyles the modifier too, in its own
-rules. A theme's rule doesn't beat a more specific compound selector of the root theme's
-(`.sf-depth-1.sf-loudness-3`). A theme that restyled a layout's own alignment would also beat the
-alignment modifiers, so alignment isn't a theme's to change: themes change looks, not layout.
+rules.
+
+Why: the theme's rule for the depth beats the root theme's rule for the size, so without its own
+size rules the size would stop changing the padding.
+
+Alignment isn't a theme's to change, as a theme's rules on `sl-` classes set looks only (layout.md,
+"Theme contract").
+
+Why: a theme's rule for a layout's own alignment would also beat the alignment modifiers
+(`sl-align-*`), as its rule for a depth beats a size's.
