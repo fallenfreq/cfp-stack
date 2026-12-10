@@ -1,6 +1,8 @@
 import { COLLAPSING_LAYOUTS, COLUMN_LAYOUTS } from '@somefreq-app/shared/layouts'
 import {
 	CLASS_FAMILIES,
+	COLOUR_KINDS,
+	type ColourKind,
 	type ColourProperty,
 	type TokenProperty,
 	findToken,
@@ -482,11 +484,12 @@ function emitUtilityLayer(b: Buckets): string {
 
 	if (b.shadow.length) {
 		const shadow = CLASS_FAMILIES.shadow.classes.shadow.prefix
+		const shadowColour = CLASS_FAMILIES.colour.classes.shadow.pairProperty
 		let s = section(
-			'Shadow — shape × theme colour at theme opacity; inline --sf-shadow-color overrides',
+			`Shadow — shape × theme colour at theme opacity; inline ${shadowColour} overrides`,
 		)
 		for (const e of b.shadow)
-			s += `\t.${shadow}${e.suffix} { box-shadow: var(${e.name}) var(--sf-shadow-color, rgb(var(--sf-shadow) / var(--sf-shadow-opacity))); }\n`
+			s += `\t.${shadow}${e.suffix} { box-shadow: var(${e.name}) var(${shadowColour}, rgb(var(--sf-shadow) / var(--sf-shadow-opacity))); }\n`
 		sections.push(s)
 	}
 
@@ -639,34 +642,39 @@ function emitEditorLayer(b: Buckets): string {
 		...[...byFamily.keys()].filter((f) => !knownOrder.includes(f)).sort(),
 	]
 
+	// Each colour class draws its colour at its alpha class's pair property, which it resets to the
+	// colour's own alpha, so the alpha class wins in either order.
 	const colour = CLASS_FAMILIES.colour.classes
+	const seeThrough = CLASS_FAMILIES.seeThrough.classes
+	// What each kind's colour class sets: a shadow's colour can't set `box-shadow`, which needs the
+	// shape too, so it sets its pair property for the shadow class to read.
+	const colourSets = {
+		background: 'background-color',
+		words: 'color',
+		border: 'border-color',
+		shadow: colour.shadow.pairProperty,
+	} satisfies Record<ColourKind, string>
+	const pairs = COLOUR_KINDS.map((key) => ({
+		kind: colour[key],
+		sets: colourSets[key],
+		alpha: seeThrough[key],
+	}))
 	const sections: string[] = []
 	for (const fam of familyOrder) {
 		const items = byFamily.get(fam)
 		if (!items) continue
 		let s = section(familyTitles[fam] ?? fam)
-		for (const e of items)
-			s += `\t.${colour.background.prefix}${e.suffix} { --sf-bg-alpha: ${e.alpha}; background-color: rgb(var(${e.name}) / var(--sf-bg-alpha)); }\n`
-		for (const e of items)
-			s += `\t.${colour.words.prefix}${e.suffix} { --sf-color-alpha: ${e.alpha}; color: rgb(var(${e.name}) / var(--sf-color-alpha)); }\n`
-		for (const e of items)
-			s += `\t.${colour.border.prefix}${e.suffix} { --sf-border-alpha: ${e.alpha}; border-color: rgb(var(${e.name}) / var(--sf-border-alpha)); }\n`
-		for (const e of items)
-			s += `\t.${colour.shadow.prefix}${e.suffix} { --sf-shadow-alpha: ${e.alpha}; --sf-shadow-color: rgb(var(${e.name}) / var(--sf-shadow-alpha)); }\n`
+		for (const { kind, sets, alpha } of pairs)
+			for (const e of items)
+				s += `\t.${kind.prefix}${e.suffix} { ${alpha.pairProperty}: ${e.alpha}; ${sets}: rgb(var(${e.name}) / var(${alpha.pairProperty})); }\n`
 		sections.push(s)
 	}
 
 	if (b.seeThrough.length) {
-		const seeThrough = CLASS_FAMILIES.seeThrough.classes
 		let s = section('Alpha pairings — last so they override the reset')
-		for (const e of b.seeThrough)
-			s += `\t.${seeThrough.background.prefix}${e.step} { --sf-bg-alpha: var(${e.name}); }\n`
-		for (const e of b.seeThrough)
-			s += `\t.${seeThrough.words.prefix}${e.step} { --sf-color-alpha: var(${e.name}); }\n`
-		for (const e of b.seeThrough)
-			s += `\t.${seeThrough.border.prefix}${e.step} { --sf-border-alpha: var(${e.name}); }\n`
-		for (const e of b.seeThrough)
-			s += `\t.${seeThrough.shadow.prefix}${e.step} { --sf-shadow-alpha: var(${e.name}); }\n`
+		for (const kind of Object.values(seeThrough))
+			for (const e of b.seeThrough)
+				s += `\t.${kind.prefix}${e.step} { ${kind.pairProperty}: var(${e.name}); }\n`
 		sections.push(s)
 	}
 

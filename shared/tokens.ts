@@ -17,6 +17,14 @@ interface MadeClassKind {
 interface PropertyClassKind {
 	prefix: string
 }
+// A class that sets a pair property, the custom property through which it and the class it pairs
+// with make one colour (docs/design-system/essentials/colour.md, "Pair properties").
+interface PairedClassKind extends MadeClassKind {
+	pairProperty: `--sf-${string}`
+}
+// The colour classes and their alpha classes, which pair by kind: `sf-bg-*` with `sf-bg-alpha-*`.
+export const COLOUR_KINDS = ['background', 'words', 'border', 'shadow'] as const
+export type ColourKind = (typeof COLOUR_KINDS)[number]
 
 // The classes a setting makes, each family a closed set of names, each named by what it does: its
 // prefix followed by the setting's name without `--sf-` (`name`), or by its step in its range
@@ -38,17 +46,40 @@ export const CLASS_FAMILIES = {
 			background: { prefix: 'sf-bg-', words: 'background colour' },
 			words: { prefix: 'sf-color-', words: 'text colour' },
 			border: { prefix: 'sf-border-', words: 'border colour' },
-			shadow: { prefix: 'sf-shadow-color-', words: 'shadow colour' },
+			// A shadow's colour can't set `box-shadow`, which needs the shape too: the shadow class
+			// reads it.
+			shadow: {
+				prefix: 'sf-shadow-color-',
+				words: 'shadow colour',
+				pairProperty: '--sf-shadow-color',
+			},
 		},
 		from: 'name',
 	},
-	// How strongly each colour class above shows.
+	// How strongly each colour class above shows: the colour class of its kind reads its pair
+	// property.
 	seeThrough: {
 		classes: {
-			background: { prefix: 'sf-bg-alpha-', words: "background colour's alpha" },
-			words: { prefix: 'sf-color-alpha-', words: "text colour's alpha" },
-			border: { prefix: 'sf-border-alpha-', words: "border colour's alpha" },
-			shadow: { prefix: 'sf-shadow-alpha-', words: "shadow colour's alpha" },
+			background: {
+				prefix: 'sf-bg-alpha-',
+				words: "background colour's alpha",
+				pairProperty: '--sf-bg-alpha',
+			},
+			words: {
+				prefix: 'sf-color-alpha-',
+				words: "text colour's alpha",
+				pairProperty: '--sf-color-alpha',
+			},
+			border: {
+				prefix: 'sf-border-alpha-',
+				words: "border colour's alpha",
+				pairProperty: '--sf-border-alpha',
+			},
+			shadow: {
+				prefix: 'sf-shadow-alpha-',
+				words: "shadow colour's alpha",
+				pairProperty: '--sf-shadow-alpha',
+			},
 		},
 		from: 'step',
 	},
@@ -58,8 +89,11 @@ export const CLASS_FAMILIES = {
 	property: { classes: { sets: PropertyClassKind }; from: 'name' }
 	room: { classes: Record<string, MadeClassKind>; from: 'step' }
 	shadow: { classes: Record<string, MadeClassKind>; from: 'name' }
-	colour: { classes: Record<string, MadeClassKind>; from: 'name' }
-	seeThrough: { classes: Record<string, MadeClassKind>; from: 'step' }
+	colour: {
+		classes: Record<Exclude<ColourKind, 'shadow'>, MadeClassKind> & { shadow: PairedClassKind }
+		from: 'name'
+	}
+	seeThrough: { classes: Record<ColourKind, PairedClassKind>; from: 'step' }
 	themeColour: { classes: { sets: PropertyClassKind }; from: 'name' }
 }
 
@@ -462,3 +496,11 @@ export const MADE_CLASSES: readonly MadeClass[] = [
 		),
 	),
 ]
+
+// Every pair property the classes set, in their families' order.
+export const PAIR_PROPERTIES: readonly `--sf-${string}`[] = Object.values(CLASS_FAMILIES).flatMap(
+	({ classes }) =>
+		Object.values<PropertyClassKind | MadeClassKind | PairedClassKind>(classes).flatMap(
+			(kind) => ('pairProperty' in kind ? [kind.pairProperty] : []),
+		),
+)

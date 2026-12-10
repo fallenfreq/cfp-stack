@@ -85,15 +85,16 @@ export function count(text, kind) {
 }
 
 // The spec's data from the checkout a page is in, so a page in a worktree is checked against its
-// own: the classes and their meanings (shared/vocabulary.ts), the tokens (shared/tokens.ts), the
-// validator's rules, each file's one rule, and the layouts' lists of names, each array of strings
-// shared/layouts.ts exports. The rules need the checkout's packages.
+// own: the classes and their meanings (shared/vocabulary.ts), the tokens and the pair properties
+// their classes set (shared/tokens.ts), the validator's rules, each file's one rule, and the
+// layouts' lists of names, each array of strings shared/layouts.ts exports. The rules need the
+// checkout's packages.
 export async function loadSpec(root) {
 	const load = (file) => import(pathToFileURL(join(root, file)).href)
 	const ruleFiles = readdirSync(join(root, RULES)).filter((file) => file.endsWith('.ts'))
 	const [
 		{ VOCABULARY },
-		{ TOKEN_LIST, TOKENS_IN_FULL, MADE_CLASSES },
+		{ TOKEN_LIST, TOKENS_IN_FULL, MADE_CLASSES, PAIR_PROPERTIES },
 		{ ROOT_TOKENS, DARK_TOKEN_OVERRIDES },
 		{ COLLAPSE_THRESHOLDS },
 		layouts,
@@ -124,6 +125,7 @@ export async function loadSpec(root) {
 		tokens: TOKEN_LIST,
 		tokensInFull: TOKENS_IN_FULL,
 		madeClasses: MADE_CLASSES,
+		pairProperties: PAIR_PROPERTIES,
 		values: { light: ROOT_TOKENS, dark: DARK_TOKEN_OVERRIDES },
 		breakpoints: COLLAPSE_THRESHOLDS,
 		rules,

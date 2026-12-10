@@ -3,6 +3,7 @@
 // same under every theme, never stored in the DB. Lowest cascade priority (reset is the
 // first layer declared).
 import { CHANNELS } from '@somefreq-app/shared/layouts'
+import { CLASS_FAMILIES } from '@somefreq-app/shared/tokens'
 
 // The parts of the line round an element, each set by the class it means
 // (docs/design-system/themes/root-theme/parts.md, "Line parts"). Rules only, so they live here
@@ -34,7 +35,10 @@ const RING_PARTS = ['--sfx-ring-alpha']
 
 // A shadow's colour and its alpha, set by the shadow colour and alpha classes
 // (docs/design-system/essentials/corners-lines-shadows.md, "The shadow's colour").
-const SHADOW_PARTS = ['--sf-shadow-color', '--sf-shadow-alpha']
+const SHADOW_PARTS = [
+	CLASS_FAMILIES.colour.classes.shadow.pairProperty,
+	CLASS_FAMILIES.seeThrough.classes.shadow.pairProperty,
+]
 
 // Typeless and with no starting value, so a reader's own default still applies when it's unset.
 const notInherited = (names: readonly string[]) =>
