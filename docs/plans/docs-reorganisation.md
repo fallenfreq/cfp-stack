@@ -362,8 +362,6 @@ Small points the copy found on other pages, for the reader walks (step 8) or Don
 
 For the owner, each checked in the code; the page's words left as they were until decided:
 
-- `layout.md`: `--sl-template`, which `sl-split` reads for its sides' widths (default
-  `auto 1fr`) and the Split block sets, is on no page.
 - `colour.md`, Colours and alpha: a colour with an alpha of its own "is drawn at that alpha by its
   classes, and an alpha class still changes it". True of its utility classes; the semantic class
   `sf-border_color` reads `--sf-border_alpha` itself, so `sf-border_color sf-border-alpha-3`
@@ -481,4 +479,5 @@ part of the layout.
   Next: the owner's points, then the reader walks (step 8).
 - Owner's points (2026-12-10): scale steps are named or numbered, a numbered scale's order the
   theme's; bare `sl-aspect` is gone, the four presets the one way to set a ratio (seed 2.128.0); a plain
-  `sl-split` stretches its sides as the other rows do, and what wants them at the top says so.
+  `sl-split` stretches its sides as the other rows do, and what wants them at the top says so;
+  `--sl-template` is on Layout's list.

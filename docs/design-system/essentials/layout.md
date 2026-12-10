@@ -52,6 +52,8 @@ Some layouts read a size from a [custom property](../../glossary.md#custom-prope
 box:
 
 - `sl-grid` its columns' minimum width from `--sl-min` (250px when unset).
+- `sl-split` its sides' widths from `--sl-template` (when unset, the first side as wide as its
+  content and the second the rest).
 - `sl-center` its maximum width, the [measure](../../glossary.md#measure), from `--sl-measure`
   (65ch when unset).
 - `sl-cover` its minimum height from `--sl-cover-min` (the screen's height when unset).

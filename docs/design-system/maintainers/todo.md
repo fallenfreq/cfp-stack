@@ -31,7 +31,7 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
   (the generator's header, the app's `main.css`, `cascade-layers.md`), nothing checking they
   agree: one list, the header and the page's line made from it, and a check that `main.css`'s
   copy matches, as plain CSS can't import it. The layout sizes an author sets (`--sl-measure`,
-  `--sl-min`, `--sl-cols`, `--sl-cover-min`): each once, with its meaning and
+  `--sl-min`, `--sl-cols`, `--sl-template`, `--sl-cover-min`): each once, with its meaning and
   default, the layout rules' defaults and `layout.md`'s list made from it.
 - **The validator and linter.** Its built rules are listed in
   `docs/design-system/reference/validator-rules.md`, from their code, and planned ones go here; the
