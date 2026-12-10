@@ -221,6 +221,9 @@ scroll areas"), to be settled in a session of their own:
   no looks", `cantKeep.ts`), where the docs say text styles. For the owner.
 - **Save turns to the danger variant when a save fails** (`EditorTopBar.vue`), where
   `docs/editor.md` says it keeps one quiet look. Which is meant is for the owner.
+- **The top bar wears `sf-is-sticky` all the time** (`EditorTopBar.vue`), so at the page's top,
+  with nothing under it, it still shows the pinned look. It should wear it only once content has
+  scrolled under it. Small.
 - **The collapse tool names the breakpoints without their widths** (xs, sm, md); it could show
   each one's ("sm · 640px"). Once a site can change them, in the theme editor or its settings,
   responsive.md says where.
