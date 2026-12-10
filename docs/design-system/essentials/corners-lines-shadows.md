@@ -124,6 +124,9 @@ the shape too. So `sf-shadow-color-*` sets `--sf-shadow-color` to its colour at
 `--sf-shadow-color`: the shape, the colour and its [alpha](../../glossary.md#alpha) are three
 classes, each changed alone.
 
+A shadow's colour is the box's own: a shadowed box inside one with a coloured shadow keeps the
+theme's shadow colour unless it sets its own.
+
 A page can also set `--sf-shadow-color` in its own [inline style](../../glossary.md#inline-style)
 (`style="--sf-shadow-color: ..."`): its `--sf-` prefix marks it as a
 [custom property](../../glossary.md#custom-property) an author may write there (naming.md, "For

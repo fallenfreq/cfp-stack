@@ -32,6 +32,10 @@ const COLOUR_PARTS = ['--sfx-tint-color', '--sfx-ink-color']
 // (docs/design-system/themes/root-theme/parts.md, "Keyboard focus").
 const RING_PARTS = ['--sfx-ring-alpha']
 
+// A shadow's colour and its alpha, set by the shadow colour and alpha classes
+// (docs/design-system/essentials/corners-lines-shadows.md, "The shadow's colour").
+const SHADOW_PARTS = ['--sf-shadow-color', '--sf-shadow-alpha']
+
 // Typeless and with no starting value, so a reader's own default still applies when it's unset.
 const notInherited = (names: readonly string[]) =>
 	names
@@ -62,6 +66,9 @@ ${notInherited(COLOUR_PARTS)}
 
 /* The ring likewise: a box shown without it doesn't take it off what's inside. */
 ${notInherited(RING_PARTS)}
+
+/* A shadow's colour likewise: a box inside one with a coloured shadow keeps its own. */
+${notInherited(SHADOW_PARTS)}
 
 @layer reset {
 	/* Width includes padding and border. A border shows by giving it a width. */

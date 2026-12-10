@@ -362,10 +362,6 @@ Small points the copy found on other pages, for the reader walks (step 8) or Don
 
 For the owner, each checked in the code; the page's words left as they were until decided:
 
-- `corners-lines-shadows.md`, The shadow's colour: `--sf-shadow-color` isn't registered as not
-  inherited, unlike the layout channels and the parts the app reads, so `sf-shadow-color-*` on a
-  card also colours the shadows of shadowed boxes inside it (a depth-2 menu, an `sf-shadow-sm`
-  button) unless they set their own. No page says so. Register it, or say it.
 - `context-and-states.md`: "`sf-is-contained` is written by the author (as `sf-is-edge-*` is): an
   element's place in the page doesn't change, so no code needs to find it". The app's components
   set both from code where their place changes (the drag handle over the toolbar, the admin
@@ -475,4 +471,5 @@ part of the layout.
 - Owner's points (2026-12-10): scale steps are named or numbered, a numbered scale's order the
   theme's; bare `sl-aspect` is gone, the four presets the one way to set a ratio (seed 2.128.0); a plain
   `sl-split` stretches its sides as the other rows do, and what wants them at the top says so;
-  `--sl-template` is on Layout's list; a semantic class takes no alpha class (Colour).
+  `--sl-template` is on Layout's list; a semantic class takes no alpha class (Colour);
+  a shadow's colour isn't inherited.
