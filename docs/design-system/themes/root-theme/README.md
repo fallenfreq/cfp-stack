@@ -39,7 +39,10 @@ its 3:1 edge.
 default it to a card's padding; depth 0, the page's surface, has no default, as a page isn't
 padded unless a size asks for it. So a depth-0 box that is also an
 [inset](../../../glossary.md#inset) is a plain inset: the page's margin at its sides, and its size's
-padding only at its top and bottom.
+padding only at its top and bottom. Chips, tags and statuses pad by `--sf-padding` too, and so does
+a [counter](../../../glossary.md#counter) with a fill ([loud](../../../glossary.md#loudness), or
+tinted in a colour), each falling back to the `2xs` spacing step:
+`var(--sf-padding, var(--sf-spacing-2xs))`.
 
 **Inks**: where an [ink](../../../glossary.md#ink) equals its [fill](../../../glossary.md#fill), the
 [root theme](../../../glossary.md#root-theme) sets the ink to the fill's

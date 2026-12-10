@@ -94,12 +94,12 @@ but play different roles. Their prefix says who may write them:
 
 They come in four kinds:
 
-| Kind                                               | Example                                | Set by                                                                           | Read by                                                         |
-| -------------------------------------------------- | -------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| [Theme token](../../glossary.md#token)             | `--sf-primary-5`, `--sf-fg_primary`    | The [theme class](../../glossary.md#theme-class) (`.theme-x { --sf-name: ... }`) | Rules in every [cascade layer](../../glossary.md#cascade-layer) |
-| [Pair property](../../glossary.md#pair-property)   | `--sf-bg-alpha`, `--sf-shadow-color`   | A utility class in its family; an inline style beats it                          | Another class in the same family                                |
-| [Layout channel](../../glossary.md#layout-channel) | `--sf-gap`, `--sf-padding`             | `sf-gap-*` / `sf-padding-*` / `sf-size-*`; never inherited                       | The element that wears the class                                |
-| [Part](../../glossary.md#part) the app reads       | `--sfx-line-width`, `--sfx-ring-alpha` | The [root theme](../../glossary.md#root-theme)'s rules; never inherited          | The app's own CSS                                               |
+| Kind                                               | Example                                | Set by                                                                                        | Read by                                                         |
+| -------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| [Theme token](../../glossary.md#token)             | `--sf-primary-5`, `--sf-fg_primary`    | The [theme class](../../glossary.md#theme-class) (`.theme-x { --sf-name: ... }`)              | Rules in every [cascade layer](../../glossary.md#cascade-layer) |
+| [Pair property](../../glossary.md#pair-property)   | `--sf-bg-alpha`, `--sf-shadow-color`   | A utility class in its family; an inline style beats it                                       | Another class in the same family                                |
+| [Layout channel](../../glossary.md#layout-channel) | `--sf-gap`, `--sf-padding`             | `sf-gap-*` / `sf-padding-*`, or a theme's [bundle](../../glossary.md#bundle); never inherited | The element that wears the class                                |
+| [Part](../../glossary.md#part) the app reads       | `--sfx-line-width`, `--sfx-ring-alpha` | The [root theme](../../glossary.md#root-theme)'s rules; never inherited                       | The app's own CSS                                               |
 
 Pair properties are explained in colour.md, "Pair properties"; layout channels in spacing.md,
 "Layout channels"; and the parts the app reads in docs/design-system/themes/README.md, "Parts the
