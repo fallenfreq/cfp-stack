@@ -1,7 +1,8 @@
 // `pnpm docs:lists`: makes each class, token, rule and name list on the design system's pages, our
-// root theme's values, the Reference's indexes from those lists, and the glossary's entries, again
-// from their data (shared/vocabulary.ts, shared/tokens.ts, validator/rules/, shared/layouts.ts,
-// api/src/domain/rootThemeTokens.ts, shared/glossary.ts), which test/themeDocs.mjs and
+// root theme's values, the breakpoints' widths, the Reference's indexes from those lists, and the
+// glossary's entries, again from their data (shared/vocabulary.ts, shared/tokens.ts,
+// validator/rules/, shared/layouts.ts, api/src/domain/rootThemeTokens.ts,
+// api/src/domain/collapseThresholdDefaults.ts, shared/glossary.ts), which test/themeDocs.mjs and
 // test/glossary.mjs say how.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { GLOSSARY_PAGE, glossaryProblems, loadGlossary, makeGlossary } from '../test/glossary.mjs'

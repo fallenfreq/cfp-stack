@@ -13,9 +13,20 @@ nearest [container](../../glossary.md#container) around the element, a box marke
 where a media query asks the screen's.
 
 The [breakpoints](../../glossary.md#breakpoint) are the site's own widths, xs, sm and md: one set,
-the same under every [theme](../../glossary.md#theme). They're written in one unit, whichever it
-is, so they can be put in order: 640px and 40rem can't be until the page knows its font size. A
-breakpoint in another unit is refused when it's saved.
+the same under every [theme](../../glossary.md#theme). A site starts with these:
+
+<!-- begin breakpoint widths -->
+
+```text
+xs   380px
+sm   640px
+md   768px
+```
+
+<!-- end breakpoint widths -->
+
+They're written in one unit, whichever it is, so they can be put in order: 640px and 40rem can't
+be until the page knows its font size. A breakpoint in another unit is refused when it's saved.
 
 Three classes collapse a layout, one for each breakpoint. They stack Columns, a split or a grid
 into one column, and turn a cluster's row into a column; on any other element they do nothing.

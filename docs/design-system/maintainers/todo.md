@@ -219,6 +219,9 @@ scroll areas"), to be settled in a session of their own:
   no looks", `cantKeep.ts`), where the docs say text styles. For the owner.
 - **Save turns to the danger variant when a save fails** (`EditorTopBar.vue`), where
   `docs/editor.md` says it keeps one quiet look. Which is meant is for the owner.
+- **The collapse tool names the breakpoints without their widths** (xs, sm, md); it could show
+  each one's ("sm · 640px"). Once a site can change them, in the theme editor or its settings,
+  responsive.md says where.
 - **Icons for the table's toolbar buttons**: "+ Row ↑", "Del Col" and the rest are words; icons
   are wanted there instead, if Material has fitting ones.
 - **Exit's limits.** It opens the entry before the editor's in the tab's history, so after an

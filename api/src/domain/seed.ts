@@ -7,6 +7,7 @@ import {
 	addVocabularyEntry,
 	createClassRuleTrusted,
 } from './classRules.js'
+import { COLLAPSE_THRESHOLDS } from './collapseThresholdDefaults.js'
 import { setCollapseThreshold } from './collapseThresholds.js'
 import { DARK_TOKEN_OVERRIDES, ROOT_TOKENS, type TokenValues } from './rootThemeTokens.js'
 import { SEED_VERSION } from './seedVersion.js'
@@ -2428,14 +2429,8 @@ const DARK_RULES: RuleSpec[] = [
 ]
 
 // ─── Collapse thresholds ─────────────────────────────────────────────────
-// System config — not theme data. Seeded idempotently (upsert); not wiped
-// by wipeDesignSystem so user edits survive a theme reseed.
-
-const COLLAPSE_THRESHOLDS = [
-	{ name: 'xs', value: '380px' },
-	{ name: 'sm', value: '640px' },
-	{ name: 'md', value: '768px' },
-] as const
+// System config — not theme data (collapseThresholdDefaults.ts). Seeded idempotently (upsert); not
+// wiped by wipeDesignSystem so user edits survive a theme reseed.
 
 function applyRule(db: Db, themeId: string, r: RuleSpec) {
 	return createClassRuleTrusted(db, { themeId, ...r })

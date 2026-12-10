@@ -95,12 +95,14 @@ export async function loadSpec(root) {
 		{ VOCABULARY },
 		{ TOKEN_LIST, TOKENS_IN_FULL, MADE_CLASSES },
 		{ ROOT_TOKENS, DARK_TOKEN_OVERRIDES },
+		{ COLLAPSE_THRESHOLDS },
 		layouts,
 		rules,
 	] = await Promise.all([
 		load('shared/vocabulary.ts'),
 		load('shared/tokens.ts'),
 		load(ROOT_THEME_TOKENS),
+		load(BREAKPOINT_DEFAULTS),
 		load(LAYOUTS),
 		Promise.all(
 			ruleFiles.map(async (file) =>
@@ -123,6 +125,7 @@ export async function loadSpec(root) {
 		tokensInFull: TOKENS_IN_FULL,
 		madeClasses: MADE_CLASSES,
 		values: { light: ROOT_TOKENS, dark: DARK_TOKEN_OVERRIDES },
+		breakpoints: COLLAPSE_THRESHOLDS,
 		rules,
 		lists,
 	}
@@ -136,6 +139,7 @@ export async function loadSpec(root) {
 const RULES = 'validator/rules/'
 const LAYOUTS = 'shared/layouts.ts'
 const ROOT_THEME_TOKENS = 'api/src/domain/rootThemeTokens.ts'
+const BREAKPOINT_DEFAULTS = 'api/src/domain/collapseThresholdDefaults.ts'
 const LISTS = {
 	class: { of: (spec) => spec.classes, file: 'shared/vocabulary.ts', make: list },
 	token: { of: (spec) => spec.tokens, file: 'shared/tokens.ts', make: list },
@@ -223,12 +227,22 @@ function values(spec) {
 	return `<!-- begin token values -->\n\n${['```text', ...lines, '```'].join('\n')}\n\n<!-- end token values -->`
 }
 
+// The breakpoints' default widths (`<!-- begin breakpoint widths -->` to
+// `<!-- end breakpoint widths -->`): each name and its width.
+const WIDTHS = /<!-- begin breakpoint widths -->\n[\s\S]*?<!-- end breakpoint widths -->/g
+
+function widths(spec) {
+	const lines = spec.breakpoints.map(({ name, value }) => `${name.padEnd(5)}${value}`)
+	return `<!-- begin breakpoint widths -->\n\n${['```text', ...lines, '```'].join('\n')}\n\n<!-- end breakpoint widths -->`
+}
+
 // The page with each of its lists made again from the data, or the names that aren't in it, each
 // with its list's kind.
 export function makeLists(text, spec) {
 	const unknown = []
 	const made = text
 		.replace(VALUES, () => values(spec))
+		.replace(WIDTHS, () => widths(spec))
 		.replace(LIST, (whole, kind, names) => {
 			const entries = LISTS[kind].of(spec)
 			const missing = names
