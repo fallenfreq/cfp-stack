@@ -396,6 +396,11 @@ For the owner, each checked in the code; the page's words left as they were unti
   inherited, unlike the layout channels and the parts the app reads, so `sf-shadow-color-*` on a
   card also colours the shadows of shadowed boxes inside it (a depth-2 menu, an `sf-shadow-sm`
   button) unless they set their own. No page says so. Register it, or say it.
+- `context-and-states.md`: "`sf-is-contained` is written by the author (as `sf-is-edge-*` is): an
+  element's place in the page doesn't change, so no code needs to find it". The app's components
+  set both from code where their place changes (the drag handle over the toolbar, the admin
+  list below a width, a sheet's edges on phone or desktop); the page's own table says code or
+  the author. Suggested: written by the author where it's a plain fact, or by code while true.
 - Settled on the page: Divide's `> * + *` stays as a rule for every theme, in the theme authors'
   part: the spec's promise that a hidden child leaves no divider holds only for a rule written
   from any child, the form the generator rewrites.
