@@ -516,6 +516,10 @@ scroll areas"), to be settled in a session of their own:
 
 ## Small clean-ups
 
+- Five components keep CSS outside `@layer ui`, against docs/design-system/components/README.md,
+  "Writing a component block": `BasicCard.vue`, `MaterialIcon.vue`, `ToolbarColorControl.vue` and
+  `AdminCollectionsView.vue` (small scoped rules), and `TiptapEditor.vue`'s unscoped editing-area
+  styles, which need a check in the editor that they still apply once in the layer.
 - A glossary term no page links to isn't flagged: a test for it, agreed, once every page that
   takes glossary links has them (`GLOSSARY_LINKED`, `eslint.config.js`).
 - **A flaky check:** "the editor opens a stored page where its cursor was left" (`app.spec.ts`)

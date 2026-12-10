@@ -348,17 +348,8 @@ For examples (step 9) or Done (step 10):
   another app always carrying more than text styles, and Enter inside an inline node doing
   nothing; Components' measured root heights and the Columns-in-a-Split widths; a Columns or Split
   block also given `--sl-cols` or `--sl-template` in its inline style.
-- For the owner, vocabulary examples: `sf-is-contained`'s "a button in a card" reads as any button
-  in a card; `sf-is-overlay`'s examples have no caption over a picture, which the pages now say
-  wears it. A link with a button's look has no way yet (the to-do's "Only marked elements get the
-  theme's look").
-- Code: five components keep CSS outside `@layer ui` (`BasicCard.vue`, `MaterialIcon.vue`,
-  `ToolbarColorControl.vue`, `AdminCollectionsView.vue`, `TiptapEditor.vue`); comments citing
-  scroll-areas.md's "Caveat — nested scroll areas" for the selectors' cause (`seed.ts`,
-  `slCombined.ts`, the to-do) and `noOverInComponent.ts` citing "Placing a box over another" for
-  the two boxes now find the cause elsewhere on the page. `docs/editor.md` could say a block's
-  text colour is set in the Attributes panel or code view, as the colour tool sets a block's
-  background.
+- A link with a button's look has no way yet (the to-do's "Only marked elements get the theme's
+  look").
 
 ## Fixed before the plan
 
