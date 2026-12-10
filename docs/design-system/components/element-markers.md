@@ -1,23 +1,19 @@
 ---
 kind: spec
-for: [theme, component]
+for: [theme, component, maintainers]
 ---
 
 # Element markers
 
-The [element markers](../../glossary.md#element-marker): what each is, how each is worn, what a
-marker carries and never carries, and the test a new one must pass.
+An [element marker](../../glossary.md#element-marker) is a class that does what an
+[element selector](../../glossary.md#element-selector) does, for a kind of thing HTML has no
+element for. HTML has elements for some kinds of thing, such as `<button>`, `<nav>`, `<table>` and
+`<mark>`, and [themes](../../glossary.md#theme) style them with element selectors. Kinds of thing
+UIs often have that HTML lacks (a chip, a tag, a [counter](../../glossary.md#counter)) need a class,
+a marker, for themes to style them by. A new marker joins only if it passes the admission test
+(changing-the-vocabulary.md, "Admission test").
 
-A marker is a class that does what an [element selector](../../glossary.md#element-selector) does,
-for a kind of thing HTML has no element for. HTML has elements for some kinds of thing, such as
-`<button>`, `<nav>`, `<table>` and `<mark>`, and [themes](../../glossary.md#theme) style them with
-element selectors. Kinds of thing UIs often have that HTML lacks (a chip, a tag, a
-[counter](../../glossary.md#counter)) need a class, a marker, for themes to style them by. Markers
-have a [cascade layer](../../glossary.md#cascade-layer) of their own (`sf-element`, below
-`sf-bundle`), so they act as HTML elements do: they give a [base style](../../glossary.md#base-style)
-that [bundles](../../glossary.md#bundle), [variants](../../glossary.md#variant) and
-[state classes](../../glossary.md#state-class) override predictably, without depending on which rule
-is written last to settle a tie.
+Each marker and what it names:
 
 <!-- begin class list: sf sf-chip sf-tag sf-status sf-counter sf-badge sf-menu-item sf-icon sf-single-line sf-text-block sf-switch sf-thumb sf-toast sf-drag-handle sf-swatch sf-avatar sf-field sf-scrim sf-content-frame -->
 
@@ -63,18 +59,20 @@ sf-content-frame   A frame round something a person works in that takes focus in
 
 <!-- end class list -->
 
-How each is worn:
+## How each is worn
 
-- A chip, a tag, a status and a counter are separate markers, so a theme can draw them alike or
-  tell them apart. Each is worn with `sf-single-line`; a chip goes on any element: on a `<span>`
-  when it can't be pressed, or with `sf` on a `<button>` or `<a>`.
-- A [badge](../../glossary.md#badge) over a box wears `sl-over`, the align words for its corner and
-  `sf-is-overlay` (`placing-over.md`). A count there is a counter (`sf-counter sf-is-overlay`), so
-  counts are styled in one place. A badge keeps the theme's size: a row or stack short of room
-  doesn't squash it, as it has no content to hold it open.
+- A chip, a tag, a status and a [counter](../../glossary.md#counter) are separate markers, so a
+  theme can draw them alike or tell them apart. Each is worn with `sf-single-line`. A chip goes on
+  any element: on a `<span>` when it can't be pressed, or with `sf` on a `<button>` or `<a>`.
+- A [badge](../../glossary.md#badge) over a box is placed as any
+  [placed box](../../glossary.md#placed-box) is (placing-over.md, "A badge or counter on a box"). A
+  count there is a counter, not a badge, so counts are styled in one place. A badge keeps the
+  theme's size: a row or stack short of room doesn't squash it, as it has no content to hold it
+  open.
 - A menu row goes with `sf` on a `<button>`, `<a>` or `<summary>` (a
   [compound selector](../../glossary.md#compound-selector) such as `button.sf-menu-item` refines the
-  row), and without `sf` on a `<label>` or an `<li role="option">`, whose base style it is.
+  row). It goes without `sf` on a `<label>` or an `<li role="option">`, where the marker's own rules
+  are the [base style](../../glossary.md#base-style).
 - `sf-icon` is worn by the icon, and by a box holding only an icon or picture. An icon takes the
   room of its text (1em) however large it is drawn (`--sf-icon_scale`), so a box holding one is
   no taller than one holding a line of text.
@@ -83,36 +81,52 @@ How each is worn:
 - A switch is worn with `sf` on a `<button role="switch">`, whose button rules stay its base
   style. `sf-on-current` marks a switch that's on, and a thumb whose track is on. A thumb may hold
   an icon.
-- A toast is worn with `sf-depth-*`, `sf-is-overlay`, a [loudness](../../glossary.md#loudness), and
-  a variant for its kind. A drag handle wears `sf-depth-*` and `sf-is-overlay`.
+- A toast wears `sf-depth-*`, `sf-is-overlay`, a [loudness](../../glossary.md#loudness), and a
+  variant for its kind. A drag handle wears `sf-depth-*` and `sf-is-overlay`.
 - A swatch's and an avatar's width and height are the component's. An avatar may wear a variant
   for its colour.
 - `sf-field` goes with `sf` on an `<input>`, `<select>` or `<textarea>`. A checkbox, radio or
   range wears `sf` alone.
 - A scrim's place on the screen (fixed, over everything) is the component's.
 
-**A marker only declares what's unique to the category.** Everything a chip or a card shares with
-any other element (its background, how raised it looks, its size, hover, focus, asking for less
-attention) already comes from the [depth](../../glossary.md#depth),
-[loudness](../../glossary.md#loudness), size, [variant](../../glossary.md#variant) and
-[state classes](../../glossary.md#state-class). The marker carries only what's left, which those
-classes can't say: the corners the [theme](../../glossary.md#theme) wants for chips (square when its
-default is round, or the reverse), a colour of a [counter](../../glossary.md#counter)'s own,
-whatever the kind of thing still needs once those classes have done their work.
+## A marker on an element
 
-**Markers stack additively over the underlying element.** `<button class="sf sf-chip">` wears
+A marker adds to what its element is, and never replaces it. `<button class="sf sf-chip">` wears
 both: `button.sf` gives the button's [base style](../../glossary.md#base-style), and the
 [compound selector](../../glossary.md#compound-selector) `button.sf-chip` refines what's a chip's
 own. A [theme](../../glossary.md#theme) without that compound selector still makes a working button,
-as the element's rule is always the base style. A marker never replaces what the element is; it
-adds and refines.
+as the element's rule is always the base style.
 
 An element the [vocabulary](../../glossary.md#vocabulary) gives no base style (a `<span>`) wears a
-marker without the `sf` class, as a span has no base style for `sf` to give it:
-`<span class="sf-tag">` is styled by the marker's own rules, which are its base style.
+marker without the `sf` class, as there's no base style for `sf` to give it: `<span class="sf-tag">`
+is styled by the marker's own rules, which are its base style.
 
-**What a marker never carries: arrangement.** Whether text wraps, how an element sits among its
-neighbours, and what makes a box a box (`display: inline-block`, so a span's padding applies) are
-the same under every [theme](../../glossary.md#theme). Wrapping is the parent's layout's (`sl-*`) or
-the component's; the display that makes a box goes in the [fixed CSS](../../glossary.md#fixed-css)'s
-reset. A theme that could change them would reflow the page.
+Markers are in the [cascade layer](../../glossary.md#cascade-layer) that holds rules with only an
+[element selector](../../glossary.md#element-selector) (`sf-element`, below `sf-bundle`), so they
+act as HTML elements do: they give a base style that [bundles](../../glossary.md#bundle),
+[variants](../../glossary.md#variant) and [state classes](../../glossary.md#state-class) override
+predictably, without depending on which rule is written last to settle a tie.
+
+## What a marker carries
+
+Theme authors: a marker's rules set only what's unique to its kind of thing. Everything a chip
+shares with any other element (its background, how raised it looks, its size, hover, focus, asking
+for less attention) already comes from the [depth](../../glossary.md#depth),
+[loudness](../../glossary.md#loudness), size, [variant](../../glossary.md#variant) and
+[state classes](../../glossary.md#state-class). The marker carries only what's left, which those
+classes can't say: the corners the [theme](../../glossary.md#theme) wants for chips (square when its
+default is round, or the reverse), a colour of a [counter](../../glossary.md#counter)'s own, or
+whatever else the kind of thing still needs once those classes have done their work.
+
+Where a depth on the same element sets a colour, it beats the marker's, as depths are in a later
+layer (boxes.md, "A marker's colour on a depth").
+
+## What a marker never carries: arrangement
+
+Whether text wraps, how an element sits among its neighbours, and what makes a box a box
+(`display: inline-block`, so a span's padding applies) are the same under every
+[theme](../../glossary.md#theme), so a marker's rules never set them. Wrapping is the parent's
+layout's (`sl-*`) or the component's; the display that makes a box goes in the
+[fixed CSS](../../glossary.md#fixed-css)'s reset.
+
+Why: a theme that could change them would reflow the page.

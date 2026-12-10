@@ -1,6 +1,6 @@
 ---
 kind: spec
-for: [theme, component]
+for: [theme, component, maintainers]
 ---
 
 # Cascade layers
