@@ -335,45 +335,28 @@ what a rule means, a judgement these rules don't settle.
 - **Nothing outside the entry.** A problem found on the way joins the findings.
 - **A clean page's rules hold** (step 2 moves them to `docs/README.md`), and the guards stay at 0.
 
-## Found before the copy
+## Left after the copy
 
-Left open by the theme system docs plan's passes, each checked in the code; step 7 settles each
-on its page:
+Small points the copy found on other pages, for the reader walks (step 8) or Done (step 10):
 
-- `corners-lines-shadows.md`, Divide: `> * + *` is the root theme's selector (the seed's), on a
-  spec page.
-- `boxes.md`, Variants: "the theme's neutral look", left as written.
-- `docs/design-system/themes/root-theme/parts.md`: the default focus outline is drawn by the
-  fixed CSS's element defaults, but described with the root theme's.
-- `cascade-layers.md`, the tie rule: two reasons in running text ("as CSS ranks a scoped rule
-  first", "So a theme that restyles…").
-
-Found by the moves (step 4), words left as they were:
-
-- `naming.md`: Utility's opening sentence ends in a colon that leads nowhere; Range tokens' "The
-  list gives each range's meaning…" names lists now on the value pages; the old classes page's
-  opening line ("The `sf-` classes in four cascade layers…") has no verb.
-- `boxes.md`, `text.md`, `corners-lines-shadows.md`: bundles (Bundles' opening sentence,
-  Headings, Boundary, Divide) no longer say they're bundles or which layer they're in; the
-  Utility heading is on three pages.
-- `corners-lines-shadows.md`: the shadow colour and shadow pair paragraphs both say an inline
-  `--sf-shadow-color` beats every layer, now one after the other.
-- `colour.md`, `spacing.md`, `naming.md`: citations of a section on the same page ("(below)",
-  "Layout channels", "For theme and component authors").
-- `how-its-built.md`: the sentence that a colour class resets its pair property has no bold lead
-  or citation of its page (moved there: only the generator follows it).
-- `docs/design-system/components/README.md`: Themes' rules a component meets aren't cited yet.
-  The sentence on a component's own marker stays with its paragraph on Changing the vocabulary,
-  as it leans on the sentence before it.
-- `docs/design-system/themes/README.md`: two like examples (`.theme-editorial`, `.theme-flat`);
-  "Rules are written for the page's HTML" leads into its bullets with no lead-in and names "the
-  two boxes", now on Components; the Theme author paragraph reads as a fragment and restates the
-  layout contract, which Layout holds.
-- `changing-the-vocabulary.md`: the bundle family paragraph's "in this cascade layer" lost its
-  heading; the admission test's bullets sit under Vocabulary governance with no heading of their
-  own. `element-markers.md`'s opening still names the admission test.
-- The Introduction's page list is the old list with each page's path, and a title for each new
-  page; step 5 makes it the Guide's contents.
+- The glossary's "Overhang" says a badge's; a floating counter has one too. Its "Part" says pages
+  and components never set one, not that a theme on our root theme does.
+- placing-over.md restates that a component block is two boxes: it could cite
+  docs/design-system/components/README.md, "A component block's two boxes".
+- The rule that a rule naming several classes goes in the layer of its highest class is only on
+  Themes; its natural home is cascade-layers.md. boxes.md and colour.md cite Themes without a
+  section.
+- naming.md says `heading-1..3` follow the document's outline; text.md says a heading class is
+  prominence whatever its place in the outline.
+- The to-do's "The vocabulary's name patterns" still calls primary, alpha and weight numbered by
+  their own direction: settled by "Numbered scales say no direction" but for its loudness
+  question.
+- Not checked in a browser: `sl-squeeze` keeping icons' and controls' size (no rule of its own,
+  the browser's min-content default); text pasted from another app always carrying more than
+  text styles, and Enter inside an inline node doing nothing (page-format.md); Components'
+  measured root heights and the Columns-in-a-Split widths.
+- Step 9: Themes' `.theme-editorial` example changes `--sf-primary` without `--sf-fg_on_primary`,
+  against Colour's rule, and is much like `.theme-flat`.
 
 ## Found by the copy
 
@@ -489,3 +472,16 @@ part of the layout.
   the docs page (it fails on the docs plugin's module, from before step 5), so /docs on :8788
   shows "This page couldn't load" until it's restarted; checked on a fresh Vite server. Next:
   copy, one page at a time (step 7).
+- **Step 7 done** (2026-12-10): every Guide page's copy, one page at a time in reading order, an
+  agent each, checked against its entry and the code and committed. Each opens with its subject;
+  a page's sections are sized to their points (the owner's steer); bold leads left by the moves
+  are headings in readers' words, with no layer names ("Utility classes", "Semantic classes",
+  "Context classes"), the layers said in a Cascade layers paragraph for authors; parts for one
+  author lead with that author, and Essentials' are in "For theme and component authors"; rules
+  said twice are cited at their homes. Themes gains "Writing a theme's CSS" (words), our root
+  theme's page "A theme built on ours". The owner decided numbered scales say no direction:
+  seven ranges' meanings changed, naming.md has four ways, and Changing the vocabulary's rule
+  for a new scale follows (its wording for the owner to confirm). Every point under "Found
+  before the copy" and "Found by the moves" settled on its page. What the copy found untrue is
+  under "Found by the copy", for the owner one at a time; the rest under "Left after the copy".
+  Next: the owner's points, then the reader walks (step 8).
