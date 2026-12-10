@@ -51,11 +51,11 @@ sf-loudness-3   Asks for the most attention
 
 Loudness is the same on every page, not a comparison with the blocks around it. A block with
 `sf-loudness-3` asks for the most attention wherever it appears, whether or not any block near it
-has `sf-loudness-1` or `sf-loudness-2`. A block with no loudness class asks for a moderate amount,
-as `sf-loudness-2` does.
+has `sf-loudness-1` or `sf-loudness-2`. A block with no loudness class makes no claim on attention:
+the [theme](../../glossary.md#theme) draws its plain look, which may match a level or not.
 
-The [theme](../../glossary.md#theme) draws each level the same way everywhere, and decides which
-CSS properties show it: scale, padding, font weight, contrast, or several together. Loudness is
+The theme draws each level the same way everywhere, and decides which CSS properties show it:
+scale, padding, font weight, contrast, or several together. Loudness is
 separate from [depth](../../glossary.md#depth), which says how boxes stack: a drop-down menu at
 depth 2 can have any loudness.
 
