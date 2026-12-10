@@ -5,15 +5,15 @@ for: [theme, component, content, maintainers]
 
 # Introduction
 
-A small [vocabulary](../glossary.md#vocabulary) of CSS classes written on a page's
-[blocks](../glossary.md#block). The active [theme](../glossary.md#theme) decides how they look,
-so the same page looks different under different themes with nothing in it changed.
+The design system is a small [vocabulary](../glossary.md#vocabulary) of CSS classes written on a
+page's [blocks](../glossary.md#block). The active [theme](../glossary.md#theme) decides how they
+look, so the same page looks different under different themes with nothing in it changed.
 
 ```html
 <div class="sl-columns sf-depth-1 sf-variant-featured sf-gap-lg"></div>
 ```
 
-Two prefixes:
+Its classes have two prefixes:
 
 - **`sf-`** for looks and meaning: [element markers](../glossary.md#element-marker),
   [bundles](../glossary.md#bundle), [variants](../glossary.md#variant),
@@ -24,29 +24,31 @@ Two prefixes:
 
 ## Three actors
 
-Three actors, the theme, component and content authors, share the
-[vocabulary](../glossary.md#vocabulary); each can work without knowing about the others.
+Three actors share the [vocabulary](../glossary.md#vocabulary): the theme, component and content
+authors. Each can work without knowing about the others.
 
-**Theme author**: docs/design-system/themes/README.md.
+**Theme author** decides how the `sf-` classes look, through the [tokens](../glossary.md#token)'
+values and their own rules for classes (docs/design-system/themes/README.md).
 
 **Component author** writes classes into a component's own markup: a `Card` might always wear
 `sf-depth-1`, and a `Dialog` `sf-depth-3`. These choices are in the component's code.
 
 **Content author** writes the page. Mostly that's text and pictures; beyond that, they can put
 content in a ready-made component (whose classes come with it), or in a plain
-[block](../glossary.md#block) and give it classes themselves in the editor. What they choose is
+[block](../glossary.md#block) and give it classes themselves in the editor. Their choices are
 saved as classes, which stay with the content.
 
 ## What to read
 
-The Guide is in one order, from the essentials to the in-depth; the Reference is for looking a
-rule or a word up.
+The Guide is in one order, from the essentials to the in-depth sections; the Reference is for
+looking up a class, a [token](../glossary.md#token), a validator rule or a word.
 
 - **Content authors**: Essentials, skipping each section "For theme and component authors".
 - **Component authors**: the whole Guide but the pages on our
   [root theme](../glossary.md#root-theme), at the end of Themes.
-- **Theme authors**: the whole Guide but Components' part on writing a
-  [component block](../glossary.md#component-block).
+- **Theme authors**: the whole Guide but how to write a
+  [component block](../glossary.md#component-block)
+  (docs/design-system/components/README.md, "Writing a component block").
 - **Maintainers**: all of it, and their own pages, at the end.
 
 ## The Guide
