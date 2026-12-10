@@ -48,13 +48,15 @@ tinted in a colour), each falling back to the `2xs` spacing step:
 
 ## Colours
 
-**Inks**: where an [ink](../../../glossary.md#ink) equals its [fill](../../../glossary.md#fill), the
-[root theme](../../../glossary.md#root-theme) sets the ink to the fill's
-[token](../../../glossary.md#token), so a [theme](../../../glossary.md#theme) that changes the fill
-moves the ink with it; where they differ, a theme sets the ink too (colour.md, "Fill and ink").
-This works because the root theme's tokens are set on `:root`, which is `<html>`, and the
-[theme class](../../../glossary.md#theme-class) sits on `<html>` too, so `var()` resolves with the
-active theme's values.
+**Inks** (colour.md, "Fill and ink"): in light, every [ink](../../../glossary.md#ink) is a colour of
+its own, picked to read as a line on the page, so a [theme](../../../glossary.md#theme) built on
+ours that changes a [fill](../../../glossary.md#fill) sets that fill's ink too. In dark, the fills
+already reach 3:1 on the page, so the brand, warning and success inks are set to their fills'
+[tokens](../../../glossary.md#token) and follow a changed fill; danger and info have inks of their
+own. A token set to another's follows the active theme's value because the
+[root theme](../../../glossary.md#root-theme)'s tokens are set on `:root`, which is `<html>`, and
+the [theme class](../../../glossary.md#theme-class) sits on `<html>` too, so `var()` resolves with
+the active theme's values.
 
 **Text on a fill** (`fg_on_*`) is white on danger and info, and dark on the brand, warning and
 success, where white falls short of 4.5:1 on the [fill](../../../glossary.md#fill), as most systems

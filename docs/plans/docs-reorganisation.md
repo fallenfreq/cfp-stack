@@ -362,11 +362,6 @@ Small points the copy found on other pages, for the reader walks (step 8) or Don
 
 For the owner, each checked in the code; the page's words left as they were until decided:
 
-- `docs/design-system/themes/root-theme/README.md`, "Inks": says the root theme sets an ink to its fill's token where
-  the two are equal. In light every ink is a colour of its own (the seed's comment says so); only
-  the dark theme sets the brand, warning and success inks to their fills. So a theme on our
-  light root theme that changes `--sf-primary` doesn't move the brand ink. Suggested: say the
-  dark theme does it, and light's inks are their own, so a theme changing a fill sets its ink.
 - Settled on the page: Divide's `> * + *` stays as a rule for every theme, in the theme authors'
   part: the spec's promise that a hidden child leaves no divider holds only for a rule written
   from any child, the form the generator rewrites.
@@ -454,9 +449,11 @@ part of the layout.
   under "Found by the copy", for the owner one at a time; the rest under "Left after the copy".
   Next: the owner's points, then the reader walks (step 8).
 - Owner's points (2026-12-10): scale steps are named or numbered, a numbered scale's order the
-  theme's; bare `sl-aspect` is gone, the four presets the one way to set a ratio (seed 2.128.0); a plain
-  `sl-split` stretches its sides as the other rows do, and what wants them at the top says so;
-  `--sl-template` is on Layout's list; a semantic class takes no alpha class (Colour);
-  a shadow's colour isn't inherited; Context and states no longer says who sets `sf-is-contained`
-  (its table does); "a layout that spaces its items with a gap" where only those are meant, their
-  list made from the code's; Page format's elements include `pre.sf`.
+  theme's; bare `sl-aspect` is gone, the four presets the one way to set a ratio (seed 2.128.0); a
+  plain `sl-split` stretches its sides as the other rows do, and what wants them at the top says so;
+  `--sl-template` is on Layout's list; a semantic class takes no alpha class (Colour); a shadow's
+  colour isn't inherited; Context and states no longer says who sets `sf-is-contained` (its table
+  does); "a layout that spaces its items with a gap" where only those are meant, their list made
+  from the code's; Page format's elements include `pre.sf`; our root theme's Inks say which follow
+  their fill. Parked in the to-do: one list of the elements `sf` can mark, pages and a warning
+  following it. Next: the reader walks (step 8).
