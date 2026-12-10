@@ -167,8 +167,8 @@ A colour [token](../../glossary.md#token)'s value is its red, green and blue: th
 separated by spaces, with no `rgb()` round them:
 
 ```css
---sf-primary-5: 178 143 232;
---sf-fg_primary: 38 40 36;
+--sf-primary-5: 59 110 165;
+--sf-fg_primary: 28 30 34;
 ```
 
 The rule that uses it adds `rgb()`, and an [alpha](../../glossary.md#alpha) where it wants one:

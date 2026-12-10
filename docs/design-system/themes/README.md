@@ -13,6 +13,7 @@ rules for classes where it needs them. It's turned on by its
 /* token values: no cascade layer needed, as each custom property cascades on its own */
 .theme-editorial {
 	--sf-primary: 30 64 175;
+	--sf-fg_on_primary: 248 250 252;
 	--sf-primary_ink: var(--sf-primary);
 }
 
@@ -21,7 +22,7 @@ rules for classes where it needs them. It's turned on by its
 	@scope (.theme-editorial) {
 		.sf-depth-1 {
 			box-shadow: none;
-			border-left: 4px solid rgb(var(--sf-primary));
+			border-left: var(--sf-stroke-3) solid rgb(var(--sf-primary_ink));
 		}
 	}
 }
@@ -78,15 +79,15 @@ Its own rule for a class goes inside the class's `@layer` block, as the
 	/* a root theme's rule: its values from tokens */
 	.sf-depth-1 {
 		background: rgb(var(--sf-surface-0));
-		box-shadow: var(--sf-shadow-md);
+		box-shadow: var(--sf-shadow-md) rgb(var(--sf-shadow) / var(--sf-shadow-opacity));
 		border-radius: var(--sf-radius-2);
 	}
 
 	/* another theme's own rule: in the same layer; where themes nest, the nearest one wins */
-	@scope (.theme-flat) {
+	@scope (.theme-editorial) {
 		.sf-depth-1 {
 			box-shadow: none;
-			border: 1px solid rgb(var(--sf-border_color) / var(--sf-border_alpha));
+			border-left: var(--sf-stroke-3) solid rgb(var(--sf-primary_ink));
 		}
 	}
 }
@@ -197,6 +198,40 @@ changes, each citing the rule it follows.
 7. **The root theme's parts.** A theme also follows the [parts](../../glossary.md#part) of the
    [root theme](../../glossary.md#root-theme) under it, where it has them, as ours does
    (docs/design-system/themes/root-theme/README.md, "A theme built on ours").
+
+A small theme that follows steps 1 to 5:
+
+```css
+/* 1: token values on the theme class, outside any cascade layer */
+.theme-editorial {
+	/* 2: the brand's fill, the text on it, and its ink, here the fill itself */
+	--sf-primary: 30 64 175;
+	--sf-fg_on_primary: 248 250 252;
+	--sf-primary_ink: var(--sf-primary);
+
+	/* 4: spacing, and the page's margin and width */
+	--sf-spacing-md: 1.2rem;
+	--sf-spacing_page: 2rem;
+	--sf-width_page: 64rem;
+
+	/* 5: corners, lines and shadows */
+	--sf-radius-2: 3px;
+	--sf-stroke-3: 5px;
+	--sf-shadow-opacity: 0.08;
+}
+
+/* 3: a card drawn another way, in sf-bundle and scoped to the theme */
+@layer sf-bundle {
+	@scope (.theme-editorial) {
+		.sf-depth-1 {
+			box-shadow: none;
+			border-left: var(--sf-stroke-3) solid rgb(var(--sf-primary_ink));
+			background: rgb(var(--sf-primary) / var(--sf-alpha-1));
+			padding: var(--sf-padding);
+		}
+	}
+}
+```
 
 ## High contrast
 
