@@ -35,24 +35,22 @@ sl-over   Sits over the box it's in, out of the flow; alone it covers the box
 [counter](../../glossary.md#counter) in a plain box together with what it's on:
 `<div><layout-card>…</layout-card><div class="sf-badge sl-over sl-align-x-end sl-align-y-start sf-is-overlay"></div></div>`.
 
-Don't put it inside a [component block](../../glossary.md#component-block) such as the card. A
-component block is two boxes: its own, and one inside that holds its blocks. A
-[placed box](../../glossary.md#placed-box) that's a [direct child](../../glossary.md#direct-child)
-of the block lands in that inner box, so it sits over the inner box rather than the block. Where the
-inner box has [`display: contents`](../../glossary.md#display-contents), so its blocks are laid out
-as an outer box's, the placed box sits over a box further out. This isn't made to work: it's
-flagged as a [problem](../../glossary.md#problem).
+Don't put it inside a [component block](../../glossary.md#component-block) such as the card, as one
+of its blocks: it wouldn't sit over the card, but over a box inside it or one further out. This
+isn't made to work: it's flagged as a [problem](../../glossary.md#problem).
 
 **Other classes that place a box.** `sl-pin-*`, `sl-bleed`, `sl-center` and `sl-row` place a box
 too, so with `sl-over` on the same box one of them loses. Put that class on a box around or inside
 the [placed box](../../glossary.md#placed-box). It's flagged as a
 [problem](../../glossary.md#problem).
 
-**Floating.** A [placed box](../../glossary.md#placed-box) wears `sf-is-overlay` too, so the
-[theme](../../glossary.md#theme) can draw it as floating; without it, the editor suggests adding it
-(a [suggestion](../../glossary.md#suggestion)). Only a floating [badge](../../glossary.md#badge) or
-[counter](../../glossary.md#counter) lets clicks through to what's under it. Any other placed box,
-such as a caption covering a picture, stops clicks on what it covers.
+**Floating.** Every [placed box](../../glossary.md#placed-box) wears `sf-is-overlay` too, a caption
+over a picture as much as a [badge](../../glossary.md#badge), as it floats over other content;
+without it, the editor suggests adding it (a [suggestion](../../glossary.md#suggestion)). It says
+only that the box floats, not a shape such as a chip's: how a floating caption or badge is drawn is
+the [theme](../../glossary.md#theme)'s (context-and-states.md, "Context classes"). Only a
+floating badge or [counter](../../glossary.md#counter) lets clicks through to what's under it. Any
+other placed box, such as a caption covering a picture, stops clicks on what it covers.
 
 **What's drawn on top.** A [placed box](../../glossary.md#placed-box) is drawn over the boxes around
 it, so a [badge](../../glossary.md#badge)'s [overhang](../../glossary.md#overhang) shows whole even
@@ -74,6 +72,15 @@ there or put it somewhere else.
 in: the [fixed CSS](../../glossary.md#fixed-css) gives that box `position: relative` in the lowest
 [cascade layer](../../glossary.md#cascade-layer), so any rule that positions the box otherwise wins.
 A popover or dialog keeps its own position, which the browser sets.
+
+**A placed box in a component block.** A [component block](../../glossary.md#component-block) is two
+boxes (docs/design-system/components/README.md, "A component block's two boxes"). A
+[placed box](../../glossary.md#placed-box) that a content author puts in it as one of its
+[blocks](../../glossary.md#block) lands in the content box, so it sits over that box rather than
+the block; where the content box has [`display: contents`](../../glossary.md#display-contents), it
+sits over a box further out. The [problem](../../glossary.md#problem) flagged is only for such a
+block. Component authors: in your component's own markup, a placed box that's a
+[direct child](../../glossary.md#direct-child) of your root sits over your root, as on any box.
 
 **Theme authors:** your [theme](../../glossary.md#theme) draws a
 [placed box](../../glossary.md#placed-box). It also sets a floating

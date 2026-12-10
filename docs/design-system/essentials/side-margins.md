@@ -131,8 +131,17 @@ Outside an inset, a document has no margins of its own, so it can be shown anywh
 - **A centred column doesn't bleed.** A reading column that spans edge to edge has no clear
   meaning. For a [full-bleed box](../../glossary.md#full-bleed-box) holding a centred column, set a box
   to [bleed](../../glossary.md#bleed) and put the column in it.
-- **The page margin and page width are lengths**, not percentages, in any theme. Both go into an
-  [inset](../../glossary.md#inset)'s grid tracks and into padding, and the two resolve a
-  percentage against different widths. `clamp()` and `vw` are fine.
-- `sf-is-edge-*` only says a box touches the screen edge; the [theme](../../glossary.md#theme)
+- **Mark the edges a box touches.** Nothing marks a
+  [full-bleed box](../../glossary.md#full-bleed-box) as touching the screen's edges for you: write
+  `sf-is-edge-left sf-is-edge-right` on it (context-and-states.md, "Context classes"). Mark only
+  the edges it always touches: its sides, not the top or bottom, which a box that scrolls with the
+  page touches only now and then.
+  `sf-is-edge-*` only says a box touches the screen's edge; the [theme](../../glossary.md#theme)
   decides the look. It adds no spacing.
+
+## For theme and component authors
+
+**Theme authors: the page margin and page width are lengths**, not percentages, in any
+[theme](../../glossary.md#theme). Both go into an [inset](../../glossary.md#inset)'s grid tracks and
+into padding, and the two resolve a percentage against different widths. `clamp()` and `vw` are
+fine.

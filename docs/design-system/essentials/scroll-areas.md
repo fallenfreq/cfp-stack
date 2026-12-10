@@ -57,9 +57,7 @@ treatment that is depends on the theme.
 another, the two can affect each other through their [pinned](../../glossary.md#pinned) elements.
 The outer area can lose its padding at an edge, and what the [theme](../../glossary.md#theme) draws
 there (a fade, say), because of a pinned element in the inner one. The inner area's pinned elements
-can pick up the treatment the theme gives the outer area's. It happens because the rules that look
-for a pinned element, a selector for an element inside another (`.a .b`) and `:has()`, match at any
-depth, and a theme can't scope its rules to avoid it. Rare, and never worse than that.
+can pick up the treatment the theme gives the outer area's. Rare, and never worse than that.
 
 ## For theme and component authors
 
@@ -88,3 +86,7 @@ is optional: a scroll area without one gets only what the theme does to the scro
   element.
 - _A framed scroll area has hidden content on a side_: `sl-scroll-frame:has(> .sf-is-overflow-*)`,
   drawn with the frame's own `::before` and `::after`.
+
+The rules that look for a pinned element, a selector for an element inside another (`.a .b`) and
+`:has()`, match at any depth, so they also find one in a scroll area nested inside, and a theme
+can't scope its rules to avoid it. That is why nested scroll areas can affect each other.

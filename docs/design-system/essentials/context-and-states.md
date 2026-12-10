@@ -31,7 +31,8 @@ can still be done with it. A disabled element keeps its [loudness](../../glossar
 The [context classes](../../glossary.md#context-class) say what situation an element is in: where it
 sits, or what condition it's in. Code adds them while they're true (from measuring the page, or
 from the app's own state: loading, an error), or the author writes them where they're a plain
-fact.
+fact. On a page, nothing adds `sf-is-edge-*` for you: write `sf-is-edge-left sf-is-edge-right` on a
+[full-bleed box](../../glossary.md#full-bleed-box) yourself, as it touches the screen's sides.
 
 <!-- begin class list: sf-is-edge-top sf-is-edge-right sf-is-edge-bottom sf-is-edge-left sf-is-overflow-top sf-is-overflow-right sf-is-overflow-bottom sf-is-overflow-left sf-is-overlay sf-is-loading sf-is-sticky sf-is-error sf-is-warning sf-is-disabled sf-is-contained sf-is-nested sf-flush -->
 
@@ -75,10 +76,12 @@ sf-flush                Its content reaches its box's edges, with no room kept i
 [scroll area](../../glossary.md#scroll-area)'s edge; `sf-is-sticky` says it's
 [stuck](../../glossary.md#stuck) there right now.
 
-`sf-is-contained` only says the element is contained; the [theme](../../glossary.md#theme) decides
-how to show it: dropping the element's own [surface](../../glossary.md#surface), less padding, a
-softer colour, or no change at all. It goes on any element: a `<button>` inside a card, a card-like
-`<div>` inside another, or anything else that would otherwise draw its own box.
+`sf-is-contained` only says the element is contained: the box it sits in already sets it apart, so
+it needn't draw a box of its own. The [theme](../../glossary.md#theme) decides how to show it:
+dropping the element's own [surface](../../glossary.md#surface), less padding, a softer colour, or
+no change at all. Nothing adds it for you: whoever writes the element decides whether the box
+around it sets it apart. It goes on any element that would otherwise draw its own box: a toolbar's
+buttons, a menu's rows, a card-like `<div>` inside another.
 
 `sf-flush` drops any padding the theme gives a surface. It's worn with `sf-depth-*` when what's
 inside reaches the box's inner edge (a card whose picture runs to its edges, a toolbar's slots).
@@ -89,7 +92,8 @@ never a step of [depth](../../glossary.md#depth), as depth has only a few fixed 
 each. How deep a component nests is up to the component.
 
 Every `sf-is-*` class states _intent_ (what is true of the element), never how it looks.
-`sf-is-overlay` means "this element floats over content", not "this element is pill-shaped". An
+`sf-is-overlay` means "this element floats over content", whether it's a toast, a
+[badge](../../glossary.md#badge) or a caption over a picture, not "this element is pill-shaped". An
 element can wear several `sf-is-*` classes at once.
 
 ## State classes
@@ -137,6 +141,13 @@ be both.
 in `sf-state`, a later one (cascade-layers.md): where both set the same property, the state wins,
 as what a person does shows over a fact. A class's layer follows what it's about, not who sets it.
 So a fact that must stay visible while a person acts can't rely on its rule winning.
+
+**Which states an element shows.** Component authors: a [theme](../../glossary.md#theme) draws a
+state through its [state class](../../glossary.md#state-class), so an element shows the theme's look
+for a state only while it wears that class. `<button class="sf">` gets the theme's button look, but
+its hover, press and disabled looks only with `sf-on-hover`, `sf-on-active` and `sf-on-disabled`:
+add the ones each element can be in. Keyboard focus shows without a class, with the default focus
+outline every element gets; `sf-on-focus` lets the theme show it its own way instead.
 
 **ARIA with a context class.** Component authors: a loading button (`sf-is-loading`) stays
 enabled, marked `aria-disabled`, so it keeps focus. A field in error wears `aria-invalid` with
