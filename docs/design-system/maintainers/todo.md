@@ -409,20 +409,22 @@ scroll areas"), to be settled in a session of their own:
   whether the highlighted option needs a class of its own.
 - **Only marked elements get the theme's look**, as `sf` means: outside the reset, rules need a
   class. Exceptions, each with its reason: the page's text (`body`) and the focus ring (every
-  focusable thing needs it). Tables become `table.sf`, written by the editor. `a.sf` becomes the
-  theme's link look, which text links wear (the editor writes it); a link drawn as a button
-  wears a new marker, its name for the owner (a link can't sit in a `<button>`: interactive
-  elements don't nest). Today's link-buttons: the home page's call to action, the nav bar, menu
-  rows. Then element-markers.md's opening ("themes style them with element selectors") and
-  cascade-layers.md's `sf-element` row follow.
+  focusable thing needs it). One list in code of the elements `sf` gives a look to, shown beside
+  `sf` on element-markers.md and made from it; pages follow it: the editor writes `sf` on every
+  element of a page on the list. Today it misses two the root theme draws: a page's rule (`hr`) gets
+  the browser's line in the text colour, not `hr.sf`'s, and a table misses `table.sf`'s smaller
+  text. A validator suggestion where an element on the list lacks `sf`, and where `sf` is on one off
+  it (a `<div>`). `a.sf` becomes the theme's link look, which text links wear (the editor writes
+  it); a link drawn as a button wears a new marker, its name for the owner (a link can't sit in a
+  `<button>`: interactive elements don't nest). Today's link-buttons: the home page's call to
+  action, the nav bar, menu rows. Then element-markers.md's opening ("themes style them with element
+  selectors") and cascade-layers.md's `sf-element` row follow.
 - **Are `sf-icon`, `sf-single-line` and `sf-text-block` markers?** They say the content's shape,
   not a kind of thing HTML lacks, which is what an element marker names.
 - **The vocabulary's name patterns**: a class's name doesn't tell its kind
   (`sf-bg-fg_primary` is a utility with an underscore; a marker like `sf-menu-item` reads as a
-  family and a step), and the numbered-steps rule (changing-the-vocabulary.md, "Naming a new
-  scale's steps") numbers primary, alpha and weight, whose direction is their own, and loudness,
-  whose order the rule counts as from outside (attention) though it may be its own. Look at the
-  patterns as a whole.
+  family and a step). Look at the patterns as a whole; how a scale's steps are named is settled
+  (changing-the-vocabulary.md, "Naming a new scale's steps").
 - **A theme's export in the W3C design tokens format** (2025.10), for passing a whole theme to
   other tools. It can't hold 7 of our values as they are: a dimension is px or rem only (the 3
   tracking steps are em), a shadow requires a colour (the 4 shadow shapes have none), and the 36
