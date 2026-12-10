@@ -227,7 +227,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A class saying what situation an element is in, such as touching the screen's edge or loading (`sf-is-*`). Code adds it while it's true, or the author writes it where it's a plain fact.",
 		forms: ['context class', 'context classes'],
 		checked: true,
-		more: [doc('docs/design-system/essentials/context-and-states.md', 'Context — sf-context')],
+		more: [doc('docs/design-system/essentials/context-and-states.md', 'Context classes')],
 		see: ['State class'],
 	},
 	{
@@ -237,7 +237,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A class saying how a person can use an element or is using it, such as hovering, pressing or having it selected (`sf-on-*`). It shows over a context class.',
 		forms: ['state class', 'state classes'],
 		checked: true,
-		more: [doc('docs/design-system/essentials/context-and-states.md', 'States — sf-state')],
+		more: [doc('docs/design-system/essentials/context-and-states.md', 'State classes')],
 		see: ['Context class'],
 	},
 	{
@@ -382,7 +382,7 @@ export const GLOSSARY: readonly Term[] = [
 			"Pinned and at the edge right now, with content passing under it (`sf-is-sticky`): CSS's own word for it.",
 		forms: ['stuck'],
 		checked: true,
-		more: [doc('docs/design-system/essentials/context-and-states.md', 'Context — sf-context')],
+		more: [doc('docs/design-system/essentials/context-and-states.md', 'Context classes')],
 		see: ['Pinned'],
 	},
 	{
