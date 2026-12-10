@@ -12,6 +12,25 @@ converted into it.
 
 Why: converting another form would mean copying the browser's reading of CSS.
 
+## A page's HTML and a component's file
+
+Content authors: the docs' examples are written as a component's file writes them, and a
+component's file may hold any HTML. A page's HTML is narrower: it holds only the editor's
+[blocks](../../glossary.md#block), each in its one form, so an example pasted into the
+[code view](../../glossary.md#code-view) may need changing first.
+
+- **A box** is a `<div>` block, written `<div data-container>` ("Blocks", below): an example's
+  `<div class="sl-stack">` is `<div data-container class="sl-stack">` on a page.
+- **An element the editor has no block for**, such as `<section>` or `<button>`, or a heading
+  below `<h3>` ("Blocks", below), is refused, and the
+  [code view](../../glossary.md#code-view) names an element it can't read.
+- **What a block can't keep** is refused too, such as a paragraph's `title` or a comment, and
+  the [code view](../../glossary.md#code-view) names the first.
+- **A block's own look**, such as a list's `sf`, is drawn by the editor, not written ("Blocks",
+  below): an example's `<ul class="sf">` is `<ul>` on a page.
+- **[Text styles](../../glossary.md#text-style)** go on one span, outside other formatting ("Text
+  styles", below).
+
 ## Classes, not values
 
 A value from the [theme](../../glossary.md#theme) is written as classes on the

@@ -19,7 +19,9 @@ components, with a unique ID, the name of the element it's written as, its setti
 can hold: [blocks](../../glossary.md#block) or text. In a page's HTML it's that element, its
 settings as attributes and its classes as any block's: `<layout-columns columns="2" class="…">`.
 Each setting has a default and, where it has them, a set of choices, which the editor offers in the
-[Attributes panel](../../glossary.md#attributes-panel).
+[Attributes panel](../../glossary.md#attributes-panel). The component's template, in its own file,
+may hold any HTML; a page's HTML is narrower (page-format.md, "A page's HTML and a component's
+file").
 
 ## A component block's two boxes
 

@@ -41,7 +41,9 @@ saved as classes, which stay with the content.
 ## What to read
 
 The Guide is in one order, from the essentials to the in-depth sections; the Reference is for
-looking up a class, a [token](../glossary.md#token), a validator rule or a word.
+looking up a class, a [token](../glossary.md#token), a validator rule or a word. Examples are
+written as a component's file writes them; a page's HTML is narrower (page-format.md, "A page's
+HTML and a component's file").
 
 - **Content authors**: Essentials, and [Element markers](../glossary.md#element-marker) in
   Components, skipping each page's section "For theme and component authors".
