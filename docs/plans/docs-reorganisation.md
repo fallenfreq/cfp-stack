@@ -346,13 +346,8 @@ what a rule means, a judgement these rules don't settle.
 
 ## Left after the reader walks
 
-For examples (step 9) or Done (step 10):
+For Done (step 10):
 
-- Step 9: examples write a box as a plain `<div class="sl-…">`, which the code view refuses: the
-  editor reads a box only as `<div data-container>` (layout.md, side-margins.md, placing-over.md,
-  the Introduction). The docs' example check runs the validator, not the editor. Themes'
-  `.theme-editorial` changes `--sf-primary` without `--sf-fg_on_primary`, against Colour's rule,
-  and is much like `.theme-flat`.
 - Not checked in a browser: `sl-squeeze` keeping icons' and controls' size; text pasted from
   another app always carrying more than text styles, and Enter inside an inline node doing
   nothing; Components' measured root heights and the Columns-in-a-Split widths; a Columns or Split
@@ -461,3 +456,16 @@ part of the layout.
   a page set each, checked against the code and committed; the glossary's and to-do's by the
   manager. The copy's leftovers settled but what's under "Left after the reader walks". Next:
   examples (step 9).
+- **Step 9 done** (2026-12-10): an inventory of the examples (12 on public pages, 3 in the to-do;
+  the `text` blocks are lists made from the data). The owner decided examples are written as code
+  files, for every reader, with no label; A page's HTML says how a page's HTML is narrower, and
+  the Introduction and Components cite it. Colour's token values are no longer our root theme's;
+  the hover example's alpha is a step; Themes uses one made-up theme, which sets its text on the
+  fill, and Writing a theme's CSS has a worked theme. The to-do's columns and wide-table examples,
+  tried in Chrome and WebKit, are on Responsive layouts and Scrolling (the to-do's "page at 640px"
+  was the width between the margins); the page wrapper's stays in the to-do. CSS examples are
+  checked: they parse and name only the spec's custom properties, classes and layers, from its
+  data; the pair properties joined the token data for it (the stylesheet unchanged; one review,
+  its findings fixed). Found and parked: the code view saves a block's own look written in by
+  hand (tried in Chrome; the owner agreed it's refused) and names no right form when it refuses
+  a box; the editor page's list of refusals made whole. Next: Done (step 10).
