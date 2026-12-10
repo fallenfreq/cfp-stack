@@ -362,11 +362,6 @@ Small points the copy found on other pages, for the reader walks (step 8) or Don
 
 For the owner, each checked in the code; the page's words left as they were until decided:
 
-- `context-and-states.md`: "`sf-is-contained` is written by the author (as `sf-is-edge-*` is): an
-  element's place in the page doesn't change, so no code needs to find it". The app's components
-  set both from code where their place changes (the drag handle over the toolbar, the admin
-  list below a width, a sheet's edges on phone or desktop); the page's own table says code or
-  the author. Suggested: written by the author where it's a plain fact, or by code while true.
 - `page-format.md`, Blocks: "an element wearing a layout class isn't a flow container, so its gap
   alone spaces its children". Only the layouts that space with a gap stop being one (the block
   spacing CSS skips those); a div with `sl-center`, `sl-aspect-*` or `sl-scroll-frame` still
@@ -472,4 +467,4 @@ part of the layout.
   theme's; bare `sl-aspect` is gone, the four presets the one way to set a ratio (seed 2.128.0); a plain
   `sl-split` stretches its sides as the other rows do, and what wants them at the top says so;
   `--sl-template` is on Layout's list; a semantic class takes no alpha class (Colour);
-  a shadow's colour isn't inherited.
+  a shadow's colour isn't inherited; code sets `sf-is-contained` where a place changes.

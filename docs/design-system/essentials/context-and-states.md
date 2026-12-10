@@ -75,8 +75,9 @@ sf-flush                Its content reaches its box's edges, with no room kept i
 [scroll area](../../glossary.md#scroll-area)'s edge; `sf-is-sticky` says it's
 [stuck](../../glossary.md#stuck) there right now.
 
-`sf-is-contained` is written by the author (as `sf-is-edge-*` is): an element's place in the page
-doesn't change, so no code needs to find it. The class only says the element is contained; the
+`sf-is-contained`, like `sf-is-edge-*`, is written by the author where the element's place is
+fixed, and set by code while it's true where the place changes, such as a sheet that meets
+different edges on a phone and a desktop. The class only says the element is contained; the
 [theme](../../glossary.md#theme) decides how to show it: dropping the element's own
 [surface](../../glossary.md#surface), less padding, a softer colour, or no change at all. It goes
 on any element: a `<button>` inside a card, a card-like `<div>` inside another, or anything else
