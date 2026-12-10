@@ -204,7 +204,7 @@ the root theme's value can still show:
 - A box's text colour or how strongly it shows: set its text part, never `color` (parts.md, "Text
   parts").
 - Focus shown another way: set the ring's [alpha](../../../glossary.md#alpha) part to 0, never
-  `outline` (parts.md, "Line parts").
+  `outline` (parts.md, "Keyboard focus").
 
 Some of the root theme's [tokens](../../../glossary.md#token) are set from others: the brand's fill
 (`--sf-primary`) is the shade `--sf-primary-4`, the page's surface (`--sf-surface_page`) the shade

@@ -2,10 +2,10 @@ import type { Page } from '@playwright/test'
 import { expect, test } from './fixtures'
 import { openTests } from './helpers'
 
-// Keyboard focus (docs/design-system/themes/root-theme/parts.md, "Line parts"): a ring in the text
-// colour. An element with a line keeps it where it is, and the ring reaches just past it, so both
-// show; under the line, the surface it sits on, so a dashed line's gaps stay gaps. A field typed
-// into shows its cursor instead, with no ring, and keeps its error line
+// Keyboard focus (docs/design-system/themes/root-theme/parts.md, "Keyboard focus"): a ring in the
+// text colour. An element with a line keeps it where it is, and the ring reaches just past it, so
+// both show; under the line, the surface it sits on, so a dashed line's gaps stay gaps. A field
+// typed into shows its cursor instead, with no ring, and keeps its error line
 // (docs/design-system/themes/root-theme/parts.md, "A field typed into shows focus with its
 // cursor").
 

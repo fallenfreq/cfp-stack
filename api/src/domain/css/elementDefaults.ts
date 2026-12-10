@@ -11,7 +11,7 @@ export const SF_ELEMENT_DEFAULTS = `@layer sf-element {
 	}
 	/* Keyboard focus: a ring in the text colour, against the element. An element with a line
 	   shows it with the line's own rules (docs/design-system/themes/root-theme/parts.md,
-	   "Line parts"). A look that shows focus another way sets the ring's alpha to 0, which
+	   "Keyboard focus"). A look that shows focus another way sets the ring's alpha to 0, which
 	   forced colours still draws. */
 	*:focus-visible {
 		outline: var(--sf-stroke-2) solid rgb(var(--sf-fg_primary) / var(--sfx-ring-alpha, 1));
