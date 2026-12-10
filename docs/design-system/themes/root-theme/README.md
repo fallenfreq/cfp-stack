@@ -165,3 +165,30 @@ its arrow: the fade would cover the pinned element, which already shows content 
 [glow](../../../glossary.md#glow) round a box at [loudness](../../../glossary.md#loudness) 2 or 3
 that is [current](../../../glossary.md#current) or [selected](../../../glossary.md#selected) goes,
 and so do cards' and modals' edges, which are their shadows and shades.
+
+## A theme built on ours
+
+Theme authors: a [theme](../../../glossary.md#theme) built on our
+[root theme](../../../glossary.md#root-theme) follows the spec
+(docs/design-system/themes/README.md, "Writing a theme's CSS"), and the root theme's own `--sfx-`
+[parts](../../../glossary.md#part) as well. The root theme's rules draw many looks from these parts
+and always set them, so a theme that changes such a look sets the part, not the CSS property, or
+the root theme's value can still show:
+
+- A [bundle](../../../glossary.md#bundle)'s property that a later rule reads, such as a
+  [depth](../../../glossary.md#depth)'s surface colour: change it and set its
+  [bridge](../../../glossary.md#bridge) beside it (parts.md, "Bridges").
+- A box's [fill](../../../glossary.md#fill): set its fill part, never `background`; a surface or
+  context background of your own draws from the part too (parts.md, "Fill parts").
+- A box's text colour or how strongly it shows: set its text part, never `color` (parts.md, "Text
+  parts").
+- Focus shown another way: set the ring's [alpha](../../../glossary.md#alpha) part to 0, never
+  `outline` (parts.md, "Line parts").
+
+Some of the root theme's [tokens](../../../glossary.md#token) are set from others: the brand's fill
+(`--sf-primary`) is the shade `--sf-primary-4`, the page's surface (`--sf-surface_page`) the shade
+`--sf-surface-2`, and the border colour (`--sf-border_color`) the text colour. A theme that changes
+the shade or the text colour moves these with it, unless it sets them too. That holds when the
+[theme class](../../../glossary.md#theme-class) is on the page's root element, `<html>`: a token
+set from another is worked out where it's set, so under a theme class on an element inside the
+page these keep the root theme's values.

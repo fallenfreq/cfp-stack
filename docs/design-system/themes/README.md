@@ -5,10 +5,6 @@ for: [theme, component, maintainers]
 
 # Themes
 
-This page covers what a [theme](../../glossary.md#theme) is, the CSS it may write and how its
-rules reach the page's blocks, the [parts](../../glossary.md#part) the app reads from a
-[root theme](../../glossary.md#root-theme), and [high contrast](../../glossary.md#high-contrast).
-
 A [theme](../../glossary.md#theme) is a set of [token](../../glossary.md#token) values, plus its own
 rules for classes where it needs them. It's turned on by its
 [theme class](../../glossary.md#theme-class), on the element it themes or an ancestor (usually
@@ -37,19 +33,17 @@ A theme sets only what it changes; anything it doesn't set keeps the
 
 Where a theme is stored, and how its CSS is made, are up to the app.
 
-**Theme author** decides how the `sf-` classes look. Sets the [tokens](../../glossary.md#token)'
-values, such as each [scale step](../../glossary.md#scale-step) of a
-[range token](../../glossary.md#range-token) (how much room `--sf-spacing-xl` is), and writes its
-own rules for classes where a look needs different CSS properties, not just different values. A
-[theme](../../glossary.md#theme)'s rules set looks, never layout: its selectors may name `sl-`
-classes, to style a [pinned](../../glossary.md#pinned) element or a
-[scroll area](../../glossary.md#scroll-area), and it places its own `::before` and `::after`
-decorations, but it never lays out, places or aligns elements. A box's own padding and border are
-its looks.
+## What a theme may write
 
-Every [theme](../../glossary.md#theme) writes its rules for a class the same way: the
-[root theme](../../glossary.md#root-theme)'s rules and another theme's own both go inside the
-class's `@layer` block:
+A [theme](../../glossary.md#theme) decides how the `sf-` classes look. It gives values through
+[tokens](../../glossary.md#token), such as each [scale step](../../glossary.md#scale-step) of a
+[range token](../../glossary.md#range-token) (how much room `--sf-spacing-xl` is). Where a look
+needs different CSS properties, not just different values, it writes its own rule for the class
+(naming.md, "The vocabulary is the contract; the CSS properties a class sets are the theme's
+choice"). It uses only the spec's tokens, with no token of its own in between for one class.
+
+Its own rule for a class goes inside the class's `@layer` block, as the
+[root theme](../../glossary.md#root-theme)'s rules do, scoped to the theme (cascade-layers.md):
 
 ```css
 @layer sf-bundle {
@@ -70,9 +64,11 @@ class's `@layer` block:
 }
 ```
 
-A theme gives values through [tokens](../../glossary.md#token), and chooses which CSS properties a
-class sets through its own rules for the class. It uses only the spec's tokens, with no token of
-its own in between for one class.
+A theme's rules set looks, never layout (layout.md, "Theme contract"). Its selectors may name `sl-`
+classes, to style a [pinned](../../glossary.md#pinned) element or a
+[scroll area](../../glossary.md#scroll-area), and it places its own `::before` and `::after`
+decorations, but it never lays out, places or aligns elements. A box's own padding and border are
+its looks.
 
 A theme can style HTML's elements too, and is meant to: where an element already says both what it
 is and what to style (`<button>`, `<table>`, `<input>`), the theme's rule names the element
@@ -84,12 +80,17 @@ a [compound selector](../../glossary.md#compound-selector) just as classes do to
 wins over it (cascade-layers.md). A rule that names classes too goes in the layer of its highest
 class, as any rule does.
 
-**Rules are written for the page's HTML.** [Theme](../../glossary.md#theme) rules and the
-[fixed CSS](../../glossary.md#fixed-css) of `sl-` classes are written as if a
-[block](../../glossary.md#block)'s child blocks were its
-[direct children](../../glossary.md#direct-child), as the page's HTML has them
-(`.sf-divide-y > * + *`, `.sl-inset > .sl-bleed`).
+## Rules are written for the page's HTML
 
+[Theme](../../glossary.md#theme) rules and the [fixed CSS](../../glossary.md#fixed-css) of `sl-`
+classes are written as if a [block](../../glossary.md#block)'s child blocks were its
+[direct children](../../glossary.md#direct-child), as the page's HTML has them
+(`.sf-divide-y > * + *`, `.sl-inset > .sl-bleed`). Where what's drawn differs from that HTML, each
+rule is rewritten as the stylesheet is made, so it still reaches the blocks it means:
+
+- **A component block's child blocks** sit in its content box, not directly in the block's own box
+  (docs/design-system/components/README.md, "A component block's two boxes"). A rule reaches them
+  there as if they were the block's [direct children](../../glossary.md#direct-child).
 - **"After any block" means after a shown block.** A
   [sibling combinator](../../glossary.md#combinator) from any [block](../../glossary.md#block) to a
   later one (`* + X`, `* ~ X`) is also written once for each range of widths that the
@@ -98,15 +99,16 @@ class, as any rule does.
   [placed box](../../glossary.md#placed-box) (`sl-over`) isn't counted either, before or after. Only
   a rule from "any block" is written this way: in `h2 + p`, a block hidden between the two still
   counts, as CSS can't say "the nearest shown block before it is a heading".
-- A rewritten rule keeps its [specificity](../../glossary.md#specificity).
-- **What can't be rewritten:** a `:has()` inside another `:has()` (the browser would drop the
-  whole rule), a `:has()` or a child or sibling [combinator](../../glossary.md#combinator) inside
-  `:not()`, `:is()` or `:where()`, a sibling combinator at the start of a `:has()`, and a
-  selector that already names the two boxes' markers (`data-node-view-wrapper`,
-  `data-node-view-content`). A [theme](../../glossary.md#theme) rule like that is written into the
-  stylesheet as it is, with a warning, and misses
-  [component blocks](../../glossary.md#component-block); [fixed CSS](../../glossary.md#fixed-css)
-  like that throws an error as soon as the code loads.
+
+A rewritten rule keeps the [specificity](../../glossary.md#specificity) it was written with.
+
+**What can't be rewritten:** a `:has()` inside another `:has()` (the browser would drop the whole
+rule), a `:has()` or a child or sibling [combinator](../../glossary.md#combinator) inside `:not()`,
+`:is()` or `:where()`, a sibling combinator at the start of a `:has()`, and a selector that already
+names a [component block](../../glossary.md#component-block)'s two boxes by their attributes
+(`data-node-view-wrapper`, `data-node-view-content`). A [theme](../../glossary.md#theme) rule like
+that is written into the stylesheet as it is, with a warning, and misses component blocks;
+[fixed CSS](../../glossary.md#fixed-css) like that throws an error as soon as the code loads.
 
 ## Parts the app reads
 
@@ -119,6 +121,54 @@ Each is registered as not inherited, so a box's part doesn't reach the boxes ins
 | `--sfx-line-width` | how wide the line round an element is                                                        | [high contrast](../../glossary.md#high-contrast)'s focus ring, drawn outside the line | `--sf-stroke-2` |
 | `--sfx-line-gap`   | the gap between that line and the element                                                    | the same ring; a swatch's focus outline in high contrast                              | no gap          |
 | `--sfx-ring-alpha` | the focus ring's [alpha](../../glossary.md#alpha): 0 for a look that shows focus another way | the default focus outline                                                             | full            |
+
+## Writing a theme's CSS
+
+Theme authors: most of a [theme](../../glossary.md#theme) is [token](../../glossary.md#token)
+values, and a rule of its own comes only where a value isn't enough. These steps cover the usual
+changes, each citing the rule it follows.
+
+1. **Put token values on the theme class.** Each [token](../../glossary.md#token) your theme
+   changes goes on its [theme class](../../glossary.md#theme-class), outside any
+   [cascade layer](../../glossary.md#cascade-layer) (cascade-layers.md). Any of the spec's tokens
+   can be set, and no other (tokens.md lists every one). Whatever you leave out keeps the
+   [root theme](../../glossary.md#root-theme)'s value. A token's value reaches everything that
+   reads it, not only the box you have in mind (naming.md, "Naming convention").
+2. **A brand colour and its ink.** The brand colour has shades, `--sf-primary-*`, and a
+   [fill](../../glossary.md#fill), `--sf-primary`, which a box in it is painted with. When you
+   change the fill, set the text on it, `--sf-fg_on_primary`, to match, and its
+   [ink](../../glossary.md#ink), `--sf-primary_ink`, for lines and marks, unless the ink is the
+   fill itself (colour.md, "Fill and ink"). A colour's value is its red, green and blue, with no
+   `rgb()` (colour.md, "Colours and alpha"). The other
+   [colour roles](../../glossary.md#colour-role) work the same way.
+3. **A card's looks.** A card is a box at [depth](../../glossary.md#depth) 1 (boxes.md, "Depth"). To
+   keep its look and change its values, set the [tokens](../../glossary.md#token) it's drawn from.
+   To draw it another way, such as with a border where the
+   [root theme](../../glossary.md#root-theme) has a shadow, write your own rule for `sf-depth-1`,
+   in `sf-bundle` and scoped to your theme (cascade-layers.md). In that rule:
+    - take every value from a token, and a colour's [alpha](../../glossary.md#alpha) from an
+      `--sf-alpha-*` step (colour.md, "An alpha is set where its colour is used");
+    - pad through `--sf-padding`, never a fixed value
+      (boxes.md, "Padding goes through --sf-padding"), and if you change a depth's padding,
+      restyle the sizes too, or `sf-size-*` stops changing it (cascade-layers.md, "Ties within a
+      layer");
+    - expect the root theme's [compound selectors](../../glossary.md#compound-selector) for a
+      depth, such as a [loud](../../glossary.md#loudness) card's, to keep winning over your rule
+      (cascade-layers.md, "Ties within a layer").
+4. **Spacing.** Set the spacing range's steps, `--sf-spacing-*` (spacing.md), and the page's margin
+   and width, `--sf-spacing_page` and `--sf-width_page` (side-margins.md, "How wide the margins
+   are"). They are sizes only: what each layout does stays the same under every theme (layout.md,
+   "Theme contract").
+5. **Corners, lines and shadows.** Set how rounded corners are (`--sf-radius-*`), how thick lines
+   are (`--sf-stroke-*`), and the shadows' shapes (`--sf-shadow-*`), colour (`--sf-shadow`) and
+   strength (`--sf-shadow-opacity`) (corners-lines-shadows.md). To give one class another step,
+   write your own rule for it, as in step 3.
+6. **High contrast.** Nothing to set: the app's [fixed CSS](../../glossary.md#fixed-css) covers it,
+   the same for every theme. Fills, tints and shadows go there, so anything your theme draws on a
+   swatch that must still show is a border or outline (the next section).
+7. **A theme built on our [root theme](../../glossary.md#root-theme)** also follows that root
+   theme's own [parts](../../glossary.md#part) (docs/design-system/themes/root-theme/README.md,
+   "A theme built on ours").
 
 ## High contrast
 
