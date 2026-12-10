@@ -5,16 +5,14 @@ for: [theme, component, maintainers]
 
 # Changing the vocabulary
 
-This page covers whether a new class, [element marker](../glossary.md#element-marker) or
-[token](../glossary.md#token) belongs, how a new scale's steps are named, and how a
-[theme](../glossary.md#theme)'s rules combine on one element.
+The [vocabulary](../glossary.md#vocabulary) must stay small and stable: growing is the main way it
+goes wrong. A new class, [element marker](../glossary.md#element-marker) or
+[token](../glossary.md#token) joins only by passing its test, and a new scale's steps are named by
+what they must promise.
 
 ## Vocabulary governance
 
-The [vocabulary](../glossary.md#vocabulary) must stay small and stable. Growing is the main way it
-goes wrong.
-
-**The test:** does the class's meaning hold under any [theme](../glossary.md#theme)?
+The test for a new class: does its meaning hold under any [theme](../glossary.md#theme)?
 
 | Class                  | Belongs? | Why                                                                                        |
 | ---------------------- | -------- | ------------------------------------------------------------------------------------------ |
@@ -37,71 +35,69 @@ goes wrong.
 If understanding a class needs knowing how the theme looks or what the content is, it doesn't
 belong.
 
-The classes the spec's pages list are the [vocabulary](../glossary.md#vocabulary) today
-(docs/design-system/README.md, "The Guide"); a new [bundle](../glossary.md#bundle) family (such as
+The classes the Guide's pages list are the [vocabulary](../glossary.md#vocabulary) today
+(docs/design-system/README.md, "The Guide"). A new [bundle](../glossary.md#bundle) family (such as
 `sf-depth-*`), [variant](../glossary.md#variant) or [state class](../glossary.md#state-class) joins
-only by passing the same test.
+only by passing the same test. A bundle family and an
+[element marker](../glossary.md#element-marker) each have a second test as well, in their own
+sections.
 
-**Second-level test for bundle families:** do an element's role and its look ever need to differ?
-`sf-heading-*` exists because they do: a nested h1 may need to look like a second-level heading
-(`sf-heading-2`). Body text has no such split: a `<p>` is prose, and how much it stands out is a
-job for a class that sets one property (`sf-text-lg` for a lead paragraph), not a
-[bundle](../glossary.md#bundle). Add a bundle family only when the two really differ.
+## Second-level test for bundle families
 
-A new family of [bundles](../glossary.md#bundle) joins the
-[vocabulary](../glossary.md#vocabulary), in this [cascade layer](../glossary.md#cascade-layer), by
-passing the second-level test (changing-the-vocabulary.md, "Second-level test for bundle families").
+A new [bundle](../glossary.md#bundle) family passes the test for any class, and then this one: do an
+element's role and its look ever need to differ? Headings pass it. `<h1>` to `<h6>` say a heading's
+place in the outline and `sf-heading-*` how prominent it looks, so a nested h1 can look like
+`sf-heading-2` (text.md, "Headings"). Body text has no such split: a `<p>` is prose, and how much it
+stands out is a job for a class that sets one property (`sf-text-lg` for a lead paragraph), not a
+bundle. Add a bundle family only when the two really differ.
 
-The rule for a new numbered scale: if its direction comes from outside the system (HTML's
-heading levels, boxes stacking above the page), number the steps and let that outside order carry
-the meaning. If the direction belongs to the idea itself, name the steps: a name says the
-direction, and doesn't invite the question "why does 5 mean more than 3?".
+A new family's classes go in the `sf-bundle` [cascade layer](../glossary.md#cascade-layer), with
+the other bundles (cascade-layers.md).
 
-**Admission test:** once the [depth](../glossary.md#depth), [loudness](../glossary.md#loudness),
-size, [variant](../glossary.md#variant) and [state classes](../glossary.md#state-class) have
-applied, is anything left that's specific to this kind of thing?
+## Rules combine on one element, where they can
+
+A [theme](../glossary.md#theme)'s rule favours an element and the classes and states on that same
+element over an element picked out by one it's inside (a descendant or child
+[combinator](../glossary.md#combinator)). When a component needs a look for one kind of thing, it
+puts that kind on the element itself: an HTML element where one exists (`menu.sf-is-nested`, a
+nested group in a menu), else a marker (`sf-tree.sf-is-nested`, once trees exist). A theme's rules
+stay "this element with these classes looks like this", which a theme editor can show.
+
+The known exceptions: `sf-divide-*`, whose rules are for the children it sets apart
+(corners-lines-shadows.md, "For theme and component authors", "Divide's rules"); and a
+[pinned](../glossary.md#pinned) element while content passes under it, picked out inside its
+[scroll area](../glossary.md#scroll-area)'s `sf-is-overflow-*` (scroll-areas.md, "Theme authors").
+
+## Admission test
+
+A new [element marker](../glossary.md#element-marker) passes the test for any class, and then this
+one: once the [depth](../glossary.md#depth), [loudness](../glossary.md#loudness), size,
+[variant](../glossary.md#variant) and [state classes](../glossary.md#state-class) have applied, is
+anything left that's specific to this kind of thing?
 
 - **`sf-card` — rejected.** `sf-depth-1 sf-loudness-*` already makes a card. Nothing specific to
   cards is left, so a marker would only be another name for classes authors can write themselves.
-  A category of its own earns nothing.
 - **`sf-chip` — accepted.** Chips often want corners unlike those the
   [theme](../glossary.md#theme) gives a plain button (a pill when buttons are square, or square
-  when buttons are pills): a choice for chips alone, which [depth](../glossary.md#depth),
-  [loudness](../glossary.md#loudness) and size can't make. It's the same kind of rule as a `button`
-  [element selector](../glossary.md#element-selector) setting `border-radius`: what's left that
-  those classes can't say.
+  when buttons are pills): a choice for chips alone, which depth,
+  [loudness](../glossary.md#loudness) and size can't make. It's the same kind of rule as a
+  `button` [element selector](../glossary.md#element-selector) setting `border-radius`: what's
+  left that those classes can't say.
 - **`sf-menu-item` — accepted.** A menu's rows are buttons, links, group headings, labels holding
-  a control, and options; HTML has `<menu>` and `<li>` but no element for the row you press inside
-  an item, and a [theme](../glossary.md#theme) can't style "inside a menu". Rows often want
+  a control, and options. HTML has `<menu>` and `<li>` but no element for the row you press inside
+  an item, and a theme's rule doesn't pick out an element by the menu it's inside. Rows often want
   corners and an edge of their own, as chips do, and a label row needs a
   [base style](../glossary.md#base-style): the rule for the marker alone gives it a button's, so
-  its text lines up with the other rows'. How a row sits (it fills its line) is arrangement, the
-  menu's component's. A theme that restyles rows does it for each element and for the marker
-  alone, or a label row can differ from the rest, as a chip that can't be pressed can from one
-  that can.
+  its text lines up with the other rows'.
 
-If a marker has no rules left once the [depth](../glossary.md#depth),
-[loudness](../glossary.md#loudness), size, [variant](../glossary.md#variant) and
-[state classes](../glossary.md#state-class) cover the general case, it isn't earning its keep:
-drop it, and leave the look to those classes. The exception is a component's own marker: those
-classes may cover its default look, but a theme still needs a name to style that component by,
-so the marker may start with no rules, as that hook.
-
-**Rules combine on one element, where they can.** A [theme](../glossary.md#theme)'s rule favours an
-element and the classes and states on that same element over an element picked out by one it's
-inside (a descendant or child [combinator](../glossary.md#combinator)). The known exceptions:
-`sf-divide-*`, whose rules are for the children it sets apart (corners-lines-shadows.md, "For theme
-and component authors", "Divide's rules"); and a [pinned](../glossary.md#pinned) element while
-content passes under it, picked out inside its [scroll area](../glossary.md#scroll-area)'s
-`sf-is-overflow-*` (scroll-areas.md, "Theme authors"). When a component needs a look for one kind of
-thing, it puts that kind on the element itself: an HTML element where one exists
-(`menu.sf-is-nested`, a nested group in a menu), else a marker (`sf-tree.sf-is-nested`, once trees
-exist). A theme's rules stay "this element with these classes looks like this", which a theme editor
-can show.
+A marker with no rules left once those classes cover the general case isn't earning its keep: drop
+it, and leave the look to those classes. The exception is a component's own marker: those classes
+may cover its default look, but a theme still needs a name to style that component by, so the
+marker may start with no rules, as that hook.
 
 ## When a token belongs
 
-Three rules:
+A new [token](../glossary.md#token) joins only by passing three rules.
 
 **Used in more than one place.** A [token](../glossary.md#token) earns its place only if its value
 is used in more than one place. A token used by one class only is a step in between for nothing:
@@ -122,3 +118,18 @@ choice the theme makes. Use the scale step itself.
 (`var(--sf-stroke-1) solid rgb(var(--sf-border_color) / var(--sf-border_alpha))`), build it
 there: a new token for the whole value earns its place only when a
 [theme](../glossary.md#theme) would plausibly change the whole value as one, not just its parts.
+
+## Naming a new scale's steps
+
+A new scale's [steps](../glossary.md#scale-step) are named in one of the four ways the
+[vocabulary](../glossary.md#vocabulary) uses (naming.md, "Naming convention"), chosen by what the
+steps must promise:
+
+- **Named**, only when the meaning needs each step's amount (`sm`, `lg`; `tight`, `wide`): the
+  names say it, and their order follows from them.
+- **Numbered by an outside order**, when the order comes from outside the system (the document's
+  outline, how far above the page a box seems): the numbers carry that order.
+- **Numbered along a scale**, when the steps run from one value to another, each value the
+  [theme](../glossary.md#theme)'s: the numbers place each step along the scale, and the meaning
+  says what the scale is for, never which end is 1.
+- **Numbered in no order**, when the steps are only places, such as typefaces.

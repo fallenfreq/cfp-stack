@@ -72,7 +72,10 @@ sf-content-frame   A frame round something a person works in that takes focus in
 - A menu row goes with `sf` on a `<button>`, `<a>` or `<summary>` (a
   [compound selector](../../glossary.md#compound-selector) such as `button.sf-menu-item` refines the
   row). It goes without `sf` on a `<label>` or an `<li role="option">`, where the marker's own rules
-  are the [base style](../../glossary.md#base-style).
+  are the [base style](../../glossary.md#base-style). A theme that restyles rows does it for each
+  element and for the marker alone, or a label row can differ from the rest, as a chip that can't
+  be pressed can from one that can. How a row sits (it fills its line) is arrangement, the menu's
+  component's.
 - `sf-icon` is worn by the icon, and by a box holding only an icon or picture. An icon takes the
   room of its text (1em) however large it is drawn (`--sf-icon_scale`), so a box holding one is
   no taller than one holding a line of text.

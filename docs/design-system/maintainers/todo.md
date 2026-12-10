@@ -421,8 +421,8 @@ scroll areas"), to be settled in a session of their own:
   not a kind of thing HTML lacks, which is what an element marker names.
 - **The vocabulary's name patterns**: a class's name doesn't tell its kind
   (`sf-bg-fg_primary` is a utility with an underscore; a marker like `sf-menu-item` reads as a
-  family and a step), and the numbered-steps rule (changing-the-vocabulary.md, "Vocabulary
-  governance") numbers primary, alpha and weight, whose direction is their own, and loudness,
+  family and a step), and the numbered-steps rule (changing-the-vocabulary.md, "Naming a new
+  scale's steps") numbers primary, alpha and weight, whose direction is their own, and loudness,
   whose order the rule counts as from outside (attention) though it may be its own. Look at the
   patterns as a whole.
 - **A theme's export in the W3C design tokens format** (2025.10), for passing a whole theme to

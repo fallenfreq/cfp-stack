@@ -103,7 +103,7 @@ Why: so the component still looks right when the theme changes. Each theme decid
 dividing line looks; a range step is only a value, and it may not suit another theme.
 
 A component's own [element marker](../../glossary.md#element-marker), a name for themes to style it
-by, may start with no rules of its own (changing-the-vocabulary.md, "Vocabulary governance").
+by, may start with no rules of its own (changing-the-vocabulary.md, "Admission test").
 
 A component that scrolls, or pins a bar to an edge, follows Scrolling's rules for component authors
 (scroll-areas.md, "Component authors").
