@@ -507,7 +507,7 @@ export const GLOSSARY: readonly Term[] = [
 			'The class that turns a theme on for its element and everything inside, usually on `<html>` (`.theme-editorial`).',
 		forms: ['theme class'],
 		checked: true,
-		more: [doc('docs/design-system/themes/README.md', 'Themes')],
+		more: [doc('docs/design-system/themes/README.md', 'Turning a theme on')],
 	},
 	{
 		name: 'Fixed CSS',

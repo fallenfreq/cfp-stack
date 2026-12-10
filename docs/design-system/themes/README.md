@@ -7,8 +7,7 @@ for: [theme, component, maintainers]
 
 A [theme](../../glossary.md#theme) is a set of [token](../../glossary.md#token) values, plus its own
 rules for classes where it needs them. It's turned on by its
-[theme class](../../glossary.md#theme-class), on the element it themes or an ancestor (usually
-`<html>`).
+[theme class](../../glossary.md#theme-class) ("Turning a theme on").
 
 ```css
 /* token values: no cascade layer needed, as each custom property cascades on its own */
@@ -32,6 +31,23 @@ A theme sets only what it changes; anything it doesn't set keeps the
 [root theme](../../glossary.md#root-theme)'s value, as the root theme is always active.
 
 Where a theme is stored, and how its CSS is made, are up to the app.
+
+## Turning a theme on
+
+A [theme](../../glossary.md#theme) is turned on by its
+[theme class](../../glossary.md#theme-class): the element wearing it, and everything inside, take
+the theme. On `<html>` it themes the whole site. To give one section another theme, put the class
+on that section:
+
+```html
+<section class="theme-editorial">…</section>
+```
+
+Whatever a theme doesn't set comes from the [root theme](../../glossary.md#root-theme) underneath,
+and on a section that includes [tokens](../../glossary.md#token) the root theme sets from another.
+If the root theme sets `--sf-primary` to `var(--sf-primary-4)`, it does so once, for the whole page.
+A theme on `<html>` that changes `--sf-primary-4` moves `--sf-primary` with it; a theme on a
+section doesn't, so it sets `--sf-primary` too.
 
 ## What a theme may write
 

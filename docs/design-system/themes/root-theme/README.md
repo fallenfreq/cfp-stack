@@ -53,10 +53,8 @@ its own, picked to read as a line on the page, so a [theme](../../../glossary.md
 ours that changes a [fill](../../../glossary.md#fill) sets that fill's ink too. In dark, the fills
 already reach 3:1 on the page, so the brand, warning and success inks are set to their fills'
 [tokens](../../../glossary.md#token) and follow a changed fill; danger and info have inks of their
-own. A token set to another's follows the active theme's value because the
-[root theme](../../../glossary.md#root-theme)'s tokens are set on `:root`, which is `<html>`, and
-the [theme class](../../../glossary.md#theme-class) sits on `<html>` too, so `var()` resolves with
-the active theme's values.
+own. These follow a fill only where the [theme class](../../../glossary.md#theme-class) is on
+`<html>` (docs/design-system/themes/README.md, "Turning a theme on").
 
 **Text on a fill** (`fg_on_*`) is white on danger and info, and dark on the brand, warning and
 success, where white falls short of 4.5:1 on the [fill](../../../glossary.md#fill), as most systems
@@ -208,10 +206,6 @@ the root theme's value can still show:
 - Focus shown another way: set the ring's [alpha](../../../glossary.md#alpha) part to 0, never
   `outline` (parts.md, "Keyboard focus").
 
-Some of the root theme's [tokens](../../../glossary.md#token) are set from others: the brand's fill
-(`--sf-primary`) is the shade `--sf-primary-4`, the page's surface (`--sf-surface_page`) the shade
-`--sf-surface-2`, and the border colour (`--sf-border_color`) the text colour. A theme that changes
-the shade or the text colour moves these with it, unless it sets them too. That holds when the
-[theme class](../../../glossary.md#theme-class) is on the page's root element, `<html>`: a token
-set from another is worked out where it's set, so under a theme class on an element inside the
-page these keep the root theme's values.
+Some of the root theme's [tokens](../../../glossary.md#token) are set from others, such as the
+brand's fill from one of the brand's shades, so a theme that changes one token can move others with
+it, unless it sets them too.

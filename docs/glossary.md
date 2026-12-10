@@ -349,7 +349,7 @@ More: [design-system/themes/README.md, "Themes"](design-system/themes/README.md)
 The class that turns a theme on for its element and everything inside, usually on `<html>`
 (`.theme-editorial`).
 
-More: [design-system/themes/README.md, "Themes"](design-system/themes/README.md).
+More: [design-system/themes/README.md, "Turning a theme on"](design-system/themes/README.md).
 
 ### Token
 
