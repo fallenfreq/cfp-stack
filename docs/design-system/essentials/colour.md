@@ -113,7 +113,7 @@ Each colour with a use of its own is one [semantic token](../../glossary.md#sema
 Each colour role (primary, danger, warning, success, info) means what its `sf-variant-*` class
 means (boxes.md, "Variants").
 
-## Semantic
+## Semantic classes
 
 A semantic class sets one CSS property to the [semantic token](../../glossary.md#semantic-token)
 it's named after, underscores and all:

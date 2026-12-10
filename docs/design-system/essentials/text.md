@@ -5,8 +5,10 @@ for: [theme, component, content, maintainers]
 
 # Text
 
-This page covers how text looks: its sizes, the space between its lines and letters, its weight
-and typefaces, and how prominent a heading is.
+A [theme](../../glossary.md#theme) sets how text looks: its sizes, line height (leading), letter
+spacing (tracking), weights and typefaces, each a range of [tokens](../../glossary.md#token). A page
+builder picks a step with a class named after its token, such as `sf-text-xl` for a size, and says how
+prominent a heading looks with an `sf-heading-*` class.
 
 <!-- begin token list: --sf-text-* --sf-leading-* --sf-tracking-* --sf-weight-* --sf-font-* -->
 
@@ -31,6 +33,8 @@ and typefaces, and how prominent a heading is.
 
 <!-- end token list -->
 
+An icon is sized from the text it sits with, by one token that has no class:
+
 <!-- begin token list: --sf-icon_scale -->
 
 ```text
@@ -39,9 +43,25 @@ and typefaces, and how prominent a heading is.
 
 <!-- end token list -->
 
-**Headings**: how prominent a heading looks. `<h1>` to `<h6>` say where a heading sits in the
-page's outline; these classes say how prominent it looks, and the two don't always match: an
-`<h1>` in a deeply nested section may need to look like `sf-heading-2`:
+## Utility classes
+
+Each class sets one CSS property to one [scale step](../../glossary.md#scale-step) of its range,
+and is named as its [token](../../glossary.md#token) is (naming.md, "Naming convention"):
+
+```text
+sf-text-xl         font-size:       var(--sf-text-xl)
+sf-leading-snug    line-height:     var(--sf-leading-snug)
+sf-tracking-wide   letter-spacing:  var(--sf-tracking-wide)
+sf-font-1          font-family:     var(--sf-font-1)
+sf-weight-3        font-weight:     var(--sf-weight-3)
+```
+
+## Headings
+
+`<h1>` to `<h6>` say where a heading sits in the page's outline; an `sf-heading-*` class says how
+prominent it looks. The two don't always match: an `<h1>` in a deeply nested section may need to
+look like `sf-heading-2`. Each heading class is a [bundle](../../glossary.md#bundle): it sets
+several CSS properties together, and the [theme](../../glossary.md#theme) picks which.
 
 <!-- begin class list: sf-heading-1 sf-heading-2 sf-heading-3 -->
 
@@ -56,14 +76,13 @@ sf-heading-3   A heading two steps less prominent
 
 <!-- end class list -->
 
-A heading wears one at most: it has one prominence.
+A heading wears one heading class at most: it has one prominence. Without one, it wears its
+level's (page-format.md, "Blocks"). Only a heading (h1–h6) wears one: larger body text takes a text
+size instead, such as `sf-text-lg` for a lead paragraph.
 
-## Utility — `sf-utility`
+## For theme and component authors
 
-```text
-sf-text-xl         font-size:       var(--sf-text-xl)
-sf-leading-snug    line-height:     var(--sf-leading-snug)
-sf-tracking-wide   letter-spacing:  var(--sf-tracking-wide)
-sf-font-1          font-family:     var(--sf-font-1)
-sf-weight-3        font-weight:     var(--sf-weight-3)
-```
+**Cascade layers.** Heading classes are [bundles](../../glossary.md#bundle), in the `sf-bundle`
+[cascade layer](../../glossary.md#cascade-layer). The utility classes are in `sf-utility`, a later
+layer, so where a heading class and a utility class set the same property on one element, the
+utility class wins (cascade-layers.md).

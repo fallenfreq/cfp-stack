@@ -57,8 +57,8 @@ order from outside the system (how far above the page a box seems, the document'
 much attention something asks for), and the numbers mean that order. Steps **numbered along a
 scale** (`weight-1..4`, `radius-0..3`, `stroke-1..3`, the colour shades `primary-1..9` and
 `surface-0..9`, `alpha-1..9`, `opacity-1..7`) are steps of a scale from one value to another, each
-value set by the theme. Steps **numbered in no order** (`font-1..3`) are only places: the theme decides their values, and neighbouring numbers
-imply no order between them.
+value set by the theme. Steps **numbered in no order** (`font-1..3`) are only places: the theme
+decides their values, and neighbouring numbers imply no order between them.
 
 Most ranges make utility classes, each setting one CSS property from one step, and ending in a
 hyphen and the step as the range's own names do: `sf-text-xl` sets `font-size` to `--sf-text-xl`.
