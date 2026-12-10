@@ -369,6 +369,24 @@ Found by the moves (step 4), words left as they were:
 - The Introduction's page list is the old list with each page's path, and a title for each new
   page; step 5 makes it the Guide's contents.
 
+## Found by the copy
+
+For the owner, each checked in the code; the page's words left as they were until decided:
+
+- `naming.md`, the paragraph on the three ways scale steps are named: seven ranges fit none (`weight-1..4`,
+  `radius-0..3`, `stroke-1..3`, `primary-1..9`, `surface-0..9`, `alpha-1..9`, `opacity-1..7`):
+  numbered amounts, each range's meaning saying which end is 1. Changing the vocabulary's rule
+  for a new numbered scale says such steps are named. Asked: a fourth way, and the rule names
+  steps when few, numbers them when too many for names (as Tailwind and Radix number shades).
+- `layout.md`, `sl-aspect` takes its ratio from `--sl-aspect`: no rule reads `--sl-aspect`, so
+  bare `sl-aspect` does nothing. Its rule went when the four presets came (fd543c06, 2026-07-06),
+  whose message meant it to stay as an escape hatch.
+- `layout.md`, rows side by side stretch their items "unless aligned", `sl-split` among them: a
+  plain `sl-split` puts its sides at the top (`align-items: start`); only the Split block
+  stretches. The to-do's "The Split's default alignment" holds the decision.
+- `layout.md`: `--sl-template`, which `sl-split` reads for its sides' widths (default
+  `auto 1fr`) and the Split block sets, is on no page.
+
 ## Fixed before the plan
 
 Found by the reviews, and fixed: `classes`'s example of how themes write their rules labels
