@@ -362,9 +362,6 @@ Small points the copy found on other pages, for the reader walks (step 8) or Don
 
 For the owner, each checked in the code; the page's words left as they were until decided:
 
-- `layout.md`, `sl-aspect` takes its ratio from `--sl-aspect`: no rule reads `--sl-aspect`, so
-  bare `sl-aspect` does nothing. Its rule went when the four presets came (fd543c06, 2026-07-06),
-  whose message meant it to stay as an escape hatch.
 - `layout.md`, rows side by side stretch their items "unless aligned", `sl-split` among them: a
   plain `sl-split` puts its sides at the top (`align-items: start`); only the Split block
   stretches. The to-do's "The Split's default alignment" holds the decision.
@@ -480,8 +477,10 @@ part of the layout.
   author lead with that author, and Essentials' are in "For theme and component authors"; rules
   said twice are cited at their homes. Themes gains "Writing a theme's CSS" (words), our root
   theme's page "A theme built on ours". The owner decided numbered scales say no direction:
-  seven ranges' meanings changed, naming.md has three ways, and Changing the vocabulary's rule
+  seven ranges' meanings changed, naming.md has two ways, named and numbered, and Changing the vocabulary's rule
   for a new scale follows (its wording for the owner to confirm). Every point under "Found
   before the copy" and "Found by the moves" settled on its page. What the copy found untrue is
   under "Found by the copy", for the owner one at a time; the rest under "Left after the copy".
   Next: the owner's points, then the reader walks (step 8).
+- Owner's points (2026-12-10): scale steps are named or numbered, a numbered scale's order the
+  theme's; bare `sl-aspect` is gone, the four presets the one way to set a ratio (seed 2.128.0).

@@ -48,10 +48,9 @@ import { throughNodeViews } from './nodeViewSelectors.js'
 //   sl-cover — fills at least 100dvh with content centred both axes, spaced by its gap like
 //     the other layouts that hold blocks. --sl-cover-min sets another floor: compact (20rem),
 //     viewport (100vh), or fill-parent (100% — needs a parent chain with defined heights).
-//   sl-aspect-* — the aspect ratios (SHAPES); bare sl-aspect has no rule (the author sets
-//     --sl-aspect inline). An aspect ratio is a height of the box's own, so a row that stretches
-//     leaves it its aspect ratio instead of stretching it (and widening it to keep the aspect
-//     ratio). A zero-specificity default in the lowest layer: a set height wins, and a picture
+//   sl-aspect-* — the aspect ratios (SHAPES), the one way to set one. An aspect ratio is a
+//     height of the box's own, so a row that stretches leaves it its aspect ratio instead of
+//     stretching it (and widening it to keep the aspect ratio). A zero-specificity default in the lowest layer: a set height wins, and a picture
 //     keeps the reset's sizing.
 //   sl-center — a reading column, as wide as its measure allows and centred. Its automatic
 //     side margins alone would shrink it to its text in a row or stack, so it fills sideways

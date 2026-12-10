@@ -590,12 +590,6 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 		examples: ['a gallery of cards'],
 	},
 	{
-		name: 'sl-aspect',
-		kind: 'layout',
-		description:
-			'Gives it an aspect ratio: a set ratio of width to height, which the author gives',
-	},
-	{
 		name: 'sl-aspect-16-9',
 		kind: 'layout',
 		description: 'A wide aspect ratio, 16 wide to 9 high',

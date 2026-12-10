@@ -121,13 +121,10 @@ there: a new token for the whole value earns its place only when a
 
 ## Naming a new scale's steps
 
-A new scale's [steps](../glossary.md#scale-step) are named in one of the three ways the
-[vocabulary](../glossary.md#vocabulary) uses (naming.md, "Naming convention"), chosen by what the
-steps must promise:
+A new scale's [steps](../glossary.md#scale-step) are named in one of the two ways the
+[vocabulary](../glossary.md#vocabulary) uses (naming.md, "Naming convention"):
 
 - **Named**, only when the meaning needs each step's amount (`sm`, `lg`; `tight`, `wide`): the
   names say it, and their order follows from them.
-- **Numbered by an outside order**, when the order comes from outside the system (the document's
-  outline, how far above the page a box seems): the numbers carry that order.
-- **Numbered along a scale**, for any other scale, such as typefaces or how rounded corners are:
+- **Numbered**, for any other scale, such as heading levels, typefaces or how rounded corners are:
   each step's value is the [theme](../glossary.md#theme)'s.

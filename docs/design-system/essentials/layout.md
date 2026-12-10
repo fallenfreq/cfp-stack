@@ -21,7 +21,7 @@ matter from how they look, so one element often wears both prefixes:
 
 The basic layouts, each a class on the box it lays out:
 
-<!-- begin class list: sl-stack sl-cluster sl-columns sl-split sl-center sl-inset sl-cover sl-grid sl-aspect -->
+<!-- begin class list: sl-stack sl-cluster sl-columns sl-split sl-center sl-inset sl-cover sl-grid -->
 
 ```text
 sl-stack     Places its blocks one above another
@@ -40,7 +40,6 @@ sl-cover     Fills at least the screen's height, its content centred
              e.g. an empty state, a hero section, a sign-in form
 sl-grid      Places its items in as many equal columns as fit, each at least a set width
              e.g. a gallery of cards
-sl-aspect    Gives it an aspect ratio: a set ratio of width to height, which the author gives
 ```
 
 <!-- end class list -->
@@ -55,7 +54,6 @@ box:
 - `sl-grid` its columns' minimum width from `--sl-min` (250px when unset).
 - `sl-center` its maximum width, the [measure](../../glossary.md#measure), from `--sl-measure`
   (65ch when unset).
-- `sl-aspect` its [aspect ratio](../../glossary.md#aspect-ratio) from `--sl-aspect`.
 - `sl-cover` its minimum height from `--sl-cover-min` (the screen's height when unset).
 
 **One arrangement per box.** A box takes one of the classes that arrange what's inside it:

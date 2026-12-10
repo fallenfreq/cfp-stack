@@ -105,7 +105,6 @@ explains it; then every class the [tokens](../../glossary.md#token) make.
 - **`sl-over`**: Sits over the box it's in, out of the flow; alone it covers the box (placing-over.md)
 - **`sl-row`**: A row of a grid layout that spans every column and places its own items on the layout's columns, so separate rows line up (layout.md, "Layout primitives")
 - **`sl-grid`**: Places its items in as many equal columns as fit, each at least a set width (layout.md, "Layout primitives")
-- **`sl-aspect`**: Gives it an aspect ratio: a set ratio of width to height, which the author gives (layout.md, "Layout primitives")
 - **`sl-aspect-16-9`**: A wide aspect ratio, 16 wide to 9 high (layout.md, "Layout primitives")
 - **`sl-aspect-4-3`**: An aspect ratio 4 wide to 3 high (layout.md, "Layout primitives")
 - **`sl-aspect-1-1`**: As wide as it is tall (layout.md, "Layout primitives")
