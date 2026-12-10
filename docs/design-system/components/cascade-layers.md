@@ -55,6 +55,17 @@ Why: CSS outside any layer beats all CSS in a layer, whatever its
 the order. Token values are [custom properties](../../glossary.md#custom-property), which cascade
 one property at a time, by specificity.
 
+## A rule naming several classes
+
+A rule that names several classes, or an element and classes, goes in the
+[cascade layer](../../glossary.md#cascade-layer) of its highest class, the one latest in the order,
+as any rule does: `.sf-depth-1.sf-variant-featured` goes in `sf-variant`, and a
+[compound selector](../../glossary.md#compound-selector) of an
+[element marker](../../glossary.md#element-marker) and a [depth](../../glossary.md#depth)
+(`.sf-drag-handle.sf-depth-1`) in `sf-bundle`. An element in the selector doesn't count:
+`button.sf-variant-danger` goes in `sf-variant`, and a rule with only an
+[element selector](../../glossary.md#element-selector) (`table`) in `sf-element`.
+
 ## Ties within a layer
 
 When two classes on one element set the same property in the same layer, with equal

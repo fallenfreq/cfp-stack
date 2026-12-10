@@ -67,10 +67,21 @@ rules keep the system's layout working around and inside it.
   component's own events** (`emits`). The editor listens for them on your root; declared, they
   reach your component instead, and selecting the [block](../../glossary.md#block) by clicking,
   locking its own parts, and copy and paste stop working.
-- **Keep your CSS in a cascade layer** (`@layer ui`, as the app's components do). Where your
-  [block](../../glossary.md#block) sits (hide, show, pin, [bleed](../../glossary.md#bleed)) is set
-  on your root in the `sl-layout` layer, which beats `ui` but loses to CSS outside any layer: CSS
-  of yours outside a layer would undo it (cascade-layers.md).
+- **Keep your CSS in the `ui` [cascade layer](../../glossary.md#cascade-layer)**: write
+  `@layer ui { … }` inside each component's `<style>` block. A scoped style is fine: the app's
+  [component blocks](../../glossary.md#component-block) write `<style scoped>` holding
+  `@layer ui { … }`. Where your [block](../../glossary.md#block) sits (hide, show, pin,
+  [bleed](../../glossary.md#bleed)) is set on your root in the `sl-layout` layer, which beats `ui`
+  but loses to CSS outside any layer: CSS of yours outside a layer would undo it
+  (cascade-layers.md).
+- **Your CSS loses to the [theme](../../glossary.md#theme)'s rules.** `ui` is below every layer a
+  theme writes in, so where a theme's rule for a class or element your element wears sets a
+  property, it beats yours, whatever your selector. A rule for an element alone, such as `table`,
+  reaches your element with no class at all. On `<ul class="sf">` the theme draws its list
+  markers, whatever `list-style` you set; a list you draw yourself leaves `sf` off, as a `<ul>`
+  without it has none (page-format.md, "Blocks"). To win over the theme's
+  [bundles](../../glossary.md#bundle) and [variants](../../glossary.md#variant), set the property
+  with a class instead (the next section).
 - **Put `<slot />` directly in the root** when the [blocks](../../glossary.md#block) should be your
   layout's items. Anything in between makes them that box's items instead.
 - **Don't give the root a height of its own to fill a row** (`height: 100%`). In a row it
@@ -100,21 +111,38 @@ rules keep the system's layout working around and inside it.
 
 ## Classes and tokens in a component
 
-Component authors: give an element a class first, then a [token](../../glossary.md#token) named
-for its use. A component doesn't use the editor's colour and [alpha](../../glossary.md#alpha)
-classes (page-format.md, "Classes, not values"). Choose, in this order:
+Component authors: the elements in your template wear only the classes you write. On a page, the
+editor puts `sf` on quotes, lists and code, and its level's `sf-heading-*` on each heading
+(page-format.md, "Blocks"); it puts nothing on your template's elements. Write them yourself:
+`<ul class="sf">` for the [theme](../../glossary.md#theme)'s list, `<h2 class="sf-heading-2">` for
+a heading's look.
+
+Give an element a class first, then a [token](../../glossary.md#token) named for its use. A
+component doesn't use the editor's colour and [alpha](../../glossary.md#alpha) classes
+(page-format.md, "Classes, not values"). Choose, in this order:
 
 1. A class that says what the element is, such as `sf-depth-1` for a card (naming.md, "The
    vocabulary is the contract; the CSS properties a class sets are the theme's choice").
-2. In the component's own CSS, a [token](../../glossary.md#token) named for its use, such as
-   `--sf-border_color` for a dividing line.
-3. Only if no such token fits, a step of a range, such as `--sf-primary-3`.
+2. A [token](../../glossary.md#token) named for its use, such as `--sf-border_color` for a
+   dividing line.
+3. Only if no such token fits, a step of a range, such as `--sf-primary-3` or `--sf-text-4xl`.
 
 Why: so the component still looks right when the theme changes. Each theme decides how a card or a
 dividing line looks; a range step is only a value, and it may not suit another theme.
 
-A component's own [element marker](../../glossary.md#element-marker), a name for themes to style it
-by, may start with no rules of its own (changing-the-vocabulary.md, "Admission test").
+Where a class sets the property you want to that token, write the class in your markup, as the
+app's components do: `<p class="sf-text-4xl">` for a big price, not `font-size: var(--sf-text-4xl)`
+in your CSS. Use the token in your CSS for what no class sets, such as a dividing line's border.
+The class is in a later [cascade layer](../../glossary.md#cascade-layer) than the theme's
+[bundles](../../glossary.md#bundle) and [variants](../../glossary.md#variant), so it wins on that
+element, as a content author's would; your CSS is below them all (cascade-layers.md).
+
+A component's own [element marker](../../glossary.md#element-marker) is a name for themes to style
+that component by. It's [vocabulary](../../glossary.md#vocabulary), as any class is: you don't make
+one up, as a new marker joins only if the maintainers admit it by the admission test
+(changing-the-vocabulary.md, "Admission test"). A component's own marker may start with no rules of
+its own, where the classes it wears already give its default look. Without one, the classes are
+its whole look: a card is `sf-depth-1`, with no `sf-card`.
 
 A component that scrolls, or pins a bar to an edge, follows Scrolling's rules for component authors
 (scroll-areas.md, "Component authors").

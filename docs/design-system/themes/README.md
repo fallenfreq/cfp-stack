@@ -105,8 +105,8 @@ a [compound selector](../../glossary.md#compound-selector) just as classes do to
 `button.sf-variant-danger` is a button whose intent is danger, in the same way as
 `.sf-depth-1.sf-variant-featured`. A rule with only an element selector goes in the `sf-element`
 [cascade layer](../../glossary.md#cascade-layer), below `sf-bundle`, so any class on the element
-wins over it (cascade-layers.md). A rule that names classes too goes in the layer of its highest
-class, as any rule does.
+wins over it. A rule that names classes too goes in the layer of its highest class
+(cascade-layers.md, "A rule naming several classes").
 
 ## Rules are written for the page's HTML
 
