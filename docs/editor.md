@@ -139,4 +139,4 @@ keep, saying what to write where the form has another way:
   the looks on one span.", "…: inline code takes no looks." or "…: inline code takes no other
   formatting.");
 - a text style on other formatting, saying where it goes: on a span around bold, none on inline
-  code (docs/design-system/essentials/page-format.md, "Nested text styles").
+  code (docs/design-system/essentials/page-format.md, "A text style on other formatting").
