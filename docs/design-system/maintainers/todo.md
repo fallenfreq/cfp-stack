@@ -231,6 +231,15 @@ scroll areas"), to be settled in a session of their own:
   code file writes it (`<div class="sl-bleed">`) gets "The page can't read `<div class="sl-bleed">`
   in this code.", where the rule is a refusal says the page's own form (`<div data-container>`).
   The docs' examples are written as code files, so a page builder meets this.
+- **The code view saves a block's own look written in by hand** (tried in Chrome):
+  `<ul class="sf">` or `<blockquote class="sf sf-depth-1">` is kept as the block's own classes, a
+  second copy of what the editor draws (`ownLook.ts`), against page-format.md's "never one of the
+  block's settings". Agreed: the code view refuses an own look's classes with a message
+  saying to leave them out ("A list's sf is drawn by the editor: leave it out."), as `cantKeep.ts`
+  refuses what a block can't keep. A heading's `sf-heading-*` stays allowed: it's the heading's
+  own prominence, kept when its level changes. Classes only: a table's own look is a style, and
+  a style of its own is the author's. The seeds hold none, so nothing breaks. Open: a paste from a
+  visitor's page, copied by the browser, carries the drawn classes and saves them too.
 - **Save turns to the danger variant when a save fails** (`EditorTopBar.vue`), where
   `docs/editor.md` says it keeps one quiet look. Which is meant is for the owner.
 - **The top bar wears `sf-is-sticky` all the time** (`EditorTopBar.vue`), so at the page's top,
