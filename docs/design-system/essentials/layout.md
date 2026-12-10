@@ -6,8 +6,8 @@ for: [theme, component, content, maintainers]
 # Layout
 
 The `sl-` classes arrange boxes: one above another, side by side, in columns or a grid, or in a
-centred reading column. Layout has its own prefix because how boxes are arranged is a separate matter from
-how they look, so one element often wears both prefixes:
+centred reading column. Layout has its own prefix because how boxes are arranged is a separate
+matter from how they look, so one element often wears both prefixes:
 
 ```html
 <div class="sl-columns sf-depth-1 sf-variant-featured sf-gap-lg"></div>
