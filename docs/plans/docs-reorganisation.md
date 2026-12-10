@@ -411,6 +411,11 @@ For the owner, each checked in the code; the page's words left as they were unti
   gap layout), and in layout.md's picture paragraph.
 - `page-format.md`, Elements lists `blockquote.sf`, `code.sf`, `ul.sf`, `ol.sf`: a code block's
   `<pre>` wears `sf` too. Suggested: add `pre.sf`.
+- `themes/root-theme/README.md`, "Inks": says the root theme sets an ink to its fill's token where
+  the two are equal. In light every ink is a colour of its own (the seed's comment says so); only
+  the dark theme sets the brand, warning and success inks to their fills. So a theme on our
+  light root theme that changes `--sf-primary` doesn't move the brand ink. Suggested: say the
+  dark theme does it, and light's inks are their own, so a theme changing a fill sets its ink.
 - Settled on the page: Divide's `> * + *` stays as a rule for every theme, in the theme authors'
   part: the spec's promise that a hidden child leaves no divider holds only for a rule written
   from any child, the form the generator rewrites.
