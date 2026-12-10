@@ -480,7 +480,7 @@ part of the layout.
   author lead with that author, and Essentials' are in "For theme and component authors"; rules
   said twice are cited at their homes. Themes gains "Writing a theme's CSS" (words), our root
   theme's page "A theme built on ours". The owner decided numbered scales say no direction:
-  seven ranges' meanings changed, naming.md has four ways, and Changing the vocabulary's rule
+  seven ranges' meanings changed, naming.md has three ways, and Changing the vocabulary's rule
   for a new scale follows (its wording for the owner to confirm). Every point under "Found
   before the copy" and "Found by the moves" settled on its page. What the copy found untrue is
   under "Found by the copy", for the owner one at a time; the rest under "Left after the copy".
