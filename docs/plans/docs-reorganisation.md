@@ -387,6 +387,11 @@ For the owner, each checked in the code; the page's words left as they were unti
   stretches. The to-do's "The Split's default alignment" holds the decision.
 - `layout.md`: `--sl-template`, which `sl-split` reads for its sides' widths (default
   `auto 1fr`) and the Split block sets, is on no page.
+- `colour.md`, Colours and alpha: a colour with an alpha of its own "is drawn at that alpha by its
+  classes, and an alpha class still changes it". True of its utility classes; the semantic class
+  `sf-border_color` reads `--sf-border_alpha` itself, so `sf-border_color sf-border-alpha-3`
+  keeps the theme's alpha. Suggested: "by its utility classes", and Semantic saying a semantic
+  class takes no alpha class.
 
 ## Fixed before the plan
 
