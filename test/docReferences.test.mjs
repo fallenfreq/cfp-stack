@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { CITATION, citedDoc, sectionNames } from '../shared/docs.ts'
+import { beforeContents, CITATION, citedDoc, isPublicDoc, sectionNames } from '../shared/docs.ts'
 import { markdownFiles } from './themeDocs.mjs'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
@@ -44,6 +44,26 @@ test('every doc cited is there, and so is each section it names', () => {
 		}
 	}
 	assert.deepEqual(broken, [])
+})
+
+// A public reader is never sent to a page they can't open: a public doc, and the glossary, cite
+// only public docs and the glossary.
+test('a public doc cites only what everyone can open', () => {
+	const docs = markdownFiles(ROOT)
+	const isOpen = (doc) =>
+		doc === 'docs/glossary.md' || isPublicDoc(readFileSync(ROOT + doc, 'utf8'))
+	// The Introduction's contents list every doc; the site shows each reader only those they can open.
+	const readable = (file) => {
+		const source = readFileSync(ROOT + file, 'utf8')
+		return file === 'docs/design-system/README.md' ? beforeContents(source) : source
+	}
+	const closed = []
+	for (const file of docs.filter(isOpen))
+		for (const { path } of citations(readable(file))) {
+			const doc = citedDoc(file, path, docs)
+			if (doc && !isOpen(doc)) closed.push(`${file}: ${path}`)
+		}
+	assert.deepEqual(closed, [])
 })
 
 // docs/README.md's table of the docs is typed by hand, so a doc added to docs/ must be added to it

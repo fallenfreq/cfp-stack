@@ -90,7 +90,9 @@ is fenced `html incorrect`, as ESLint marks its rule docs' examples, and must br
 - **Clear words**: where CSS or UI already has a name for a thing, the page uses it, defined once
   in the glossary ("The glossary", below); a word of our own only where none exists.
 - **Stands alone**: no "above" or "below" leaning on text on another page; another page's section
-  is cited ("Citing a doc", below).
+  is cited ("Citing a doc", below). A public page cites only pages everyone can open (public pages
+  and the glossary), as the site links nothing else for a public reader; a fact they need is said
+  on the page.
 - **True**: counts and lists match what they describe.
 - **Nothing true dropped**: what leaves a page lands in its home, and what cites it follows.
 - **The guard at 0**: every page's counts in `test/themeDocs.mjs` are 0.
@@ -107,9 +109,10 @@ path from the root: its name alone finds the root's.
 ## The glossary
 
 A word a reader might not know is defined once, in `shared/glossary.ts`, and `docs/glossary.md`
-is made from it; a meaning a class or token already has is shown from its data, never retyped.
-A definition is for everyone who uses the docs: a first sentence anyone can follow, then what
-someone working with it needs exactly, then the CSS or UI name to look it up by.
+is made from it by `pnpm docs:lists`, so an entry is changed there; a meaning a class or token
+already has is shown from its data, never retyped. A definition is for everyone who uses the docs:
+a first sentence anyone can follow, then what someone working with it needs exactly, then the CSS
+or UI name to look it up by.
 
 A page links a word's first use in each section a reader can be sent to (a heading's, or a
 paragraph with a bold lead, as citations land on both) to its entry, as a Markdown link:

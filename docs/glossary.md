@@ -2,8 +2,7 @@
 
 The words the docs use that a reader might not know, each defined once, for everyone who uses the
 docs: from a page builder reading class names in the Attributes panel to a theme author. A page
-links a word's first use in each section here. Entries are made from `shared/glossary.ts` by
-`pnpm docs:lists`; change them there.
+links a word's first use in each section here.
 
 <!-- begin glossary -->
 
@@ -541,20 +540,14 @@ parts"](design-system/themes/root-theme/parts.md).
 
 The editor's panel listing a block's classes and settings, and why it has a warning.
 
-More: [editor.md, "The editor"](editor.md).
-
 ### Breadcrumbs
 
 The second row of the editor's top bar, naming the blocks around the cursor; a click on one selects
 it.
 
-More: [editor.md, "The editor's screen"](editor.md).
-
 ### Code view
 
 The editor's view of the page as HTML, which can be edited.
-
-More: [editor.md, "The code view refuses what isn't the page's form"](editor.md).
 
 ### Node view
 
@@ -567,12 +560,8 @@ More: [design-system/components/README.md, "Components"](design-system/component
 The editor's controls that set classes on a block or on its text: the colours, Corners and the text
 styles.
 
-More: [editor.md, "The tools offer the theme's values only"](editor.md).
-
 ### Unsaved-changes prompt
 
 The question asked before leaving a page with changes not saved.
-
-More: [editor.md, "The editor's screen"](editor.md).
 
 <!-- end glossary -->

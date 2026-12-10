@@ -733,7 +733,6 @@ export const GLOSSARY: readonly Term[] = [
 			"The editor's panel listing a block's classes and settings, and why it has a warning.",
 		forms: ['Attributes panel'],
 		checked: true,
-		more: [doc('docs/editor.md', 'The editor')],
 	},
 	{
 		name: 'Code view',
@@ -741,9 +740,6 @@ export const GLOSSARY: readonly Term[] = [
 		definition: "The editor's view of the page as HTML, which can be edited.",
 		forms: ['code view'],
 		checked: true,
-		more: [
-			doc('docs/editor.md', "The code view refuses what isn't the page's form"),
-		],
 	},
 	{
 		name: 'Breadcrumbs',
@@ -752,7 +748,6 @@ export const GLOSSARY: readonly Term[] = [
 			"The second row of the editor's top bar, naming the blocks around the cursor; a click on one selects it.",
 		forms: ['breadcrumbs'],
 		checked: true,
-		more: [doc('docs/editor.md', "The editor's screen")],
 	},
 	{
 		name: 'Unsaved-changes prompt',
@@ -760,7 +755,6 @@ export const GLOSSARY: readonly Term[] = [
 		definition: 'The question asked before leaving a page with changes not saved.',
 		forms: ['unsaved-changes prompt'],
 		checked: true,
-		more: [doc('docs/editor.md', "The editor's screen")],
 	},
 	{
 		name: 'Tools',
@@ -769,7 +763,6 @@ export const GLOSSARY: readonly Term[] = [
 			"The editor's controls that set classes on a block or on its text: the colours, Corners and the text styles.",
 		forms: ['tools'],
 		checked: false,
-		more: [doc('docs/editor.md', "The tools offer the theme's values only")],
 	},
 	{
 		name: 'Node view',

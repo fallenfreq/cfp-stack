@@ -108,8 +108,7 @@ In a scroll area that is also `sl-inset-line`, a [pinned](../../glossary.md#pinn
 `sl-inset-line`'s padding, as it drops any padding (scroll-areas.md, "Layout guarantee").
 
 **A document in an inset.** Whatever shows a document decides whether it sits in an
-[inset](../../glossary.md#inset) (where the app shows one: docs/editor.md, "Where a page is shown").
-In one, the document's own [blocks](../../glossary.md#block) count as the inset's children:
+[inset](../../glossary.md#inset); the app shows every page in one. In one, the document's own [blocks](../../glossary.md#block) count as the inset's children:
 
 - They sit on its [inset line](../../glossary.md#inset-line), and one set to
   [bleed](../../glossary.md#bleed) reaches its edges.

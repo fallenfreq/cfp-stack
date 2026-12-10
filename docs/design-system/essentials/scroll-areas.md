@@ -65,10 +65,10 @@ depth, and a theme can't scope its rules to avoid it. Rare, and never worse than
 
 **Component authors:** use `sl-scroll-x` or `sl-scroll-y` rather than writing overflow CSS, and
 `sl-pin-*` rather than writing sticky CSS. Set `sf-is-overflow-*` on the
-[scroll area](../../glossary.md#scroll-area) for each side with content hidden past it
-(how-its-built.md, "Scroll areas"). Add `sf-boundary-*` if a [pinned](../../glossary.md#pinned)
-element should be set apart from the content under it. Add no class for how hidden content is
-shown: that's the [theme](../../glossary.md#theme)'s.
+[scroll area](../../glossary.md#scroll-area) for each side with content hidden past it. Add
+`sf-boundary-*` if a [pinned](../../glossary.md#pinned) element should be set apart from the
+content under it. Add no class for how hidden content is shown: that's the
+[theme](../../glossary.md#theme)'s.
 
 Wrap the [scroll area](../../glossary.md#scroll-area) in an `sl-scroll-frame` when its edges should
 show more than the theme draws on the scroll area itself: the theme's signs of more content, or your
