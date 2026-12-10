@@ -3,8 +3,8 @@ import type { Node as PMNode } from '@tiptap/pm/model'
 import { mergeAttributes } from '@tiptap/vue-3'
 
 export const CustomTaskItem = TaskItem.extend<TaskItemOptions>({
-	// Checkbox beside the item's content: fixed side + flexible side.
-	ownLook: () => ({ class: 'sl-split sf-gap-md' }),
+	// Checkbox beside the item's content: fixed side + flexible side, the box at the top.
+	ownLook: () => ({ class: 'sl-split sl-align-y-start sf-gap-md' }),
 
 	// The item's text is in the item itself (its own markup), or in the div after a tick box
 	// (TipTap's, pasted). Replaces TipTap's rule, which from 3.30 takes the first div anywhere,

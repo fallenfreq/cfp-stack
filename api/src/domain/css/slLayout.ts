@@ -64,7 +64,7 @@ import { throughNodeViews } from './nodeViewSelectors.js'
 //     placed boxes (sl-over) included.
 //   sl-align-x-* / sl-align-y-* — x is sideways and y is up and down, on every layout. After
 //     the layouts, so they beat a layout's own alignment (sl-cover's place-items,
-//     sl-split/sl-cluster's align-items). A grid aligns with justify-items (x) and align-items
+//     sl-cluster's align-items). A grid aligns with justify-items (x) and align-items
 //     (y); a stack's sideways axis is align-items and its up-down axis justify-content; a
 //     cluster's sideways axis is justify-content. Aligned sideways, a layout's items take
 //     their content's width instead of the full width.
@@ -233,7 +233,7 @@ export const SL_LAYOUT = `@layer sl-layout {
 	.sl-scroll-frame { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
 	.sl-scroll-x { overflow-x: auto; overscroll-behavior-x: contain; }
 	.sl-scroll-y { overflow-y: auto; }
-	.sl-split { display: grid; grid-template-columns: var(--sl-template, auto 1fr); gap: var(--sf-gap, var(--sf-spacing-md)); align-items: start; }
+	.sl-split { display: grid; grid-template-columns: var(--sl-template, auto 1fr); gap: var(--sf-gap, var(--sf-spacing-md)); }
 	.sl-stack { display: flex; flex-direction: column; gap: var(--sf-gap, var(--sf-spacing-md)); }
 	.sl-align-x-center { justify-items: center; }
 	.sl-align-x-end { justify-items: end; }

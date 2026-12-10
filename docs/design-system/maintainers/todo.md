@@ -139,11 +139,6 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
   except inside a popover, laid out on its own", but as worded it would also ignore a box given a
   width inside one, which is the app's way out today (a menu in a box with a width), so it needs
   that kept.
-- **The Split's default alignment.** A plain `sl-split` aligns its sides to the top; the Split
-  block stretches them (its align setting's default). One default at the class (dropping
-  `align-items: start`) moves to-do items, which are splits (the tick box's label grows from
-  26px to 52 or 78px), and plain splits on app screens (`ToolbarAttributeEditor`, `GoogleMap`).
-  The user's call.
 - **Rules that still count hidden blocks.** A picture that is a box's only child
   (`img:only-child`, `slObject.ts`) and a Split's first column with no widths set (`slLayout.ts`)
   still count a block hidden at this width. The drag preview of several blocks (`multiSelect.ts`)

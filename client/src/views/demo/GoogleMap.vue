@@ -271,7 +271,7 @@ const openTitleEditPrompt = async (markerContent: MapMarkerItem) => {
 				/>
 			</div>
 
-			<dl class="sl-split sf-gap-2xs">
+			<dl class="sl-split sl-align-y-start sf-gap-2xs">
 				<div class="sl-row">
 					<dt>Marker ID</dt>
 					<dd>{{ sheetContent.content.mapMarkersId }}</dd>

@@ -47,7 +47,10 @@ const looksOf = (extensions: Extensions) => {
 	return looks
 }
 
-/** The classes a block wears for its kind's own look (a to-do item's `sl-split sf-gap-md`). */
+/**
+ * The classes a block wears for its kind's own look (a to-do item's
+ * `sl-split sl-align-y-start sf-gap-md`).
+ */
 export const ownLookClasses = (extensions: Extensions) => {
 	const looks = looksOf(extensions)
 	return (node: PMNode): readonly string[] | undefined =>

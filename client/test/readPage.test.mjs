@@ -111,7 +111,7 @@ test('each element wears what its block always wears, once, and what its page bu
 	assert.deepEqual(
 		read(doc).elements.children,
 		elementsOf(`<ul data-type="taskList">
-	<li class="sl-split sf-gap-md sf-depth-1" data-checked="false" data-type="taskItem"><p></p></li>
+	<li class="sl-split sl-align-y-start sf-gap-md sf-depth-1" data-checked="false" data-type="taskItem"><p></p></li>
 </ul>
 <h2 class="sf-heading-2"></h2><h2 class="sf-heading-1"></h2>
 <layout-stack class="sl-stack sf-gap-sm" align="stretch"><p></p></layout-stack>

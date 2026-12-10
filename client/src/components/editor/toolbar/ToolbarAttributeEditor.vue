@@ -32,7 +32,7 @@
 				</p>
 			</template>
 			<!-- Rows share one name column and one field column; when narrow, names go above. -->
-			<div v-if="allRowCount" class="sl-split sl-collapse-xs sf-gap-xs">
+			<div v-if="allRowCount" class="sl-split sl-align-y-start sl-collapse-xs sf-gap-xs">
 				<ToolbarAttrRow
 					v-for="row in classTokenRows"
 					:key="row.key"

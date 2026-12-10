@@ -362,9 +362,6 @@ Small points the copy found on other pages, for the reader walks (step 8) or Don
 
 For the owner, each checked in the code; the page's words left as they were until decided:
 
-- `layout.md`, rows side by side stretch their items "unless aligned", `sl-split` among them: a
-  plain `sl-split` puts its sides at the top (`align-items: start`); only the Split block
-  stretches. The to-do's "The Split's default alignment" holds the decision.
 - `layout.md`: `--sl-template`, which `sl-split` reads for its sides' widths (default
   `auto 1fr`) and the Split block sets, is on no page.
 - `colour.md`, Colours and alpha: a colour with an alpha of its own "is drawn at that alpha by its
@@ -483,4 +480,5 @@ part of the layout.
   under "Found by the copy", for the owner one at a time; the rest under "Left after the copy".
   Next: the owner's points, then the reader walks (step 8).
 - Owner's points (2026-12-10): scale steps are named or numbered, a numbered scale's order the
-  theme's; bare `sl-aspect` is gone, the four presets the one way to set a ratio (seed 2.128.0).
+  theme's; bare `sl-aspect` is gone, the four presets the one way to set a ratio (seed 2.128.0); a plain
+  `sl-split` stretches its sides as the other rows do, and what wants them at the top says so.

@@ -3688,7 +3688,7 @@ test("a block's own look is drawn, never saved, copied or written in the code vi
 		'look-code': ['look-code', 'class "sf hljs"'],
 		'look-bullets': ['look-bullets', 'class "sf"'],
 		'look-numbers': ['look-numbers', 'class "sf"'],
-		'look-todo': ['look-todo-item', 'class "sl-split sf-gap-md"'],
+		'look-todo': ['look-todo-item', 'class "sl-split sl-align-y-start sf-gap-md"'],
 		'look-table': ['look-table', 'style "min-width: 50px;"'],
 		'look-table-own': ['look-table-own', 'its own style only'],
 		'look-table-wide': ['look-table-wide', 'style "width: 250px;"'],
@@ -3700,7 +3700,8 @@ test("a block's own look is drawn, never saved, copied or written in the code vi
 		'class "sf sf-depth-1"': 'saved "" "", drawn "sf sf-depth-1" ""',
 		'class "sf hljs"': 'saved "" "", drawn "sf hljs" ""',
 		'class "sf"': 'saved "" "", drawn "sf" ""',
-		'class "sl-split sf-gap-md"': 'saved "" "", drawn "sl-split sf-gap-md" ""',
+		'class "sl-split sl-align-y-start sf-gap-md"':
+			'saved "" "", drawn "sl-split sl-align-y-start sf-gap-md" ""',
 		'style "min-width: 50px;"': 'saved "" "", drawn "" "min-width: 50px;"',
 		'its own style only': 'saved "" "width: 300px;", drawn "" "width: 300px;"',
 		'style "width: 250px;"': 'saved "" "", drawn "" "width: 250px;"',
