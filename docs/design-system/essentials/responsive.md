@@ -87,7 +87,8 @@ So the container an element queries is one of these:
     - A layout straight in an [inset](../../glossary.md#inset), with none of these layouts between,
       queries the inset's whole width, its side margins included, so it stacks later than its own
       width would make it, by the width of two margins. That's allowed: the difference is small, and
-      Columns in a [full-bleed box](../../glossary.md#full-bleed-box) are common.
+      Columns in a [full-bleed box](../../glossary.md#full-bleed-box) are common. To stack them by
+      the width between the margins, put them in an `sl-stack` in the inset.
 - **The document**, the box a page's [blocks](../../glossary.md#block) sit in (in the editor and on
   published pages), is always a [container](../../glossary.md#container), so a layout at the top of
   a page queries the page.
@@ -97,6 +98,29 @@ So the container an element queries is one of these:
   becomes a [container](../../glossary.md#container) when a
   [collapsing](../../glossary.md#collapse) element is anywhere inside it, so what's inside queries
   the block.
+
+With 640px (sm) between an [inset](../../glossary.md#inset)'s margins, Columns straight in it stay
+side by side, and Columns in a stack in it stack:
+
+```html
+<!-- Stacks only once the inset, margins included, is 640px or less -->
+<div class="sl-bleed sl-inset">
+	<div class="sl-columns sl-collapse-sm">
+		<p>One</p>
+		<p>Two</p>
+	</div>
+</div>
+
+<!-- Stacks once the width between the margins is 640px or less -->
+<div class="sl-bleed sl-inset">
+	<div class="sl-stack">
+		<div class="sl-columns sl-collapse-sm">
+			<p>One</p>
+			<p>Two</p>
+		</div>
+	</div>
+</div>
+```
 
 **Nothing else is a container.** Being a [surface](../../glossary.md#surface) (`sf-depth-*`, such as
 a card or a toolbar) doesn't make a box a [container](../../glossary.md#container): a surface sized

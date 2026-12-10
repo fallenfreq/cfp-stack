@@ -136,9 +136,9 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
   layout measures wider than the line by both margins. It happens in every inset (the page
   shell, a card, a band), to the Columns block too. There's no one-line fix: no box is as wide
   as the line. Agreed as fine for now; until then, put the columns in a stack
-  (example under "For the docs"). The validator's `no-collapse-straight-in-columns` leaves it
-  out. `line.spec.ts` has no case for it yet. Collapse by a layout's own width (under
-  "Ideas") would fix it too.
+  (responsive.md, "Which box is the container"). The validator's
+  `no-collapse-straight-in-columns` leaves it out. `line.spec.ts` has no case for it yet.
+  Collapse by a layout's own width (under "Ideas") would fix it too.
 - **What stacking layouts measure differs between page content and the app interface**
   (parked). In a page, nothing inside a box sized by its contents (a Cluster's item, a
   box aligned sideways, a floating box aligned sideways) is measured; in the app, only known
@@ -684,47 +684,6 @@ scroll areas"), to be settled in a session of their own:
 ## For the docs
 
 Examples worth keeping for page builders and component makers:
-
-- **Columns placed straight in an inset stack late** ("Layout" above). They measure the whole
-  inset, margins included: with the page at 640px (sm) they stay side by side, and stack only
-  once the inset itself is 640px or less. The editor's Columns block does the same, as a
-  component block's root is the block's box (measured). Put them in a stack, which is as wide as the
-  line:
-
-    ```html
-    <!-- Stacks late -->
-    <div class="sl-bleed sl-inset">
-    	<div class="sl-columns sl-collapse-sm">
-    		<p>One</p>
-    		<p>Two</p>
-    	</div>
-    </div>
-
-    <!-- Stacks at sm -->
-    <div class="sl-bleed sl-inset">
-    	<div class="sl-stack">
-    		<div class="sl-columns sl-collapse-sm">
-    			<p>One</p>
-    			<p>Two</p>
-    		</div>
-    	</div>
-    </div>
-    ```
-
-- **A table wider than its column** makes the whole page scroll sideways: a table is as wide as
-  its column widths add up to (two of 900px make it 1800px), and the widths are kept (not a bug,
-  as there are other ways). Leave a table that big out, or put it in a scroll area, as
-  side-margins.md's "Scrolling table" row does (not yet tried with a table in the editor):
-
-    ```html
-    <div class="sl-bleed">
-    	<div class="sl-scroll-x sl-inset-line">
-    		<table>
-    			…
-    		</table>
-    	</div>
-    </div>
-    ```
 
 - **Don't centre the items of an inset that holds a page.** The page shrinks to its margins
   (48px). Centre the other items in a layout of their own; `page-content` is TipTap's mount box:

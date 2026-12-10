@@ -41,6 +41,25 @@ line instead:
 
 On any `sl-scroll-x`, a swipe that reaches the end stops there rather than scrolling the page.
 
+**A table wider than its column** makes the whole page scroll sideways: a table is as wide as its
+columns' widths add up to (two of 900px make it 1800px). Give it narrower columns, or put it in a
+[scroll area](../../glossary.md#scroll-area), and only the scroll area scrolls. Here the scroll
+area runs from edge to edge, and its content starts on the
+[inset line](../../glossary.md#inset-line):
+
+```html
+<div class="sl-bleed">
+	<div class="sl-scroll-x sl-inset-line">
+		<table>
+			<tr>
+				<td>A wide column</td>
+				<td>Another</td>
+			</tr>
+		</table>
+	</div>
+</div>
+```
+
 **Layout guarantee:** an edge of a [scroll area](../../glossary.md#scroll-area) that holds a
 [pinned](../../glossary.md#pinned) element has no padding: `sl-scroll-x`'s left or right edge,
 `sl-scroll-y`'s top or bottom edge. A pinned element sits right against that edge; padding there
