@@ -136,7 +136,12 @@ on them, and nothing checks a page on the server when it's saved.
 **The code view refuses what isn't the page's form**, and its message names what the page can't
 keep, saying what to write where the form has another way:
 
-- other attributes on a span (`title`, `data-*`);
+- an element the page can't read, such as `<section>` or a box written without `data-container`
+  ("The page can't read `<section>` in this code.");
+- a value a setting can't take, saying what it takes (a Columns block's columns: 2, 3 or 4);
+- an attribute, class or style a block or a span doesn't keep, such as a paragraph's `title` or
+  a span's `data-*`;
+- a comment;
 - formatting inside formatting that can't hold it, so some of its text came out outside it:
   [text styles](glossary.md#text-style) inside text styles, or inline code inside bold ("… Put
   the looks on one span.", "…: inline code takes no looks." or "…: inline code takes no other
