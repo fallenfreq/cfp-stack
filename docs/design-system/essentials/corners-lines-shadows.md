@@ -11,10 +11,10 @@ lines that set it or its children apart, its shadow, and how much it blurs what'
 <!-- begin token list: --sf-radius-* --sf-stroke-* --sf-shadow-* --sf-blur-* -->
 
 ```text
---sf-radius-*   How rounded a box's corners are, from not at all (0) to fully rounded ends (full)
+--sf-radius-*   How rounded a box's corners are; full gives fully rounded ends
                 steps: 0, 1, 2, 3, full
                 classes: sf-radius-*
---sf-stroke-*   How thick a line is, from thinnest to thickest
+--sf-stroke-*   How thick a line is
                 steps: 1, 2, 3
 --sf-shadow-*   The shape of a box's shadow, for how far above what's beneath it the box seems, from
                 just above (sm) to well above (xl)

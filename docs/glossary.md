@@ -11,8 +11,7 @@ links a word's first use in each section here. Entries are made from `shared/glo
 
 ### Alpha
 
-`--sf-alpha-*`: How strongly one colour shows, from faint (1) to nearly solid (9), so a tint or a
-faint line can be drawn in it.
+`--sf-alpha-*`: How strongly one colour shows, so a tint or a faint line can be drawn in it.
 
 More: [design-system/essentials/colour.md, "Colours and alpha"](design-system/essentials/colour.md).
 See also: [Opacity](#opacity).
@@ -202,8 +201,7 @@ More: [design-system/essentials/layout.md, "Layout primitives"](design-system/es
 
 ### Opacity
 
-`--sf-opacity-*`: How see-through a whole element is, its text and pictures included, from barely
-there (1) to nearly solid (7).
+`--sf-opacity-*`: How see-through a whole element is, its text and pictures included.
 
 See also: [Alpha](#alpha).
 

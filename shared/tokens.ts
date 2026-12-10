@@ -157,7 +157,7 @@ export const TOKEN_RANGES = {
 	weight: {
 		kind: 'number',
 		steps: ['1', '2', '3', '4'],
-		description: 'How heavy text is, from lightest to heaviest',
+		description: 'How heavy text is',
 		makes: [sets('font-weight')],
 	},
 	font: {
@@ -176,14 +176,13 @@ export const TOKEN_RANGES = {
 	radius: {
 		kind: 'length',
 		steps: ['0', '1', '2', '3', 'full'],
-		description:
-			"How rounded a box's corners are, from not at all (0) to fully rounded ends (full)",
+		description: "How rounded a box's corners are; full gives fully rounded ends",
 		makes: [sets('border-radius')],
 	},
 	stroke: {
 		kind: 'length',
 		steps: ['1', '2', '3'],
-		description: 'How thick a line is, from thinnest to thickest',
+		description: 'How thick a line is',
 		makes: [],
 	},
 	shadow: {
@@ -202,28 +201,25 @@ export const TOKEN_RANGES = {
 	primary: {
 		kind: 'color-triplet',
 		steps: ['1', '2', '3', '4', '5', '6', '7', '8', '9'],
-		description: "The brand colour's shades, from lightest (1) to darkest (9)",
+		description: "The brand colour's shades",
 		makes: [COLOUR],
 	},
 	surface: {
 		kind: 'color-triplet',
 		steps: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
-		description:
-			'The neutral shades surfaces and lines are drawn from, from the end furthest from the text colour (0) to the end nearest it (9)',
+		description: 'The neutral shades surfaces and lines are drawn from',
 		makes: [COLOUR],
 	},
 	alpha: {
 		kind: 'number',
 		steps: ['1', '2', '3', '4', '5', '6', '7', '8', '9'],
-		description:
-			'How strongly one colour shows, from faint (1) to nearly solid (9), so a tint or a faint line can be drawn in it',
+		description: 'How strongly one colour shows, so a tint or a faint line can be drawn in it',
 		makes: [SEE_THROUGH],
 	},
 	opacity: {
 		kind: 'number',
 		steps: ['1', '2', '3', '4', '5', '6', '7'],
-		description:
-			'How see-through a whole element is, its text and pictures included, from barely there (1) to nearly solid (7)',
+		description: 'How see-through a whole element is, its text and pictures included',
 		makes: [sets('opacity')],
 	},
 } as const satisfies Record<string, Range>

@@ -82,6 +82,12 @@ Changed, each with its reason:
   gets its words in step 7 and its CSS in step 9.
 
 - **The names** (2026-12-09): the section names, page titles and folder names below.
+- **Numbered scales say no direction** (2026-12-10). `weight`, `radius`, `stroke`, `primary`,
+  `surface`, `alpha` and `opacity` are steps of a scale from one value to another, each value the
+  theme's; their meanings no longer say which end is 1. Nothing enforces an order, and a theme
+  may use a scale its own way (a glass theme see-through where others are solid) by its tokens
+  alone. Changing the vocabulary's rule for a new numbered scale, which says an idea's own
+  direction is named, follows on its page's turn.
 
 ## The structure
 
@@ -373,11 +379,6 @@ Found by the moves (step 4), words left as they were:
 
 For the owner, each checked in the code; the page's words left as they were until decided:
 
-- `naming.md`, the paragraph on the three ways scale steps are named: seven ranges fit none (`weight-1..4`,
-  `radius-0..3`, `stroke-1..3`, `primary-1..9`, `surface-0..9`, `alpha-1..9`, `opacity-1..7`):
-  numbered amounts, each range's meaning saying which end is 1. Changing the vocabulary's rule
-  for a new numbered scale says such steps are named. Asked: a fourth way, and the rule names
-  steps when few, numbers them when too many for names (as Tailwind and Radix number shades).
 - `layout.md`, `sl-aspect` takes its ratio from `--sl-aspect`: no rule reads `--sl-aspect`, so
   bare `sl-aspect` does nothing. Its rule went when the four presets came (fd543c06, 2026-07-06),
   whose message meant it to stay as an escape hatch.

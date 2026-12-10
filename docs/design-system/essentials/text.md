@@ -20,7 +20,7 @@ and typefaces, and how prominent a heading is.
 --sf-tracking-*   How far apart letters sit, closer or wider than the font's own spacing
                   steps: tight, normal, wide
                   classes: sf-tracking-*
---sf-weight-*     How heavy text is, from lightest to heaviest
+--sf-weight-*     How heavy text is
                   steps: 1, 2, 3, 4
                   classes: sf-weight-*
 --sf-font-*       The theme's typefaces: 1 for the page's text, 2 and 3 for the theme to use where

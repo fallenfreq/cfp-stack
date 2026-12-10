@@ -12,21 +12,18 @@ they're written in CSS.
 <!-- begin token list: --sf-primary-* --sf-surface-* --sf-alpha-* --sf-opacity-* -->
 
 ```text
---sf-primary-*   The brand colour's shades, from lightest (1) to darkest (9)
+--sf-primary-*   The brand colour's shades
                  steps: 1, 2, 3, 4, 5, 6, 7, 8, 9
                  classes: sf-bg-primary-*, sf-color-primary-*, sf-border-primary-*,
                  sf-shadow-color-primary-*
---sf-surface-*   The neutral shades surfaces and lines are drawn from, from the end furthest from
-                 the text colour (0) to the end nearest it (9)
+--sf-surface-*   The neutral shades surfaces and lines are drawn from
                  steps: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
                  classes: sf-bg-surface-*, sf-color-surface-*, sf-border-surface-*,
                  sf-shadow-color-surface-*
---sf-alpha-*     How strongly one colour shows, from faint (1) to nearly solid (9), so a tint or a
-                 faint line can be drawn in it
+--sf-alpha-*     How strongly one colour shows, so a tint or a faint line can be drawn in it
                  steps: 1, 2, 3, 4, 5, 6, 7, 8, 9
                  classes: sf-bg-alpha-*, sf-color-alpha-*, sf-border-alpha-*, sf-shadow-alpha-*
---sf-opacity-*   How see-through a whole element is, its text and pictures included, from barely
-                 there (1) to nearly solid (7)
+--sf-opacity-*   How see-through a whole element is, its text and pictures included
                  steps: 1, 2, 3, 4, 5, 6, 7
                  classes: sf-opacity-*
 ```
