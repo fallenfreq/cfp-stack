@@ -372,6 +372,38 @@ test('the drag handle fills the toolbar slot, with any edge round the toolbar', 
 	])
 })
 
+// The toolbar sits over its block's left edge while it fits there; near the screen's right edge
+// it moves left as far as it needs to and no further, and keeps its whole width.
+test('the toolbar moves left only as far as it needs to near the right edge', async ({ page }) => {
+	await page.evaluate(() => {
+		const editor = document.querySelector<TiptapEditorHTMLElement>('.tiptap')!.editor!
+		editor.commands.insertContentAt(editor.state.doc.content.size, '<p id="edge-room">Room</p>')
+	})
+	const screen = await page.evaluate(() => innerWidth)
+	const placed = async (id: string) => {
+		await selectBlock(page, id)
+		return {
+			toolbar: await box(page.locator('.floating-toolbar')),
+			block: await box(page.locator(`#${id}`)),
+		}
+	}
+	// Over the block's left edge, or moved left until 8px (VIEWPORT_PADDING) clear of the
+	// screen's right edge, and never past 8px from its left.
+	const expectPlaced = ({ toolbar, block }: Awaited<ReturnType<typeof placed>>, name: string) =>
+		expect
+			.soft(toolbar.left, name)
+			.toBeCloseTo(Math.max(8, Math.min(block.left, screen - toolbar.width - 8)), 0)
+	const roomy = await placed('edge-room')
+	expectPlaced(roomy, 'a block in the page')
+	const edge = await placed('align-cluster-x-end-last')
+	expect(
+		edge.block.left + roomy.toolbar.width,
+		'the block is near enough the edge for the toolbar to move',
+	).toBeGreaterThan(screen - 8)
+	expectPlaced(edge, 'a block near the right edge')
+	expect.soft(edge.toolbar.width, 'its whole width').toBeCloseTo(roomy.toolbar.width, 0)
+})
+
 // The editor has no focus during a drag. Given it back, WebKit scrolls to the browser's selection,
 // which a drop leaves where the block was, or which can be off the screen (FloatingDragHandle.vue,
 // onDragend): the page went to its top or to the cursor.

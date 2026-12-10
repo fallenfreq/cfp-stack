@@ -180,7 +180,10 @@ onUnmounted(() => {
 		position: fixed;
 		display: flex;
 		align-items: stretch;
-		width: fit-content;
+		/* Its full width wherever it's put, so the width updatePosition measures says how far
+		   to move it left; fit-content shrank it into the room left of a block near the right
+		   edge. max-width still caps it at the screen. */
+		width: max-content;
 		/* Bottom edge sits at the inline top; no transform, so panels anchored to its
 		   buttons land where the buttons are. Its height is its inside, so whatever edge the
 		   theme draws goes outside it and the drag handle's slot stays the handle's size. */
