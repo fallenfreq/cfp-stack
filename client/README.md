@@ -19,6 +19,19 @@ as themes are emitted in `@scope`: no compat code below it.
 - `src/assets/`: the base styles and the icon font.
 - `e2e/`: the layout checks. `test/`: the quick tests. `preview/`: the component preview.
 
+## Adding a component block
+
+A default component block is an entry in `src/config/editor/editorComponents.ts`, which the
+editor registers as a block:
+
+- `component`: the Vue component, written to docs/design-system/components/README.md, "Writing a
+  component block".
+- `uuid`: its unique ID, the block's name in saved pages, so it never changes.
+- `alias`: the element it's written as in a page's HTML (`layout-columns`), and its name in the
+  block picker.
+- `props`: its settings, each `enumAttr(default, choices)`, matching the component's own props.
+- `content`: what it holds, `'block*'` (blocks) or `'inline*'` (text).
+
 ## New versions
 
 A tab runs the version it opened. Each page's code is a file of its own, loaded when the page is

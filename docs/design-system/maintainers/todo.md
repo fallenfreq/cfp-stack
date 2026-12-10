@@ -22,6 +22,14 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
 - **How a theme reaches a site**, designed with the theme editor. Nothing in the app makes or
   saves a theme yet: themes are rows in the seed, and the theme API only reads. The docs say how
   to write a theme's CSS and leave where it's stored to the app.
+- **Component blocks described by their own files.** Today a component block's ID, element name,
+  settings (their defaults and choices) and what it holds are typed in the editor's list
+  (`editorComponents.ts`), repeating the defaults and choices its Vue file's props already have.
+  Instead: the Vue file is the one source, read at build time (`vue-component-meta`, as the
+  choices are only TypeScript types) by the editor and by `pnpm docs:lists`; a site's default
+  blocks are a list of IDs, as the component store will use. Then a Reference page lists the
+  default blocks (each one's name, element, what it's for, settings and what it holds), made from
+  that data; its title for the owner.
 - **The `--sfx-` parts, the layer order and the author's layout sizes as data**, as the class and
   token lists are. Each part once, with what it says, who sets and reads it, and its group (spec,
   root theme, the fixed CSS's own); each page's table made from it by group, and the guard's
