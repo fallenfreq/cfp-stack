@@ -50,7 +50,7 @@ layouts"](design-system/essentials/responsive.md).
 
 ### Bundle
 
-A class that sets several looks together for one meaning, such as a depth or a heading's level.
+A class that sets several looks together for one meaning, such as a depth or a heading's prominence.
 Which CSS properties it sets is the theme's choice.
 
 More: [design-system/essentials/boxes.md, "Depth, loudness, size and
@@ -130,7 +130,8 @@ More: [design-system/essentials/layout.md, "Theme contract"](design-system/essen
 ### Flow container
 
 A box whose blocks get the theme's space between them, such as the page, a quote or a list item. A
-box with a layout spaces its blocks by its own gap instead. After Andy Bell's flow utility.
+box with a layout that spaces its items with a gap spaces its blocks by that gap instead. After Andy
+Bell's flow utility.
 
 More: [design-system/essentials/page-format.md, "Space between
 blocks"](design-system/essentials/page-format.md).
@@ -205,7 +206,8 @@ See also: [Alpha](#alpha).
 
 ### Overhang
 
-How far a badge sticks out past the corner of the box it's on. The theme sets it.
+How far a floating badge or counter sticks out past the corner of the box it's on. The theme sets
+it.
 
 More: [design-system/essentials/placing-over.md, "Placing a box over
 another"](design-system/essentials/placing-over.md).
@@ -285,7 +287,7 @@ See also: [Targeted](#targeted), [Current](#current).
 ### Semantic token
 
 A single token with a meaning in its name, such as the colour text is drawn in or the page's width.
-Its name joins words with underscores (`--sf-fg_primary`).
+Its name joins words with underscores (`--sf-fg_primary`), but for `--sf-shadow-opacity`.
 
 More: [design-system/essentials/naming.md, "How classes and tokens are
 named"](design-system/essentials/naming.md).
@@ -529,7 +531,8 @@ parts"](design-system/themes/root-theme/parts.md).
 ### Part
 
 A custom property the root theme's rules set for each other to read (`--sfx-*`), such as a line's
-thickness. Pages and components never set one; the app reads three.
+thickness. Pages and components never set one; a theme built on our root theme does, and the app
+reads three.
 
 More: [design-system/themes/root-theme/parts.md, "Our root theme's
 parts"](design-system/themes/root-theme/parts.md).

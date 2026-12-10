@@ -75,7 +75,7 @@ export const GLOSSARY: readonly Term[] = [
 		name: 'Semantic token',
 		kind: 'spec',
 		definition:
-			"A single token with a meaning in its name, such as the colour text is drawn in or the page's width. Its name joins words with underscores (`--sf-fg_primary`).",
+			"A single token with a meaning in its name, such as the colour text is drawn in or the page's width. Its name joins words with underscores (`--sf-fg_primary`), but for `--sf-shadow-opacity`.",
 		forms: ['semantic token', 'semantic tokens'],
 		checked: true,
 		more: [doc('docs/design-system/essentials/naming.md', 'How classes and tokens are named')],
@@ -161,7 +161,7 @@ export const GLOSSARY: readonly Term[] = [
 		name: 'Bundle',
 		kind: 'spec',
 		definition:
-			"A class that sets several looks together for one meaning, such as a depth or a heading's level. Which CSS properties it sets is the theme's choice.",
+			"A class that sets several looks together for one meaning, such as a depth or a heading's prominence. Which CSS properties it sets is the theme's choice.",
 		forms: ['bundle', 'bundles'],
 		checked: true,
 		more: [doc('docs/design-system/essentials/boxes.md', 'Depth, loudness, size and variants')],
@@ -351,7 +351,7 @@ export const GLOSSARY: readonly Term[] = [
 		name: 'Flow container',
 		kind: 'spec',
 		definition:
-			"A box whose blocks get the theme's space between them, such as the page, a quote or a list item. A box with a layout spaces its blocks by its own gap instead. After Andy Bell's flow utility.",
+			"A box whose blocks get the theme's space between them, such as the page, a quote or a list item. A box with a layout that spaces its items with a gap spaces its blocks by that gap instead. After Andy Bell's flow utility.",
 		forms: ['flow container', 'flow containers'],
 		checked: true,
 		more: [doc('docs/design-system/essentials/page-format.md', 'Space between blocks')],
@@ -405,7 +405,7 @@ export const GLOSSARY: readonly Term[] = [
 		name: 'Overhang',
 		kind: 'spec',
 		definition:
-			"How far a badge sticks out past the corner of the box it's on. The theme sets it.",
+			"How far a floating badge or counter sticks out past the corner of the box it's on. The theme sets it.",
 		forms: ['overhang'],
 		checked: true,
 		more: [doc('docs/design-system/essentials/placing-over.md', 'Placing a box over another')],
@@ -701,7 +701,7 @@ export const GLOSSARY: readonly Term[] = [
 		name: 'Part',
 		kind: 'root-theme',
 		definition:
-			"A custom property the root theme's rules set for each other to read (`--sfx-*`), such as a line's thickness. Pages and components never set one; the app reads three.",
+			"A custom property the root theme's rules set for each other to read (`--sfx-*`), such as a line's thickness. Pages and components never set one; a theme built on our root theme does, and the app reads three.",
 		forms: ['part', 'parts'],
 		checked: false,
 		more: [doc('docs/design-system/themes/root-theme/parts.md', "Our root theme's parts")],

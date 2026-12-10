@@ -476,8 +476,8 @@ scroll areas"), to be settled in a session of their own:
 - **The switch looks rough in high contrast when off:** Chrome puts a plate behind its icons,
   so the knob reads as a ring round a square (on, the app's rules draw it, plateless). See how
   other design systems' switches look there.
-- **`sf-on-*` state rules.** Every state has its bare rule; `sf-on-hover` has no border channel
-  yet.
+- **`sf-on-*` state rules.** `sf-on-hover` has no border channel yet. `sf-on-focus` and
+  `sf-on-dragging` have no bare rule, only with a field and a drag handle.
 - **Controls in one bar aren't quite one height.** A control's height is what it holds plus its
   size's padding, so words are one line (`sf-single-line`) and icons 1em. Left in the editor's
   page row (measured): the page's name is 38px to the buttons' 34, as a browser keeps a
@@ -680,7 +680,7 @@ Examples worth keeping for page builders and component makers:
 - **Columns placed straight in an inset stack late** ("Layout" above). They measure the whole
   inset, margins included: with the page at 640px (sm) they stay side by side, and stack only
   once the inset itself is 640px or less. The editor's Columns block does the same, as a
-  component block is one box (measured). Put them in a stack, which is as wide as the
+  component block's root is the block's box (measured). Put them in a stack, which is as wide as the
   line:
 
     ```html
