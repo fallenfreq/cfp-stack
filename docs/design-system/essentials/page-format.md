@@ -17,10 +17,12 @@ Why: converting another form would mean copying the browser's reading of CSS.
 A value from the [theme](../../glossary.md#theme) is written as classes on the
 [block](../../glossary.md#block):
 
-- **A colour** is two classes, the colour and its [alpha](../../glossary.md#alpha) step
-  (`sf-bg-primary-5` + `sf-bg-alpha-3`; the same for `sf-color-*`, `sf-border-*`,
-  `sf-shadow-color-*`). Text's colour is one of its [text styles](../../glossary.md#text-style),
-  written with the same classes on a span round the text.
+- **A colour** is a colour class, with an [alpha](../../glossary.md#alpha) class beside it for a
+  step (`sf-bg-primary-5` + `sf-bg-alpha-3`; the same for `sf-color-*`, `sf-border-*`,
+  `sf-shadow-color-*`). A colour class alone draws its colour solid, or at the colour's own alpha
+  where it has one (`sf-border-border_color`); an alpha class alone draws nothing. Text's colour is
+  one of its [text styles](../../glossary.md#text-style): on a span for some of a block's words, or
+  on the block for all of its text ("Text styles", below).
 - **A scale step** (`sf-shadow-md`, `sf-radius-2`, `sf-text-xl`) is a single class. Its rule works
   with any [pair properties](../../glossary.md#pair-property) on the
   [block](../../glossary.md#block): `sf-shadow-md` draws its shadow in the colour that an
@@ -60,10 +62,15 @@ styles per piece of text: serif text with one red word is three spans side by si
 
 Why: one span holds all of a piece of text's styles, so text with a colour and a font keeps both.
 
-Formatting and an [inline node](../../glossary.md#inline-node) are both written as `<span>`, so the
-page tells them apart as it reads a span, by one rule: **a span with at least one text style and
-nothing else on it is formatting; a span with anything else on it is an inline node**, which keeps
-all of it.
+On a [block](../../glossary.md#block), a colour or text style class (`sf-color-danger`,
+`sf-fg_inverted`, `sf-font-2`) styles all the text inside it, as CSS passes a colour or font down
+to what's inside: a footer box wearing `sf-color-surface-7` colours each paragraph in it. Anything
+inside that sets its own, such as a span of text styles or a link the theme colours, keeps its own.
+
+Formatting and an [inline node](../../glossary.md#inline-node) (a span kept as an element of its
+own) are both written as `<span>`, so the page tells them apart as it reads a span, by one rule:
+**a span with at least one text style and nothing else on it is formatting; a span with anything
+else on it is an inline node**, which keeps all of it.
 
 A text style, for this rule, is a class naming one of the [theme](../../glossary.md#theme)'s values,
 read by its whole name, not its prefix (`sf-text-block` isn't a size), or one of the properties text
@@ -93,7 +100,8 @@ Why: read as one, they'd need CSS's order copied (an inner class beats an outer
 
 **A text style on other formatting** (bold, inline code) isn't read: the page keeps one form.
 [Text styles](../../glossary.md#text-style) are written outside bold
-(`<span class="sf-color-danger"><strong>`), the order TipTap writes; inline code takes none.
+(`<span class="sf-color-danger"><strong>`), the order the editor writes them; inline code takes
+none.
 
 ## Blocks
 
@@ -103,27 +111,38 @@ with the [theme](../../glossary.md#theme).
 
 **Elements** get the [theme](../../glossary.md#theme)'s look by wearing `sf`, which the editor puts
 on them: `blockquote.sf`, `pre.sf`, `code.sf`, `ul.sf`, `ol.sf`. The theme draws them; the reset
-leaves the rest bare. A heading wears its level's `sf-heading-*` unless it has one of its own.
+leaves the rest bare. A quote wears `sf-depth-1` beside its `sf`, one level above the page, as a
+card is. A heading is `<h1>`, `<h2>` or `<h3>`, and wears its level's `sf-heading-*` unless it has
+one of its own. The editor has no `<h4>` to `<h6>`: the [code view](../../glossary.md#code-view)
+refuses one, and a paste keeps only its text.
 
-A [block](../../glossary.md#block)'s own look, such as a quote's `sf` or a heading's level class, is
-drawn, as a component's template draws its own, and is never one of the block's settings: it isn't
-saved, copied or shown in the [code view](../../glossary.md#code-view). Nor is what a block draws
-from its settings, such as a to-do item's tick box or a table's column list (drawn by their
-[node views](../../glossary.md#node-view)), so a page's HTML holds each setting once. Inline code
-is written with its `sf`, as code has no settings for a paste to save it in.
+A [block](../../glossary.md#block)'s own look, such as a quote's `sf sf-depth-1` or a heading's
+level class, is drawn, as a component's template draws its own, and is never one of the block's
+settings: it isn't saved, copied or shown in the code view. Nor is what a block draws from its
+settings, such as a to-do item's tick box or a table's column list, so a page's HTML holds each
+setting once. Inline code is written with its `sf`, as code has no settings for a paste to save it
+in.
 
-**Space between blocks** belongs to [flow containers](../../glossary.md#flow-container): the
-document, a [node view](../../glossary.md#node-view)'s content box, a plain div block, a quote, a
-list item, a task item's content and a table cell. In each, every
+**Space between blocks** belongs to [flow containers](../../glossary.md#flow-container): the page
+itself, a [component block](../../glossary.md#component-block)'s inner box, a `<div>` block, a
+quote, a list item, a to-do item's text and a table cell. In each, every
 [block](../../glossary.md#block) after a shown block gets the [theme](../../glossary.md#theme)'s
 spacing at the `md` [scale step](../../glossary.md#scale-step) above it, and list items sit `xs`
 apart. A block hidden at this width doesn't count (responsive.md, "A hidden block leaves nothing
-behind"), nor does a [placed box](../../glossary.md#placed-box) (`sl-over`). Space under a block
-merges with the next block's space above, the larger showing, so it can widen a gap but not narrow
-it.
+behind"), nor does a [placed box](../../glossary.md#placed-box) (`sl-over`). Space under a block,
+written in its own [inline style](../../glossary.md#inline-style) as no class sets it
+(`margin-bottom: var(--sf-spacing-xl)`), merges with the next block's space above, the larger
+showing, so it can widen a gap but not narrow it.
+
+**A `<div>` block** is a box with no component, written `<div data-container>`. It holds only
+blocks: spans or text written straight inside it go into one paragraph, its one block. So a row of
+tag spans in an `sl-cluster` box is one paragraph of [inline nodes](../../glossary.md#inline-node),
+which the cluster's gap doesn't space; for each tag to be one of the cluster's items, write each as
+a block, such as a `<p>`.
 
 Layouts are the author's choice, not the default: an element wearing a layout that spaces its items
-with a gap (layout.md, "One arrangement per box") isn't a flow container, so its gap alone spaces
+with a gap (layout.md, "One arrangement per box") isn't a
+[flow container](../../glossary.md#flow-container), so its gap alone spaces
 its children. A box with no such layout, such as a plain `sl-center`, keeps the theme's space
 between its blocks.
 
@@ -140,7 +159,8 @@ the usual way.
 ## For theme and component authors
 
 **Cascade layers.** The space between [blocks](../../glossary.md#block) and the defaults an author
-can override are in the lowest [cascade layer](../../glossary.md#cascade-layer)
-(cascade-layers.md), so a component rule that sets a block's space above it wins (themes set looks,
-not spacing). A default is keyed on an attribute the editor writes on a block but never keeps as
-one of its settings, such as a video's `data-youtube-video`.
+can override are in the lowest [cascade layer](../../glossary.md#cascade-layer) (cascade-layers.md),
+so a component rule that sets a block's space above it wins. A theme sets the spacing steps' sizes,
+which this space reads, and writes no rules for the space itself. A default is keyed on an attribute
+the editor writes on a block but never keeps as one of its settings, such as a video's
+`data-youtube-video`.

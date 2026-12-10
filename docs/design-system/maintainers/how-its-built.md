@@ -74,7 +74,8 @@ rule sets.
 - Formatting or a span block is decided by one function, `isTextLooks` (`shared/textLooks.ts`).
 - Looks inside looks: ProseMirror's reading stands, and puts a span block's outer looks on the
   block. A pick takes the property it sets out of the style (`setTextLooks`).
-- A block's own look is never one of its settings (`ownLook`).
+- A block's own look is never one of its settings (`ownLook`). Nor is what a block draws from its
+  settings, such as a to-do item's tick box or a table's column list: their node views draw them.
 - Content renders through TipTap in the editor and on published pages (a read-only editor).
 - How a document's blocks sit is fixed CSS in `api/src/domain/css/` (the space between blocks in
   `blockSpacing.ts`, a video's default in `embeds.ts`; the video's one box is

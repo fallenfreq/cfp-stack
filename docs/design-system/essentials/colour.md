@@ -8,9 +8,9 @@ for: [theme, component, content, maintainers]
 A [theme](../../glossary.md#theme) sets the colours a page uses: the brand colour's shades, neutral
 shades, and colours with a use of their own, such as the text colour and the five
 [colour roles](../../glossary.md#colour-role). A page builder picks a colour with a class, such as
-`sf-bg-primary-5` for a background, and how strongly it shows with an
-[alpha](../../glossary.md#alpha) class beside it, such as `sf-bg-alpha-3` (page-format.md,
-"Classes, not values").
+`sf-bg-primary-5` for a background, which shows solid unless an [alpha](../../glossary.md#alpha)
+class beside it says how strongly, such as `sf-bg-alpha-3` (page-format.md, "Classes, not
+values").
 
 <!-- begin token list: --sf-primary-* --sf-surface-* --sf-alpha-* --sf-opacity-* -->
 
@@ -128,6 +128,9 @@ the theme sets the value, its [alpha](../../glossary.md#alpha) included, so an a
 change it. For the same colour at another alpha, write its colour class:
 `sf-border-border_color sf-border-alpha-3`.
 
+A semantic class that sets `color`, such as `sf-fg_inverted`, on a [block](../../glossary.md#block)
+colours all of its text, as a colour class there does (page-format.md, "Text styles").
+
 ## For theme and component authors
 
 **Cascade layers.** Semantic classes are in the `sf-semantic`
@@ -210,6 +213,10 @@ reading the pair property; the [alpha](../../glossary.md#alpha) class sets the p
 	}
 }
 ```
+
+So a colour class alone draws solid, or at its colour's own alpha; an alpha class alone draws
+nothing; and the alpha class wins over the colour class's reset in whichever order the two are
+written.
 
 The pairs, each in one family: `sf-bg-*` + `sf-bg-alpha-*`, `sf-color-*` + `sf-color-alpha-*`,
 `sf-border-*` + `sf-border-alpha-*`, `sf-shadow-color-*` + `sf-shadow-alpha-*`.

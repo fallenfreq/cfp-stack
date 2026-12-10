@@ -15,8 +15,8 @@ who sets it.
 [theme](../../glossary.md#theme), and `background` and `border` in another.
 
 The [vocabulary](../../glossary.md#vocabulary) gives elements meanings HTML can't: `sf-heading-*`
-exists because h1–h6 say a heading's place in the document's outline, not how prominent it looks,
-and the two can differ. `sf-variant-danger` exists because a `<button>` alone doesn't say it
+says how prominent a heading looks, whatever its place in the document's outline, which h1–h6 say,
+as the two can differ. `sf-variant-danger` exists because a `<button>` alone doesn't say it
 destroys something.
 
 ## Naming convention
@@ -50,12 +50,13 @@ by what separates the parts of its name.
 `--sf-text-9xl` are all text sizes. A [theme](../../glossary.md#theme) sets each step's value;
 which steps a range has is fixed.
 
-Scale steps are named in two ways. **Named** steps (`xs`, `sm`, `md`, `lg`; `tight`, `normal`,
-`wide`) say an amount: a theme sets their values, and their order is fixed by what the names mean.
-**Numbered** steps (`depth-0..3`, `heading-1..3`, `loudness-1..3`, `weight-1..4`, `radius-0..3`,
-`stroke-1..3`, `font-1..3`, the colour shades `primary-1..9` and `surface-0..9`, `alpha-1..9`,
-`opacity-1..7`) are steps along a scale: the range's meaning says what the scale is for, and each
-step's value is the theme's.
+Scale steps are named in two ways. **Named** steps (such as `xs`, `md`, `lg`, `2xl`; `none`,
+`tight`, `wide`) say an amount: a theme sets their values, and their order is fixed by what the
+names mean. **Numbered** steps (such as `depth-0..3`, `heading-1..3`, `weight-1..4`,
+`radius-0..3`, the colour shades `primary-1..9`, `alpha-1..9`) are steps along a scale: the range's
+meaning says what the scale is for, and each step's value is the theme's. A range can end in a
+named step after its numbered ones, as `--sf-radius-*` ends in `full` and `--sf-font-*` in `mono`.
+Each range's own steps are listed with its [token](../../glossary.md#token) (tokens.md).
 
 Most ranges make utility classes, each setting one CSS property from one step, and ending in a
 hyphen and the step as the range's own names do: `sf-text-xl` sets `font-size` to `--sf-text-xl`.
@@ -79,8 +80,10 @@ good practice.
 
 Your own CSS never assumes which properties a class sets, as the
 [theme](../../glossary.md#theme) chooses them: `sf-depth-1` may have no `background` at all. To
-give an element a class's look, put the class on it; to build on that look, read an `--sfx-`
-[part](../../glossary.md#part) that the class's rules set.
+give an element a class's look, put the class on it. To build on that look, read only the
+`--sfx-` [parts](../../glossary.md#part) the app reads (the table below): every other part is a
+[root theme](../../glossary.md#root-theme)'s own, and CSS that read one would depend on that root
+theme.
 
 The [custom properties](../../glossary.md#custom-property) a theme or component meets look alike
 but play different roles. Their prefix says who may write them:

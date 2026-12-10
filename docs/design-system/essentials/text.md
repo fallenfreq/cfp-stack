@@ -77,8 +77,13 @@ sf-heading-3   A heading two steps less prominent
 <!-- end class list -->
 
 A heading wears one heading class at most: it has one prominence. Without one, it wears its
-level's (page-format.md, "Blocks"). Only a heading (h1–h6) wears one: larger body text takes a text
-size instead, such as `sf-text-lg` for a lead paragraph.
+level's. A page's headings are h1 to h3, as the editor has no h4 to h6 (page-format.md, "Blocks");
+an h4 to h6 elsewhere, such as in a component's template, wears a heading class only where one is
+written on it. Only a heading (h1–h6) wears one: larger body text takes a text size instead, such
+as `sf-text-lg` for a lead paragraph.
+
+A [text style](../../glossary.md#text-style) class on a heading wins over its heading class where
+both set the same thing: `sf-text-5xl` on a heading wearing `sf-heading-1` makes it that size.
 
 ## For theme and component authors
 
@@ -86,3 +91,9 @@ size instead, such as `sf-text-lg` for a lead paragraph.
 [cascade layer](../../glossary.md#cascade-layer). The utility classes are in `sf-utility`, a later
 layer, so where a heading class and a utility class set the same property on one element, the
 utility class wins (cascade-layers.md).
+
+**Font values.** A `--sf-font-*` [token](../../glossary.md#token)'s value is a CSS `font-family`
+value, typefaces from first choice to last, such as `Georgia, serif`: `sf-font-*` sets
+`font-family` to it. A [theme](../../glossary.md#theme) can't load a typeface, as its rules set
+properties on classes and elements and it has no `@font-face`; a typeface the page doesn't already
+load shows as the next in the list that the reader's device has.
