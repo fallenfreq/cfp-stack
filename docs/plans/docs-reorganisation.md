@@ -88,6 +88,15 @@ Changed, each with its reason:
   may use a scale its own way (a glass theme see-through where others are solid) by its tokens
   alone. Changing the vocabulary's rule for a new numbered scale, which says an idea's own
   direction is named, follows on its page's turn.
+- **Examples are written as code files** (2026-12-10). A docs example is written as a
+  component's file writes it, for every reader: page builders mostly use the toolbar, and the
+  classes are the same in both. No label per example. A page's HTML is narrower (a box is
+  `<div data-container>`, a page holds only the editor's blocks): said once, on A page's HTML,
+  which the Introduction cites where it says how examples are written. On a spec page an example
+  uses names and values no theme owns, and keeps the docs' own rules. HTML examples keep the
+  validator's check; CSS examples are checked to parse and to name only tokens, classes and
+  layers that exist. No rule must have an example. The docs, the layout test cases and the
+  validator's tests keep their own HTML, each for its own job.
 
 ## The structure
 
