@@ -362,8 +362,6 @@ Small points the copy found on other pages, for the reader walks (step 8) or Don
 
 For the owner, each checked in the code; the page's words left as they were until decided:
 
-- `page-format.md`, Elements lists `blockquote.sf`, `code.sf`, `ul.sf`, `ol.sf`: a code block's
-  `<pre>` wears `sf` too. Suggested: add `pre.sf`.
 - `docs/design-system/themes/root-theme/README.md`, "Inks": says the root theme sets an ink to its fill's token where
   the two are equal. In light every ink is a colour of its own (the seed's comment says so); only
   the dark theme sets the brand, warning and success inks to their fills. So a theme on our
@@ -461,4 +459,4 @@ part of the layout.
   `--sl-template` is on Layout's list; a semantic class takes no alpha class (Colour);
   a shadow's colour isn't inherited; Context and states no longer says who sets `sf-is-contained`
   (its table does); "a layout that spaces its items with a gap" where only those are meant, their
-  list made from the code's.
+  list made from the code's; Page format's elements include `pre.sf`.

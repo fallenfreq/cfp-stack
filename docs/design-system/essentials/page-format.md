@@ -102,8 +102,8 @@ document's [blocks](../../glossary.md#block) sit is [fixed CSS](../../glossary.m
 with the [theme](../../glossary.md#theme).
 
 **Elements** get the [theme](../../glossary.md#theme)'s look by wearing `sf`, which the editor puts
-on them: `blockquote.sf`, `code.sf`, `ul.sf`, `ol.sf`. The theme draws them; the reset leaves the
-rest bare. A heading wears its level's `sf-heading-*` unless it has one of its own.
+on them: `blockquote.sf`, `pre.sf`, `code.sf`, `ul.sf`, `ol.sf`. The theme draws them; the reset
+leaves the rest bare. A heading wears its level's `sf-heading-*` unless it has one of its own.
 
 A [block](../../glossary.md#block)'s own look, such as a quote's `sf` or a heading's level class, is
 drawn, as a component's template draws its own, and is never one of the block's settings: it isn't
