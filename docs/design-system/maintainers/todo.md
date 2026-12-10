@@ -37,6 +37,9 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
   `docs/design-system/reference/validator-rules.md`, from their code, and planned ones go here; the
   editor runs them (`docs/editor.md`, "The editor"). Planned, each citing the section with its
   reason:
+    - `no-alpha-without-colour`: an alpha class (`sf-bg-alpha-3`) with no colour class of its pair
+      on the same element (`sf-bg-*`) does nothing, a semantic class beside it included
+      (colour.md, "Semantic classes").
     - `no-hide-show-without-layout`: `sl-hide-below-*` or `sl-show-below-*` on an app screen with
       no layout around it: it never hides, and the rules for shown blocks can't tell, so a divide
       line after it is lost. In a page they measure the page wherever the block sits, so this is

@@ -362,11 +362,6 @@ Small points the copy found on other pages, for the reader walks (step 8) or Don
 
 For the owner, each checked in the code; the page's words left as they were until decided:
 
-- `colour.md`, Colours and alpha: a colour with an alpha of its own "is drawn at that alpha by its
-  classes, and an alpha class still changes it". True of its utility classes; the semantic class
-  `sf-border_color` reads `--sf-border_alpha` itself, so `sf-border_color sf-border-alpha-3`
-  keeps the theme's alpha. Suggested: "by its utility classes", and Semantic saying a semantic
-  class takes no alpha class.
 - `corners-lines-shadows.md`, The shadow's colour: `--sf-shadow-color` isn't registered as not
   inherited, unlike the layout channels and the parts the app reads, so `sf-shadow-color-*` on a
   card also colours the shadows of shadowed boxes inside it (a depth-2 menu, an `sf-shadow-sm`
@@ -480,4 +475,4 @@ part of the layout.
 - Owner's points (2026-12-10): scale steps are named or numbered, a numbered scale's order the
   theme's; bare `sl-aspect` is gone, the four presets the one way to set a ratio (seed 2.128.0); a plain
   `sl-split` stretches its sides as the other rows do, and what wants them at the top says so;
-  `--sl-template` is on Layout's list.
+  `--sl-template` is on Layout's list; a semantic class takes no alpha class (Colour).

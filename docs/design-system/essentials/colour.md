@@ -124,7 +124,9 @@ sf-border_color  border-color: rgb(var(--sf-border_color) / var(--sf-border_alph
 ```
 
 Writing one says the property follows the [theme](../../glossary.md#theme)'s value for that use;
-the theme sets the value.
+the theme sets the value, its [alpha](../../glossary.md#alpha) included, so an alpha class doesn't
+change it. For the same colour at another alpha, write its colour class:
+`sf-border-border_color sf-border-alpha-3`.
 
 ## For theme and component authors
 
@@ -178,7 +180,7 @@ So one colour token serves every alpha, and the classes add up rather than multi
 each colour and one for each alpha step, not one for every colour at every alpha.
 
 A colour with an alpha of its own (`--sf-border_color`'s is `--sf-border_alpha`) is drawn at that
-alpha by its classes, and an alpha class still changes it.
+alpha by its colour classes, and an alpha class still changes it.
 
 **An alpha is set where its colour is used.** A component's CSS, a
 [bundle](../../glossary.md#bundle) and a [theme](../../glossary.md#theme)'s own rules for classes
