@@ -193,9 +193,14 @@ test('no shadow picked on a block with none changes nothing', async ({ page }) =
 	await expect(toolbar(page).getByRole('button', { name: 'Undo', exact: true })).toBeDisabled()
 })
 
-test('a colour class the theme makes no colour for is not one of its colours', async ({ page }) => {
-	await setPage(page, '<p id="words">Some <span class="sf-color-brand">words</span></p>')
-	await selectWords(page, 'words', 'words')
+// On text, a colour class is read by its whole name, so a made-up one isn't a colour at all
+// (docs/design-system/essentials/page-format.md, "Text styles"); a block's background is read by
+// its prefix.
+test('a background class the theme makes no colour for is not one of its colours', async ({
+	page,
+}) => {
+	await setPage(page, '<p id="block" class="sf-bg-brand">A block</p>')
+	await selectBlock(page, 'block')
 	await openColor(page)
 	await expect(panel(page)).toContainText('Not a theme colour')
 })

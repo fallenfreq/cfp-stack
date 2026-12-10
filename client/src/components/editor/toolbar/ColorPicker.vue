@@ -108,7 +108,7 @@ const activeFamily = computed<PaletteFamily | undefined>(() =>
 const activeShade = computed(() => activeFamily.value?.shades[shadeIndex.value] ?? null)
 
 const headerLabel = computed(() => {
-	// A class the theme makes no colour for (`sf-color-brand`) isn't one of its colours either.
+	// A class the theme makes no colour for (`sf-bg-brand`) isn't one of its colours either.
 	if (props.fixed || (props.value && !picked.value)) return 'Not a theme colour'
 	if (!picked.value) return props.noneLabel
 	if (!activeShade.value) return ''

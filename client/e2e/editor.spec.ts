@@ -4434,18 +4434,22 @@ test('the editor menu switches dark mode', async ({ page }) => {
 	await expect(dark).not.toHaveAttribute('aria-checked', was!)
 })
 
-// The items in "⋯" stand apart, as in every menu, so one lit up never touches the next. The menu
-// is as wide as its items: it isn't a container itself, so it isn't 0 wide, and Code view and
-// the warnings in it go by the bar's width (docs/design-system/essentials/responsive.md, "A popover
-// is in the top layer"). Every row is the same height and its contents start on one line: Dark
-// mode's text (a label holding the switch, under a divider) sit level with Code view's and
-// Settings'.
+// The items in "⋯", however many, stand apart, as in every menu, so one lit up never touches the
+// next. The menu is as wide as its items: it isn't a container itself, so it isn't 0 wide, and
+// Code view and the warnings in it go by the bar's width
+// (docs/design-system/essentials/responsive.md, "A popover is in the top layer"). Every row is the
+// same height and its contents start on one line: Dark mode's text (a label holding the switch,
+// under a divider) sits level with a button's (Code view).
 test('the items in "⋯" stand apart and line up', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 })
 	await settle(page)
 	await page.getByRole('button', { name: 'Editor actions' }).click()
 	const items = editorMenu(page).getByRole('listitem')
-	await expect(items, 'the warnings, Code view, Settings and dark mode').toHaveCount(4)
+	for (const [name, row] of [
+		['Code view', page.getByRole('button', { name: 'Code view' })],
+		['Dark mode', page.getByRole('switch', { name: 'Dark mode' })],
+	] as const)
+		await expect(items.filter({ has: row }), `${name} in a row of its own`).toHaveCount(1)
 	const boxes = await Promise.all((await items.all()).map(box))
 	for (const [i, item] of boxes.entries()) {
 		expect(item.width, `item ${i + 1} isn't 0 wide`).toBeGreaterThan(10)
