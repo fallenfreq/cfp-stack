@@ -93,7 +93,7 @@ it's inside (a descendant or child [combinator](../glossary.md#combinator)). The
 exceptions: `sf-divide-*`, whose rules are for the children it sets apart
 (corners-lines-shadows.md, "Divide"); and a [pinned](../glossary.md#pinned) element while content passes under it, picked out inside
 its [scroll area](../glossary.md#scroll-area)'s `sf-is-overflow-*` (scroll-areas.md, "Theme
-author"). When a component needs a look for one kind of thing, it puts that kind on the element
+authors"). When a component needs a look for one kind of thing, it puts that kind on the element
 itself: an HTML element where one exists (`menu.sf-is-nested`, a nested group in a menu), else a
 marker (`sf-tree.sf-is-nested`, once trees exist). A theme's rules stay "this element with these
 classes looks like this", which a theme editor can show.

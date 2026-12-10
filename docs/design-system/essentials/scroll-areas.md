@@ -5,9 +5,9 @@ for: [theme, component, content, maintainers]
 
 # Scrolling and pinned bars
 
-This page covers the classes for a [scroll area](../../glossary.md#scroll-area), a box whose content
-scrolls inside it, and for an element [pinned](../../glossary.md#pinned) to its edge while content
-scrolls under it; then what a component sets and what a [theme](../../glossary.md#theme) styles.
+A [scroll area](../../glossary.md#scroll-area) is a box whose content scrolls inside it, sideways
+or up and down, when there's more than fits. An element [pinned](../../glossary.md#pinned) to one of
+its edges stays there while the content scrolls under it, as a table's header row does.
 
 <!-- begin class list: sl-scroll-x sl-scroll-y sl-squeeze sl-scroll-frame sl-pin-top sl-pin-right sl-pin-bottom sl-pin-left -->
 
@@ -31,53 +31,60 @@ sl-pin-left       Stays at its scroll area's left edge while content scrolls und
 
 <!-- end class list -->
 
-`sl-scroll-x` on an `sl-cluster` keeps it to one line and its items at their natural width:
-scrolling replaces wrapping and squeezing. On `sl-scroll-x`, a swipe that reaches the end stops
-there rather than scrolling the page. `sl-squeeze` on an `sl-cluster` keeps its items on one line
-too, narrowing them to fit: text in them wraps, while icons and controls keep their size (an icon
-beside a sentence, a menu's row). So a cluster too wide for its box wraps its items (the default),
-scrolls or squeezes.
+An `sl-cluster` too wide for its box wraps its items onto more lines. Two classes keep it to one
+line instead:
 
-**Component author:** use `sl-scroll-x` / `sl-scroll-y` instead of writing overflow CSS, and set
-`sf-is-overflow-*` on the same element for each side with content hidden past it
-(how-its-built.md, "Scroll areas"). Use `sl-pin-*` instead of writing sticky CSS; add
-`sf-boundary-*` if the [pinned](../../glossary.md#pinned) element should be set apart from the
-content under it. Nothing else: no classes for how hidden content is shown.
+- `sl-scroll-x` makes it scroll: its items keep their natural width, so they neither wrap nor
+  squeeze.
+- `sl-squeeze` narrows its items to fit: text in them wraps, while icons and controls keep their
+  size (an icon beside a sentence, a menu's row).
 
-Wrap the [scroll area](../../glossary.md#scroll-area) in an `sl-scroll-frame` when its edges should
-show more than the [theme](../../glossary.md#theme) draws on the scroll area itself: the theme's
-signs of more content, or your own controls (a carousel's arrows) positioned on the frame. A look
-on the scroll area (a fade drawn as a mask, say) applies to everything inside it too; the frame is
-outside it, so what's drawn on the frame is untouched. The frame is optional; a scroll area
-without one gets only what the theme does to it directly.
-
-**Theme author:** four situations to style:
-
-- _A [scroll area](../../glossary.md#scroll-area) has hidden content on a side_:
-  `sf-is-overflow-*`.
-- _Content is passing under a [pinned](../../glossary.md#pinned) element_: `sl-pin-*` inside
-  `sf-is-overflow-*` on the same side.
-- _An edge holds a pinned element_: `sf-is-overflow-*:has(.sl-pin-*)`. A
-  [theme](../../glossary.md#theme) that fades edges should drop the fade there, or it covers the
-  pinned element.
-- _A framed scroll area has hidden content on a side_: `sl-scroll-frame:has(> .sf-is-overflow-*)`,
-  drawn with the frame's own `::before` / `::after`.
-
-**Keep the box and the scroll area apart.** `sf-depth-*` styles a box as a
-[surface](../../glossary.md#surface), such as a card; `sl-scroll-*` and `sf-is-overflow-*` style the
-content scrolling inside a box. Put them on separate elements: the card outside, the
-[scroll area](../../glossary.md#scroll-area) inside. On one element, whatever the
-[theme](../../glossary.md#theme) does to scrolling content also lands on the box itself, and the
-component can't know what that is.
+On any `sl-scroll-x`, a swipe that reaches the end stops there rather than scrolling the page.
 
 **Layout guarantee:** an edge of a [scroll area](../../glossary.md#scroll-area) that holds a
 [pinned](../../glossary.md#pinned) element has no padding: `sl-scroll-x`'s left or right edge,
 `sl-scroll-y`'s top or bottom edge. A pinned element sits right against that edge; padding there
 would leave a strip where content scrolls past beside it. Other edges keep their padding.
 
-**Caveat — nested scroll areas.** A selector for an element inside another (`.a .b`) and `:has()`
-match at any depth, so nested [scroll areas](../../glossary.md#scroll-area) affect each other: an
-inner area's [pinned](../../glossary.md#pinned) elements can pick up the outer area's treatment, and
-the outer area can lose what the [theme](../../glossary.md#theme) draws at an edge (a fade, say) and
-its padding there because of a pinned element in the inner one. Rare, and never worse than that.
-Theme authors can't scope it away.
+**Keep the box and the scroll area apart.** `sf-depth-*` styles a box as a
+[surface](../../glossary.md#surface), such as a card; `sl-scroll-*` and `sf-is-overflow-*` style the
+content scrolling inside a box. Put them on separate elements: the card outside, the
+[scroll area](../../glossary.md#scroll-area) inside. On one element, whatever the
+[theme](../../glossary.md#theme) does to scrolling content also lands on the card itself, and which
+treatment that is depends on the theme.
+
+**Caveat — nested scroll areas.** When one [scroll area](../../glossary.md#scroll-area) holds
+another, the two can affect each other through their [pinned](../../glossary.md#pinned) elements.
+The outer area can lose its padding at an edge, and what the [theme](../../glossary.md#theme) draws
+there (a fade, say), because of a pinned element in the inner one. The inner area's pinned elements
+can pick up the treatment the theme gives the outer area's. It happens because the rules that look
+for a pinned element, a selector for an element inside another (`.a .b`) and `:has()`, match at any
+depth, and a theme can't scope its rules to avoid it. Rare, and never worse than that.
+
+## For theme and component authors
+
+**Component authors:** use `sl-scroll-x` or `sl-scroll-y` rather than writing overflow CSS, and
+`sl-pin-*` rather than writing sticky CSS. Set `sf-is-overflow-*` on the
+[scroll area](../../glossary.md#scroll-area) for each side with content hidden past it
+(how-its-built.md, "Scroll areas"). Add `sf-boundary-*` if a [pinned](../../glossary.md#pinned)
+element should be set apart from the content under it. Add no class for how hidden content is
+shown: that's the [theme](../../glossary.md#theme)'s.
+
+Wrap the [scroll area](../../glossary.md#scroll-area) in an `sl-scroll-frame` when its edges should
+show more than the theme draws on the scroll area itself: the theme's signs of more content, or your
+own controls (a carousel's arrows) positioned on the frame. A look on the scroll area, such as a
+fade drawn as a mask, applies to everything inside it, so anything drawn there fades with the
+content. The frame is outside the scroll area, so what's drawn on the frame is untouched. The frame
+is optional: a scroll area without one gets only what the theme does to the scroll area itself.
+
+**Theme authors:** there are four situations to style, each with its own selector:
+
+- _A [scroll area](../../glossary.md#scroll-area) has hidden content on a side_:
+  `sf-is-overflow-*`.
+- _Content is passing under a [pinned](../../glossary.md#pinned) element_: `sl-pin-*` inside
+  `sf-is-overflow-*` for the same side, as in `.sf-is-overflow-top .sl-pin-top`.
+- _An edge holds a pinned element_: `sf-is-overflow-*:has(.sl-pin-*)`. If your
+  [theme](../../glossary.md#theme) fades edges, drop the fade there, or it covers the pinned
+  element.
+- _A framed scroll area has hidden content on a side_: `sl-scroll-frame:has(> .sf-is-overflow-*)`,
+  drawn with the frame's own `::before` and `::after`.

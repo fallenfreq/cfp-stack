@@ -87,7 +87,7 @@ values"). They choose, in this order:
 Why: so the component still looks right when the theme changes. Each theme decides how a card or a
 dividing line looks; a range step is only a value, and it may not suit another theme.
 
-Scrolling's part for component authors: scroll-areas.md, "Component author".
+Scrolling's part for component authors: scroll-areas.md, "Component authors".
 
 ## Layout channels
 
