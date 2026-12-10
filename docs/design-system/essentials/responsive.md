@@ -65,10 +65,9 @@ sl-show-below-md   Shown only when the space around it is at or below the md bre
 
 **Which box is the container.** A [container query](../../glossary.md#container-query) can't
 query the box it styles, so an element queries the nearest [container](../../glossary.md#container)
-around it. A container's width can't come from its content (CSS calls this size containment), so
-the system makes only a few boxes containers. These layouts become one when a
-[collapsing](../../glossary.md#collapse) element is anywhere inside them (on the app's own screens,
-an element that hides or shows does it too):
+around it. A container's width can't come from its content, so the system makes only a few boxes
+containers. These layouts become one when a [collapsing](../../glossary.md#collapse) element is
+anywhere inside them:
 
 <!-- begin name list: COLLAPSE_HOSTS -->
 
@@ -101,14 +100,13 @@ So the container an element queries is one of these:
 
 **Nothing else is a container.** Being a [surface](../../glossary.md#surface) (`sf-depth-*`, such as
 a card or a toolbar) doesn't make a box a [container](../../glossary.md#container): a surface sized
-by its content would be 0 wide. Component authors: containers of your own, and boxes your CSS sizes
-by their content, follow the component rules (docs/design-system/components/README.md, "Writing a
-component block").
+by its content would be 0 wide.
 
 **Container query units** (`cqw`, `cqi`) are sized by the nearest
 [container](../../glossary.md#container). The system decides which boxes are containers, so the box
 they're sized by changes with where the [block](../../glossary.md#block) sits. They're flagged as a
-[problem](../../glossary.md#problem) in any CSS.
+[problem](../../glossary.md#problem) in any CSS, a block's
+[inline style](../../glossary.md#inline-style) included.
 
 **Nothing sized by its content is a container** (in a document). A
 [container](../../glossary.md#container) takes no width from its content, so one there would be 0
@@ -118,15 +116,48 @@ split with no column widths set. Neither they nor anything inside them becomes a
 they hold queries the next container outside them.
 
 The system knows no others. A box can also be sized by its content through a
-[block](../../glossary.md#block)'s [inline style](../../glossary.md#inline-style) or a component's
-CSS (a flex row, `fit-content`). A layout inside it that can be a container still becomes one when
-it holds a [collapsing](../../glossary.md#collapse) block, and is 0 wide. Such CSS on a box that
-can hold blocks is flagged as a [problem](../../glossary.md#problem).
+[block](../../glossary.md#block)'s [inline style](../../glossary.md#inline-style), such as
+`display: flex` or `width: fit-content`. A layout inside it that can be a container still becomes
+one when it holds a [collapsing](../../glossary.md#collapse) block, and is 0 wide. Such CSS on a box
+that can hold blocks is flagged as a [problem](../../glossary.md#problem).
 
-The app's own screens don't follow this rule: their popovers and menus sit inside rows, but aren't
-laid out by them. There, each component keeps collapsing content out of its own boxes sized by
-their content. The system knows two such boxes on the screens too: a menu that is a
-[direct child](../../glossary.md#direct-child) of a popover's
+**A placed box aligned sideways is never a container** (`sl-over` with `sl-align-x-*`): it's as
+wide as its content, so it would be 0 wide. One held to both sides follows the usual rules.
+
+**In a document, hide and show query the page.** "Hide below md" means the page is at or below the
+md [breakpoint](../../glossary.md#breakpoint), wherever the element sits. The query asks for the
+document's [container](../../glossary.md#container) by name, so the layouts around the element
+don't become containers for it.
+
+**A hidden block leaves nothing behind.** It stays in the page, but the space between
+[blocks](../../glossary.md#block), dividers (`sf-divide-*`) and a [theme](../../glossary.md#theme)'s
+rules for a block that follows another count only the blocks shown at the current width. So hiding
+a box's first or last block leaves no space or divider at that edge.
+
+A long unbroken run of blocks in one box that each hide or show (hundreds, such as a desktop and a
+mobile version of every paragraph) is slow to restyle. Blocks that hide together go in one box,
+and the box hides: that costs nothing.
+
+## For theme and component authors
+
+**Containers and CSS.** A [container](../../glossary.md#container)'s width can't come from its
+content: CSS calls this size containment. Component authors: containers of your own, and boxes your
+CSS sizes by their content, follow the component rules (docs/design-system/components/README.md,
+"Writing a component block"). A component's CSS that sizes a box by its content (a flex row,
+`fit-content`) is unknown to the system, as a block's
+[inline style](../../glossary.md#inline-style) is: a layout inside it that can be a container still
+becomes one when it holds a [collapsing](../../glossary.md#collapse) block, and is 0 wide, and such
+CSS on a box that can hold blocks is flagged as a [problem](../../glossary.md#problem).
+
+**The app's own screens.** There, an element that hides or shows makes the layouts around it
+[containers](../../glossary.md#container) too, as a [collapsing](../../glossary.md#collapse) one
+does, and hide and show query the nearest layout around them that can be a container; with none,
+the element always shows.
+
+The screens don't follow the rule that nothing sized by its content is a container: their popovers
+and menus sit inside rows, but aren't laid out by them. There, each component keeps collapsing
+content out of its own boxes sized by their content. The system knows two such boxes on the screens
+too: a menu that is a [direct child](../../glossary.md#direct-child) of a popover's
 [scroll area](../../glossary.md#scroll-area), which the popover's own rule explains next, and a
 [placed box](../../glossary.md#placed-box) aligned sideways.
 
@@ -142,21 +173,3 @@ menu is as wide as its items, so it is never a container, and what it holds quer
 container out. To make a menu a container of its own width, put it in a box in the popover and give
 either of them the width: no longer the scroll area's direct child, the menu becomes a container by
 the usual rules.
-
-**A placed box aligned sideways is never a container** (`sl-over` with `sl-align-x-*`): it's as
-wide as its content, so it would be 0 wide. One held to both sides follows the usual rules.
-
-**In a document, hide and show query the page.** "Hide below md" means the page is at or below the
-md [breakpoint](../../glossary.md#breakpoint), wherever the element sits. The query asks for the
-document's [container](../../glossary.md#container) by name, so the layouts around the element
-don't become containers for it. On the app's own screens, hide and show query the nearest layout
-around them that can be a container; with none, the element always shows.
-
-**A hidden block leaves nothing behind.** It stays in the page, but the space between
-[blocks](../../glossary.md#block), dividers (`sf-divide-*`) and a [theme](../../glossary.md#theme)'s
-rules for a block that follows another count only the blocks shown at the current width. So hiding
-a box's first or last block leaves no space or divider at that edge.
-
-A long unbroken run of blocks in one box that each hide or show (hundreds, such as a desktop and a
-mobile version of every paragraph) is slow to restyle. Blocks that hide together go in one box,
-and the box hides: that costs nothing.

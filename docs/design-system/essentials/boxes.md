@@ -93,6 +93,9 @@ Size is separate from [depth](../../glossary.md#depth) and [loudness](../../glos
 too: a small pill can be `sf-depth-2 sf-loudness-1 sf-variant-featured sf-size-xs sf-radius-3`, and
 none of them limits the others.
 
+Where a box's depth or size gives it padding, an `sf-padding-*` class on the box replaces that
+padding (spacing.md).
+
 ## Variants
 
 A [variant](../../glossary.md#variant) says what role an element plays. It tells the
@@ -134,6 +137,11 @@ for the brand colour. Featured is not a colour role: it claims promotion, a leve
 action. `sf-variant-featured` on a small pill and on a full-width hero section says the same thing;
 the theme decides how to show it at each size.
 
+Featured and loudness answer different questions, so a box can take both. Featured says the box is
+the promoted one, picked out from the rest, such as the week's specials among a menu's boxes;
+loudness says how much attention it asks for. A specials box that should also be hard to miss
+takes both: `sf-variant-featured sf-loudness-3`.
+
 ## For theme and component authors
 
 **Cascade layers.** Depth, [loudness](../../glossary.md#loudness) and size are
@@ -156,5 +164,5 @@ colour a marker sets on the same element. A marker with a colour of its own, wor
 (`sf-drag-handle`), keeps it only through a
 [compound selector](../../glossary.md#compound-selector) of the marker and that depth. That rule
 goes in the depth's layer, as a rule naming several classes goes in the layer of its highest
-(docs/design-system/themes/README.md), and wins there by its
+(cascade-layers.md, "A rule naming several classes"), and wins there by its
 [specificity](../../glossary.md#specificity).

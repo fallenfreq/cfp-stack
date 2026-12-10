@@ -34,8 +34,24 @@ sf-padding-lg      --sf-padding:    var(--sf-spacing-lg)
 Neither class sets `gap` or `padding` itself. Each sets a value for a layout or the
 [theme](../../glossary.md#theme) to read on the same element. `sf-gap-md` spaces the blocks of the
 layout it's worn with, such as `sl-stack` or `sl-columns`. `sf-padding-lg` pads a stack, the sides
-of a centred column (`sl-center`), and a box the theme pads, such as a card. On a box that nothing
-spaces or pads, the classes change nothing.
+of a centred column (`sl-center`), and a box the theme pads, such as a card: on a box whose
+[depth](../../glossary.md#depth) or size the theme pads, it replaces that padding. On a box that
+nothing spaces or pads, the classes change nothing.
+
+A spacing class reaches only the box that wears it, not the boxes inside: a stack inside a stack
+keeps its own gap, and a button inside a spaced row keeps its own.
+
+## Wider space between a page's blocks
+
+A page's blocks, and the blocks of any box without a layout, are spaced at the theme's `md` step
+(page-format.md, "Space between blocks"); no class changes that spacing. To widen it, put the
+blocks in one box with a layout that spaces its items with a gap, and give it a wider gap: in a box
+with `sl-stack sf-gap-lg`, the layout's gap alone spaces them, at `lg`.
+
+A block [bleeds](../../glossary.md#bleed) only straight inside an
+[inset](../../glossary.md#inset). Where some of the blocks bleed, make the box round them an inset
+that bleeds itself, `sl-bleed sl-inset sf-gap-lg`: it keeps the page's
+[inset line](../../glossary.md#inset-line), and its blocks can still bleed (side-margins.md).
 
 ## For theme and component authors
 
@@ -54,8 +70,7 @@ they share the `--sf-` prefix, but they are [custom properties](../../glossary.m
 set by classes, not values a [theme](../../glossary.md#theme) sets.
 
 Both channels are registered as not inherited (`@property … inherits: false`, in the fixed CSS),
-so a spacing class applies to the element that wears it and nothing inside takes it on: a stack
-inside a stack keeps its own gap, and a button inside a spaced row keeps its own.
+so a spacing class applies to the element that wears it and nothing inside takes it on.
 
 So a rule that reads a channel can't count on it being set, and gives its own fallback: the layouts
 use `gap: var(--sf-gap, var(--sf-spacing-md))`. It goes without one only where an unset value

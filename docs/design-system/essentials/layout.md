@@ -44,13 +44,22 @@ sl-grid      Places its items in as many equal columns as fit, each at least a s
 
 <!-- end class list -->
 
+The editor has a [component block](../../glossary.md#component-block) for five of these: Stack
+(`sl-stack`), Columns (`sl-columns`), Split (`sl-split`), Centre (`sl-center sl-stack`) and Cover
+(`sl-cover`). Each is the same layout with settings, such as a Columns block's number of columns;
+a plain block with the class is the same layout written by hand. A Card isn't a layout: it's a box
+at [depth](../../glossary.md#depth) 1 that arranges nothing.
+
 `sl-columns` and `sl-split` aren't versions of one layout. `sl-columns` shares out its width in
-proportion: equally, or in ratios the author sets (`--sl-cols: 1fr 2fr`). `sl-split` is fixed plus
-flexible: one side keeps its width, the other takes the rest.
+proportion: with nothing set, one equal column per item, all on one row; or in the columns the
+author sets (`--sl-cols`, below). `sl-split` is fixed plus flexible: one side keeps its width, the
+other takes the rest.
 
-Some layouts read a size from a [custom property](../../glossary.md#custom-property) set on the
-box:
+Some layouts read their sizes from a [custom property](../../glossary.md#custom-property) set in
+the box's [inline style](../../glossary.md#inline-style), such as `style="--sl-cols: 1fr 2fr"`:
 
+- `sl-columns` its columns from `--sl-cols`, written as CSS's `grid-template-columns`: `1fr 2fr`
+  makes two, the second twice as wide (one equal column per item when unset).
 - `sl-grid` its columns' minimum width from `--sl-min` (250px when unset).
 - `sl-split` its sides' widths from `--sl-template` (when unset, the first side as wide as its
   content and the second the rest).
@@ -79,10 +88,12 @@ arrangement. The Centre block is `sl-center sl-stack`, a centred column whose
 [blocks](../../glossary.md#block) are spaced as a stack's (a centred stack is padded only at its
 sides).
 
-A [component block](../../glossary.md#component-block) counts its component's own arrangement: a
-Stack and a Centre stack their blocks, and Columns, Split and Cover arrange theirs, so none of them
-takes another, `sl-row` and `sl-inset` included. A Card has no arrangement of its own, so to make a
-row or a [full-bleed box](../../glossary.md#full-bleed-box), use a Card or a plain block.
+A [component block](../../glossary.md#component-block)'s own layout is its arrangement. Stack,
+Centre, Columns, Split and Cover each have one, so none of them takes another arrangement class:
+not `sl-row` to make it a row of a grid, nor `sl-inset` to give it side margins. A Card and a plain
+block arrange nothing, so either can take any one arrangement class. To make a row of a grid, or a
+[full-bleed box](../../glossary.md#full-bleed-box) (an [inset](../../glossary.md#inset) that
+[bleeds](../../glossary.md#bleed), `sl-bleed sl-inset`), use a Card or a plain block.
 
 The alignment classes work with any layout. On every layout, x is sideways and y is up and down.
 
@@ -125,11 +136,13 @@ An aspect ratio alone isn't enough: the width still comes from the file. A size 
 [inline style](../../glossary.md#inline-style) doesn't count, so that a picture's size is given
 one way only.
 
-A frame is a plain box or a block with a layout. A Card with no layout keeps its blocks in an inner
-box of its own, which the fit doesn't reach through, as only the inner box of a layout that spaces
-its items with a gap has [`display: contents`](../../glossary.md#display-contents)
-(docs/design-system/components/README.md, "A layout's content box draws nothing"). So a Card that
-frames a picture takes a layout too, such as Stack.
+A frame is a plain box, or a [component block](../../glossary.md#component-block) with a layout
+that spaces its items with a gap. A component block holds its blocks in an inner box of its own.
+Such a layout makes that inner box draw nothing
+([`display: contents`](../../glossary.md#display-contents)), so the picture is the layout's own
+item; a Card with no layout keeps the inner box, and its aspect ratio and fit don't reach the
+picture inside (docs/design-system/components/README.md, "A layout's content box draws nothing").
+So a Card that frames a picture takes a layout too, such as `sl-stack`.
 
 <!-- begin class list: sl-aspect-16-9 sl-aspect-4-3 sl-aspect-1-1 sl-aspect-9-16 sl-object-cover sl-object-contain sl-object-fill sl-object-none -->
 
