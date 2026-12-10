@@ -49,7 +49,8 @@ sf-is-overflow-right    More of its content is hidden past its right edge, to sc
 sf-is-overflow-bottom   More of its content is hidden past its bottom edge, to scroll to
 sf-is-overflow-left     More of its content is hidden past its left edge, to scroll to
 sf-is-overlay           It floats over other content
-                        e.g. a floating toolbar, a toast, a badge placed on a box with sl-over
+                        e.g. a floating toolbar, a toast, a badge placed on a box with sl-over, a
+                        caption placed over a picture
 sf-is-loading           It's waiting for something to finish
                         e.g. a button whose action is running
 sf-is-sticky            It's pinned to its scroll area's edge right now, with content passing under
@@ -63,7 +64,7 @@ sf-is-disabled          Out of action here: present, but not doing its usual job
                         e.g. a session this program didn't open, a setting that doesn't apply right
                         now
 sf-is-contained         It sits inside a box that already sets it apart
-                        e.g. a button in a card, a row in a menu
+                        e.g. a button in a toolbar, a row in a menu
 sf-is-nested            A group inside another group of the same kind, worn at every level
                         e.g. a submenu, a tree's level, a reply thread
 sf-flush                Its content reaches its box's edges, with no room kept inside

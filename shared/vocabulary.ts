@@ -395,7 +395,12 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 		name: 'sf-is-overlay',
 		kind: 'context',
 		description: 'It floats over other content',
-		examples: ['a floating toolbar', 'a toast', 'a badge placed on a box with sl-over'],
+		examples: [
+			'a floating toolbar',
+			'a toast',
+			'a badge placed on a box with sl-over',
+			'a caption placed over a picture',
+		],
 	},
 	{
 		name: 'sf-is-sticky',
@@ -408,7 +413,7 @@ export const VOCABULARY: readonly VocabularyClass[] = [
 		name: 'sf-is-contained',
 		kind: 'context',
 		description: 'It sits inside a box that already sets it apart',
-		examples: ['a button in a card', 'a row in a menu'],
+		examples: ['a button in a toolbar', 'a row in a menu'],
 	},
 	{
 		name: 'sf-is-nested',

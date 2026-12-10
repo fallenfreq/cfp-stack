@@ -101,7 +101,10 @@ not part of the [theme](glossary.md#theme)'s colour tools. No tool writes an
 - **Text**: a value selected sets only its own [text style](glossary.md#text-style) and keeps the
   others: a [theme](glossary.md#theme) colour selected over a pasted red shows, and a size selected
   keeps a pasted font. `font` isn't one of the properties text styles set, so selecting a value
-  never takes it out: it's taken off in the [code view](glossary.md#code-view).
+  never takes it out: it's taken off in the [code view](glossary.md#code-view). On a selected
+  [block](glossary.md#block), the colour tool sets its background; a colour class for all its text
+  (docs/design-system/essentials/page-format.md, "Text styles") is written in the
+  [Attributes panel](glossary.md#attributes-panel) or the code view.
 - **Corners**: the row is "none", then the [theme](glossary.md#theme)'s sizes (`sf-radius-0` …
   `sf-radius-full`). None takes the setting off, so the [block](glossary.md#block)'s corners are
   the theme's for it: a Card's are rounded (8px in the [root theme](glossary.md#root-theme)), a
