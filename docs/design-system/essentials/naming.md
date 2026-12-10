@@ -5,31 +5,23 @@ for: [theme, component, content, maintainers]
 
 # How classes and tokens are named
 
-This page says how to read a class's or [token](../../glossary.md#token)'s name: what kind it is,
-who sets it, and what the [vocabulary](../../glossary.md#vocabulary) promises under any
-[theme](../../glossary.md#theme).
+The design system names two things: classes, which go on an element (`sf-depth-1`, `sl-columns`),
+and [tokens](../../glossary.md#token), values the [theme](../../glossary.md#theme) sets for
+classes to read (`--sf-text-xl`). Each class and token is one of a few kinds, and its kind says
+who sets it.
 
 **The vocabulary is the contract; the CSS properties a class sets are the theme's choice.** An
 `sf-depth-1` may set `background`, `box-shadow` and `border-radius` in one
-[theme](../../glossary.md#theme), and `background` and `border` in another. Rules outside the class
-don't count on which properties it sets: they wear the class, or read an `--sfx-`
-[part](../../glossary.md#part) the class's rules set (naming.md, "For theme and component authors").
+[theme](../../glossary.md#theme), and `background` and `border` in another.
 
-The [vocabulary](../../glossary.md#vocabulary) covers what the element alone can't say:
-`sf-heading-*` exists because h1–h6 say a heading's place in the document's outline, not how
-prominent it looks, and the two can differ. `sf-variant-danger` exists because a `<button>` alone
-doesn't say it destroys something.
-
-A component written before a [theme](../../glossary.md#theme) existed looks **consistent** under it,
-not necessarily good: a theme that sets `--sf-spacing-xl` to a huge value breaks any component
-using `sf-padding-xl` in a tight space. The system keeps each class's meaning the same under
-every theme; choosing sensible values for each [scale step](../../glossary.md#scale-step) is left to
-good practice.
+The [vocabulary](../../glossary.md#vocabulary) gives elements meanings HTML can't: `sf-heading-*`
+exists because h1–h6 say a heading's place in the document's outline, not how prominent it looks,
+and the two can differ. `sf-variant-danger` exists because a `<button>` alone doesn't say it
+destroys something.
 
 ## Naming convention
 
-A class's kind is told by where the spec's pages list it, not by the shape of its name:
-`sf-bg-fg_primary` is a utility, though it has an underscore.
+Each class is one of these kinds:
 
 | Kind                                       | Examples                                        | Meaning                                                                                                                                                                                              |
 | ------------------------------------------ | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -43,45 +35,62 @@ A class's kind is told by where the spec's pages list it, not by the shape of it
 | Utility                                    | `sf-text-xl`, `sf-bg-danger`                    | One property: a [scale step](../../glossary.md#scale-step) of a [range token](../../glossary.md#range-token), a [theme](../../glossary.md#theme) colour, or one of a pair of classes making a colour |
 | Layout                                     | `sl-columns`                                    | How boxes are arranged                                                                                                                                                                               |
 
-The `sf-` classes in four [cascade layers](../../glossary.md#cascade-layer):
-[bundles](../../glossary.md#bundle), [variants](../../glossary.md#variant), semantic and utility.
+A class's kind is told by where the spec's pages list it, not by the shape of its name:
+`sf-bg-fg_primary` is a utility, though it has an underscore like a semantic class. Each kind has
+a [cascade layer](../../glossary.md#cascade-layer) of its own, named after it (`sf-bundle`,
+`sf-utility`, `sl-layout`), and where classes of different kinds set the same property, the one in
+the later layer wins (cascade-layers.md).
 
 [Tokens](../../glossary.md#token) are CSS [custom properties](../../glossary.md#custom-property):
 the values everything else is drawn from. Each starts `--sf-`, and is one of two kinds, told apart
-by what separates the parts of its name:
+by what separates the parts of its name.
 
-**Range tokens** (a hyphen before the step): each range is a fixed set of
-[scale steps](../../glossary.md#scale-step) with one meaning for all of them. The list gives each
-range's meaning, its steps, and the classes its steps make.
+**Range tokens** (a hyphen before the step) come in ranges, each a fixed set of
+[scale steps](../../glossary.md#scale-step) with one meaning for all of them: `--sf-text-xs` to
+`--sf-text-9xl` are all text sizes. A [theme](../../glossary.md#theme) sets each step's value;
+which steps a range has is fixed.
 
-A [theme](../../glossary.md#theme) sets each step's value; which steps a range has is fixed.
+Scale steps are named in three ways. **Named** steps (`xs`, `sm`, `md`, `lg`; `tight`, `normal`,
+`wide`) say an amount: a theme sets their values, and their order is fixed by what the names mean.
+Steps **numbered by an outside order** (`depth-0..3`, `heading-1..3`, `loudness-1..3`) follow an
+order from outside the system (how far above the page a box seems, the document's outline, how
+much attention something asks for), and the numbers mean that order. Steps **numbered in no
+order** (`font-1..3`) are only places: the theme decides their values, and neighbouring numbers
+imply no order between them.
 
-[Scale steps](../../glossary.md#scale-step) are named in three ways. **Named** steps (`xs`, `sm`,
-`md`, `lg`; `tight`, `normal`, `wide`) say an amount: a [theme](../../glossary.md#theme) sets their
-values, and their order is fixed by what the names mean. Steps **numbered by an outside order**
-(`depth-0..3`, `heading-1..3`, `loudness-1..3`) follow an order from outside the system (how far
-above the page a box seems, the document's outline, how much attention something asks for), and the
-numbers mean that order. Steps **numbered in no order** (`font-1..3`) are only places: the theme
-decides their values, and neighbouring numbers imply no order between them.
+Most ranges make utility classes, each setting one CSS property from one step, and ending in a
+hyphen and the step as the range's own names do: `sf-text-xl` sets `font-size` to `--sf-text-xl`.
 
-**Semantic tokens**: single values, each with a meaning of its own that its name says. A name of
-several words joins them with underscores (`--sf-fg_primary`), but for `--sf-shadow-opacity`; a
+**Semantic tokens** are single values, each with a meaning of its own that its name says. A name
+of several words joins them with underscores (`--sf-fg_primary`), but for `--sf-shadow-opacity`; a
 name of one word stands alone (`--sf-primary`).
 
-A [theme](../../glossary.md#theme) changes a [token](../../glossary.md#token)'s value, and
-everything that reads the token follows.
+Each [token](../../glossary.md#token) is listed on the page for its subject, such as text.md for
+the text sizes, with its meaning and the classes it makes (a range with its steps); Every token
+lists them all (tokens.md).
 
-Classes that each set one CSS property from one [scale step](../../glossary.md#scale-step) of a
-[range token](../../glossary.md#range-token), named the same way, with a hyphen before the step:
+A [theme](../../glossary.md#theme) changes a token's value, and everything that reads the token
+follows. So a component written before a theme existed looks **consistent** under it, not
+necessarily good: a theme that sets `--sf-spacing-xl` to a huge value breaks any component using
+`sf-padding-xl` in a tight space. The system keeps each class's meaning the same under every
+theme; choosing sensible values for each [scale step](../../glossary.md#scale-step) is left to
+good practice.
 
 ## For theme and component authors
 
-The [custom properties](../../glossary.md#custom-property) a [theme](../../glossary.md#theme) or
-component meets, by kind: they look alike but play different roles. The prefix rule:
+Your own CSS never assumes which properties a class sets, as the
+[theme](../../glossary.md#theme) chooses them: `sf-depth-1` may have no `background` at all. To
+give an element a class's look, put the class on it; to build on that look, read an `--sfx-`
+[part](../../glossary.md#part) that the class's rules set.
+
+The [custom properties](../../glossary.md#custom-property) a theme or component meets look alike
+but play different roles. Their prefix says who may write them:
 
 > `--sf-*`: a value an author could reasonably write in an
 > [inline style](../../glossary.md#inline-style).
 > `--sfx-*`: only CSS rules write it, for other rules to read.
+
+They come in four kinds:
 
 | Kind                                               | Example                                | Set by                                                                           | Read by                                                         |
 | -------------------------------------------------- | -------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------- |
@@ -90,5 +99,8 @@ component meets, by kind: they look alike but play different roles. The prefix r
 | [Layout channel](../../glossary.md#layout-channel) | `--sf-gap`, `--sf-padding`             | `sf-gap-*` / `sf-padding-*` / `sf-size-*`; never inherited                       | The element that wears the class                                |
 | [Part](../../glossary.md#part) the app reads       | `--sfx-line-width`, `--sfx-ring-alpha` | The [root theme](../../glossary.md#root-theme)'s rules; never inherited          | The app's own CSS                                               |
 
-Every other `--sfx-` part is a root theme's own (ours: parts.md) or kept to itself by
-the app's [fixed CSS](../../glossary.md#fixed-css); no page or component sets one.
+Pair properties are explained in colour.md, "Pair properties"; layout channels in spacing.md,
+"Layout channels"; and the parts the app reads in docs/design-system/themes/README.md, "Parts the
+app reads". Every other `--sfx-` part belongs to a root theme, for its own rules (our root theme's
+are in parts.md), or to the app's [fixed CSS](../../glossary.md#fixed-css), which keeps it to
+itself; no page or component sets one.
