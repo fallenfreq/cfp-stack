@@ -405,6 +405,10 @@ For the owner, each checked in the code; the page's words left as they were unti
   alone spaces its children". Only the layouts that space with a gap stop being one (the block
   spacing CSS skips those); a div with `sl-center`, `sl-aspect-*` or `sl-scroll-frame` still
   spaces its blocks by `md`. Suggested: "a layout that spaces its items with a gap".
+  The same imprecision in Components, "A layout's content box draws nothing" (only a gap
+  layout's content box has `display: contents`; a component whose root is only `sl-center`,
+  `sl-aspect-*` or `sl-scroll-frame` keeps a real content box; today's layout blocks all have a
+  gap layout), and in layout.md's picture paragraph.
 - `page-format.md`, Elements lists `blockquote.sf`, `code.sf`, `ul.sf`, `ol.sf`: a code block's
   `<pre>` wears `sf` too. Suggested: add `pre.sf`.
 - Settled on the page: Divide's `> * + *` stays as a rule for every theme, in the theme authors'
