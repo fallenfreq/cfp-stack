@@ -401,6 +401,12 @@ For the owner, each checked in the code; the page's words left as they were unti
   set both from code where their place changes (the drag handle over the toolbar, the admin
   list below a width, a sheet's edges on phone or desktop); the page's own table says code or
   the author. Suggested: written by the author where it's a plain fact, or by code while true.
+- `page-format.md`, Blocks: "an element wearing a layout class isn't a flow container, so its gap
+  alone spaces its children". Only the layouts that space with a gap stop being one (the block
+  spacing CSS skips those); a div with `sl-center`, `sl-aspect-*` or `sl-scroll-frame` still
+  spaces its blocks by `md`. Suggested: "a layout that spaces its items with a gap".
+- `page-format.md`, Elements lists `blockquote.sf`, `code.sf`, `ul.sf`, `ol.sf`: a code block's
+  `<pre>` wears `sf` too. Suggested: add `pre.sf`.
 - Settled on the page: Divide's `> * + *` stays as a rule for every theme, in the theme authors'
   part: the spec's promise that a hidden child leaves no divider holds only for a rule written
   from any child, the form the generator rewrites.
