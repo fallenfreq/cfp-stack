@@ -191,7 +191,7 @@ side-margins.md, "How wide the margins are"). Authors pick a gap or padding with
 (`sf-gap-md`, `sf-padding-lg`); the theme decides what size each
 [scale step](../../glossary.md#scale-step) is. A [surface](../../glossary.md#surface)'s padding has
 a rule of its own, as an [inset](../../glossary.md#inset) on the surface uses that padding for its
-side margins: boxes.md, "Size".
+side margins: boxes.md, "Padding goes through --sf-padding".
 
 A theme can't change layout's **behaviour**. `sl-columns` is always a grid. `sl-split` always has
 one fixed side and one flexible. No theme can make `sl-stack` horizontal. What each `sl-` class

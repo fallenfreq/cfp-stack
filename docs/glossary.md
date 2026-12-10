@@ -69,8 +69,7 @@ layouts"](design-system/essentials/responsive.md).
 A colour with a meaning: primary (the brand), danger, warning, success or info. A class names the
 role, and the theme picks its colour. Material's name.
 
-More: [design-system/essentials/boxes.md, "Variants —
-sf-variant"](design-system/essentials/boxes.md).
+More: [design-system/essentials/boxes.md, "Variants"](design-system/essentials/boxes.md).
 
 ### Component block
 
@@ -366,8 +365,7 @@ named"](design-system/essentials/naming.md).
 A class saying what role an element plays (danger, featured, success), which the theme shows in its
 own way; never a way to make something louder.
 
-More: [design-system/essentials/boxes.md, "Variants —
-sf-variant"](design-system/essentials/boxes.md).
+More: [design-system/essentials/boxes.md, "Variants"](design-system/essentials/boxes.md).
 
 ### Vocabulary
 

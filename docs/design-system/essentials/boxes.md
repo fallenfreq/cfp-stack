@@ -5,16 +5,18 @@ for: [theme, component, content, maintainers]
 
 # Depth, loudness, size and variants
 
-This page covers the [bundles](../../glossary.md#bundle) that say how far above the page a box
-seems, how much attention it asks for and how big it is, and the
-[variants](../../glossary.md#variant) that say what role it plays.
+Four kinds of class set how prominent a box is and the role it plays: its
+[depth](../../glossary.md#depth), [loudness](../../glossary.md#loudness) and size, and its
+[variant](../../glossary.md#variant). The first three are [bundles](../../glossary.md#bundle):
+each class sets several CSS properties together for one meaning, and the
+[theme](../../glossary.md#theme) picks the properties.
 
-Classes that each set several CSS properties together, for one meaning.
+## Depth
 
-**Depth**: how far above the page a box seems. It tells the [theme](../../glossary.md#theme) where a
-box sits among the boxes around it, so that boxes lying on each other look right together: a
-drop-down menu at [depth](../../glossary.md#depth) 2 over a card at depth 1 must look above it,
-however the CSS stacks them.
+A box's [depth](../../glossary.md#depth) says how far above the page it seems. It tells the
+[theme](../../glossary.md#theme) where the box sits among the boxes around it, so that boxes lying
+on each other look right together: a drop-down menu at depth 2 over a card at depth 1 must look
+above it, however the CSS stacks them.
 
 <!-- begin class list: sf-depth-0 sf-depth-1 sf-depth-2 sf-depth-3 -->
 
@@ -30,13 +32,10 @@ sf-depth-3   Above everything else
 
 <!-- end class list -->
 
-An [element marker](../../glossary.md#element-marker) with a colour of its own, worn with a depth
-(`sf-drag-handle`), needs a [compound selector](../../glossary.md#compound-selector) with that depth
-for its colour, as depths are in a later [cascade layer](../../glossary.md#cascade-layer) than
-markers, so their rules win.
+## Loudness
 
-**Loudness**: how much attention a [block](../../glossary.md#block) asks for. A higher number asks
-for more:
+A [block](../../glossary.md#block)'s [loudness](../../glossary.md#loudness) says how much attention
+it asks for. A higher number asks for more.
 
 <!-- begin class list: sf-loudness-1 sf-loudness-2 sf-loudness-3 -->
 
@@ -50,32 +49,22 @@ sf-loudness-3   Asks for the most attention
 
 <!-- end class list -->
 
-[Loudness](../../glossary.md#loudness) is the same on every page, not a comparison with the blocks
-around it. A block with `sf-loudness-3` asks for the most attention wherever it appears, whether
-or not any block near it has `sf-loudness-1` or `sf-loudness-2`. A block with no loudness class
-asks for a moderate amount, as `sf-loudness-2` does. The [theme](../../glossary.md#theme) draws each
-level the same way everywhere: the block says its level, and the theme decides what each level
-looks like.
+Loudness is the same on every page, not a comparison with the blocks around it. A block with
+`sf-loudness-3` asks for the most attention wherever it appears, whether or not any block near it
+has `sf-loudness-1` or `sf-loudness-2`. A block with no loudness class asks for a moderate amount,
+as `sf-loudness-2` does.
 
-The theme decides which CSS properties show each level: scale, padding, font weight, contrast, or
-several together. Loudness is separate from [depth](../../glossary.md#depth), which says how boxes
-stack: a drop-down menu at depth 2 can have any loudness.
+The [theme](../../glossary.md#theme) draws each level the same way everywhere, and decides which
+CSS properties show it: scale, padding, font weight, contrast, or several together. Loudness is
+separate from [depth](../../glossary.md#depth), which says how boxes stack: a drop-down menu at
+depth 2 can have any loudness.
 
-**Size**: how big or compact a [block](../../glossary.md#block) is. The
+## Size
+
+A [block](../../glossary.md#block)'s size says how big or compact it is. The
 [theme](../../glossary.md#theme) picks which properties show each size: padding, border width, gap,
-or several together.
-
-Whether size changes padding is the theme's choice; **how** is not: any padding a theme gives
-`sf-depth-*` or `sf-size-*` reads the [layout channel](../../glossary.md#layout-channel)
-`--sf-padding` (`padding: var(--sf-padding)`), never a fixed value. The layout classes read it
-too: an [inset](../../glossary.md#inset) on a card uses it as its side margins. So a theme that sets
-padding directly breaks alignment, with nothing to say so.
-
-Corners stay out of size: a compact breadcrumb and a compact pill want the same size but
-different corners, so `border-radius` comes from the element's
-[base style](../../glossary.md#base-style) (a `<button>`'s, an `<input>`'s) or an `sf-radius-*`
-class. So an author picks size and corners separately, and never gets one when they wanted the
-other.
+or several together. Leaving out `sf-size-*` is a valid choice with a meaning of its own: the size
+the theme gives that kind of element. An `sf-size-*` class picks another.
 
 <!-- begin class list: sf-size-2xs sf-size-xs sf-size-sm sf-size-md sf-size-lg sf-size-xl -->
 
@@ -95,19 +84,21 @@ sf-size-xl    The largest
 
 <!-- end class list -->
 
-Size is separate from [depth](../../glossary.md#depth) and [loudness](../../glossary.md#loudness): a
-small pill can be `sf-depth-2 sf-loudness-1 sf-variant-featured sf-size-xs sf-radius-3`, and none
-of them limits the others.
+Size never sets corners. A compact breadcrumb and a compact pill want the same size but different
+corners, so `border-radius` comes from the element's [base style](../../glossary.md#base-style) (a
+`<button>`'s, an `<input>`'s) or an `sf-radius-*` class (corners-lines-shadows.md). An author picks
+size and corners separately, and never gets one when they wanted the other.
 
-No `sf-size-*` class is a valid choice, with a meaning of its own: the theme decides each kind of
-element's own size, and an `sf-size-*` class is the author choosing another.
+Size is separate from [depth](../../glossary.md#depth) and [loudness](../../glossary.md#loudness)
+too: a small pill can be `sf-depth-2 sf-loudness-1 sf-variant-featured sf-size-xs sf-radius-3`, and
+none of them limits the others.
 
-## Variants — `sf-variant`
+## Variants
 
-Classes saying what role an element plays. A [variant](../../glossary.md#variant) changes only the
-[bundle](../../glossary.md#bundle) properties it sets itself, and the bundle's other properties
-stay. It tells the [theme](../../glossary.md#theme) the element's role, so the theme can show it
-however fits: a star, a colour, a ribbon.
+A [variant](../../glossary.md#variant) says what role an element plays. It tells the
+[theme](../../glossary.md#theme) the role, so the theme can show it however fits: a star, a colour,
+a ribbon. A variant changes only the [bundle](../../glossary.md#bundle) properties it sets itself,
+and the bundle's other properties stay.
 
 <!-- begin class list: sf-variant-featured sf-variant-primary sf-variant-danger sf-variant-warning sf-variant-success sf-variant-info sf-variant-alt-1 -->
 
@@ -135,8 +126,35 @@ A variant names a role, not an amount of attention. Its look may add some emphas
 role shown in colour can read louder than plain text), which is the theme's call.
 [Loudness](../../glossary.md#loudness) is the one way to ask for more or less attention, and it
 steps up the same way under every variant. So pick a variant for what it means, never to make
-something louder. [Colour roles](../../glossary.md#colour-role) (primary, danger, warning, success,
-info) combine with any loudness: `sf-loudness-3` alone is a loud button in the theme's neutral look;
-add `sf-variant-primary` for the brand colour. Featured is not a colour role: it claims promotion, a
-level above a main action. `sf-variant-featured` on a small pill and on a full-width hero section
-says the same thing; the theme decides how to show it at each size.
+something louder.
+
+[Colour roles](../../glossary.md#colour-role) (primary, danger, warning, success, info) combine with
+any loudness: `sf-loudness-3` alone is a loud button with no colour role; add `sf-variant-primary`
+for the brand colour. Featured is not a colour role: it claims promotion, a level above a main
+action. `sf-variant-featured` on a small pill and on a full-width hero section says the same thing;
+the theme decides how to show it at each size.
+
+## For theme and component authors
+
+**Cascade layers.** Depth, [loudness](../../glossary.md#loudness) and size are
+[bundles](../../glossary.md#bundle), in the `sf-bundle`
+[cascade layer](../../glossary.md#cascade-layer). Variants are in `sf-variant`, the layer above, so
+where a variant and a bundle set the same property, the variant wins (cascade-layers.md).
+
+**Padding goes through `--sf-padding`.** Theme authors: whether a size changes padding is your
+[theme](../../glossary.md#theme)'s choice; how isn't. Any padding you give `sf-depth-*` or
+`sf-size-*` reads the [layout channel](../../glossary.md#layout-channel) `--sf-padding`
+(`padding: var(--sf-padding)`), never a fixed value. The layout classes read it too: an
+[inset](../../glossary.md#inset) on a card replaces the card's side padding with side margins taken
+from `--sf-padding` (side-margins.md). Give a card a fixed padding instead and those margins no
+longer match it, with nothing to say so.
+
+**A marker's colour on a depth.** Theme authors: depths are in a later
+[cascade layer](../../glossary.md#cascade-layer) than
+[element markers](../../glossary.md#element-marker), so where a depth sets a colour, it beats the
+colour a marker sets on the same element. A marker with a colour of its own, worn with a depth
+(`sf-drag-handle`), keeps it only through a
+[compound selector](../../glossary.md#compound-selector) of the marker and that depth. That rule
+goes in the depth's layer, as a rule naming several classes goes in the layer of its highest
+(docs/design-system/themes/README.md), and wins there by its
+[specificity](../../glossary.md#specificity).

@@ -144,7 +144,7 @@ export const GLOSSARY: readonly Term[] = [
 			"A colour with a meaning: primary (the brand), danger, warning, success or info. A class names the role, and the theme picks its colour. Material's name.",
 		forms: ['colour role', 'colour roles'],
 		checked: true,
-		more: [doc('docs/design-system/essentials/boxes.md', 'Variants — sf-variant')],
+		more: [doc('docs/design-system/essentials/boxes.md', 'Variants')],
 	},
 
 	// The spec: classes
@@ -200,7 +200,7 @@ export const GLOSSARY: readonly Term[] = [
 			'A class saying what role an element plays (danger, featured, success), which the theme shows in its own way; never a way to make something louder.',
 		forms: ['variant', 'variants'],
 		checked: false,
-		more: [doc('docs/design-system/essentials/boxes.md', 'Variants — sf-variant')],
+		more: [doc('docs/design-system/essentials/boxes.md', 'Variants')],
 	},
 	{
 		name: 'Element marker',
