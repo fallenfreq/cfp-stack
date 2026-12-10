@@ -392,6 +392,13 @@ For the owner, each checked in the code; the page's words left as they were unti
   `sf-border_color` reads `--sf-border_alpha` itself, so `sf-border_color sf-border-alpha-3`
   keeps the theme's alpha. Suggested: "by its utility classes", and Semantic saying a semantic
   class takes no alpha class.
+- `corners-lines-shadows.md`, The shadow's colour: `--sf-shadow-color` isn't registered as not
+  inherited, unlike the layout channels and the parts the app reads, so `sf-shadow-color-*` on a
+  card also colours the shadows of shadowed boxes inside it (a depth-2 menu, an `sf-shadow-sm`
+  button) unless they set their own. No page says so. Register it, or say it.
+- Settled on the page: Divide's `> * + *` stays as a rule for every theme, in the theme authors'
+  part: the spec's promise that a hidden child leaves no divider holds only for a rule written
+  from any child, the form the generator rewrites.
 
 ## Fixed before the plan
 
