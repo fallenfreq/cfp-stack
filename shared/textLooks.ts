@@ -4,7 +4,7 @@
 // each tells a look from a span's own class the same way. By step name, not prefix: sf-text-block
 // is a wrapper, not a size.
 
-import { TOKEN_RANGES } from './tokens.ts'
+import { MADE_CLASSES, TOKEN_RANGES } from './tokens.ts'
 
 const { font, text, leading, tracking, alpha } = TOKEN_RANGES
 export const FONTS = font.steps
@@ -12,6 +12,13 @@ export const SIZES = text.steps
 export const LEADINGS = leading.steps
 export const TRACKINGS = tracking.steps
 export const ALPHAS = alpha.steps
+// Each colour a colour class names (`primary-5`, `fg_primary`): the spec's colour tokens, as a theme
+// has none of its own.
+export const COLOURS = MADE_CLASSES.flatMap(({ name }) =>
+	name.startsWith('sf-color-') && !name.startsWith('sf-color-alpha-')
+		? [name.slice('sf-color-'.length)]
+		: [],
+)
 
 export type Size = (typeof SIZES)[number]
 export type Leading = (typeof LEADINGS)[number]
@@ -31,8 +38,8 @@ export type LookSetting = (typeof LOOK_SETTINGS)[number]
 interface Look {
 	// What its class starts with.
 	prefix: string
-	// Its step names; a colour's are the theme's own.
-	slots: readonly string[] | null
+	// Its step names, or a colour's names.
+	slots: readonly string[]
 	// The CSS property it sets, which a look picked takes out of an inline style; a step sets none.
 	property: string | null
 	// What it's called to the author: in the validator's messages and the Font tool's sections.
@@ -40,7 +47,7 @@ interface Look {
 }
 
 export const LOOKS = {
-	color: { prefix: 'sf-color-', slots: null, property: 'color', displayName: 'colour' },
+	color: { prefix: 'sf-color-', slots: COLOURS, property: 'color', displayName: 'colour' },
 	alpha: { prefix: 'sf-color-alpha-', slots: ALPHAS, property: null, displayName: 'colour step' },
 	fontFamily: { prefix: 'sf-font-', slots: FONTS, property: 'font-family', displayName: 'font' },
 	fontSize: { prefix: 'sf-text-', slots: SIZES, property: 'font-size', displayName: 'font size' },
@@ -64,8 +71,7 @@ export const readLook = (className: string): { setting: LookSetting; name: strin
 		const { prefix, slots }: Look = LOOKS[setting]
 		if (!className.startsWith(prefix)) continue
 		const name = className.slice(prefix.length)
-		if (slots ? slots.includes(name) : name && !className.startsWith(LOOKS.alpha.prefix))
-			return { setting, name }
+		if (slots.includes(name)) return { setting, name }
 	}
 	return null
 }
