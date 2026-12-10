@@ -34,11 +34,13 @@ classes, still reach the blocks in the content box as if they were the root's
 [direct children](../../glossary.md#direct-child) (docs/design-system/themes/README.md, "Rules are
 written for the page's HTML").
 
-**A layout's content box draws nothing**
-([`display: contents`](../../glossary.md#display-contents)), so the
-[blocks](../../glossary.md#block) inside are laid out as the layout's own items. They come after
-the component's own parts, as their siblings: in a divided layout with a heading of its own, the
-first block gets a line.
+**A layout's content box draws nothing** ([`display: contents`](../../glossary.md#display-contents))
+where the layout spaces its items with a gap (layout.md, "One arrangement per box"), so the
+[blocks](../../glossary.md#block) inside are laid out as the layout's own items. They come after the
+component's own parts, as their siblings: in a divided layout with a heading of its own, the first
+block gets a line. A component whose root has no such layout, such as only `sl-center`, keeps a real
+content box, and its blocks are spaced inside it as in any
+[flow container](../../glossary.md#flow-container).
 
 A [collapsing](../../glossary.md#collapse) layout queries the width of a
 [container](../../glossary.md#container) around it. The boxes that become containers are set out in

@@ -122,8 +122,10 @@ behind"), nor does a [placed box](../../glossary.md#placed-box) (`sl-over`). Spa
 merges with the next block's space above, the larger showing, so it can widen a gap but not narrow
 it.
 
-Layouts are the author's choice, not the default: an element wearing a layout class isn't a
-flow container, so its gap alone spaces its children.
+Layouts are the author's choice, not the default: an element wearing a layout that spaces its items
+with a gap (layout.md, "One arrangement per box") isn't a flow container, so its gap alone spaces
+its children. A box with no such layout, such as a plain `sl-center`, keeps the theme's space
+between its blocks.
 
 **Defaults the author can override.** A video fills its width at 16:9, up to 36rem unless it
 [bleeds](../../glossary.md#bleed), until an [aspect ratio](../../glossary.md#aspect-ratio) class

@@ -75,22 +75,18 @@ sf-flush                Its content reaches its box's edges, with no room kept i
 [scroll area](../../glossary.md#scroll-area)'s edge; `sf-is-sticky` says it's
 [stuck](../../glossary.md#stuck) there right now.
 
-`sf-is-contained`, like `sf-is-edge-*`, is written by the author where the element's place is
-fixed, and set by code while it's true where the place changes, such as a sheet that meets
-different edges on a phone and a desktop. The class only says the element is contained; the
-[theme](../../glossary.md#theme) decides how to show it: dropping the element's own
-[surface](../../glossary.md#surface), less padding, a softer colour, or no change at all. It goes
-on any element: a `<button>` inside a card, a card-like `<div>` inside another, or anything else
-that would otherwise draw its own box.
+`sf-is-contained` only says the element is contained; the [theme](../../glossary.md#theme) decides
+how to show it: dropping the element's own [surface](../../glossary.md#surface), less padding, a
+softer colour, or no change at all. It goes on any element: a `<button>` inside a card, a card-like
+`<div>` inside another, or anything else that would otherwise draw its own box.
 
 `sf-flush` drops any padding the theme gives a surface. It's worn with `sf-depth-*` when what's
 inside reaches the box's inner edge (a card whose picture runs to its edges, a toolbar's slots).
 
-`sf-is-nested` is also written by the author, and it repeats: each nested level wears it, with no
-level numbers. So its look must add up by itself (an indent inside an indent, a see-through tint
-over a tint, a guide line for each level), never a step of [depth](../../glossary.md#depth), as
-depth has only a few fixed steps, one surface each. How deep a component nests is up to the
-component.
+`sf-is-nested` repeats: each nested level wears it, with no level numbers. So its look must add up
+by itself (an indent inside an indent, a see-through tint over a tint, a guide line for each level),
+never a step of [depth](../../glossary.md#depth), as depth has only a few fixed steps, one surface
+each. How deep a component nests is up to the component.
 
 Every `sf-is-*` class states _intent_ (what is true of the element), never how it looks.
 `sf-is-overlay` means "this element floats over content", not "this element is pill-shaped". An

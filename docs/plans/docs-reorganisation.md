@@ -362,14 +362,6 @@ Small points the copy found on other pages, for the reader walks (step 8) or Don
 
 For the owner, each checked in the code; the page's words left as they were until decided:
 
-- `page-format.md`, Blocks: "an element wearing a layout class isn't a flow container, so its gap
-  alone spaces its children". Only the layouts that space with a gap stop being one (the block
-  spacing CSS skips those); a div with `sl-center`, `sl-aspect-*` or `sl-scroll-frame` still
-  spaces its blocks by `md`. Suggested: "a layout that spaces its items with a gap".
-  The same imprecision in Components, "A layout's content box draws nothing" (only a gap
-  layout's content box has `display: contents`; a component whose root is only `sl-center`,
-  `sl-aspect-*` or `sl-scroll-frame` keeps a real content box; today's layout blocks all have a
-  gap layout), and in layout.md's picture paragraph.
 - `page-format.md`, Elements lists `blockquote.sf`, `code.sf`, `ul.sf`, `ol.sf`: a code block's
   `<pre>` wears `sf` too. Suggested: add `pre.sf`.
 - `docs/design-system/themes/root-theme/README.md`, "Inks": says the root theme sets an ink to its fill's token where
@@ -467,4 +459,6 @@ part of the layout.
   theme's; bare `sl-aspect` is gone, the four presets the one way to set a ratio (seed 2.128.0); a plain
   `sl-split` stretches its sides as the other rows do, and what wants them at the top says so;
   `--sl-template` is on Layout's list; a semantic class takes no alpha class (Colour);
-  a shadow's colour isn't inherited; code sets `sf-is-contained` where a place changes.
+  a shadow's colour isn't inherited; Context and states no longer says who sets `sf-is-contained`
+  (its table does); "a layout that spaces its items with a gap" where only those are meant, their
+  list made from the code's.

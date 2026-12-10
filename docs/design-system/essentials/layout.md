@@ -58,10 +58,16 @@ box:
   (65ch when unset).
 - `sl-cover` its minimum height from `--sl-cover-min` (the screen's height when unset).
 
-**One arrangement per box.** A box takes one of the classes that arrange what's inside it:
-`sl-stack`, `sl-cluster`, `sl-columns`, `sl-split`, `sl-grid`, `sl-inset`, `sl-cover` or `sl-row`
-(below), which space their items with a gap, or `sl-scroll-frame`, which wraps one
-[scroll area](../../glossary.md#scroll-area) (scroll-areas.md) and spaces nothing with a gap.
+**One arrangement per box.** A box takes one of the classes that arrange what's inside it: a
+layout that spaces its items with a gap, or `sl-scroll-frame`, which wraps one
+[scroll area](../../glossary.md#scroll-area) (scroll-areas.md) and spaces nothing with a gap. The
+layouts that space their items with a gap:
+
+<!-- begin name list: GAP_LAYOUTS -->
+
+`sl-stack`, `sl-cluster`, `sl-columns`, `sl-row`, `sl-split`, `sl-grid`, `sl-inset`, `sl-cover`
+
+<!-- end name list -->
 
 Two on one box clash where they set the same CSS property, so the box gets parts of each: a box
 with both `sl-columns` and `sl-scroll-frame` has one column. To have both, put one box inside the
@@ -119,11 +125,11 @@ An aspect ratio alone isn't enough: the width still comes from the file. A size 
 [inline style](../../glossary.md#inline-style) doesn't count, so that a picture's size is given
 one way only.
 
-A frame is a plain box or a block with a layout. A Card with no layout keeps its blocks in an
-inner box of its own, which the fit doesn't reach through, as only a layout's inner box has
-[`display: contents`](../../glossary.md#display-contents) (docs/design-system/components/README.md,
-"A layout's content box draws nothing"). So a Card that frames a picture takes a layout too, such
-as Stack.
+A frame is a plain box or a block with a layout. A Card with no layout keeps its blocks in an inner
+box of its own, which the fit doesn't reach through, as only the inner box of a layout that spaces
+its items with a gap has [`display: contents`](../../glossary.md#display-contents)
+(docs/design-system/components/README.md, "A layout's content box draws nothing"). So a Card that
+frames a picture takes a layout too, such as Stack.
 
 <!-- begin class list: sl-aspect-16-9 sl-aspect-4-3 sl-aspect-1-1 sl-aspect-9-16 sl-object-cover sl-object-contain sl-object-fill sl-object-none -->
 
