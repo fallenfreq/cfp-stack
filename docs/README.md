@@ -53,15 +53,24 @@ Each paragraph is one kind, and the kind has one home. A page in `docs/design-sy
 of `theme`, `component`, `content` (the rules a page's HTML follows, for page builders who set
 classes in the Attributes panel or read the code view, and those who write a page's HTML) and
 `maintainers` (who build the generator, the editor and the validator). `pnpm test` refuses a page
-without them, and counts what doesn't belong on it (`test/themeDocs.mjs`).
+without them, and counts what doesn't belong on it (`test/themeDocs.mjs`). `for:` also decides
+who the site shows a page to: everyone if an author is among its readers, else only admins.
+
+The pages are shaped as Vue's docs are: a Guide in one reading order (the Introduction,
+Essentials, Components, Themes, Changing the vocabulary), each page one subject named in its
+readers' words, with Previous and Next; and a Reference made from the data. The Introduction's
+contents list every page in that order, and say what each author reads and skips. An Essentials
+page about a value holds what a page builder uses first, and last a section "For theme and
+component authors" with how it's written in CSS. A new page goes in its section and the
+contents; a rule said on two pages is written on its subject's page, and the other cites it.
 
 | Kind (`kind:`) | Test                                                                                                   | Home                                                                |
 | -------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
 | Spec (`spec`)  | Would any theme, component or page have to follow it, whichever root theme is underneath?              | `docs/design-system/`                                               |
 | Why            | Explains a rule                                                                                        | A note under the rule, with no names or dates                       |
-| Example        | Shows a rule as a page's HTML                                                                          | A fenced `html` block under the rule                                |
+| Example        | Shows a rule as an author writes it, in a code file                                                    | A fenced `html` or `css` block under the rule                       |
 | Guide          | Steps or a recipe for theme, component or content authors                                              | The page for its topic, starting with who it's for                  |
-| Root theme     | True because our root theme is underneath: its values and looks, and the rules for a theme built on it | `docs/design-system/root-theme/` (`kind: root-theme`)               |
+| Root theme     | True because our root theme is underneath: its values and looks, and the rules for a theme built on it | `docs/design-system/themes/root-theme/` (`kind: root-theme`)        |
 | App (`app`)    | How the app's screens and tools behave                                                                 | `docs/editor.md`                                                    |
 | How it's built | Which file or function does it; how the generator or validator works inside                            | `docs/design-system/maintainers/how-its-built.md` (`kind: built`)   |
 | Open work      | Not done: a follow-up, a possible fix, "not yet covered", "(later)"                                    | `docs/design-system/maintainers/todo.md` (`kind: open-work`)        |
@@ -74,9 +83,13 @@ relies on them: those the app's own code reads from the root theme are spec (`--
 the rest are our root theme's own. A part the theme editor comes to use joins the spec then, as
 every theme must work with the editor.
 
-An example is HTML an author could copy, kept to the validator: `pnpm test` runs each through its
-rules and fails one that breaks any (`test/docExamples.test.mjs`). One that shows what not to do
-is fenced `html incorrect`, as ESLint marks its rule docs' examples, and must break one.
+An example is written as a component's file writes it, for every reader; a page's HTML is
+narrower (docs/design-system/essentials/page-format.md, "A page's HTML and a component's file").
+On a spec page it uses names and values no theme owns, and keeps the docs' own rules. No rule
+must have one. `pnpm test` holds each to the spec (`test/docExamples.test.mjs`): an `html`
+example to the validator's rules, failing one that breaks any, and one that shows what not to do
+is fenced `html incorrect`, as ESLint marks its rule docs' examples, and must break one; a `css`
+example must parse and name only the spec's custom properties, classes and cascade layers.
 
 **A clean page** keeps to these, and every change leaves it so:
 

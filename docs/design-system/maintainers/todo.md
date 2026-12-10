@@ -11,8 +11,7 @@ messages.
 
 ## Current state (resume here)
 
-Next: the docs reorganisation (`docs/plans/docs-reorganisation.md`); its Progress says where it
-stands.
+Next: for the owner to choose.
 Waiting: pasting warns of what the page can't keep ("Ideas").
 
 ## Bigger work
@@ -36,8 +35,8 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
   allowed parts (`test/themeDocs.mjs`) and the reset's registered lists too. A part the theme
   editor comes to use changes its group, not its page (as Node's stability index and API
   Extractor's release tags: one entry, a status on it). The layer order is typed in three places
-  (the generator's header, the app's `main.css`, `cascade-layers.md`), nothing checking they
-  agree: one list, the header and the page's line made from it, and a check that `main.css`'s
+  (the generator's header, the app's `main.css`, `cascade-layers.md`); only the page's names are
+  checked against `main.css`'s, not their order or the header: one list, the header and the page's line made from it, and a check that `main.css`'s
   copy matches, as plain CSS can't import it. The layout sizes an author sets (`--sl-measure`,
   `--sl-min`, `--sl-cols`, `--sl-template`, `--sl-cover-min`): each once, with its meaning and
   default, the layout rules' defaults and `layout.md`'s list made from it.
@@ -544,6 +543,11 @@ scroll areas"), to be settled in a session of their own:
   the fade on after layout, about a frame later (measured). It failed 4 in 5 in Chrome
   on a slowed Mac (8% battery), never on mains power. Fix: wait for it (`expect.poll`), as the
   check's "the fade moved" does.
+- **Docs claims not yet tried in a browser:** `sl-squeeze` keeping icons' and controls' size
+  (scroll-areas.md); text pasted from another app always carrying more than text styles, and
+  Enter inside an inline node doing nothing (page-format.md); Components' measured root heights
+  and the Columns-in-a-Split widths; a Columns or Split block also given `--sl-cols` or
+  `--sl-template` in its inline style.
 - Checks of the root theme's own look (not behaviour every theme keeps) go in
   `client/e2e/root-theme/`, which the test theme's runs skip (client/README.md, "Checks"). Sort
   the existing checks into it.
