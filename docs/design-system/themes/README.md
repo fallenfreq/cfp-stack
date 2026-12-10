@@ -36,8 +36,10 @@ Where a theme is stored, and how its CSS is made, are up to the app.
 
 A [theme](../../glossary.md#theme) is turned on by its
 [theme class](../../glossary.md#theme-class): the element wearing it, and everything inside, take
-the theme. On `<html>` it themes the whole site. To give one section another theme, put the class
-on that section:
+the theme. On `<html>` it themes the whole site, the app's own screens and the editor included, as
+they wear the `sf-` classes and HTML elements a page does: a theme's rule for `h2` reaches an `h2`
+there too. To give one section another theme, put the class on that section, and the theme
+reaches only that section:
 
 ```html
 <section class="theme-editorial">…</section>
@@ -192,9 +194,9 @@ changes, each citing the rule it follows.
 6. **High contrast.** Nothing to set: the app's [fixed CSS](../../glossary.md#fixed-css) covers it,
    the same for every theme. Fills, tints and shadows go there, so anything your theme draws on a
    swatch that must still show is a border or outline (the next section).
-7. **A theme built on our [root theme](../../glossary.md#root-theme)** also follows that root
-   theme's own [parts](../../glossary.md#part) (docs/design-system/themes/root-theme/README.md,
-   "A theme built on ours").
+7. **The root theme's parts.** A theme also follows the [parts](../../glossary.md#part) of the
+   [root theme](../../glossary.md#root-theme) under it, where it has them, as ours does
+   (docs/design-system/themes/root-theme/README.md, "A theme built on ours").
 
 ## High contrast
 

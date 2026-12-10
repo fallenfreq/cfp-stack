@@ -109,12 +109,16 @@ the utility class wins (cascade-layers.md).
 a rule counts only the children shown at the current width (docs/design-system/themes/README.md,
 "Rules are written for the page's HTML"): that's how a hidden child leaves no divider behind.
 
+**A shadow's shape.** Theme authors: an `--sf-shadow-*` value is one shadow's offsets, blur and
+spread, as `box-shadow` writes them, with no colour (`--sf-shadow-lg: 0 6px 20px`). A shadow class
+adds the colour after it ("The shadow's colour"), so the value holds one shadow, not a list.
+
 ### The shadow's colour
 
-A shadow class (`sf-shadow-md`) draws its shape in `--sf-shadow-color` where that's set, and
-otherwise in `rgb(var(--sf-shadow) / var(--sf-shadow-opacity))`: the
-[theme](../../glossary.md#theme)'s shadow colour at its strength, both
-[tokens](../../glossary.md#token) the theme sets.
+A shadow class (`sf-shadow-md`) writes `box-shadow` as its shape followed by a colour: the shape
+`var(--sf-shadow-md)`, drawn in `--sf-shadow-color` where that's set, and otherwise in
+`rgb(var(--sf-shadow) / var(--sf-shadow-opacity))`: the [theme](../../glossary.md#theme)'s shadow
+colour at its strength, both [tokens](../../glossary.md#token) the theme sets.
 
 `--sf-shadow-color` and `--sf-shadow-alpha` are [pair properties](../../glossary.md#pair-property)
 (colour.md, "Pair properties"), with one step more than a background's pair. A background's colour

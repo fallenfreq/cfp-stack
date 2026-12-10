@@ -7,9 +7,10 @@ for: [theme, maintainers]
 
 Our [root theme](../../../glossary.md#root-theme) sets every [token](../../../glossary.md#token)'s
 value and the rules that draw the `sf-` classes; our dark theme is built on it and changes what dark
-needs. Their looks and values follow, in light and dark, each with its reason. A
-[theme](../../../glossary.md#theme) built on ours also follows the root theme's own `--sfx-`
-[parts](../../../glossary.md#part): the last section says how, and parts.md describes each.
+needs. Their looks and values follow, in light and dark, each with its reason. On this app ours is
+the root theme under every other, so every [theme](../../../glossary.md#theme) is built on it and
+also follows its own `--sfx-` [parts](../../../glossary.md#part): the last section says how, and
+parts.md describes each.
 
 ## Surfaces and padding
 
@@ -63,26 +64,39 @@ do.
 **Danger** is crimson, so it doesn't look like the brand.
 
 **Coloured text** is neither a colour's [fill](../../../glossary.md#fill) nor its
-[ink](../../../glossary.md#ink): each colour's text is the colour mixed half with the text colour,
-chroma doubled (`oklch(from color-mix(in oklab, <colour> 50%, <text>) l calc(c * 2) h)`), which
-reaches 4.5:1 on the page in light and dark; dark's red is mixed at 40%, to reach 4.5:1 on a menu.
-The brand's text (links in running text, `sf-variant-primary` and `-featured`, `sf-on-current`,
-`sf-on-selected`, `sf-on-ancestor`) follows the same rule; plain lilac on white is 2.04:1. A menu's
-parent item (`sf-on-ancestor`) shares the [current](../../../glossary.md#current) item's text colour
-without its tinted box, so plain, parent and current items still differ; the brand faded to 70%
-would be 1.53:1 on the light header.
+[ink](../../../glossary.md#ink), but made from the fill: each colour's text is its fill
+[token](../../../glossary.md#token) (`--sf-danger`) mixed half with the text colour
+(`--sf-fg_primary`), chroma doubled
+(`oklch(from color-mix(in oklab, <fill> 50%, <text>) l calc(c * 2) h)`), which reaches 4.5:1 on
+the page in light and dark; dark's red is mixed at 40%, to reach 4.5:1 on a menu. The brand's text
+(links in running text, `sf-variant-primary` and `-featured`, `sf-on-current`, `sf-on-selected`,
+`sf-on-ancestor`) follows the same rule, from `--sf-primary`; plain lilac on white is 2.04:1. A
+menu's parent item (`sf-on-ancestor`) shares the [current](../../../glossary.md#current) item's
+text colour without its tinted box, so plain, parent and current items still differ; the brand
+faded to 70% would be 1.53:1 on the light header.
+
+**Links in running text** (a link inside a paragraph, a list item, a heading, a table cell, a
+quote or a caption, among others) are the brand's text, underlined, from a rule with only an
+[element selector](../../../glossary.md#element-selector), `a`, in `sf-element`. It sets `color`
+itself, with no text [part](../../../glossary.md#part), and any class on the link that sets a colour
+beats it. A [theme](../../../glossary.md#theme) that changes `--sf-primary` moves the links' colour
+with it; to give links a colour of their own, such as the brand's fill unmixed, it writes its own
+rule on the same selector ("Values" says where to read it), scoped to the theme, setting `color`.
 
 **A variant on a box** steps up with [loudness](../../../glossary.md#loudness): a
 [variant](../../../glossary.md#variant) alone colours the text; `sf-loudness-2` gives it a tint and
 a border in that colour, its text in the colour of the text around it; `sf-loudness-3` fills it
 solid, with the matching `fg_on_*` text. The loudness-2 shades are solid: the colour mixed into a
 base each [theme](../../../glossary.md#theme) picks, so they look the same on any
-[surface](../../../glossary.md#surface). One value per
-[colour role](../../../glossary.md#colour-role) serves light and dark. Hover and press step each
-[fill](../../../glossary.md#fill) a little further without losing it. A floating or contained box
-keeps its fill (parts.md, "Fill parts"): the tint is solid, so the page doesn't show through, and a
-floating tint keeps its [depth](../../../glossary.md#depth)'s shadow (read through
-`--sfx-depth-shadow`).
+[surface](../../../glossary.md#surface). Light's base is `--sf-surface-0`, white, as what's raised
+is; dark's is the page, `--sf-surface_page`, so a tint sits just below what's raised and the
+colour's text on it keeps 4.5:1. One value per [colour role](../../../glossary.md#colour-role)
+serves light and dark. Hover and press step each [fill](../../../glossary.md#fill) a little further
+without losing it. A floating or contained box keeps its fill (parts.md, "Fill parts"): the tint is
+solid, so the page doesn't show through, and a floating tint keeps its
+[depth](../../../glossary.md#depth)'s shadow (read through `--sfx-depth-shadow`). A variant's text
+is its text [part](../../../glossary.md#part): a theme that wants a variant alone to leave the text
+as it is, such as a featured card with ordinary text, sets that part (parts.md, "Text parts").
 
 **Quiet is a shade of the text around it.** [Quiet](../../../glossary.md#loudness) text, quiet
 icons, and hover and press tints (except on a tinted box, or a
@@ -103,9 +117,12 @@ parts"), which a colour's text doesn't read, and hover sets full alpha.
 - A field and the code editor (`sf-content-frame`) at rest: the text colour at 60%. An empty field
   has nothing else to show it's there, so its edge needs 3:1 (light 4.08:1, dark 6.05:1).
 - Ordinary buttons and chips: the text colour at 30%, only for looks, as their text marks them out.
-- Dividers, boundaries (a border on each side `sf-boundary-*` names), cards, tables and a
-  [stuck](../../../glossary.md#stuck) bar's line: the border colour at the border's
-  [alpha](../../../glossary.md#alpha), as they only separate.
+- Dividers, boundaries (a border on each side `sf-boundary-*` names), tables, a
+  [stuck](../../../glossary.md#stuck) bar's line, and a card's border: the border colour at the
+  border's [alpha](../../../glossary.md#alpha), as they only separate. A card has this border only
+  when it's [quiet](../../../glossary.md#loudness) or loud, which drop or strengthen its shadow, or
+  `sf-variant-alt-1`, which draws it flat; a tinted card's border is in its colour ("Colours", "A
+  variant on a box"), and a plain card's edge is its shadow and its shade ("Surfaces").
 - A [loud](../../../glossary.md#loudness) button and a loud chip: a faint edge in the colour of its
   own text (`--sf-fg_inverted`), at 40% and 30%. Its [fill](../../../glossary.md#fill) is the text
   colour, so an edge in the text colour would vanish into it. It's the fill's border
@@ -184,13 +201,13 @@ its arrow: the fade would cover the pinned element, which already shows content 
 In [high contrast](../../../glossary.md#high-contrast) (docs/design-system/themes/README.md, "High
 contrast"), the [glow](../../../glossary.md#glow) round a box at
 [loudness](../../../glossary.md#loudness) 2 or 3 that is [current](../../../glossary.md#current) or
-[selected](../../../glossary.md#selected) goes, and so do cards' and modals' edges, which are their
-shadows and shades.
+[selected](../../../glossary.md#selected) goes, and so do a plain card's and a modal's edges, which
+are their shadows and shades. A card with a border ("Edges and corners", "Edges") keeps it.
 
 ## A theme built on ours
 
-Theme authors: a [theme](../../../glossary.md#theme) built on our
-[root theme](../../../glossary.md#root-theme) follows the spec
+Theme authors: on this app our [root theme](../../../glossary.md#root-theme) is under every
+[theme](../../../glossary.md#theme), so yours is built on it. It follows the spec
 (docs/design-system/themes/README.md, "Writing a theme's CSS"), and the root theme's own `--sfx-`
 [parts](../../../glossary.md#part) as well. The root theme's rules draw many looks from these parts
 and always set them, so a theme that changes such a look sets the part, not the CSS property, or

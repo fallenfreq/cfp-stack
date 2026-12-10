@@ -217,6 +217,10 @@ fill's do:
 | [Alpha](../../../glossary.md#alpha) (`--sfx-text-alpha`) | how strongly it shows: [quiet](../../../glossary.md#loudness)'s alpha, or full when hovered or in a quiet field typed in | `sf-loudness-1`, `sf-on-hover`, an `input` or `textarea` with `sf-field` typed in |
 | Step (`--sfx-text-step`)                                 | how far a colour's text steps towards the text colour                                                                    | `sf-on-hover`, `sf-on-active`                                                     |
 
+The colour holds a whole colour, as the fill parts do (`rgb(var(--sf-fg_primary))`, not a
+[token](../../../glossary.md#token)'s bare red, green and blue); the alpha a number from 0 to 1;
+the step a percentage.
+
 A [fill](../../../glossary.md#fill) is a loud button, chip, tag, status or
 [counter](../../../glossary.md#counter), a loud colour, an avatar or the switch's knob; it sets the
 text's colour part to its `fg_on_*` (or `fg_inverted`). A fill draws its text at the alpha set; a
@@ -247,4 +251,6 @@ doesn't take its text. The step isn't registered, so it's inherited: a coloured 
 button under the pointer steps with the button's text.
 
 Theme authors: a [theme](../../../glossary.md#theme) changes text by setting its part, never
-`color`, as with fills.
+`color`, as with fills. A colour sets its text on its own class (`sf-variant-featured`, in
+`sf-variant`), so a theme that wants, say, a featured box's text in the theme's text colour sets
+`--sfx-text-color: rgb(var(--sf-fg_primary))` on that class, in that layer and scoped to the theme.
