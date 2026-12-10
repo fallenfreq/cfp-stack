@@ -27,8 +27,8 @@ rules for classes where it needs them. It's turned on by its
 }
 ```
 
-A theme sets only what it changes; anything it doesn't set keeps the
-[root theme](../../glossary.md#root-theme)'s value, as the root theme is always active.
+A theme sets only what it changes; anything it doesn't set comes from the theme underneath it,
+and in the end from the [root theme](../../glossary.md#root-theme), which is always active.
 
 Where a theme is stored, and how its CSS is made, are up to the app.
 
@@ -48,6 +48,16 @@ and on a section that includes [tokens](../../glossary.md#token) the root theme 
 If the root theme sets `--sf-primary` to `var(--sf-primary-4)`, it does so once, for the whole page.
 A theme on `<html>` that changes `--sf-primary-4` moves `--sf-primary` with it; a theme on a
 section doesn't, so it sets `--sf-primary` too.
+
+## Themes stack, as dark mode does
+
+Themes stack: a theme's class on an element inside another theme's takes what it sets, and the
+rest from the theme around it. A dark version of a theme is a theme of its own that sets only what
+dark changes, its class on an element inside the one wearing the theme it darkens. Give each theme
+class its own element: two on one element are ordered by the stylesheet, not by the page.
+
+A dark mode switch is a component like any other (docs/design-system/components/README.md,
+"Writing a component block"). It adds and removes the dark theme's class, as any theme is turned on.
 
 ## What a theme may write
 
