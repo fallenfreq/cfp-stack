@@ -159,7 +159,9 @@ Waiting: pasting warns of what the page can't keep ("Ideas").
       Not looked into.
 - **A stretched Card in WebKit.** Clicking the empty lower part of a stretched Card in a row puts
   the caret in the next heading instead of selecting the Card.
-- **The class picker** offers only gap, padding, radius and collapse.
+- **A better way to show and set a block's classes.** The class picker offers only gap, padding,
+  radius and collapse; the rest, such as an element marker (`sf-tag`), is typed in the Attributes
+  panel or the code view.
 - **The `* { transition }` fade** in `main.css` is a look (motion). A theme token would move it
   to the theme: new vocabulary, undecided.
 - **Padding as a layout family.** Move padding to an `sl-pad-*` layout family so `sf-flush`

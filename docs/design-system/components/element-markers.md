@@ -1,6 +1,6 @@
 ---
 kind: spec
-for: [theme, component, maintainers]
+for: [theme, component, content, maintainers]
 ---
 
 # Element markers
@@ -72,10 +72,8 @@ sf-content-frame   A frame round something a person works in that takes focus in
 - A menu row goes with `sf` on a `<button>`, `<a>` or `<summary>` (a
   [compound selector](../../glossary.md#compound-selector) such as `button.sf-menu-item` refines the
   row). It goes without `sf` on a `<label>` or an `<li role="option">`, where the marker's own rules
-  are the [base style](../../glossary.md#base-style). A theme that restyles rows does it for each
-  element and for the marker alone, or a label row can differ from the rest, as a chip that can't
-  be pressed can from one that can. How a row sits (it fills its line) is arrangement, the menu's
-  component's.
+  are the [base style](../../glossary.md#base-style). How a row sits (it fills its line) is
+  arrangement, the menu's component's.
 - `sf-icon` is worn by the icon, and by a box holding only an icon or picture. An icon takes the
   room of its text (1em) however large it is drawn (`--sf-icon_scale`), so a box holding one is
   no taller than one holding a line of text.
@@ -104,13 +102,19 @@ An element the [vocabulary](../../glossary.md#vocabulary) gives no base style (a
 marker without the `sf` class, as there's no base style for `sf` to give it: `<span class="sf-tag">`
 is styled by the marker's own rules, which are its base style.
 
-Markers are in the [cascade layer](../../glossary.md#cascade-layer) that holds rules with only an
-[element selector](../../glossary.md#element-selector) (`sf-element`, below `sf-bundle`), so they
-act as HTML elements do: they give a base style that [bundles](../../glossary.md#bundle),
+## For theme and component authors
+
+**Cascade layers.** Markers are in the [cascade layer](../../glossary.md#cascade-layer) that holds
+rules with only an [element selector](../../glossary.md#element-selector) (`sf-element`, below
+`sf-bundle`), so they act as HTML elements do: they give a
+[base style](../../glossary.md#base-style) that [bundles](../../glossary.md#bundle),
 [variants](../../glossary.md#variant) and [state classes](../../glossary.md#state-class) override
 predictably, without depending on which rule is written last to settle a tie.
 
-## What a marker carries
+**Menu rows.** A theme that restyles menu rows does it for each element and for the marker alone,
+or a label row can differ from the rest, as a chip that can't be pressed can from one that can.
+
+### What a marker carries
 
 Theme authors: a marker's rules set only what's unique to its kind of thing. Everything a chip
 shares with any other element (its background, how raised it looks, its size, hover, focus, asking
@@ -124,7 +128,7 @@ whatever else the kind of thing still needs once those classes have done their w
 Where a depth on the same element sets a colour, it beats the marker's, as depths are in a later
 layer (boxes.md, "A marker's colour on a depth").
 
-## What a marker never carries: arrangement
+### What a marker never carries: arrangement
 
 Whether text wraps, how an element sits among its neighbours, and what makes a box a box
 (`display: inline-block`, so a span's padding applies) are the same under every

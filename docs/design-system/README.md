@@ -43,7 +43,8 @@ saved as classes, which stay with the content.
 The Guide is in one order, from the essentials to the in-depth sections; the Reference is for
 looking up a class, a [token](../glossary.md#token), a validator rule or a word.
 
-- **Content authors**: Essentials, skipping each section "For theme and component authors".
+- **Content authors**: Essentials, and [Element markers](../glossary.md#element-marker) in
+  Components, skipping each page's section "For theme and component authors".
 - **Component authors**: the whole Guide but the pages on our
   [root theme](../glossary.md#root-theme), at the end of Themes.
 - **Theme authors**: the whole Guide but how to write a
