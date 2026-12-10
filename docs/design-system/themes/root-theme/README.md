@@ -208,4 +208,131 @@ the root theme's value can still show:
 
 Some of the root theme's [tokens](../../../glossary.md#token) are set from others, such as the
 brand's fill from one of the brand's shades, so a theme that changes one token can move others with
-it, unless it sets them too.
+it, unless it sets them too. "Values" shows which.
+
+## Values
+
+Every [token](../../../glossary.md#token)'s value in our
+[root theme](../../../glossary.md#root-theme), and in our dark theme where it differs. A value
+written as `var(…)` is set from that token, and moves with it. The rules that draw the classes are
+in the site's stylesheet, `/styles/sf-system`, layer by layer: a theme author reads there which
+selectors their own rule meets.
+
+<!-- begin token values -->
+
+```text
+Token                  Light                                             Dark, where it differs
+--sf-text-xs           0.75rem
+--sf-text-sm           0.875rem
+--sf-text-base         1rem
+--sf-text-lg           1.125rem
+--sf-text-xl           1.25rem
+--sf-text-2xl          1.5rem
+--sf-text-3xl          1.875rem
+--sf-text-4xl          2.25rem
+--sf-text-5xl          3rem
+--sf-text-6xl          3.75rem
+--sf-text-7xl          4.5rem
+--sf-text-8xl          6rem
+--sf-text-9xl          8rem
+--sf-leading-none      1
+--sf-leading-tight     1.25
+--sf-leading-snug      1.375
+--sf-leading-normal    1.5
+--sf-leading-relaxed   1.625
+--sf-leading-loose     2
+--sf-tracking-tight    -0.025em
+--sf-tracking-normal   0em
+--sf-tracking-wide     0.025em
+--sf-weight-1          400
+--sf-weight-2          500
+--sf-weight-3          600
+--sf-weight-4          700
+--sf-font-1            "Source Sans Pro", Inter, system-ui, sans-serif
+--sf-font-2            "Lora", Georgia, serif
+--sf-font-3            var(--sf-font-1)
+--sf-font-mono         "Source Code Pro", "Fira Code", monospace
+--sf-spacing-none      0px
+--sf-spacing-2xs       0.25rem
+--sf-spacing-xs        0.5rem
+--sf-spacing-sm        0.75rem
+--sf-spacing-md        1rem
+--sf-spacing-lg        1.5rem
+--sf-spacing-xl        2.5rem
+--sf-radius-0          0px
+--sf-radius-1          4px
+--sf-radius-2          8px
+--sf-radius-3          16px
+--sf-radius-full       9999px
+--sf-stroke-1          1px
+--sf-stroke-2          2px
+--sf-stroke-3          4px
+--sf-shadow-sm         0 1px 4px
+--sf-shadow-md         0 2px 8px
+--sf-shadow-lg         0 4px 16px
+--sf-shadow-xl         0 8px 24px
+--sf-blur-sm           6px
+--sf-blur-md           8px
+--sf-primary-1         242 234 255
+--sf-primary-2         230 215 255
+--sf-primary-3         217 191 255
+--sf-primary-4         200 165 255
+--sf-primary-5         178 143 232
+--sf-primary-6         156 122 208
+--sf-primary-7         130 97 177
+--sf-primary-8         105 77 145
+--sf-primary-9         84 60 117
+--sf-surface-0         255 255 255                                       5 10 16
+--sf-surface-1         250 250 250                                       26 32 40
+--sf-surface-2         244 244 245                                       40 49 58
+--sf-surface-3         228 228 231                                       50 59 71
+--sf-surface-4         212 212 216                                       61 71 83
+--sf-surface-5         113 113 122                                       93 107 122
+--sf-surface-6         82 82 91                                          118 133 148
+--sf-surface-7         63 63 70                                          148 163 177
+--sf-surface-8         39 39 42                                          183 195 206
+--sf-surface-9         24 24 27                                          218 226 234
+--sf-alpha-1           0.1
+--sf-alpha-2           0.2
+--sf-alpha-3           0.3
+--sf-alpha-4           0.4
+--sf-alpha-5           0.5
+--sf-alpha-6           0.6
+--sf-alpha-7           0.7
+--sf-alpha-8           0.8
+--sf-alpha-9           0.9
+--sf-opacity-1         0.05
+--sf-opacity-2         0.15
+--sf-opacity-3         0.3
+--sf-opacity-4         0.5
+--sf-opacity-5         0.7
+--sf-opacity-6         0.85
+--sf-opacity-7         0.95
+--sf-fg_primary        38 40 36                                          241 241 241
+--sf-fg_inverted       255 255 255                                       11 18 26
+--sf-surface_page      var(--sf-surface-2)                               var(--sf-surface-1)
+--sf-border_color      var(--sf-fg_primary)
+--sf-border_alpha      0.16                                              0.12
+--sf-shadow            0 0 0
+--sf-shadow-opacity    0.12                                              0.4
+--sf-primary           var(--sf-primary-4)
+--sf-danger            200 16 58
+--sf-warning           245 158 11
+--sf-success           34 197 94
+--sf-info              37 99 235
+--sf-primary_ink       155 47 255                                        var(--sf-primary)
+--sf-danger_ink        224 0 63                                          239 68 68
+--sf-warning_ink       214 110 0                                         var(--sf-warning)
+--sf-success_ink       8 160 72                                          var(--sf-success)
+--sf-info_ink          28 98 255                                         59 130 246
+--sf-fg_on_primary     38 40 36
+--sf-fg_on_danger      255 255 255
+--sf-fg_on_warning     38 40 36
+--sf-fg_on_success     38 40 36
+--sf-fg_on_info        255 255 255
+--sf-spacing_page      var(--sf-spacing-lg)
+--sf-width_page        80rem
+--sf-icon_scale        1.5
+```
+
+<!-- end token values -->

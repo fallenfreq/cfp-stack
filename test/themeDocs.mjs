@@ -91,21 +91,27 @@ export function count(text, kind) {
 export async function loadSpec(root) {
 	const load = (file) => import(pathToFileURL(join(root, file)).href)
 	const ruleFiles = readdirSync(join(root, RULES)).filter((file) => file.endsWith('.ts'))
-	const [{ VOCABULARY }, { TOKEN_LIST, TOKENS_IN_FULL, MADE_CLASSES }, layouts, rules] =
-		await Promise.all([
-			load('shared/vocabulary.ts'),
-			load('shared/tokens.ts'),
-			load(LAYOUTS),
-			Promise.all(
-				ruleFiles.map(async (file) =>
-					Object.values(await load(RULES + file)).find(
-						(value) => typeof value?.check === 'function',
-					),
+	const [
+		{ VOCABULARY },
+		{ TOKEN_LIST, TOKENS_IN_FULL, MADE_CLASSES },
+		{ ROOT_TOKENS, DARK_TOKEN_OVERRIDES },
+		layouts,
+		rules,
+	] = await Promise.all([
+		load('shared/vocabulary.ts'),
+		load('shared/tokens.ts'),
+		load(ROOT_THEME_TOKENS),
+		load(LAYOUTS),
+		Promise.all(
+			ruleFiles.map(async (file) =>
+				Object.values(await load(RULES + file)).find(
+					(value) => typeof value?.check === 'function',
 				),
-			).catch((cause) => {
-				throw new Error(`${RULES} can't load: run pnpm install in this checkout`, { cause })
-			}),
-		])
+			),
+		).catch((cause) => {
+			throw new Error(`${RULES} can't load: run pnpm install in this checkout`, { cause })
+		}),
+	])
 	const lists = Object.entries(layouts)
 		.filter(
 			([, items]) => Array.isArray(items) && items.every((item) => typeof item === 'string'),
@@ -116,6 +122,7 @@ export async function loadSpec(root) {
 		tokens: TOKEN_LIST,
 		tokensInFull: TOKENS_IN_FULL,
 		madeClasses: MADE_CLASSES,
+		values: { light: ROOT_TOKENS, dark: DARK_TOKEN_OVERRIDES },
 		rules,
 		lists,
 	}
@@ -128,6 +135,7 @@ export async function loadSpec(root) {
 // and runs its names on in a paragraph of their own.
 const RULES = 'validator/rules/'
 const LAYOUTS = 'shared/layouts.ts'
+const ROOT_THEME_TOKENS = 'api/src/domain/rootThemeTokens.ts'
 const LISTS = {
 	class: { of: (spec) => spec.classes, file: 'shared/vocabulary.ts', make: list },
 	token: { of: (spec) => spec.tokens, file: 'shared/tokens.ts', make: list },
@@ -194,19 +202,42 @@ function inline(arrays, entries) {
 	return wrap(names.map((name) => `\`${name}\``).join(', '), '', '').join('\n')
 }
 
+// Our root theme's values (`<!-- begin token values -->` to `<!-- end token values -->`): every
+// token in full, in the spec's order, its value in light, and in dark where our dark theme changes
+// it. A value from another token is shown as written, `var(--sf-primary-4)`, as it moves with it.
+const VALUES = /<!-- begin token values -->\n[\s\S]*?<!-- end token values -->/g
+
+function values(spec) {
+	const rows = [
+		['Token', 'Light', 'Dark, where it differs'],
+		...spec.tokensInFull.map(({ name }) => [
+			name,
+			spec.values.light[name] ?? '',
+			spec.values.dark[name] ?? '',
+		]),
+	]
+	const widths = [0, 1].map((column) => Math.max(...rows.map((row) => row[column].length)) + 3)
+	const lines = rows.map(([name, light, dark]) =>
+		(name.padEnd(widths[0]) + (dark ? light.padEnd(widths[1]) + dark : light)).trimEnd(),
+	)
+	return `<!-- begin token values -->\n\n${['```text', ...lines, '```'].join('\n')}\n\n<!-- end token values -->`
+}
+
 // The page with each of its lists made again from the data, or the names that aren't in it, each
 // with its list's kind.
 export function makeLists(text, spec) {
 	const unknown = []
-	const made = text.replace(LIST, (whole, kind, names) => {
-		const entries = LISTS[kind].of(spec)
-		const missing = names
-			.split(' ')
-			.filter((name) => !entries.some((entry) => entry.name === name))
-		unknown.push(...missing.map((name) => ({ kind, name })))
-		if (missing.length) return whole
-		return `<!-- begin ${kind} list: ${names} -->\n\n${LISTS[kind].make(names.split(' '), entries)}\n\n<!-- end ${kind} list -->`
-	})
+	const made = text
+		.replace(VALUES, () => values(spec))
+		.replace(LIST, (whole, kind, names) => {
+			const entries = LISTS[kind].of(spec)
+			const missing = names
+				.split(' ')
+				.filter((name) => !entries.some((entry) => entry.name === name))
+			unknown.push(...missing.map((name) => ({ kind, name })))
+			if (missing.length) return whole
+			return `<!-- begin ${kind} list: ${names} -->\n\n${LISTS[kind].make(names.split(' '), entries)}\n\n<!-- end ${kind} list -->`
+		})
 	return { made, unknown }
 }
 
