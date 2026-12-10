@@ -5,9 +5,12 @@ for: [theme, component, content, maintainers]
 
 # Colour
 
-This page covers the colours a [theme](../../glossary.md#theme) sets and their
-[alpha](../../glossary.md#alpha): what each colour is for, the classes that use them, and how
-they're written in CSS.
+A [theme](../../glossary.md#theme) sets the colours a page uses: the brand colour's shades, neutral
+shades, and colours with a use of their own, such as the text colour and the five
+[colour roles](../../glossary.md#colour-role). A page builder picks a colour with a class, such as
+`sf-bg-primary-5` for a background, and how strongly it shows with an
+[alpha](../../glossary.md#alpha) class beside it, such as `sf-bg-alpha-3` (page-format.md,
+"Classes, not values").
 
 <!-- begin token list: --sf-primary-* --sf-surface-* --sf-alpha-* --sf-opacity-* -->
 
@@ -29,6 +32,8 @@ they're written in CSS.
 ```
 
 <!-- end token list -->
+
+Each colour with a use of its own is one [semantic token](../../glossary.md#semantic-token):
 
 <!-- begin token list: --sf-fg_primary --sf-fg_inverted --sf-surface_page --sf-border_color --sf-border_alpha --sf-primary --sf-danger --sf-warning --sf-success --sf-info --sf-primary_ink --sf-danger_ink --sf-warning_ink --sf-success_ink --sf-info_ink --sf-fg_on_primary --sf-fg_on_danger --sf-fg_on_warning --sf-fg_on_success --sf-fg_on_info -->
 
@@ -105,48 +110,51 @@ they're written in CSS.
 
 <!-- end token list -->
 
-Each [colour role](../../glossary.md#colour-role)'s own meaning is its `sf-variant-*` class's.
+Each colour role (primary, danger, warning, success, info) means what its `sf-variant-*` class
+means (boxes.md, "Variants").
 
-## Semantic — `sf-semantic`
+## Semantic
 
-Classes that each set one CSS property from a [semantic token](../../glossary.md#semantic-token),
-named after it, underscores and all:
+A semantic class sets one CSS property to the [semantic token](../../glossary.md#semantic-token)
+it's named after, underscores and all:
 
 ```text
 sf-fg_primary    color:        rgb(var(--sf-fg_primary))
 sf-border_color  border-color: rgb(var(--sf-border_color) / var(--sf-border_alpha))
 ```
 
-The author says "this property follows the [theme](../../glossary.md#theme)'s value", and the theme
-sets the value.
+Writing one says the property follows the [theme](../../glossary.md#theme)'s value for that use;
+the theme sets the value.
 
 ## For theme and component authors
 
-The `fg_on_*` [tokens](../../glossary.md#token) follow their [fill](../../glossary.md#fill), not
-light or dark mode: a theme picks the text colour for its red, amber and so on once, whichever mode
-is on. `fg_inverted` is for a neutral fill (one in the text colour), where flipping with the mode is
-right. A theme that changes a [colour role](../../glossary.md#colour-role) sets its `fg_on_*` to
-match, and its [ink](../../glossary.md#ink) where the ink isn't the fill (below).
+**Cascade layers.** Semantic classes are in the `sf-semantic`
+[cascade layer](../../glossary.md#cascade-layer). The colour and [alpha](../../glossary.md#alpha)
+classes are in `sf-utility`, the layer after it, so where a semantic class and a colour class set
+the same property on one element, the colour class wins (cascade-layers.md).
 
 ### Fill and ink
 
-Each colour has a [**fill**](../../glossary.md#fill), which a coloured box is painted with (a
-[loud](../../glossary.md#loudness) button, a tint, an avatar) and which stays bright, and an
-[**ink**](../../glossary.md#ink), for lines and marks on the page, such as the line round a
-[block](../../glossary.md#block) or a field, the code editor's focus edge, a switch's knob, a tick
-box, a quote's stripe or a coloured icon. An ink reaches 3:1 against its
+Each [colour role](../../glossary.md#colour-role) has a [**fill**](../../glossary.md#fill), which a
+coloured box is painted with (a [loud](../../glossary.md#loudness) button, a tint, an avatar) and
+which stays bright, and an [**ink**](../../glossary.md#ink), for lines and marks on the page, such
+as the line round a [block](../../glossary.md#block) or a field, the code editor's focus edge, a
+switch's knob, a tick box, a quote's stripe or a coloured icon. An ink reaches 3:1 against its
 [theme](../../glossary.md#theme)'s background (WCAG 1.4.11); a bright fill can't, and a fill dark
 enough to would make every loud button and tint heavy. "Ink" names the job, not a border: a theme
 needn't draw borders at all.
 
-Where an ink isn't its fill, a theme that changes the fill sets the ink too, as it sets
-`fg_on_*`: an ink it leaves unset keeps the [root theme](../../glossary.md#root-theme)'s value, as
-the root theme is always active underneath, and doesn't follow the new fill.
+Every colour role has an ink, as a line or mark in any role's colour is a common need, for page
+builders as much as for theme and component authors.
 
-Every colour has an ink: a theme or component author drawing a green or blue line needs one, and
-it's the common case for a page builder. A colour with an [alpha](../../glossary.md#alpha) of its
-own (`--sf-border_color`'s is `--sf-border_alpha`) is drawn at that alpha by its classes, and an
-alpha class still changes it.
+Text on a solid fill has a [token](../../glossary.md#token) of its own for each colour role,
+`fg_on_*`. These follow their fill, not light or dark mode. `fg_inverted` is for a neutral fill
+(one in the text colour), where flipping with the mode is right.
+
+Theme authors: set each colour role's `fg_on_*` once, whichever mode is on. A theme that changes a
+colour role's fill sets its `fg_on_*` to match, and its ink too where the ink isn't the fill: an
+ink it leaves unset keeps the [root theme](../../glossary.md#root-theme)'s value
+(docs/design-system/themes/README.md), and doesn't follow the new fill.
 
 ### Colours and alpha
 
@@ -168,6 +176,9 @@ background: rgb(var(--sf-primary-5) / calc(var(--sf-alpha-8) / 2)); /* worked ou
 
 So one colour token serves every alpha, and the classes add up rather than multiply: a class for
 each colour and one for each alpha step, not one for every colour at every alpha.
+
+A colour with an alpha of its own (`--sf-border_color`'s is `--sf-border_alpha`) is drawn at that
+alpha by its classes, and an alpha class still changes it.
 
 **An alpha is set where its colour is used.** A component's CSS, a
 [bundle](../../glossary.md#bundle) and a [theme](../../glossary.md#theme)'s own rules for classes
