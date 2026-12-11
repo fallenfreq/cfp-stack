@@ -4,12 +4,13 @@ import {
 	DOMParser,
 	DOMSerializer,
 	Schema,
+	Slice,
 	type DOMOutputSpec,
 	type MarkSpec,
 	type NodeSpec,
+	type ParseOptions,
 	type TagParseRule,
 } from '@tiptap/pm/model'
-import { elementFromString } from '@tiptap/vue-3'
 
 // In the check's copy of the page's schema, each block and mark has one more setting: the element
 // it was read from, which its outermost element carries when it's written.
@@ -37,12 +38,40 @@ const styleProperties = (style: string) => {
 	return [...new Set(named)].filter((name) => name && tmp.style.getPropertyValue(name))
 }
 
-// What can't be kept, and where it goes instead.
-interface Problem {
+/**
+ * Something the page can't keep, said for its author, and where it goes instead in code (for the
+ * code view: "Put it on a span around it"). It's about an element or a comment, and when it's one
+ * of the element's attributes, which: its class or style for a class name or style property.
+ */
+export interface Lost {
 	what: string
 	advice: string
+	about: Element | Comment
+	attribute?: string
 }
-const problem = (what: string, advice = ''): Problem => ({ what, advice })
+/**
+ * The settings ProseMirror hands the reader of a paste. One is internal to ProseMirror, so not in
+ * its types (`ruleFromNode`, prosemirror-model's from_dom.ts): a rule tried on each element before
+ * the page's, which passes over the line break ending a copy from a web page.
+ */
+export type PieceReading = ParseOptions & {
+	ruleFromNode?: (node: Node) => Omit<TagParseRule, 'tag'> | null
+}
+
+const lostOf = (about: Element | Comment, what: string, advice = '', attribute?: string): Lost =>
+	attribute === undefined ? { what, advice, about } : { what, advice, about, attribute }
+
+// The reading with each part's element taken off.
+const withoutFrom = (json: unknown): unknown =>
+	Array.isArray(json)
+		? json.map(withoutFrom)
+		: json && typeof json === 'object'
+			? Object.fromEntries(
+					Object.entries(json)
+						.filter(([key]) => key !== FROM)
+						.map(([key, value]) => [key, withoutFrom(value)]),
+				)
+			: json
 
 const withFrom = (out: DOMOutputSpec, from: unknown): DOMOutputSpec => {
 	if (typeof from !== 'number' || typeof out === 'string') return out
@@ -83,22 +112,30 @@ const watch = (elements: Element[], seen: (el: Element, name: string) => void) =
 }
 
 /**
- * What of this code the page can't keep, said for its author (the first thing, and how many
- * more), or null. Asked once TipTap has read the code, which refuses an element the page doesn't
- * know (`errorOnInvalidContent`) and a value a setting can't take. The code is read with the
- * page's rules, watching which attributes they read, and written back as the page writes it; each
- * element in it is compared with what was written for it. An attribute, class name or style
- * property is kept if it was written for it; an attribute also if it was read, to be written the
- * page's own way (a cell's `align`, as `text-align`), by another element (a column's width, by
- * its cells) or left out as the default it is (`colspan="1"`). Anything else is lost, as is an
- * element nothing was written for (bold in a code block), and a comment. What the page adds or
- * rewrites itself (spaces, attribute order, `color: red;`) doesn't count. A mark is lost too on
- * words that don't come out inside what was written for it, a mark inside having replaced it
- * (inline code in bold, nested text styles); and a look the page can't keep where it is says where
- * it goes.
+ * What of the elements in `body` the page can't keep, in their order, and how it read them. It
+ * changes the elements (their attribute reading): give it a copy. Without `asPiece` they're read
+ * as a whole page, as the code view reads its code, which TipTap has read first, refusing an
+ * element the page doesn't know (`errorOnInvalidContent`) and a value a setting can't take. With
+ * it, as a piece, with the settings ProseMirror hands its reader for a paste: where the paste lands
+ * (the same place in a copy of the page), and an element its own rule passes over (the line break
+ * ending a copy from a web page) isn't lost.
+ *
+ * The elements are read with the page's rules, watching which attributes they read, and written
+ * back as the page writes them; each element is compared with what was written for it. An
+ * attribute, class name or style property is kept if it was written for it; an attribute also if
+ * it was read, to be written the page's own way (a cell's `align`, as `text-align`), by another
+ * element (a column's width, by its cells) or left out as the default it is (`colspan="1"`).
+ * Anything else is lost, as is an element nothing was written for (bold in a code block), and a
+ * comment. What the page adds or rewrites itself (spaces, attribute order, `color: red;`) doesn't
+ * count. A mark is lost too on words that don't come out inside what was written for it, a mark
+ * inside having replaced it (inline code in bold, nested text styles); and a look the page can't
+ * keep where it is says where it goes.
  */
-export const cantKeep = (schema: Schema, code: string): string | null => {
-	const body = elementFromString(code)
+export const cantKeep = (
+	schema: Schema,
+	body: Element,
+	asPiece?: PieceReading,
+): { lost: Lost[]; read: Slice } => {
 	const elements = [...body.querySelectorAll('*')]
 	const index = new Map(elements.map((el, i) => [el, i]))
 	// The rule that took each element, and for which block or mark.
@@ -169,10 +206,29 @@ export const cantKeep = (schema: Schema, code: string): string | null => {
 		}
 	})
 	const check = new Schema({ topNode: schema.topNodeType.name, nodes, marks })
-	const doc = DOMParser.fromSchema(check).parse(body)
+	const parser = DOMParser.fromSchema(check)
+	// What the piece's own rule passed over.
+	const passedOver = new Set<Element>()
+	const piece = (settings: PieceReading): PieceReading => {
+		const { context, ruleFromNode } = settings
+		return {
+			...settings,
+			...(context && {
+				context: check.nodeFromJSON(context.doc.toJSON()).resolve(context.pos),
+			}),
+			ruleFromNode: (dom) => {
+				const rule = ruleFromNode?.(dom) ?? null
+				if (rule?.ignore && dom instanceof Element) passedOver.add(dom)
+				return rule
+			},
+		}
+	}
+	const read = asPiece
+		? parser.parseSlice(body, piece(asPiece))
+		: new Slice(parser.parse(body).content, 0, 0)
 	const writtenFor = new Map<number, Element[]>()
 	for (const el of DOMSerializer.fromSchema(check)
-		.serializeFragment(doc.content)
+		.serializeFragment(read.content)
 		.querySelectorAll(`[${FROM_ATTRIBUTE}]`)) {
 		const from = Number(el.getAttribute(FROM_ATTRIBUTE))
 		writtenFor.set(from, [...(writtenFor.get(from) ?? []), el])
@@ -238,7 +294,23 @@ export const cantKeep = (schema: Schema, code: string): string | null => {
 				.slice(nth, nth + 1),
 		)
 	}
-	const lost = (el: Element): Problem[] => {
+	// An element the page can't keep, whose words it reads (`<font>`), is named by its opening tag;
+	// one whose words go too (`<title>`), or that has none, whole. ProseMirror is asked, reading it
+	// alone.
+	const keepsWords = (el: Element) => {
+		const box = document.createElement('div')
+		box.appendChild(el.cloneNode(true))
+		const { content } = DOMParser.fromSchema(schema).parseSlice(box)
+		return !!content.textBetween(0, content.size, ' ', ' ').trim()
+	}
+	const named = (el: Element) => {
+		const bare = el.cloneNode(false)
+		return bare instanceof Element && keepsWords(el)
+			? bare.outerHTML.replace(/<\/[^>]*>$/, '')
+			: el.outerHTML
+	}
+	const lost = (el: Element): Lost[] => {
+		if (passedOver.has(el)) return []
 		const rule = taken.get(el)
 		const kind = rule ? kindOf(rule) : new Set<string>()
 		const attributes = [...el.attributes].filter(({ name }) => !kind.has(name))
@@ -246,7 +318,8 @@ export const cantKeep = (schema: Schema, code: string): string | null => {
 		const inner = takenFrom(el)
 		const inside = inner
 			? [
-					problem(
+					lostOf(
+						inner,
 						`${short(inner.outerHTML, 40)} inside ${label(el)}`,
 						insideAdvice(el, inner),
 					),
@@ -254,7 +327,7 @@ export const cantKeep = (schema: Schema, code: string): string | null => {
 			: []
 		// Its own block or mark, written: what its rule read of it, its settings keep.
 		const ownRule = rule && written(el).length ? rule : null
-		const read = (what: string) =>
+		const wasRead = (what: string) =>
 			!!(reads.other.get(el)?.has(what) || (ownRule && reads.own.get(el)?.has(what)))
 		// Nothing written for it, nor read by another element (a column, by its cells, even one with
 		// no width: it holds its place), nor taken apart for what it holds (a table's head, a video's
@@ -269,22 +342,25 @@ export const cantKeep = (schema: Schema, code: string): string | null => {
 			if (!el.children.length && el.textContent && !el.textContent.trim()) return []
 			const around = el.parentElement
 			return [
-				problem(
-					short(el.outerHTML, 40)
+				lostOf(
+					el,
+					short(named(el), 40)
 						+ (around && around !== body ? ` inside ${label(around)}` : ''),
 				),
 			]
 		}
 		return [
 			...inside,
-			...attributes.flatMap(({ name, value }): Problem[] => {
+			...attributes.flatMap(({ name, value }): Lost[] => {
 				if (name === 'class')
 					return [...el.classList]
 						.filter((cls) => !writtenAs.some((w) => w.classList.contains(cls)))
 						.map((cls) =>
-							problem(
+							lostOf(
+								el,
 								`the class ${cls} on ${label(el)}`,
 								lookAdvice(el, !!readLook(cls)),
+								name,
 							),
 						)
 				if (name === 'style')
@@ -296,32 +372,36 @@ export const cantKeep = (schema: Schema, code: string): string | null => {
 								),
 						)
 						.map((p) =>
-							problem(
+							lostOf(
+								el,
 								`${p} in the style of ${label(el)}`,
 								lookAdvice(el, isLookProperty(p)),
+								name,
 							),
 						)
-				if (writtenAs.some((w) => w.hasAttribute(name)) || read(name)) return []
+				if (writtenAs.some((w) => w.hasAttribute(name)) || wasRead(name)) return []
 				return [
-					problem(
+					lostOf(
+						el,
 						`${value ? `${name}=${quoted(value)}` : name} on ${name === 'id' ? `<${el.localName}>` : label(el)}`,
+						'',
+						name,
 					),
 				]
 			}),
 		]
 	}
 
-	const problems: Problem[] = []
+	const problems: Lost[] = []
 	const walker = document.createTreeWalker(
 		body,
 		NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_COMMENT,
 	)
 	for (let at = walker.nextNode(); at; at = walker.nextNode()) {
-		if (at instanceof Comment) problems.push(problem(`comments: <!--${short(at.data)}-->`))
+		if (at instanceof Comment) problems.push(lostOf(at, `comments: <!--${short(at.data)}-->`))
 		else if (at instanceof Element) problems.push(...lost(at))
 	}
-	const [first] = problems
-	if (!first) return null
-	const more = problems.length - 1
-	return `The page can't keep ${first.what}${more ? ` (and ${more} more)` : ''}${first.advice}.`
+	// The reading in the page's schema: text the check kept apart by its element joins again (two
+	// `<b>`s side by side).
+	return { lost: problems, read: Slice.fromJSON(schema, withoutFrom(read.toJSON())) }
 }

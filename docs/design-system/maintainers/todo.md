@@ -11,7 +11,7 @@ messages.
 
 ## Current state (resume here)
 
-Now: pasting says what the page can't keep (`docs/plans/paste-notice.md`), its plan reviewed; next, its step 1.
+Next: for the owner to choose.
 
 ## Bigger work
 
@@ -306,9 +306,17 @@ scroll areas"), to be settled in a session of their own:
   repeated where they're more (measured).
 - **A picture pasted into a code block goes without a word**: a paste into code is its plain
   text.
+- **What a paste's fitting drops goes unsaid**: the paste notice speaks only for what was read
+  (docs/editor.md, "A paste says what it lost"), not what fitting then cut (a table over fewer
+  selected cells). Saying it would mean working out ProseMirror's fitting again beside it, or
+  comparing what was read with what landed.
+- **A real Word copy isn't measured.** Word's own markup (comments such as
+  `<!--[if gte mso 9]>`, `<![if !supportLists]>` in lists, empty `<o:p>`) would be named by the
+  paste notice. Measure a real copy; then each kind is one more entry in the list of what a
+  clipboard adds (`pasteNotice.ts`).
 - **Paste puts blocks where Move wouldn't** (read in the code, not measured): blocks that don't
-  fit where they're pasted get ProseMirror's fitting, which can wrap, change or drop them, where
-  Move puts them beside the nearest block that holds them, or nowhere (`whereBlocksGo`). The line
+  fit where they're pasted get ProseMirror's fitting, which can wrap or change them (drop one too,
+  but none today: every kind of block fits in every kind of place, measured), where Move puts them beside the nearest block that holds them, or nowhere (`whereBlocksGo`). The line
   splitting at the cursor stays, as in every editor. Only by paste calling Move's rule itself, not
   a second copy of it kept in step. Measure where the two differ first.
 - **A table whose first row has fewer cells than the next** gets the missing cell first, not

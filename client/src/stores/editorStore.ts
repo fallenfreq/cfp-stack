@@ -18,7 +18,7 @@ import { cantKeep } from '@/utils/editor/cantKeep'
 import { useMutation } from '@tanstack/vue-query'
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model'
 import { NodeSelection, Selection } from '@tiptap/pm/state'
-import { createDocument, type Editor } from '@tiptap/vue-3'
+import { createDocument, elementFromString, type Editor } from '@tiptap/vue-3'
 import { TRPCClientError } from '@trpc/client'
 import { defineStore } from 'pinia'
 import { computed, nextTick, ref, shallowReactive, shallowRef, watch } from 'vue'
@@ -128,8 +128,12 @@ export const useEditorStore = defineStore('editor', () => {
 		if (!into || code.value === pageCode.value) return null
 		try {
 			const doc = createDocument(code.value, into.schema, {}, { errorOnInvalidContent: true })
-			const lost = cantKeep(into.schema, code.value)
-			if (lost) return lost
+			const { lost } = cantKeep(into.schema, elementFromString(code.value))
+			const [first] = lost
+			if (first) {
+				const more = lost.length - 1
+				return `The page can't keep ${first.what}${more ? ` (and ${more} more)` : ''}${first.advice}.`
+			}
 			into.commands.setContent(doc)
 		} catch (error) {
 			// TipTap's check quotes the last element it refused; its opening tag finds it. Anything

@@ -32,6 +32,7 @@ import {
 	multiSelectPluginKey,
 } from '@/editor/extensions/multiSelect'
 import { PageWarnings } from '@/editor/extensions/pageWarnings'
+import { PasteNotice } from '@/editor/extensions/pasteNotice'
 import { RememberCursor } from '@/editor/extensions/rememberCursor'
 import { ScrollClearOfEditorTopBar } from '@/editor/extensions/scrollClearOfEditorTopBar'
 import { UpdateAttributesAt } from '@/editor/extensions/updateAttributesAt'
@@ -91,6 +92,7 @@ const editor = useEditor({
 		RememberCursor.configure({ key: () => useEditorStore().page?.slug ?? null }),
 		ScrollClearOfEditorTopBar,
 		PageWarnings,
+		PasteNotice,
 	],
 	content: '',
 	parseOptions: {},

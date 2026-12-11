@@ -3881,7 +3881,7 @@ test("code the page can't keep keeps the code view open, saying what", async ({ 
 		],
 		[
 			'<pre><code>a<strong>b</strong></code></pre>',
-			"The page can't keep <strong>b</strong> inside <code>.",
+			"The page can't keep <strong> inside <code>.",
 		],
 		[
 			'<p><strong><strong>x</strong></strong></p>',
@@ -3915,10 +3915,11 @@ test("code the page can't keep keeps the code view open, saying what", async ({ 
 			'<table><colgroup><col width="100"><col style="width: 300px"></colgroup><tr><td>A</td><td>B</td></tr></table>',
 			"The page can't keep width in the style of <col>.",
 		],
-		// Only the column list is kept for the widths its cells read, not what's around the table.
+		// Only the column list is kept for the widths its cells read, not what's around the table. A
+		// box whose words are kept is named by its tag.
 		[
 			'<b><table><colgroup><col width="100"></colgroup><tr><td><pre><code>x</code></pre></td></tr></table></b>',
-			`The page can't keep <b><table><colgroup><col width="100"></….`,
+			"The page can't keep <b>.",
 		],
 		// A column's width the cell doesn't read, its own being its own: the first table's is kept.
 		[

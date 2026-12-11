@@ -142,9 +142,41 @@ keep, saying what to write where the form has another way:
 - an attribute, class or style a block or a span doesn't keep, such as a paragraph's `title` or
   a span's `data-*`;
 - a comment;
+- formatting where it can't go, such as bold in a code block, named by its tag when its words are
+  kept ("The page can't keep `<strong>` inside `<code>`.");
 - formatting inside formatting that can't hold it, so some of its text came out outside it:
   [text styles](glossary.md#text-style) inside text styles, or inline code inside bold ("… Put
   the looks on one span.", "…: inline code takes no looks." or "…: inline code takes no other
   formatting.");
 - a text style on other formatting, saying where it goes: on a span around bold, none on inline
   code (docs/design-system/essentials/page-format.md, "A text style on other formatting").
+
+**A paste says what it lost.** A paste or drop from another page or app that loses something the
+page can't keep says so once it's in, in an info message: "This paste lost `<section>`." (the
+first thing, and how many more). It's the [code view](glossary.md#code-view)'s check, which names the same things (a box
+around blocks, a level 5 heading, an attribute such as `data-x` or `dir`, a picture written into
+its address, a comment), for content read as a paste reads it, at the place it lands. Most of
+these the author can't see go, so only a message tells them. It comes after the paste, as Word,
+Google Docs and Notion paste without asking: a question before would interrupt the most common way
+content arrives, and warnings in the editor never stop the author. Cmd+Z takes the whole paste
+back. It's the info colour, not the error colour the code view's refusal is: a paste loses nothing
+the author put in on purpose.
+
+Not named: what's written the page's way, meaning the same (`<b>` as bold, `#000000` as
+`rgb(0, 0, 0)`, a cell's `align` as `text-align`; plain text, Cmd+Shift+V, is written as the
+page's own lines), and what's fitted to the place (lines pasted into a heading become its text).
+Nor what a clipboard adds for the program reading it: the editor's
+own marker on a copy from the page (`data-pm-slice`), Windows' comments around every copy
+(`<!--StartFragment-->`), and a whole document's header as Word writes a copy (`<meta>`,
+`<title>`, `<style>`, `<link>`), whose `<style>` rules ProseMirror has already written into each
+element's style.
+
+It speaks only of what went in. The check reads beside ProseMirror's own reading of the
+clipboard, and the message shows only when the two readings are the same (otherwise the console
+says why) and the change that follows is marked as a paste or drop. So nothing is said for a paste
+into code (its plain text, the HTML unread), or one another handler puts in its own way: a VS Code
+copy as a code block, a web address over text as a link, a table pasted into a cell or anything
+over selected cells (fitted into the table). A drop that keeps nothing of what it holds (a picture
+written into its address) makes no change, so it's unsaid too; the same pasted is said. What
+ProseMirror's fitting drops is unsaid as well: a table pasted over fewer selected cells is cut to
+fit them.
