@@ -345,7 +345,16 @@ test('a drop from another app says what the page could not keep, as a paste does
 }) => {
 	await setPage(page)
 	await dropFromElsewhere(page, '<section><p>a</p><p>b</p></section>', await after(page, 'First'))
-	expect(await notice(page)).toBe('This paste lost <section>.')
+	expect.soft(await notice(page), 'a box around blocks').toBe('This paste lost <section>.')
+	// All of it lost: ProseMirror puts nothing in, and makes no change.
+	await dropFromElsewhere(
+		page,
+		'<img src="data:image/png;base64,iVBOR">',
+		await after(page, 'Second'),
+	)
+	expect
+		.soft(await notice(page), 'a picture written into its address')
+		.toBe('This paste lost <img src="data:image/png;base64,iVBOR">.')
 })
 
 // Read, but something else went in, or nothing: no notice.
@@ -377,8 +386,8 @@ test('no notice where what was read is not what went in', async ({ page }) => {
 	await paste(page, '<table data-x="1"><tr><td data-y="1">z</td></tr></table>')
 	expect.soft(await notice(page), 'a table into a cell').toBe(null)
 
-	// What one drop read never shows with the next change: a paste into code, text dragged. A drop
-	// that keeps nothing of what it holds is read, then ProseMirror puts nothing in, with no change.
+	// What one paste or drop read never shows again with the next change: a paste into code, text
+	// dragged. A drop that keeps nothing it holds puts nothing in, and is said once it's over.
 	const dropAllLost = async () =>
 		dropFromElsewhere(
 			page,
@@ -387,11 +396,14 @@ test('no notice where what was read is not what went in', async ({ page }) => {
 		)
 	await setPage(page)
 	await dropAllLost()
-	expect.soft(await notice(page), 'a drop that keeps nothing').toBe(null)
+	expect
+		.soft(await notice(page), 'a drop that keeps nothing')
+		.toBe('This paste lost <img src="data:image/png;base64,iVBOR">.')
 	await select(page, await after(page, 'let'))
 	await paste(page, '<p>x</p>')
 	expect.soft(await notice(page), 'a paste into code after it').toBe(null)
 	await dropAllLost()
+	await notice(page)
 	await select(page, await after(page, 'First', 0), await after(page, 'First'))
 	await dragText(page, await after(page, 'First', 2), await after(page, 'Heading'))
 	expect.soft(await notice(page), 'text dragged after it').toBe(null)

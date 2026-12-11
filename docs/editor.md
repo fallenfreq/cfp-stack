@@ -176,7 +176,7 @@ clipboard, and the message shows only when the two readings are the same (otherw
 says why) and the change that follows is marked as a paste or drop. So nothing is said for a paste
 into code (its plain text, the HTML unread), or one another handler puts in its own way: a VS Code
 copy as a code block, a web address over text as a link, a table pasted into a cell or anything
-over selected cells (fitted into the table). A drop that keeps nothing of what it holds (a picture
-written into its address) makes no change, so it's unsaid too; the same pasted is said. What
-ProseMirror's fitting drops is unsaid as well: a table pasted over fewer selected cells is cut to
-fit them.
+over selected cells (fitted into the table). What ProseMirror's fitting drops is unsaid as well:
+a table pasted over fewer selected cells is cut to fit them. A paste or drop that loses all it
+holds (a picture written into its address, which TipTap's pictures refuse) puts nothing in, and
+is said all the same.

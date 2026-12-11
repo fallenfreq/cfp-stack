@@ -59,13 +59,25 @@ class PasteReader extends DOMParser {
 	}
 }
 
+// What the page couldn't keep, said: the first thing, and how many more.
+const say = (lost: Lost[]) => {
+	const [first] = lost
+	if (!first) return
+	const more = lost.length - 1
+	notify({
+		variant: 'info',
+		message: `This paste lost ${first.what}${more ? ` (and ${more} more)` : ''}.`,
+	})
+}
+
 /**
- * What a paste or drop read is noted, cleared as the next starts, and said only with the change
- * marked as a paste or drop (`uiEvent`), as ProseMirror's own and copyAndPaste.ts mark theirs. A
- * handler can put in something else, or nothing is read (in code), so a change marked otherwise
- * clears it unsaid: a VS Code copy made a code block, a web address over text made a link, a table
- * pasted into a cell or anything over selected cells (prosemirror-tables). A drop that keeps
- * nothing of what it holds makes no change, so it's unsaid too.
+ * What a paste or drop reads is noted, and said with the change marked as a paste or drop
+ * (`uiEvent`), as ProseMirror's own and copyAndPaste.ts mark theirs. A handler can put in
+ * something else, or nothing is read (in code), so a change marked otherwise clears it unsaid: a
+ * VS Code copy made a code block, a web address over text made a link, a table pasted into a cell
+ * or anything over selected cells (prosemirror-tables). A paste or drop that put nothing in, all
+ * of it lost (a picture written into its address), makes no change, or none that changes the
+ * page: what it read is said once it's over. So nothing read outlives its paste or drop.
  */
 export const PasteNotice = Extension.create<Record<string, never>, { read: Lost[] | null }>({
 	name: 'pasteNotice',
@@ -73,8 +85,14 @@ export const PasteNotice = Extension.create<Record<string, never>, { read: Lost[
 
 	addProseMirrorPlugins() {
 		const { storage } = this
-		const starts = () => {
-			storage.read = null
+		// ProseMirror reads and puts it in within the event, so still waiting after it, it put
+		// nothing in.
+		const ends = () => {
+			queueMicrotask(() => {
+				const { read } = storage
+				storage.read = null
+				if (read) say(read)
+			})
 			return false
 		}
 		return [
@@ -83,26 +101,17 @@ export const PasteNotice = Extension.create<Record<string, never>, { read: Lost[
 					clipboardParser: new PasteReader(this.editor.schema, (lost) => {
 						storage.read = lost
 					}),
-					handleDOMEvents: { paste: starts, drop: starts },
+					handleDOMEvents: { paste: ends, drop: ends },
 				},
 			}),
 		]
 	},
 
-	// The change marked as a paste or drop changes nothing when all of it was lost (a picture
-	// written into its address): still said.
 	onTransaction({ transaction }) {
 		const { read } = this.storage
-		const uiEvent: unknown = transaction.getMeta('uiEvent')
-		const marked = uiEvent === 'paste' || uiEvent === 'drop'
-		if (!read || (!marked && !transaction.docChanged)) return
+		if (!read || !transaction.docChanged) return
 		this.storage.read = null
-		const [first] = read
-		if (!first || !marked) return
-		const more = read.length - 1
-		notify({
-			variant: 'info',
-			message: `This paste lost ${first.what}${more ? ` (and ${more} more)` : ''}.`,
-		})
+		const uiEvent: unknown = transaction.getMeta('uiEvent')
+		if (uiEvent === 'paste' || uiEvent === 'drop') say(read)
 	},
 })
