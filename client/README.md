@@ -74,3 +74,9 @@ Running it and its checks, from the root: `README.md`, "Developing" and "Command
   the one person editing is the one deploying (2026-11-12). Once others edit: a change to a
   call keeps its old form working for a while, and the editor could keep unsaved edits in the
   browser for a refresh to bring back.
+- Problems in the browser never reach us: an error shows its message and goes to the console
+  (`services/errors.ts`), and the server's logs are followed live, not kept (`docs/hosting.md`).
+  A way for the browser to report them, kept somewhere (an error tracker, or Cloudflare's own
+  logs: which fits isn't checked), would cover crashes, failed saves, and a paste whose check
+  read it differently from the editor. A report leaves out what was written: a paste can be
+  someone's private writing.

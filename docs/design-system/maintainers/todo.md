@@ -11,8 +11,7 @@ messages.
 
 ## Current state (resume here)
 
-Next: for the owner to choose.
-Waiting: pasting warns of what the page can't keep ("Ideas").
+Now: pasting says what the page can't keep (`docs/plans/paste-notice.md`), its plan reviewed; next, its step 1.
 
 ## Bigger work
 
@@ -301,6 +300,17 @@ scroll areas"), to be settled in a session of their own:
   its table, an inner table's too (`parseColwidth`, extension-table): after a merged cell, in a
   short first row, in a table in a table. The code view's check goes by names, so it can't tell
   (measured).
+- **A table pasted into a cell writes over the cells** from that cell on, and widens the table to
+  fit, their text gone (prosemirror-tables' paste, as a spreadsheet's; measured; Undo brings them
+  back). Pasted over selected cells, a table is cut to fit them, the rest gone without a word, or
+  repeated where they're more (measured).
+- **A picture pasted into a code block goes without a word**: a paste into code is its plain
+  text.
+- **Paste puts blocks where Move wouldn't** (read in the code, not measured): blocks that don't
+  fit where they're pasted get ProseMirror's fitting, which can wrap, change or drop them, where
+  Move puts them beside the nearest block that holds them, or nowhere (`whereBlocksGo`). The line
+  splitting at the cursor stays, as in every editor. Only by paste calling Move's rule itself, not
+  a second copy of it kept in step. Measure where the two differ first.
 - **A table whose first row has fewer cells than the next** gets the missing cell first, not
   last: its text moves a column right (prosemirror-tables' `fixTables`; a shorter later row gets it
   last; measured).
@@ -580,6 +590,10 @@ scroll areas"), to be settled in a session of their own:
   the Split block's ratios and the Cover block's compact height (20rem, typed again on several
   of the app's screens) are values the app picked, in the editor's code. Whether they become a
   theme's, as spacing is, is undecided.
+- **A table extension in place of TipTap's own** (prosemirror-tables underneath), which the owner
+  would like to change to some time; which one isn't chosen. Its paste fits anything into selected
+  cells and writes a table over cells, without marking the change as a paste, so the paste notice
+  can't speak for it (Editor, above).
 - **A class for one corner** (docs/editor.md, "Corners") waits until someone needs one: adding
   it later changes nothing stored.
 - **The system on its own.** The owner may make the repository private and split the system (the
@@ -671,7 +685,6 @@ scroll areas"), to be settled in a session of their own:
   needs it. Closing it after scrolling into the room would jump the page back.
 - **Keeping HTML comments written in the code view,** which refuses them for now (not
   now).
-- **Pasting warns of what the page can't keep,** as leaving the code view does.
 - **Enter splits a span block in two** (a feature for later): today Enter
   inside one does nothing, which matters most for text pasted from another page or app, each run
   of it a span block.
