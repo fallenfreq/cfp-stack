@@ -310,6 +310,10 @@ scroll areas"), to be settled in a session of their own:
   (docs/editor.md, "A paste says what it lost"), not what fitting then cut (a table over fewer
   selected cells). Saying it would mean working out ProseMirror's fitting again beside it, or
   comparing what was read with what landed.
+- **A drop can lose its notice to a toolbar field's edit**: dropping HTML dragged from elsewhere
+  in the app while a toolbar field holds an unsaved edit saves the edit as the editor takes the
+  focus, a change of its own, so the drop's notice is dropped (read in the code, not measured).
+  Rare: accepted.
 - **A real Word copy isn't measured.** Word's own markup (comments such as
   `<!--[if gte mso 9]>`, `<![if !supportLists]>` in lists, empty `<o:p>`) would be named by the
   paste notice. Measure a real copy; then each kind is one more entry in the list of what a

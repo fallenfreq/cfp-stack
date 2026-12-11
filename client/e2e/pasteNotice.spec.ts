@@ -355,6 +355,19 @@ test('a drop from another app says what the page could not keep, as a paste does
 	expect
 		.soft(await notice(page), 'a picture written into its address')
 		.toBe('This paste lost <img src="data:image/png;base64,iVBOR">.')
+	// Into the editor without the focus: ProseMirror's drop gives it the focus before putting the
+	// table in, which is a change of its own.
+	await setPage(page)
+	await page.getByRole('button', { name: 'Code view' }).focus()
+	await expect(page.getByRole('button', { name: 'Code view' })).toBeFocused()
+	await dropFromElsewhere(
+		page,
+		'<table data-x="1"><tr><td><p>x</p></td></tr></table>',
+		await after(page, 'Second'),
+	)
+	expect
+		.soft(await notice(page), 'into the editor without the focus')
+		.toBe('This paste lost data-x="1" on <table>.')
 })
 
 // Read, but something else went in, or nothing: no notice.
@@ -386,27 +399,71 @@ test('no notice where what was read is not what went in', async ({ page }) => {
 	await paste(page, '<table data-x="1"><tr><td data-y="1">z</td></tr></table>')
 	expect.soft(await notice(page), 'a table into a cell').toBe(null)
 
-	// What one paste or drop read never shows again with the next change: a paste into code, text
-	// dragged. A drop that keeps nothing it holds puts nothing in, and is said once it's over.
-	const dropAllLost = async () =>
-		dropFromElsewhere(
-			page,
-			'<img src="data:image/png;base64,iVBOR">',
-			await after(page, 'Second'),
-		)
+	// A web address over text that's already that link: Link's handler changes nothing.
 	await setPage(page)
-	await dropAllLost()
-	expect
-		.soft(await notice(page), 'a drop that keeps nothing')
-		.toBe('This paste lost <img src="data:image/png;base64,iVBOR">.')
+	await select(page, await after(page, 'link text', 0), await after(page, 'link text'))
+	await paste(
+		page,
+		'<a href="https://example.test" data-x="1">https://example.test</a>',
+		'https://example.test',
+	)
+	expect.soft(await notice(page), 'a web address over that same link').toBe(null)
+})
+
+// Over inline code, which takes no other formatting, Link's handler can't make a link, and the
+// paste goes in as read.
+test('a web address where no link can go says what it lost', async ({ page }) => {
+	await setPage(page, '<p>A <code>inline code</code> b</p>')
+	await select(page, await after(page, 'inline code', 0), await after(page, 'inline code'))
+	await paste(
+		page,
+		'<a href="https://example.test" data-x="1">https://example.test</a>',
+		'https://example.test',
+	)
+	expect(await notice(page)).toBe('This paste lost data-x="1" on <a>.')
+})
+
+// What was read is never said with a later paste or drop. Read with no paste or drop around it,
+// as none a person makes leaves it: the paste's reader, reached through the editor.
+test('what was read is never said for a later paste or drop', async ({ page }) => {
+	const readAlone = () =>
+		page.evaluate(() => {
+			const { view } = document.querySelector<TiptapEditorHTMLElement>('.tiptap')!.editor!
+			const box = document.createElement('div')
+			box.innerHTML = '<section><p>a</p></section>'
+			view.someProp('clipboardParser')!.parseSlice(box, {})
+		})
+	await setPage(page)
 	await select(page, await after(page, 'let'))
+	await readAlone()
 	await paste(page, '<p>x</p>')
-	expect.soft(await notice(page), 'a paste into code after it').toBe(null)
-	await dropAllLost()
-	await notice(page)
+	expect.soft(await notice(page), 'a paste into code').toBe(null)
 	await select(page, await after(page, 'First', 0), await after(page, 'First'))
+	await readAlone()
 	await dragText(page, await after(page, 'First', 2), await after(page, 'Heading'))
-	expect.soft(await notice(page), 'text dragged after it').toBe(null)
+	expect.soft(await notice(page), 'text dragged').toBe(null)
+})
+
+// A clipboard with neither HTML nor text, such as a screenshot: ProseMirror lets the browser
+// paste into a hidden box and reads that a moment later. Firefox writes the picture there with its
+// image in its address, which the page refuses.
+test('a paste read a moment later says what it lost', async ({ page }) => {
+	await setPage(page)
+	await select(page, await after(page, 'First'))
+	await page.evaluate(async () => {
+		const { view } = document.querySelector<TiptapEditorHTMLElement>('.tiptap')!.editor!
+		const event = new ClipboardEvent('paste', { bubbles: true, cancelable: true })
+		Object.defineProperty(event, 'clipboardData', { value: new DataTransfer() })
+		view.dom.dispatchEvent(event)
+		// What the browser would paste into the box, which a script's event doesn't.
+		const box = [...view.dom.parentElement!.children].find(
+			(el) => el instanceof HTMLElement && el.style.left === '-10000px',
+		)
+		if (!box) throw new Error('No box for the paste')
+		box.innerHTML = '<img src="data:image/png;base64,iVBOR">'
+		await new Promise((done) => setTimeout(done, 100))
+	})
+	expect(await notice(page)).toBe('This paste lost <img src="data:image/png;base64,iVBOR">.')
 })
 
 // No person can make the two readings differ, or the check fail: a check hands the paste's reader

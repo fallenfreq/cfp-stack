@@ -173,10 +173,11 @@ element's style.
 
 It speaks only of what went in. The check reads beside ProseMirror's own reading of the
 clipboard, and the message shows only when the two readings are the same (otherwise the console
-says why) and the change that follows is marked as a paste or drop. So nothing is said for a paste
-into code (its plain text, the HTML unread), or one another handler puts in its own way: a VS Code
-copy as a code block, a web address over text as a link, a table pasted into a cell or anything
-over selected cells (fitted into the table). What ProseMirror's fitting drops is unsaid as well:
-a table pasted over fewer selected cells is cut to fit them. A paste or drop that loses all it
-holds (a picture written into its address, which TipTap's pictures refuse) puts nothing in, and
-is said all the same.
+says why) and the paste or drop goes in as ProseMirror read it: its change is marked as a paste or
+drop, or, for a drop, there's no change at all. So nothing is said for a paste into code (its
+plain text, when the clipboard holds any), or one another handler puts in its own way: a VS Code copy as a code
+block, a web address over text as a link, a table pasted into a cell or anything over selected
+cells (fitted into the table). What ProseMirror's fitting drops is unsaid as well: a table pasted
+over fewer selected cells is cut to fit them. A paste or drop that loses all it holds (a picture
+written into its address, which TipTap's pictures refuse) puts nothing in, and is said all the
+same: ProseMirror marks a paste that changes nothing, and stops a drop that would.

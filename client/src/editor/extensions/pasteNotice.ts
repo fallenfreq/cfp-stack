@@ -71,13 +71,16 @@ const say = (lost: Lost[]) => {
 }
 
 /**
- * What a paste or drop reads is noted, and said with the change marked as a paste or drop
- * (`uiEvent`), as ProseMirror's own and copyAndPaste.ts mark theirs. A handler can put in
- * something else, or nothing is read (in code), so a change marked otherwise clears it unsaid: a
- * VS Code copy made a code block, a web address over text made a link, a table pasted into a cell
- * or anything over selected cells (prosemirror-tables). A paste or drop that put nothing in, all
- * of it lost (a picture written into its address), makes no change, or none that changes the
- * page: what it read is said once it's over. So nothing read outlives its paste or drop.
+ * What a paste or drop reads is noted, and decided by what follows. A change marked as a paste or
+ * drop (`uiEvent`), as ProseMirror's own and copyAndPaste.ts mark theirs, says it, even one that
+ * changes nothing (all of it lost: a picture written into its address). A change to the page
+ * marked otherwise clears it unsaid: a handler put in something else (a VS Code copy made a code
+ * block, a table pasted into a cell or anything over selected cells, prosemirror-tables). One that
+ * changes nothing and isn't marked doesn't count (the focus given before a drop goes in, a link
+ * Link's handler couldn't make). Once the work it was read in is done, it's decided anyway: from a
+ * drop, said, as ProseMirror stops a drop that would change nothing; else cleared, as a handler
+ * took the paste and changed nothing (a web address over that same link). So nothing read
+ * outlives the work it was read in.
  */
 export const PasteNotice = Extension.create<Record<string, never>, { read: Lost[] | null }>({
 	name: 'pasteNotice',
@@ -85,23 +88,32 @@ export const PasteNotice = Extension.create<Record<string, never>, { read: Lost[
 
 	addProseMirrorPlugins() {
 		const { storage } = this
-		// ProseMirror reads and puts it in within the event, so still waiting after it, it put
-		// nothing in.
-		const ends = () => {
+		// ProseMirror reads a drop within its event; a paste can be read a moment after its own, from
+		// a box the browser pasted into (a screenshot). A drop handler taking a drop from outside
+		// must mark its change: one that changed nothing would leave what was read to be said.
+		let dropping = false
+		const noted = (lost: Lost[]) => {
+			storage.read = lost
+			const fromDrop = dropping
 			queueMicrotask(() => {
-				const { read } = storage
+				if (storage.read !== lost) return
 				storage.read = null
-				if (read) say(read)
+				if (fromDrop) say(lost)
 			})
-			return false
 		}
 		return [
 			new Plugin({
 				props: {
-					clipboardParser: new PasteReader(this.editor.schema, (lost) => {
-						storage.read = lost
-					}),
-					handleDOMEvents: { paste: ends, drop: ends },
+					clipboardParser: new PasteReader(this.editor.schema, noted),
+					handleDOMEvents: {
+						drop: () => {
+							dropping = true
+							queueMicrotask(() => {
+								dropping = false
+							})
+							return false
+						},
+					},
 				},
 			}),
 		]
@@ -109,9 +121,12 @@ export const PasteNotice = Extension.create<Record<string, never>, { read: Lost[
 
 	onTransaction({ transaction }) {
 		const { read } = this.storage
-		if (!read || !transaction.docChanged) return
-		this.storage.read = null
 		const uiEvent: unknown = transaction.getMeta('uiEvent')
-		if (uiEvent === 'paste' || uiEvent === 'drop') say(read)
+		const marked = uiEvent === 'paste' || uiEvent === 'drop'
+		// The page itself compared: a change can record steps that leave it as it was (Link's
+		// handler, failing to make a link over inline code).
+		if (!read || (!marked && transaction.before.eq(transaction.doc))) return
+		this.storage.read = null
+		if (marked) say(read)
 	},
 })
